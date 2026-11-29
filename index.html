@@ -2442,6 +2442,21 @@ html body #view :is(button,a,span,div):not(#hf-z){background-origin:border-box!i
 /* 12 系列轮播：只有正在显示的那一张在轻轻浮动（其他张停住），浮动放到合成层，不再每帧重画阴影 */
 .fsl:not(.on) .fpic img,.fsl:not(.on) .lg{animation-play-state:paused!important}
 .fsl.on .fpic img,.fsl.on .lg{will-change:translate}
+
+/* v145.2 结账直接点选优惠券 */
+.cpick{display:flex;flex-direction:column;gap:6px;border:0;padding:0;margin:0;min-width:0}
+.cpick legend{font-size:13px;color:var(--muted);padding:0;margin-bottom:4px}
+.cpick label{display:grid;grid-template-columns:auto 84px minmax(0,1fr);align-items:center;gap:0 10px;border:1px solid #f3c9bd;border-radius:10px;background:#fff;overflow:hidden;cursor:pointer;min-height:54px;padding-left:10px;font-size:13px;color:var(--ink)}
+.cpick label:has(input:checked){border-color:#d9502f;box-shadow:0 0 0 2px rgba(217,80,47,.18)}
+.cpick label.no{grid-template-columns:auto minmax(0,1fr);border-color:var(--line);min-height:40px}
+.cpick label.off{opacity:.55;cursor:not-allowed}
+.cpick input{accent-color:#d9502f;width:18px;height:18px;margin:0}
+.cpick .cv{align-self:stretch;display:flex;align-items:center;justify-content:center;font:800 16px var(--num);color:#fff;background:linear-gradient(135deg,#d9502f,#f0855a);border-left:2px dashed #fff;border-right:2px dashed #fff}
+.cpick label.off .cv{background:#c9c4b8}
+.cpick .ci{display:flex;flex-direction:column;gap:1px;padding:6px 10px 6px 0;min-width:0}
+.cpick .ci b{font-size:13px}
+.cpick .ci small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpick .ci .need{color:#c2410c}
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
@@ -3970,7 +3985,7 @@ function cartTotals(){
   const sub=cart.reduce((a,c)=>a+item(c.id).price*c.qty,0);
   const onlySvc=cart.length>0&&cart.every(c=>item(c.id).svc);
   const sh=SHIP.find(s=>s.k===shipK())||SHIP[0]; const q=onlySvc?null:shipQ(sh.k,cart,sub), fee=q?q.fee:0;
-  const cp=couponsOf(uid).find(c=>c.code===ui.coupon&&!c.used&&sub>=c.min); const mb=member(uid), R=mb.R;
+  const cpu=couponsOf(uid).filter(c=>!c.used&&sub>=c.min).sort((a,b)=>b.amount-a.amount), cp=ui.coupon==null?cpu[0]:cpu.find(c=>c.code===ui.coupon); const mb=member(uid), R=mb.R;
   const maxU=Math.min(Math.floor(mb.left/R.redeemPts),Math.floor(Math.max(0,sub-(cp?cp.amount:0))/R.redeemRM||0)), pts=Math.min(ui.pts||0,maxU*R.redeemPts), ptsOff=pts/R.redeemPts*R.redeemRM;
   const off=(cp?cp.amount:0)+ptsOff;
   return {sub,fee,off,total:Math.max(0,sub+fee-off),cp,onlySvc,sh,q,mb,maxU,pts,ptsOff};
@@ -4022,7 +4037,7 @@ V.cart=()=>{
    <label class="f"><span>${B("寄送方式","Shipping")}${SHIPCFG.at?"":` <span class="chip tbd">运费待定 <span class="en">TBD</span></span>`}</span><select id="c-ship">${SHIP.filter(s=>s.on!==false).map(s=>`<option value="${s.k}" ${shipK()===s.k?"selected":""}>${shipOpt(s,cartTotals().sub)}</option>`).join("")}</select></label>${shipNote()}`}
    <label class="row" style="gap:8px;font-size:14px"><input type="checkbox" id="c-mkt" ${ME.mkt?"checked":""}> ${B("有新优惠或新货时，用电邮通知我（随时可以取消）","Email me about new deals and arrivals (unsubscribe any time)")}</label>
    <label class="f">${B("付款方式","Payment method")}<select id="c-pay">${PAY.map(p=>`<option ${ui.pay===p?"selected":""}>${esc(p)}</option>`).join("")}</select></label>
-   ${cps.length?`<label class="f">${B("回购优惠码","Return coupon")}<select id="c-coupon"><option value="">不使用</option>${cps.map(c=>`<option value="${c.code}" ${ui.coupon===c.code?"selected":""}>${c.code}　满 ${rm(c.min)} 减 ${rm(c.amount)}</option>`).join("")}</select></label>`:""}
+   ${cps.length?`<fieldset class="cpick"><legend>${B("优惠券（点一张就用）","Coupons (tap one to use)")}</legend>${cps.slice().sort((a,b)=>b.amount-a.amount).map(c=>{ const ok=t.sub>=c.min; return `<label class="${ok?"":"off"}"><input type="radio" name="cpn" value="${esc(c.code)}" ${ok?"":"disabled"} ${ok&&t.cp&&t.cp.code===c.code?"checked":""}><span class="cv">${rm(c.amount)}</span><span class="ci"><b>${B(`满 ${rm(c.min)} 可用`,`On ${rm(c.min)}+`)}</b>${ok?`<small>${esc(c.code)}</small>`:`<small class="need">${B(`还差 ${rm(c.min-t.sub)} 才能用`,`${rm(c.min-t.sub)} more to use`)}</small>`}</span></label>` }).join("")}<label class="no"><input type="radio" name="cpn" value="" ${t.cp?"":"checked"}><span class="ci"><b>${B("不使用优惠券","Don't use a coupon")}</b></span></label></fieldset>`:""}
    ${t.maxU>0?`<label class="f">${B("使用积分","Use points")} <small class="muted">${B("你有","You have")} ${t.mb.left} ${B("分","pts")}</small><select id="c-pts"><option value="0">${B("不使用","Don't use")}</option>${Array.from({length:Math.min(t.maxU,50)},(_,i)=>(i+1)*t.mb.R.redeemPts).map(n=>`<option value="${n}" ${t.pts===n?"selected":""}>${n} ${B("分抵","pts = ")} ${rm(n/t.mb.R.redeemPts*t.mb.R.redeemRM)}</option>`).join("")}</select></label>`:""}
    <label class="f">${B("给店主的留言（可不填）","Note to the shop (optional)")}<input id="c-note" value="${esc(ui.cnote||"")}"></label>
    ${curNote()}
@@ -4617,6 +4632,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v145.2","2026-11-29",["结账时优惠券直接点选：每张券显示面额和门槛，金额够的自动帮你选最大的一张，可以改选或选「不使用」；不够门槛的会写还差多少"]],
  ["v145.1","2026-11-29",["后台打码的商业机密（成本、利润、单价、供应商、每单赚多少）改成员工权限：店主永远直接看得到；员工要在「员工权限」勾「直接看成本和利润（不打码）」才不打码，没勾的照旧打码、点一下看 8 秒"]],
  ["v145","2026-11-29",["所有自动滚动的卡（首页背后、行情 TOP 10 和跑马灯、图鉴商品条、手机卡牌聚光灯）改成同一套：首尾完全接上，一直流畅滚，不会滚完跳回去；碰到会慢慢停，手指可以左右拖","首页背后的卡从行情的卡随机挑，画面上不重复；看不到的那张会悄悄换成还没出现过的卡","手机页脚：店铺、客户服务、信息、购物保障四栏并排，字体调小","看商品或任何弹窗时，背后的页面锁住不动，只滑弹窗里面","手机全站字体、按钮、区块按 Shopee 和淘宝的尺寸缩小：商品详情、会员中心、优惠券、账户管理、订单卡、购物车、会员福利表（改成可以横滑）","加入购物车：圆形 + 慢慢滚开，停住时商品飞进购物车，购物车跳一下，再慢慢滑出","页面左右不再留 8px 白边；有渐层底色的按钮左右边缘不再有一条颜色不对的细边","顺畅度：首页按钮下不再用毛玻璃、商品图在背景解码、商品光晕改在背景计算、轮播只动正在显示的那张、拿掉几个每帧都在跑的旧程序"]],
  ["v144","2026-11-28",["首页主视觉：背后 6 列卡牌，随机几张慢慢变清楚、停几秒再模糊回去（不会在 logo 和字后面）；logo 和标题放大，中间留白缩小","入口按钮和殿堂精品滑开时不再回闪；殿堂精品碰到时放大一点；TOP 10 两行改成随机挑一张、慢慢闪一次","页脚换回浅奶油到薄荷","购物车有货才出现「去结账」：我的订单放在订单上方，会员三个分页右边同一行；账户菜单会员中心排在我的订单前","各内容专属颜色：商店和购物相关（按钮、加入购物车、购物车抽屉、结账）用商店青绿，行情用天蓝，图鉴用薄荷绿，代组用金黄；顶部导航当前页也用对应颜色","加入购物车：购物车图标弹跳几下慢慢停，再慢慢滑出抽屉","换页：旧页先淡出，新页内容一段段浮出；修好图鉴和行情换页时卡一下","手机：首页卡牌铺满整个屏幕，底下有「往下滑看更多」；右边有位置条；聚光灯慢慢自己滚；升跌榜涨青跌红；情报一排两则；图鉴网格/列表按钮在搜索框右边；页脚两列，信息右边是购物保障"]],
@@ -5333,7 +5349,7 @@ function rewardSec(m){ const L=(LUCKY.rewards||[]).filter(r=>r.on), all=ui.rwAll
   ${L.length?`<div class="rwgrid">${all.map(r=>{ const can=m.left>=r.pts; return `<div class="rwd"><div class="rwi">${rwImg(r)?`<img src="${esc(rwImg(r))}" alt="" loading="lazy">`:`<img src="intro/holofen-mark.webp" alt="" class="ph">`}</div><b>${rwName(r)}</b><span class="rwp">${r.pts.toLocaleString()} ${B("积分","pts")}</span><button type="button" class="${can?"pri":""}" data-rdm="${esc(r.id)}" ${can?"":"disabled"}>${can?B("兑换","Redeem"):B(`还差 ${r.pts-m.left} 分`,`${r.pts-m.left} pts short`)}</button></div>` }).join("")}</div>${L.length>4?`<button type="button" class="morebtn" data-rwall="1">${ui.rwAll?B("收起","Show less"):B("查看更多","See more")}</button>`:""}`:`<p class="note" style="margin:0">${B("奖励还在准备中，店主放上来后会出现在这里。","Rewards are on the way. They'll show up here once added.")}</p>`}
   ${mine.length?`<details class="rwmine"><summary>${B(`我的兑换记录（${mine.length}）`,`My redemptions (${mine.length})`)}</summary>${mine.map(x=>{ const r=(LUCKY.rewards||[]).find(y=>y.id===x.r), ok=m.rdOk&&m.rdOk[x.n]; return `<div class="alrow"><span class="muted">${new Date(x.at).toLocaleDateString(isEN()?"en-MY":"zh-CN")}</span><b>${r?rwName(r):esc(x.nm||"")}</b><span class="muted">−${x.pts} ${B("分","pts")}</span><span class="chip">${!ok?B("无效（积分不够）","Invalid (not enough points)"):(LUCKY.sent||{})["rw:"+XU+":"+x.n]?B("已安排","Arranged"):B("等店主安排","Pending")}</span></div>` }).join("")}</details>`:""}</section>` }
 function couponSec(cps){ if(!cps.length) return `<section class="panel stack" id="mcp" style="gap:6px"><h2 style="margin:0;font-size:18px">${B("我的优惠券","My coupons")}</h2><p class="muted" style="margin:0">${B("收到货写评价就送一张回购码：下次满 RM100 减 RM10。","Review a delivered order to get a coupon: RM10 off your next RM100+ order.")}</p></section>`;
-  return `<section class="panel stack" id="mcp" style="gap:8px"><h2 style="margin:0;font-size:18px">${B("我的优惠券","My coupons")}</h2><div class="cpgrid">${cps.map(c=>`<div class="cpn${c.used?" used":""}"><b>${rm(c.amount)}</b><span>${B(`满 ${rm(c.min)} 可用`,`On ${rm(c.min)}+`)}</span><code>${esc(c.code)}</code><small>${c.used?B("已使用","Used"):B("结账时填写","Enter at checkout")}</small></div>`).join("")}</div></section>` }
+  return `<section class="panel stack" id="mcp" style="gap:8px"><h2 style="margin:0;font-size:18px">${B("我的优惠券","My coupons")}</h2><div class="cpgrid">${cps.map(c=>`<div class="cpn${c.used?" used":""}"><b>${rm(c.amount)}</b><span>${B(`满 ${rm(c.min)} 可用`,`On ${rm(c.min)}+`)}</span><code>${esc(c.code)}</code><small>${c.used?B("已使用","Used"):B("结账时直接选","Pick at checkout")}</small></div>`).join("")}</div></section>` }
 function acctSec(nm){ const u=window.HOLO_AUTH&&HOLO_AUTH.user&&HOLO_AUTH.user(), em=(u&&u.email)||myEmail()||"", ph=(ME.prof&&ME.prof.phone)||"", google=!!(u&&u.app_metadata&&arr(u.app_metadata.providers).includes("google"));
   const G=[["","不愿透露","Prefer not to say"],["f","女","Female"],["m","男","Male"],["o","其他","Other"]], av=avUrl(ME.av);
   return `<section class="panel stack acct" id="macct" style="gap:14px"><h2 style="margin:0">${B("账户管理","Account")}</h2>
@@ -5600,6 +5616,7 @@ document.addEventListener("change",e=>{
   if(e.target.dataset&&e.target.dataset.asel){ ui.asel={...(ui.asel||{}),[e.target.dataset.asel]:e.target.checked}; return render() }
   if(e.target.dataset&&e.target.dataset.aphoto) return admPhoto(e.target.dataset.aphoto,e.target.files[0]);
   if(id==="c-pts"){ ui.pts=+v||0; return render() }
+  if(e.target.name==="cpn"){ ui.coupon=e.target.value; return render() }
   if(id==="series"){ ui.series=v; ui.shown=24; render() } else if(id==="sort"){ ui.sort=v; render() }
   else if(id==="c-ship"){ ui.ship=v; render() } else if(id==="c-coupon"){ ui.coupon=v; render() } else if(id==="c-pay") ui.pay=v; else if(id==="c-state") ui.cstate=v;
 });
@@ -5622,7 +5639,7 @@ document.addEventListener("submit",e=>{
       items:cart.map(c=>{const r={id:c.id,qty:c.qty}; if(c.brief) r.brief=c.brief; return r})};
     if(signedIn()){ const pf=normProf({name:o.name,phone:o.phone,ship:t.onlySvc?ME.prof.ship:(t.sh.k==="pickup"?ME.prof.ship:t.sh.k),addr:o.addr||ME.prof.addr,post:o.post||ME.prof.post,state:t.onlySvc?ME.prof.state:(o.state||ME.prof.state),at:Date.now()}); ME.prof=pf; saveMe() }
     { const mk=!!(document.getElementById("c-mkt")||{}).checked; if(mk!==ME.mkt||(o.email&&o.email!==ME.email)){ ME.mkt=mk; ME.mktAt=Date.now(); if(o.email) ME.email=o.email } }
-    cart=[]; ui.coupon=""; ui.pts=0; saveCart();
+    cart=[]; ui.coupon=null; ui.pts=0; saveCart();
     saveDoc(uid,{orders:arr(mine.orders).concat(o)}).then(()=>{ toast(isEN()?"Order "+id+" placed":"订单 "+id+" 已提交"); go("orders"); if(window.HOLO_SB&&HOLO_AUTH.mail){ const x=eff(uid,o); HOLO_AUTH.mail({kind:"placed",orderId:id,lines:x.items.map(c=>({n:c.name,q:c.qty,p:c.price})),sub:x.sub,fee:x.fee,off:x.off}) } });
   }
 });
