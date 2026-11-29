@@ -345,7 +345,7 @@ footer{padding-block:20px 40px;font-size:13px;color:var(--muted);border-top:1px 
 .mqlab{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;margin:6px 0 0}
 .mqlab span{font-weight:400;color:var(--muted)}
 .prod{--glow:rgba(20,37,74,.35);cursor:pointer}
-.prod:hover,.prod:focus-within{box-shadow:0 14px 30px -6px var(--glow),0 0 0 2px var(--glow)}
+.prod:hover,.prod:has(:focus-visible){box-shadow:0 14px 30px -6px var(--glow),0 0 0 2px var(--glow)}
 .prod:active{transform:translateY(-1px) scale(.985);box-shadow:0 6px 14px -4px var(--glow),0 0 0 3px var(--glow)}
 .prod .pic{position:relative;padding:0}
 .prod .pic a{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px}
@@ -1660,7 +1660,7 @@ button.mini{padding:2px 10px;font-size:12px;min-height:28px}
 :root{--hf-teal:#0F5E63;--hf-sun:#F6C744;--hf-sky:#DDF0F8;--hf-heart:#EF4444;--hf-ease:cubic-bezier(.22,.8,.24,1)}
 /* 1 商品卡：圆角细描边、底部左价格右小圆 + */
 .prod{border:1px solid color-mix(in srgb,var(--hf-teal) 14%,#e8e2d4)!important;border-radius:16px!important;box-shadow:none!important;background:#fffdf8}
-.prod:hover,.prod:focus-within{box-shadow:0 10px 28px -14px rgba(15,94,99,.32)!important;transform:translateY(-2px)}
+.prod:hover,.prod:has(:focus-visible){box-shadow:0 10px 28px -14px rgba(15,94,99,.32)!important;transform:translateY(-2px)}
 .prod .pic img{transition:transform .5s var(--hf-ease)}
 .prod:hover .pic img{transform:scale(1.03)}
 .prod .info{display:flex;flex-direction:column}
@@ -1676,10 +1676,10 @@ button.mini{padding:2px 10px;font-size:12px;min-height:28px}
 .prod .pmore{font-size:13px;font-weight:700;color:var(--hf-teal);text-decoration:none;white-space:nowrap}
 .prod .pso{font-size:12px;font-weight:700;color:#6b7280;background:#f1efe9;border-radius:99px;padding:5px 10px;white-space:nowrap}
 @media (hover:hover){
- .prod:hover .padd,.prod:focus-within .padd{width:100%;background-position:left center;color:#fff}
- .prod:hover .padd .pfx,.prod:focus-within .padd .pfx{transform:rotate(-360deg) scale(.82);background:rgba(255,255,255,.18);color:#fff}
- .prod:hover .padd .pfl,.prod:focus-within .padd .pfl{opacity:1;transition-delay:.18s}
- .prod:hover .pfp,.prod:focus-within .pfp{opacity:0;transform:translateX(-8px);transition-delay:0s}
+ .prod:hover .padd,.prod:has(:focus-visible) .padd{width:100%;background-position:left center;color:#fff}
+ .prod:hover .padd .pfx,.prod:has(:focus-visible) .padd .pfx{transform:rotate(-360deg) scale(.82);background:rgba(255,255,255,.18);color:#fff}
+ .prod:hover .padd .pfl,.prod:has(:focus-visible) .padd .pfl{opacity:1;transition-delay:.18s}
+ .prod:hover .pfp,.prod:has(:focus-visible) .pfp{opacity:0;transform:translateX(-8px);transition-delay:0s}
 }
 @media (hover:none){
  .prod .padd:active,.prod .padd.go{width:100%;background-position:left center}
@@ -1778,10 +1778,10 @@ html.cdon{overflow:hidden}
 /* 4 情报：杂志卡 */
 .panel.news.mag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;background:transparent;border:0;box-shadow:none;padding:0}
 .panel.news.mag .nmag{display:flex!important;flex-direction:column;gap:0!important;padding:0!important;border:1px solid color-mix(in srgb,var(--hf-teal) 12%,#ebe4d4)!important;border-radius:18px!important;background:#fffdf9;overflow:hidden;transition:transform .3s var(--hf-ease),box-shadow .3s ease!important}
-.panel.news.mag .nmag:hover,.panel.news.mag .nmag:focus-within{transform:translateY(-3px)!important;box-shadow:0 16px 32px -18px rgba(15,94,99,.4)!important}
+.panel.news.mag .nmag:hover,.panel.news.mag .nmag:has(:focus-visible){transform:translateY(-3px)!important;box-shadow:0 16px 32px -18px rgba(15,94,99,.4)!important}
 .nmag .ncov{display:block!important;width:100%;height:0!important;padding-top:56.25%!important;overflow:hidden;position:relative;background:var(--nc,#eef6f7);flex:none;border-radius:0!important;margin:0!important}
 .nmag .ncv{position:absolute;inset:0;display:grid;place-items:center;transition:transform .5s var(--hf-ease);background:radial-gradient(120% 90% at 30% 20%,#fff 0%,var(--nc,#eef6f7) 70%)}
-.nmag:hover .ncv,.nmag:focus-within .ncv{transform:scale(1.03)}
+.nmag:hover .ncv,.nmag:has(:focus-visible) .ncv{transform:scale(1.03)}
 .nmag .ncv .nbg{position:absolute;inset:-10%;width:120%!important;height:120%!important;max-width:none!important;object-fit:cover;filter:blur(18px) saturate(1.1);opacity:.55}
 .nmag .ncv .nfg{position:relative;width:auto!important;height:84%!important;max-width:84%!important;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.18))}
 .nmag .ncv.logo{background:radial-gradient(110% 90% at 50% 30%,#fff 0%,color-mix(in srgb,var(--sc) 22%,#fff) 75%)}
@@ -2263,7 +2263,7 @@ html.pgin #view>*{animation:pgin .8s cubic-bezier(.22,.8,.26,1) both!important}
  body>footer .ftrust li{font-size:10.5px!important;line-height:1.35!important;gap:4px!important;align-items:flex-start!important}
  body>footer .ftrust li svg{width:13px!important;height:13px!important;flex:none;margin-top:1px}
  body>footer .ftrust .fpay{gap:4px!important;flex-wrap:wrap}
- body>footer .ftrust .fpay span{font-size:10px!important;padding:3px 6px!important}
+ body>footer .ftrust .fpay>span{font-size:12px!important;padding:5px 10px!important}
  body>footer .ftrust .fsoc a{width:28px!important;height:28px!important}
  body>footer .ftrust .fsoc svg{width:15px;height:15px}
 }
@@ -2457,13 +2457,104 @@ html body #view :is(button,a,span,div):not(#hf-z){background-origin:border-box!i
 .cpick .ci b{font-size:13px}
 .cpick .ci small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cpick .ci .need{color:#c2410c}
+
+/* ===== v146 改善方面 21 ===== */
+/* 1 首页背后的卡全部清晰（取消模糊和随机变清楚），只在 logo 和字后面留一层很淡的光，字才看得清 */
+.hct img,.hct img.clr{filter:none!important;opacity:1!important;transform:none!important;transition:none!important}
+.hcol,.hcol:nth-child(n){filter:none!important;opacity:1!important}
+.hcols::after{display:none!important}
+.hero h1.tag{width:fit-content;max-width:min(92%,760px)!important;margin-inline:auto;padding:12px 26px 14px;border-radius:22px;background:linear-gradient(180deg,rgba(255,253,248,.95),rgba(246,251,249,.93));box-shadow:0 14px 32px -18px rgba(15,50,70,.55),0 0 0 1px rgba(15,94,99,.08);box-sizing:border-box}
+@media (max-width:640px){.hero h1.tag{padding:10px 16px 12px;border-radius:18px}}
+/* 1 电脑也有「往下滑看更多」 */
+@media (min-width:641px){
+ .hscroll{position:relative;order:9;align-self:center;margin:2px auto 0;z-index:3;display:flex!important;align-items:center;gap:7px;padding:8px 18px;border-radius:99px;color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;background:var(--shopg);background-size:26px 26px,auto;box-shadow:0 10px 22px -10px rgba(15,94,99,.75);transition:translate .25s ease,box-shadow .25s ease}
+ .hscroll:hover{translate:0 -2px;box-shadow:0 14px 26px -10px rgba(15,94,99,.8)}
+ .hscroll svg{animation:hsBob 1.6s ease-in-out infinite}
+}
+/* 2 系列轮播：背景颜色从这个系列主打卡的颜色来；卡是黑色的就用有层次的深黑 */
+.fsl.pal{background:radial-gradient(58% 92% at 76% 50%,color-mix(in srgb,var(--pa) 52%,#fff) 0%,transparent 70%),radial-gradient(46% 70% at 6% 8%,color-mix(in srgb,var(--pb) 26%,#fff) 0%,transparent 72%),linear-gradient(118deg,color-mix(in srgb,var(--pb) 13%,#fffdf8) 0%,color-mix(in srgb,var(--pa) 24%,#f7fbfd) 100%)}
+.fsl.pal.dk{background:radial-gradient(52% 88% at 76% 50%,color-mix(in srgb,var(--pa) 22%,#20232c) 0%,transparent 72%),radial-gradient(60% 70% at 4% 0%,rgba(255,255,255,.08) 0%,transparent 70%),radial-gradient(40% 60% at 98% 100%,color-mix(in srgb,var(--pa) 14%,transparent) 0%,transparent 70%),linear-gradient(135deg,#0c0d12 0%,#171920 50%,#08090c 100%);color:#eef0f4}
+.fsl.dk::before{opacity:.16}
+.fsl.dk .sd{color:#c4c9d3}
+.fsl.dk .lg{filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.fsl.dk .fpic img{filter:drop-shadow(0 20px 36px rgba(0,0,0,.65))}
+.fsl.dk .fmore:not(.pri){background:rgba(255,255,255,.1)!important;color:#fff!important;border-color:rgba(255,255,255,.32)!important}
+.fsl.dk .fpr a{background:rgba(255,255,255,.95)}
+/* 3 今日焦点和卡牌聚光灯：整块背景跟「行情」一样的天蓝（不放图案） */
+.band.mspot{background:radial-gradient(70% 55% at 0% 0%,#cde6ff 0%,rgba(205,230,255,0) 70%),radial-gradient(60% 50% at 100% 100%,#d3efff 0%,rgba(211,239,255,0) 70%),linear-gradient(160deg,#ddeeff 0%,#eaf6ff 46%,#e2f3fd 100%)!important;border:1px solid #cde3f6!important}
+.band.mspot .msub{color:#4a6a86}
+/* 4 回到顶部横条：改用商店青绿和星星（跟「更新个人资料」按钮一样） */
+.totopw{background:var(--shopg)!important;background-size:26px 26px,auto!important;box-shadow:inset 0 -3px 0 rgba(6,52,55,.25)!important}
+.totopw::before{display:none!important}
+.totopw .tdeco .lf svg{fill:#bfeee0;opacity:.9}
+.totopw .tdeco .lf.c svg{fill:#ffffff;opacity:.7}
+.totopw .tdeco .mm img{filter:drop-shadow(0 3px 4px rgba(4,40,42,.45))}
+.totopw .topbtn{background:#fff;color:#0f5e63;border:1.5px solid #fff;box-shadow:0 3px 0 rgba(6,52,55,.45)}
+.totopw .topbtn .pk{background:#dff4ee}
+.totopw .topbtn:active{box-shadow:0 1px 0 rgba(6,52,55,.45)}
+.totopw .topbtn:focus-visible{outline-color:#fff}
+/* 5 购物车抽屉：提前准备好，滑出时不掉帧 */
+#cdraw{will-change:transform;contain:layout paint}
+/* 6 关掉购物车后「加入购物车」胶囊回到原本的小圆：只有键盘聚焦时才展开 */
+@media (hover:none){.prod:hover,.prod:focus-within{transform:none!important}}
+/* 7 购物车打开时，顶部导航留在原位 */
+html.sl header.bar{transform:translate3d(0,var(--slb,0px),0)}
+/* 8 商店的版本切换（全部版本 / 英文版 / 日文版）：商店青绿和星星 */
+.seg2.slang{background:var(--shopg)!important;background-size:26px 26px,auto!important;padding:4px!important;border-radius:12px!important;gap:3px!important;box-shadow:0 6px 14px -10px rgba(15,94,99,.6)}
+.seg2.slang button{color:#fff!important;font-weight:700;border-radius:9px!important}
+.seg2.slang button *{color:inherit!important;opacity:.92}
+.seg2.slang button:hover:not(.on){background:rgba(255,255,255,.14)!important}
+.seg2.slang button.on{background:#fff!important;color:#0f5e63!important;box-shadow:0 2px 6px -2px rgba(4,40,42,.4)!important}
+/* 9 电脑图鉴：鼠标碰到卡，旁边出现一张大一点的卡图 */
+.cgrid .ctl .cpop{display:none!important}
+#cpv{position:fixed;left:0;top:0;z-index:150;width:300px;pointer-events:none;background:#fffdf9;border:1px solid #cfe2f3;border-radius:18px;box-shadow:0 26px 54px -20px rgba(20,37,74,.5);padding:12px;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s;contain:layout paint}
+#cpv.on{opacity:1;visibility:visible;transition:opacity .18s ease}
+#cpv .cpvi .cim{display:block;width:100%;height:auto;aspect-ratio:63/88;object-fit:cover;border-radius:12px;background:var(--tile)}
+#cpv .cpvi .spr{width:100%;border-radius:12px}
+#cpv .cpb{display:flex;flex-direction:column;gap:3px;padding-top:10px}
+#cpv .mm{font:600 11.5px var(--mono);color:var(--muted)}
+#cpv b{font-size:17px;color:#14254a}
+#cpv .ss{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}#cpv .ss img{height:16px}
+#cpv .pp{font:800 22px var(--num);color:#14254a}#cpv .muted{font-size:11px}
+@media (prefers-reduced-motion:reduce){#cpv,#cpv.on{transition:none}}
+/* 11 比赛名次表：每一格上下置中，名次和牌表按钮在栏里置中，卡组图和名字对齐 */
+@media (min-width:641px){
+ table.trs{table-layout:fixed;width:100%}
+ table.trs th,table.trs td{vertical-align:middle}
+ table.trs th:nth-child(1),table.trs td:nth-child(1){width:76px;text-align:center}
+ table.trs th:nth-child(2){width:24%}
+ table.trs th:nth-child(3),table.trs td:nth-child(3){width:84px;text-align:center}
+ table.trs th:nth-child(5),table.trs td:nth-child(5){width:120px;text-align:center}
+ table.trs tr.trx td{text-align:left}
+ table.trs .dn{display:inline-flex;align-items:center;gap:10px;vertical-align:middle;line-height:1.35}
+}
+.dn .spr.dspr{width:30px;height:42px;aspect-ratio:auto;flex:none;border-radius:3px}
+table.tight .dn .spr.dspr{width:22px;height:31px}
+/* 12 我的订单：「去结账」放在标题同一行（灰线上方） */
+.ohd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ohd h1{margin-bottom:0}
+.ohd .gopay{margin:0!important}
+/* 13 点左上角 Holofen 回首页 */
+#brand{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#brand:focus-visible{outline:3px solid color-mix(in srgb,var(--hf-teal) 45%,transparent);outline-offset:3px;border-radius:10px}
+/* 15 首页情报：电脑一排 3 则；两列时放 4 则，右下角不再空白 */
+@media (min-width:901px){.band .panel.news.mag>.nmag:nth-child(4){display:none!important}}
+/* 16 手机页脚付款方式：一行排好，字大小舒服 */
+.fpay>span{white-space:nowrap;display:inline-flex;align-items:center;line-height:1.2}
+@media (max-width:640px){
+ body>footer .fpay{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+ body>footer .fpay>span{font-size:12px!important;padding:5px 10px!important;border-radius:8px;width:auto!important;max-width:100%;min-height:26px;box-sizing:border-box}
+}
+html[data-lang="zh"] .fpay .lgp>.en,html[data-lang="en"] .fpay .lgp>.lpz{display:none!important}
+.fpay>span span{padding:0!important;font-size:inherit!important;display:inline!important;position:static!important;visibility:visible!important}
+html[data-lang="zh"] .fpay>span .en,html[data-lang="en"] .fpay>span .lpz{display:none!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
 <div class="nhint" id="nhint" hidden role="status"><img src="intro/holofen-mark.webp" alt=""><span></span></div>
 <div class="trialrow"><div class="trial" id="trialbar">网站刚上线：线上付款还在接通中，现在下单不会扣款，店主会联系你确认。<span class="en"> Just launched: online payment is being set up, so no money is taken yet. We will contact you to confirm your order.</span></div><label class="hcur hcurm" id="hcurm" title="货币 Currency"><b class="cv" aria-hidden="true"><span class="cs">RM</span><span class="cc"> MYR</span></b><select data-cur="1" id="cur-topm" aria-label="货币 Currency"></select></label></div>
 <header class="bar" id="bar"><div class="wrap">
-  <div class="brand" id="brand"></div>
+  <div class="brand" id="brand" role="link" tabindex="0"></div>
   <nav class="tabs" id="tabs"></nav>
   <button class="kfbtn hicon" data-contact="1" aria-label="联系客服 Customer service" title="客服 Customer service"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="12.5" width="4" height="6" rx="1.6"/><rect x="17.5" y="12.5" width="4" height="6" rx="1.6"/><path d="M19.5 18.5c0 1.6-2 2.5-5.5 2.5"/></svg><span>客服</span></button>
   <button class="lang" id="langbtn" aria-label="显示或隐藏英文 Show or hide English">EN</button>
@@ -2966,9 +3057,15 @@ function readHash(){ ui.msheet=false; if(location.hash!=="#orders") ui.hl=[]; le
   if(h.startsWith("p/")&&own(PM,h.slice(2))&&PM[h.slice(2)].c==="single"&&PM[h.slice(2)].ck){ location.replace("#card/"+PM[h.slice(2)].ck); return }
   if(h.startsWith("set/")&&own(SI,h.slice(4))){ if(ui.set!==h.slice(4)){ ui.crar=""; ui.ckind="" } ui.set=h.slice(4); route="set"; render(); return window.scrollTo(0,0) } route=ROUTES.has(h)?h:({prices:"market",trends:"market",gallery:"market"}[h]||"home"); if(h==="prices") ui.mtab="price"; if(h==="gallery") ui.mtab="gal"; if(route==="admin"&&!owner) route="home"; render(); window.scrollTo(0,0) }
 
-let lang="zh"; try{ if(localStorage.getItem("lang")==="en") lang="en" }catch(e){}
+let lang=(()=>{ try{ const v=localStorage.getItem("lang"); if(v==="en"||v==="zh") return v }catch(e){} const l=String((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase(); return /^zh\b/.test(l)?"zh":"en" })();
 function applyLang(){ document.documentElement.dataset.lang=lang; document.documentElement.lang=lang==="en"?"en":"zh"; const b=$("#langbtn"); if(b){ b.innerHTML=`<span class="${lang==="zh"?"on":""}">中</span><span class="${lang==="en"?"on":""}">EN</span>`; b.setAttribute("aria-label",lang==="zh"?"Switch to English":"切换到中文") } langPass() }
 function adminTabs(){ return ATABS.concat(window.HOLO_AUTH&&HOLO_AUTH.role()==="owner"?[["staff","员工权限","Staff"]]:[]) }
+let NAVN=0;
+/* v146 改善方面 21 第 17 项：主内容只换有变的那一段。登录后资料一份份到、加购物车、签到时，首页背后滚动的卡、轮播、TOP 10 都不会整段重画（之前会闪一下、卡一下） */
+function setView(h){ const k="#view|"+lang; if(_html["#view"]===k+h) return false; _html["#view"]=k+h; const v=$("#view"), t=document.createElement("template"); t.innerHTML=h;
+  const nn=[...t.content.childNodes], on=[...v.childNodes], src=n=>n.nodeType===1?n.outerHTML:n.nodeType===3?"#t"+n.data:"#c", ns=nn.map(src);
+  if(on.length!==nn.length||on.some(n=>n._src==null)){ v.replaceChildren(...nn); nn.forEach((n,i)=>n._src=ns[i]); return true }
+  for(let i=0;i<nn.length;i++){ if(on[i]._src!==ns[i]){ nn[i]._src=ns[i]; v.replaceChild(nn[i],on[i]) } } return true }
 const _html={}; function setHTML(sel,h){ const k=sel+"|"+lang; if(_html[sel]===k+h) return false; _html[sel]=k+h; $(sel).innerHTML=h; return true }
 const FOREST=false; /* 2026-11-19 用户看过深色森林样板，不要，已拿掉 */
 /* 2026-11-21 店主要：横向滑动的条（系列条、分类条等）按了其中一个之后，停在原来滑到的位置，不要跳回第一个 */
@@ -2977,24 +3074,24 @@ function render(){ const keep={}; try{ document.querySelectorAll(HS_SEL).forEach
   renderCore();
   try{ document.querySelectorAll(HS_SEL).forEach((el,i)=>{ const k=(el.classList[0]||"")+"#"+i; if(keep[k]!=null) el.scrollTo({left:keep[k],behavior:"instant"}); else { const on=el.querySelector(".on"); if(on&&(on.offsetLeft+on.offsetWidth>el.clientWidth)) el.scrollTo({left:on.offsetLeft-12,behavior:"instant"}) } }) }catch(e){} }
 function renderCore(){
-  const adm=route==="admin"&&owner; document.documentElement.dataset.route=route;
+  const adm=route==="admin"&&owner; document.documentElement.dataset.route=route; if(route!==renderCore.lr){ renderCore.lr=route; NAVN++ }
   { const fb=document.getElementById("fbadge"); if(fb) fb.remove(); document.documentElement.classList.remove("forest") }
   $("#bar").className="bar"+(adm?" adm":"");
-  $("#brand").innerHTML=buddy(26)+(adm?`店主后台<small>Admin</small>`:`Holofen`);
-  $("#tabs").innerHTML=adm?adminTabs().map(t=>`<a href="#admin" data-atab="${t[0]}" class="${ui.atab===t[0]?"on":""}">${t[1]}<i>${t[2]}</i></a>`).join("")
-    :TABS.map(t=>`<a href="#${t[0]}" class="${(PARENT[route]||route)===t[0]?"on":""}"${(PARENT[route]||route)===t[0]?' aria-current="page"':""}>${t[1]}<i>${t[2]}</i>${NAVHINT[t[0]]?`<span class="nh" aria-hidden="true"><img src="intro/holofen-mark.webp" alt="">${NAVHINT[t[0]]}</span>`:""}</a>`).join("");
+  setHTML("#brand",buddy(26)+(adm?`店主后台<small>Admin</small>`:`Holofen`));
+  setHTML("#tabs",adm?adminTabs().map(t=>`<a href="#admin" data-atab="${t[0]}" class="${ui.atab===t[0]?"on":""}">${t[1]}<i>${t[2]}</i></a>`).join("")
+    :TABS.map(t=>`<a href="#${t[0]}" class="${(PARENT[route]||route)===t[0]?"on":""}"${(PARENT[route]||route)===t[0]?' aria-current="page"':""}>${t[1]}<i>${t[2]}</i>${NAVHINT[t[0]]?`<span class="nh" aria-hidden="true"><img src="intro/holofen-mark.webp" alt="">${NAVHINT[t[0]]}</span>`:""}</a>`).join(""));
   $("#cartbtn").classList.toggle("here",route==="cart");
   const cq=cart.reduce((a,c)=>a+c.qty,0);
   $("#btm").hidden=adm; { const cur=PARENT[route]||route, inMore=BTM_MORE.some(t=>t[0]===cur||t[0]===route);
-  $("#btm").innerHTML=adm?"":BTM.map(t=>t[0]==="more"?`<a href="#" data-msheet="1" class="${inMore||ui.msheet?"on":""}" aria-expanded="${!!ui.msheet}">${t[2]}<span>${t[1]}</span></a>`:`<a href="#${t[0]}" class="${cur===t[0]?"on":""}">${t[2]}<span>${t[1]}</span>${t[0]==="cart"&&cq?`<b>${cq}</b>`:""}</a>`).join("")+(ui.msheet?`<div class="msheet" role="menu">${BTM_MORE.map(t=>`<a href="#${t[0]}" role="menuitem" class="${cur===t[0]||route===t[0]?"on":""}">${t[2]}<span>${t[1]}</span></a>`).join("")}</div>`:""); }
+  setHTML("#btm",adm?"":BTM.map(t=>t[0]==="more"?`<a href="#" data-msheet="1" class="${inMore||ui.msheet?"on":""}" aria-expanded="${!!ui.msheet}">${t[2]}<span>${t[1]}</span></a>`:`<a href="#${t[0]}" class="${cur===t[0]?"on":""}">${t[2]}<span>${t[1]}</span>${t[0]==="cart"&&cq?`<b>${cq}</b>`:""}</a>`).join("")+(ui.msheet?`<div class="msheet" role="menu">${BTM_MORE.map(t=>`<a href="#${t[0]}" role="menuitem" class="${cur===t[0]||route===t[0]?"on":""}">${t[2]}<span>${t[1]}</span></a>`).join("")}</div>`:"")); }
   applyLang();
   $("#cartbtn").hidden=adm; { const bb=$("#backbtn"); if(bb) bb.hidden=!adm } { const ob=$("#ownbtn"); if(ob) ob.hidden=adm||!owner } { const lb=$("#loginbtn"); if(lb){ lb.hidden=adm; if(window.HOLO_AUTH) HOLO_AUTH.paint() } } { const kf=document.querySelector(".kfbtn"); if(kf) kf.hidden=adm||!CONTACT.some(c=>c[3]) } { const wb=$("#wishbtn"); if(wb){ wb.hidden=adm; const wn=arr(ME.wish).length, al=alerts().length; wb.classList.toggle("has",wn>0); wb.innerHTML=wb.innerHTML.replace(/<b class="hb"[^>]*>.*?<\/b>/,"")+(al||wn?`<b class="hb" aria-hidden="true">${al||wn}</b>`:""); wb.setAttribute("aria-label",isEN()?`Wishlist${wn?" ("+wn+")":""}`:`收藏${wn?"（"+wn+" 件）":""}`); if(route==="wish") wb.setAttribute("aria-current","page"); else wb.removeAttribute("aria-current") } } { const mb=$("#mebtn"); if(mb){ mb.hidden=true; if(!adm){ const al=alerts().length; const nci=!ciDone(); mb.innerHTML=meBtn(); mb.href=al?"#wish":nci?"#lucky":"#orders"; mb.title=al?"有新提醒，去看收藏":nci?"今天还没签到":"我的会员和订单"; mb.setAttribute("aria-label",(al?al+" 条新提醒，":"")+"我的会员 My membership"); mb.classList.toggle("here",route==="orders"||route==="wish") } } } saveCart();
   setHTML("#band",adm?"":band());
   { const want=Object.keys(CURS).map(k=>`<option value="${k}" ${k===CUR?"selected":""}>${CURS[k][0]} ${k} · ${isEN()?CURS[k][4]:CURS[k][3]}</option>`).join(""); ["hcur","hcurm"].forEach(id=>{ const hc=$("#"+id); if(!hc) return; hc.hidden=adm; const cs=hc.querySelector("select"); if(cs._h!==want){ cs.innerHTML=want; cs._h=want } cs.value=CUR; const cv=hc.querySelector(".cv"); if(cv) cv.innerHTML=`<span class="cs">${esc(CURS[CUR][0])}</span><span class="cc"> ${CUR}</span>`; cs.setAttribute("aria-label",isEN()?"Currency":"货币") }) }
-  $("#foot").innerHTML=adm?`<a href="#home">${BL("回到顾客前台","Back to storefront")}</a>`:"";
+  setHTML("#foot",adm?`<a href="#home">${BL("回到顾客前台","Back to storefront")}</a>`:"");
   const keep=document.activeElement&&document.activeElement.id, pos=keep&&document.activeElement.selectionStart;
   /* v86 内容没变就不重画：刷新后资料一份份载入时，首页不会一直闪 */
-  const vch=setHTML("#view",subnav()+(V[route]||V.home)());
+  const vch=setView(subnav()+(V[route]||V.home)());
   $("#view").classList.toggle("hassub",!!GROUPS[PARENT[route]]);
   setHTML("#modal",ui.avPick&&ME?avPicker():ui.kf?kfModal():ui.pid&&PM[ui.pid]?detail(PM[ui.pid]):ui.mid&&PM[ui.mid]?mdetail(PM[ui.mid]):ui.cid?cardModal(ui.cid):"");
   langPass(); titlePass();
@@ -3066,7 +3163,8 @@ function deckImg(name){ const d=DECKIMG[name]; return d||"" }
 const DECKZH={"Dragapult ex":"多龙巴鲁托 ex","Basic Box":"Basic Box（超级袋兽 ex 核心）","Basic Box (Ogerpon)":"Basic Box（超级袋兽 ex、厄诡椪）","N's Zoroark ex":"N的索罗亚克 ex","Slowking Seek Inspiration":"呆呆王（Seek Inspiration）","Slowking":"呆呆王","Crustle Mysterious Rock Inn":"岩殿居蟹（Mysterious Rock Inn）","Crustle":"岩殿居蟹","Mega Excadrill ex":"超级龙头地鼠 ex","Hydrapple ex":"蜜集大蛇 ex","Festival Lead":"Festival Lead（裹蜜虫、啪咚猴）","Alakazam Powerful Hand":"胡地（Powerful Hand）","Mega Rayquaza ex":"超级烈空坐 ex","Dhelmise Hide n' Sneak":"破破舵轮（Hide n' Sneak）","Rocket's Honchkrow":"火箭队的乌鸦头头","Talonflame Dusknoir":"烈箭鹰、黑夜魔灵","Greninja ex":"甲贺忍蛙 ex","Mega Lopunny ex":"超级长耳兔 ex","Mega Sharpedo ex":"超级巨牙鲨 ex","Mega Absol Box":"超级阿勃梭鲁 Box","Mew Box Memory Helix":"梦幻（Memory Helix）","Mega Lucario ex":"超级路卡利欧 ex"};
 const dkN=n=>lang!=="en"&&DECKZH[n]?DECKZH[n]:n, dkNH=n=>dualH(DECKZH[n],n);
 /* 没有套牌小图的也留同样大的位置，名字才会对齐 */
-const dkIm=(n,alt)=>deckImg(n)?`<img src="${deckImg(n)}" alt="${alt||""}" loading="lazy">`:`<span class="dimg0" aria-hidden="true"></span>`;
+const DKCARD={"Talonflame Dusknoir":"me6-88","Greninja ex":"me55-21","Mega Absol Box":"me1-86","Mew Box Memory Helix":"sv3pt5-151","Mega Rayquaza ex":"me6-84"};
+const dkIm=(n,alt)=>{ if(deckImg(n)) return `<img src="${deckImg(n)}" alt="${alt||""}" loading="lazy">`; const c=DKCARD[n]&&CARDS[DKCARD[n]]; if(c) return c.p&&c.p.img?`<img src="${simg(c.p)}" alt="${alt||""}" loading="lazy">`:spr(c,"dspr"); return `<span class="dimg0" aria-hidden="true"></span>` };
 function newsThumb(n){ const k=Object.keys(NEWSIMG).find(k=>n.u.includes(k)); let v=k?NEWSIMG[k]:"", src="";
   if(v.startsWith("img:")){ const [,id,big]=v.split(":"); const p=PM[id]; if(p) src=(big&&p.big?"big/":"img/")+p.img+".jpg" } else if(v) src=deckImg(v);
   return src?`<div class="nthumb"><img src="${src}" alt="" loading="lazy"></div>`:(n.d?`<div class="nthumb ndt" style="--nc:${CATCOL[n.c]}" aria-hidden="true"><b>${+n.d.slice(8,10)}</b><small>${B(+n.d.slice(5,7)+" 月","JanFebMarAprMayJunJulAugSepOctNovDec".substr((+n.d.slice(5,7)-1)*3,3))}</small></div>`:`<div class="nthumb ic" style="background:${CATCOL[n.c]}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#14254a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CATICON[n.c]}</svg></div>`) }
@@ -3101,18 +3199,22 @@ const rarS=p=>{ const r=(CI[p.id]||{}).rarity; return r?({"Special Art Rare":"SA
 const metaLine=p=>[(CI[p.id]||{}).code||p.s, numTxt(p), rarS(p)].filter(Boolean).join(" · ");
 const ICO={img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-8 8"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',cards:'<rect x="4" y="6" width="11" height="15" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/>',bag:'<path d="M4 7h16l-1.5 12a1 1 0 0 1-1 .9H6.5a1 1 0 0 1-1-.9z"/><path d="M9 7a3 3 0 0 1 6 0"/>',fire:'<path d="M12 21c4 0 7-2.7 7-6.6 0-3.4-2.3-5.8-4-7.4.2 2.2-.8 3.6-2 4.1C13.4 7.8 12 5 9.5 3c.4 3-3.5 5.6-3.5 10.4C6 18.3 8.4 21 12 21z"/>',chat:'<path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/>',up:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'};
 const ic=(k,sz=22,c="currentColor")=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+/* v146 改善方面 21 第 2 项：系列轮播背景按主打卡的颜色（离线从卡图量好：主色、副色、是不是深色卡） */
+const FPAL={"24r2uwboeoy2uexv":["#3ea3bf","#447da6",0],"275t24kfepzjatvd":["#912754","#bf2a55",1],"2ne2uibiu6lzpfba":["#914f47","#4e496c",0],"2z2r3eie25dtigmj":["#b26757","#965762",0],"3389a61cc33823580cc2913c5d51c3726bc770793df7dd39e304f14add947371":["#9c905b","#95704c",0],"35rjakgoqmd3t7ir":["#c9aa1e","#c9aa1e",0],"3qh4l5dpr2ibltif":["#50b966","#d73f2f",0],"40893e095554c649cc354db0e34da039c08dbec893bb4f44a93f8c2b45b81380":["#cbb567","#cbb567",0],"45p2gg4dpmtrjpbb":["#d1b835","#4c8db9",0],"4ezajguq4zdzrruc":["#d76c98","#64b5d3",0],"4lqfdmhksmwp6fqq":["#448f9c","#4ca99f",0],"6r6knf54ojeslct2":["#8cc9db","#8cc9db",0],"7oz4bqhshtlejjp7":["#3e4771","#403c5e",0],"ab6950121405a4449775da793ab7b795d0bf2592720d3544ff7adec92c000c20":["#e9ce4f","#e9ce4f",0],"abihddbtjdya34zt":["#bf9769","#cfbc6c",0],"afgrjrbb6aqnlhzb":["#d4bd5e","#dfaa6e",0],"bbtd2tuihgusrxnx":["#e6b57d","#b8aa54",0],"bhuwbyqimvkydixu":["#d5816b","#dcb488",0],"bovnogsztm6srgu2":["#9696a0","#9696a0",0],"bqzqcukdxh5uyipy":["#cbb252","#c58c48",0],"br63idkozy4kdqvm":["#df73a7","#dbc14b",0],"corr4ooleui5ulkvqth4":["#454c7b","#403b66",0],"corr6a7wcqus23mjcpgs":["#c57760","#be8557",0],"corrdxpvbeab6acgb5l4":["#c85a72","#566289",0],"corrwmlppq373ctbgmo2":["#b5a744","#b74f60",0],"corrymyzva25quez3byw":["#aa372c","#aa372c",1],"ddhdbtifd3a7uzh3":["#c9a915","#c9a915",0],"djbw66rbwkumuwcr":["#72a7ca","#71afc6",0],"ewvbwtc27a2urlz3":["#9696a0","#9696a0",0],"fsbqea5aod5mejp5":["#286695","#31a1c6",0],"fykyefr47nppncle":["#d9c86e","#d8a167",0],"g2cfrfohotrmitfl":["#a47465","#b59377",0],"gkjfupnvk4aombaw":["#e6933b","#eec830",0],"gr-blastoise-1st":["#4993c4","#3a98be",0],"gr-charizard-1st":["#c47c6c","#b47c38",0],"gr-espeon-gs":["#bb6b76","#88a470",0],"gr-illustrator":["#b9a64e","#d19142",0],"gr-latios-gs-en":["#807854","#3c635c",0],"gr-latios-gs-jp":["#367380","#948d5c",0],"gr-lillie-397":["#dec051","#d79c57",0],"gr-lugia-1st":["#4a6b91","#a79a56",0],"gr-mew-ex-play":["#8b70a2","#272e4e",0],"gr-rayquaza-gs":["#395468","#ae9e6b",0],"gr-shining-gyarados":["#5c8fb0","#75a6b9",0],"gr-shining-mew":["#735198","#735198",0],"gr-torchic-gs-en":["#d1a079","#cb6f54",0],"gr-torchic-gs-jp":["#cd7f69","#d4a884",0],"gr-trophy-pikachu":["#bfa94d","#c0966a",0],"gr-umbreon-gs":["#c76247","#bdac78",0],"gujyekycyvkiimeg":["#958e2a","#666b39",1],"gydzzxb7yzuc62rs":["#cb7d6c","#daaa7d",0],"h2cijxy7salok2z5":["#ebe196","#81d8ec",0],"h4qy2anz3sxckxq7":["#1c6b9e","#baaa68",0],"hea34yuopqm73hrw":["#7b72ab","#737db0",0],"i75h7boqafwuy5tk":["#a27c58","#9f6152",0],"ik5y5lbb25s4zs4u":["#e88c9d","#c9bf70",0],"ix4ihcimka4gqvo6":["#436ba6","#586ba2",0],"jq63fh7urcftkih3":["#bd705d","#b88f6e",0],"lgb6dlzm4vdloms6":["#d1af15","#d1af15",0],"lqrkoyfj36t6yweb":["#9696a0","#9696a0",0],"mccmp4ruhseaeri7":["#ccad13","#ccad13",0],"o4ihirhxbu6n5pe6":["#5d6caf","#6992c6",0],"o4qakohgyp75apyb":["#d9544c","#d9544c",0],"o7oe255flanpc7fa":["#d0b84b","#9da85a",0],"ofuyhiy5i54djsy3":["#ea292e","#e25049",0],"ow3mnsp4zyq7odgp":["#2d63a8","#5dabc5",0],"paxw3aeklcjxpkua":["#e92a2f","#df5049",0],"penghaop5svpkfg2":["#81ad52","#66a357",0],"pifh7ilyhjsczrkp":["#a42939","#a2b44f",0],"pkxgasfmpkn27trm":["#ceac0c","#ceac0c",0],"plnhpzwn5jpycuqx":["#c3a31a","#c3a31a",0],"qa24zph4ud2igr2l":["#cf5f4c","#d89c62",0],"quf6u6kbtusde3vz":["#3fa2c4","#ba6054",0],"quy4qk4ujdqwxt3q":["#b5a130","#c3513f",0],"qyljmpsmt2by5p63":["#cdac12","#cdac12",0],"r5ettdtcb4wicypy":["#9696a0","#9696a0",1],"r6lwxt4acnirw7gn":["#c27b31","#b5442b",0],"s53p4sjdrmr4gduu":["#1769a4","#2592b9",0],"t3f42qkhxrhiid2d":["#e4ca3f","#c5925a",0],"ua57gb5y3zqkuuxq":["#cdab14","#cdab14",0],"umviqp323gwji5pf":["#ce5b41","#d4873e",0],"vbjoy65x7iumbei3":["#a29831","#cf83a7",0],"vksxt37uciqjik25":["#7d4d3e","#a87651",0],"w6z4nkxybsqyfefn":["#d67e66","#d18b45",0],"wfjh6irdonspohww":["#cab54e","#b98957",0],"wpxbmlx6h5br654j":["#c6b97a","#a7ae6e",0],"wvulrwkgfps34roz":["#e2c134","#cb8731",0],"xdt76jz6l4g7fhrj":["#b45161","#d16c5d",0],"yezfz6bowy7ynw5d":["#9c8c4f","#845f36",0],"yy6wqulrkf55qioj":["#c3b261","#af8863",0],"yyu7htauida7hdbb":["#ac5137","#a17354",0],"Surging Sparks":["#eed959","#c5d160",0],"Journey Together":["#40a575","#ea92a0",0]};
+function fpal(s,c){ const p=(c&&c.big&&FPAL[c.img])||(!c&&FPAL[s]); if(!p) return ["",""]; return [" pal"+(p[2]?" dk":""),";--pa:"+p[0]+";--pb:"+p[1]] }
 function setFeature(s){ const c=SINGLES.filter(p=>p.s===s&&p.big).sort((a,b)=>mp(b)-mp(a))[0]||SINGLES.filter(p=>p.s===s).sort((a,b)=>mp(b)-mp(a))[0]; const bx=P.filter(p=>p.s===s&&(p.c==="box"||p.c==="etb"||p.c==="bundle")).sort((a,b)=>b.price-a.price)[0]; return [c,bx] }
 /* 没有本店单卡照片的系列：用卡表里最贵的那张卡做代表（卡图来自 TCGdex） */
 const SETFEAT={"Journey Together":["feat/sv9-184.webp","Lillie's Clefairy ex 184"],"Surging Sparks":["feat/sv8-238.webp","Pikachu ex 238"]};
 /* v76 系列张数统一写法：卡面编号内的张数 + 编号以外（隐藏稀有、经典典藏等），共几张 */
-function setCnt(s){ const pr=(SC[s]&&SC[s].printed)||(SI[s]&&SI[s].total)||0, all=Object.values(CARDS).filter(c=>c.s===s).length||pr, x=Math.max(0,all-pr);
+function setN(s){ const now=performance.now(); if(!setN.m||now-setN.t>3000){ setN.t=now; const k=Object.keys(CARDS).length; if(setN.k===k&&setN.m) return setN.m[s]||0; setN.k=k; setN.m={}; for(const c of Object.values(CARDS)) setN.m[c.s]=(setN.m[c.s]||0)+1 } return setN.m[s]||0 }
+function setCnt(s){ const pr=(SC[s]&&SC[s].printed)||(SI[s]&&SI[s].total)||0, all=setN(s)||pr, x=Math.max(0,all-pr);
   return x?B(`编号 ${pr} 张 + 编号以外 ${x} 张，共 ${all} 张`,`${pr} numbered + ${x} beyond the number = ${all} cards`):B(`共 ${pr} 张`,`${pr} cards`) }
 /* v134 2026-11-24 改善方面 11 第 2.1 项：系列展示改成全宽沉浸式（参考 Pop Mart）。一次只显示一个系列，背景用系列主色渐变；
    左边系列 logo、发售日期、张数和这个系列在卖的商品，「查看更多」；右边大图。图片只用自家商品图和卡图。 */
 function serProds(s){ return P.filter(p=>p.s===s&&p.c!=="single"&&listed(p)).sort((a,b)=>b.price-a.price).slice(0,3) }
 function serCarousel(){
   const n=SETS.length, i=((ui.sc%n)+n)%n;
-  return `<section class="fsc fb" aria-roledescription="carousel" aria-label="${BT("卡牌系列","Card sets")}"><div class="ftrk">${SETS.map((s,k)=>{ const [c,bx]=setFeature(s), ps=serProds(s); const pv=k===(i-1+n)%n&&n>2, nx=k===(i+1)%n&&n>1; return `<div class="fsl${k===i?" on":pv?" prev":nx?" next":""}" style="--sc:${SETC[s]||"#1c8fc4"}" role="group" aria-roledescription="slide" aria-label="${esc(s)}"${k===i?"":` aria-hidden="true"`}><img class="fmark" src="intro/holofen-logo.webp" alt="" aria-hidden="true"><div class="fin"><div><img class="lg" src="${SI[s].logo}" alt="${esc(s)}" loading="${k===i?"eager":"lazy"}"><div class="sd">${B("发售日期 "+SI[s].date,"Released "+SI[s].date)}<span> · </span>${setCnt(s)}</div>${ps.length?`<ul class="fpr">${ps.map(p=>`<li><a href="#p/${p.id}" tabindex="${k===i?0:-1}"><img src="${simg(p)}" alt="" loading="lazy"><span><b>${PZH(p)}</b><span class="pr">${p.price>0?rm(dp(p)):B("价格待定","Price TBD")}</span></span></a></li>`).join("")}</ul>`:""}<div class="fbtns"><a class="fmore pri" href="#shop" data-ser="${esc(s)}" tabindex="${k===i?0:-1}">${B("购买产品","Shop products")}</a><a class="fmore" href="${setUrl(s)}" tabindex="${k===i?0:-1}">${B("查看图鉴","See Card Index")}</a></div></div><div class="fpic">${bx?`<img class="c2" src="${simg(bx)}" alt="${esc(bx.n)}" loading="lazy">`:""}${c?`<img class="c1" src="${c.big?"big":"img"}/${c.img}.jpg" alt="${esc(c.n)}" loading="lazy">`:SETFEAT[s]?`<img class="c1" src="${SETFEAT[s][0]}" alt="${esc(SETFEAT[s][1])}" loading="lazy">`:""}${!c&&!bx&&!SETFEAT[s]?`<div class="ph"><span>${B("这个系列的产品照片还在准备","Product photos coming soon")}</span></div>`:""}</div></div></div>` }).join("")}</div>
+  return `<section class="fsc fb" aria-roledescription="carousel" aria-label="${BT("卡牌系列","Card sets")}"><div class="ftrk">${SETS.map((s,k)=>{ const [c,bx]=setFeature(s), ps=serProds(s); const pv=k===(i-1+n)%n&&n>2, nx=k===(i+1)%n&&n>1; return `<div class="fsl${k===i?" on":pv?" prev":nx?" next":""}${fpal(s,c)[0]}" style="--sc:${SETC[s]||"#1c8fc4"}${fpal(s,c)[1]}" role="group" aria-roledescription="slide" aria-label="${esc(s)}"${k===i?"":` aria-hidden="true"`}><img class="fmark" src="intro/holofen-logo.webp" alt="" aria-hidden="true"><div class="fin"><div><img class="lg" src="${SI[s].logo}" alt="${esc(s)}" loading="${k===i?"eager":"lazy"}"><div class="sd">${B("发售日期 "+SI[s].date,"Released "+SI[s].date)}<span> · </span>${setCnt(s)}</div>${ps.length?`<ul class="fpr">${ps.map(p=>`<li><a href="#p/${p.id}" tabindex="${k===i?0:-1}"><img src="${simg(p)}" alt="" loading="lazy"><span><b>${PZH(p)}</b><span class="pr">${p.price>0?rm(dp(p)):B("价格待定","Price TBD")}</span></span></a></li>`).join("")}</ul>`:""}<div class="fbtns"><a class="fmore pri" href="#shop" data-ser="${esc(s)}" tabindex="${k===i?0:-1}">${B("购买产品","Shop products")}</a><a class="fmore" href="${setUrl(s)}" tabindex="${k===i?0:-1}">${B("查看图鉴","See Card Index")}</a></div></div><div class="fpic">${bx?`<img class="c2" src="${simg(bx)}" alt="${esc(bx.n)}" loading="lazy">`:""}${c?`<img class="c1" src="${c.big?"big":"img"}/${c.img}.jpg" alt="${esc(c.n)}" loading="lazy">`:SETFEAT[s]?`<img class="c1" src="${SETFEAT[s][0]}" alt="${esc(SETFEAT[s][1])}" loading="lazy">`:""}${!c&&!bx&&!SETFEAT[s]?`<div class="ph"><span>${B("这个系列的产品照片还在准备","Product photos coming soon")}</span></div>`:""}</div></div></div>` }).join("")}</div>
   <button class="sarr l" data-scar="-1" aria-label="${BT("上一个系列","Previous set")}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sarr r" data-scar="1" aria-label="${BT("下一个系列","Next set")}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="sbars" role="group" aria-label="${BT("切换系列","Choose set")}">${SETS.map((sn,k)=>`<button type="button" data-scdot="${k}" class="${k===i?"on":""}" aria-label="${esc(sn)}" aria-current="${k===i}"><i></i></button>`).join("")}</div></section>`;
 }
@@ -3182,17 +3284,21 @@ addEventListener("hashchange",()=>{ document.querySelectorAll(".gmod").forEach(m
 /* v143 改善方面 17 第 12 项：行情页两行 TOP 10 自动滚动。第二行是「本店有卖的系列」随机一个，滚完一轮换另一个系列；每次进来都重新随机。 */
 const KTC=(c,i)=>`<a class="kt10" href="#card/${c.k}" style="--i:${i}"><span class="kti">${cImg(c)}<i>${i+1}</i></span><b>${cNH(c)}</b><small>${esc(c.s)}</small><span class="ktp">${rm(cRM(c))}</span></a>`;
 function ktMq(l,dir){ if(!l.length) return ""; return `<div class="ktmq ${dir}"><div class="ktrow" data-lp="x"${dir==="r"?' data-lpr="1" data-lploop="ktSwap"':""} data-lpk=".2">${l.map(KTC).join("")}</div></div>` }
-window.ktSwap=r=>{ const pool=ktPool().filter(s=>s!==ui.ktset); if(!pool.length) return null; ui.ktset=pool[Math.floor(Math.random()*pool.length)]; const n=r.closest(".ktop")&&r.closest(".ktop").querySelector(".ktsn"); if(n) n.innerHTML=slogo(ui.ktset,"")+`<span>${esc(ui.ktset)}</span>`; return ktTop(ui.ktset).map(KTC).join("") };
-function ktTop(s){ return Object.values(CARDS).filter(c=>c.s===s&&cRM(c)!=null).sort((a,b)=>cRM(b)-cRM(a)).slice(0,10) }
+window.ktSwap=r=>{ const cur=ui.ktLive||ui.ktset, pool=ktPool().filter(s=>s!==cur); if(!pool.length) return null; const nx=ui.ktLive=pool[Math.floor(Math.random()*pool.length)]; const n=r.closest(".ktop")&&r.closest(".ktop").querySelector(".ktsn"); if(n) n.innerHTML=slogo(nx,"")+`<span>${esc(nx)}</span>`; return ktTop(nx).map(KTC).join("") };
+function ktTop(s){ const now=performance.now(); if(!ktTop.m||now-ktTop.t>3000){ ktTop.t=now; ktTop.m={} } return ktTop.m[s]||(ktTop.m[s]=ktTop0(s)) }
+function ktTop0(s){ return Object.values(CARDS).filter(c=>c.s===s&&cRM(c)!=null).sort((a,b)=>cRM(b)-cRM(a)).slice(0,10) }
+/* v146 改善方面 21 第 10 项：行情里查得到的卡只限本店有卖的系列（英文系列按商品的系列；日文系列按商品的系列编号） */
+function mSold(){ const k=P.length+"|"+P.filter(listed).length; if(mSold.k===k) return mSold.s; const ls=P.filter(listed), st=new Set(ls.map(p=>p.s)), codes=new Set(ls.filter(p=>p.lang==="jp"&&p.code).map(p=>String(p.code).toUpperCase())), s=new Set(SETS.filter(x=>st.has(x)));
+  JSETS.forEach(x=>{ if(SI[x].code&&codes.has(String(SI[x].code).toUpperCase())) s.add(x) }); mSold.k=k; return mSold.s=s }
 function ktPool(){ return SETS.filter(s=>P.some(p=>p.s===s&&listed(p))&&ktTop(s).length>=5) }
 function ktSet(){ const pool=ktPool(); if(!pool.length) return null; if(!ui.ktset||!pool.includes(ui.ktset)) ui.ktset=pool[Math.floor(Math.random()*pool.length)]; return ui.ktset }
-addEventListener("hashchange",()=>{ ui.ktset=null });
+addEventListener("hashchange",()=>{ ui.ktset=null; ui.ktLive=null });
 V.market=()=>{
   const med=ui.med||"";
   const edbar=`<div class="seg edseg" role="group" aria-label="${BT("版本","Edition")}" style="margin:4px 0 8px">${[["","全部版本","All editions"],["en","英文版","English"],["jp","日文版","Japanese"]].map(r=>`<button data-med="${r[0]}" class="${med===r[0]?"on":""}" aria-pressed="${med===r[0]}">${B(r[1],r[2])}</button>`).join("")}</div>`;
   if(med==="jp") return `<section class="mhero"><div class="mh1"><span class="tag live">MARKET</span><h1>${B("行情","Market")}</h1>${edbar}</div></section>
   <div class="panel stack" style="gap:8px"><h3 style="margin:0">${B("日文版市价：暂无数据","Japanese prices: no data yet")}</h3><p style="margin:0">${B("我们现在用的价格来源（TCGdex 读取的 TCGplayer 和 Cardmarket）都是英文版市场，没有日文版成交价。日文版和英文版价格差很多，所以这里不拿英文版价格代替。等找到可以核实的日文版来源再补上。","Our current price sources (TCGplayer and Cardmarket via TCGdex) only cover the English market. Japanese prints sell at very different prices, so we do not show English prices in their place. We will add Japanese prices once there is a source we can verify.")} ${OWNER_TBD()}</p><p class="muted" style="margin:0">${B("日文版完整卡表在这里：","Japanese card lists:")} <a href="${setUrl(JSETS[0])}">${B("日文版卡表","Japanese card lists")} ›</a></p></div>`;
-  const sel=ui.mser, callp=Object.values(CARDS).filter(c=>(!sel||c.s===sel)&&(!med||cEd(c)===med)), priced=callp.filter(c=>cRM(c)!=null);
+  const sel=ui.mser, MS=mSold(), callp=Object.values(CARDS).filter(c=>MS.has(c.s)&&(!sel||c.s===sel)&&(!med||(c.ja?"jp":cEd(c))===med)), priced=callp.filter(c=>cRM(c)!=null);
   const mov=priced.filter(c=>c.tr!=null&&cRM(c)>=20);
   const gain=mov.filter(c=>c.tr>0).sort((a,b)=>b.tr-a.tr||cRM(b)-cRM(a)).slice(0,10), lose=mov.filter(c=>c.tr<0).sort((a,b)=>a.tr-b.tr||cRM(b)-cRM(a)).slice(0,10), hot=priced.slice().sort((a,b)=>cRM(b)-cRM(a)).slice(0,10);
   const up=mov.filter(c=>c.tr>0).length, dn=mov.filter(c=>c.tr<0).length, mc=ui.mcol==="dn"?"dn":"up";
@@ -3270,7 +3376,7 @@ window.trT=trT;
    切换时只是显示哪一个，所以按钮、标题、段落的位置和大小都不会跳。 */
 function lpWrap(){
   document.querySelectorAll(".en,.tr,h1>small,h2>small,nav.tabs a>i,th>i,.steps>span i").forEach(el=>{
-    if(el.parentElement&&el.parentElement.classList.contains("lgp")||el.closest(".backbtn")) return;
+    if(el._lw||el.parentElement&&el.parentElement.classList.contains("lgp")||el.closest(".backbtn")) return; el._lw=1;
     const zs=[]; let n=el.previousSibling;
     const brs=[]; while(n&&(n.nodeType===3&&!n.nodeValue.trim()||n.nodeName==="BR")){ if(n.nodeName==="BR") brs.push(n); n=n.previousSibling }
     while(n&&n.nodeType===1&&n.classList.contains("zh")&&!n.classList.contains("lgp")){ zs.unshift(n); let m=n.previousSibling; while(m&&m.nodeType===3&&!m.nodeValue.trim()) m=m.previousSibling; n=m }
@@ -3287,7 +3393,7 @@ function titlePass(){ if(lang!=="en") return; const CJK=/[\u3040-\u9fff]/;
   document.querySelectorAll('#view h2, #view h3, nav.tabs a, .morebtn, .fmore, .idxbtn, .kbtab button, .fcols h3, .fcols nav a, #view h1:not(.pqL h1):not(.hero h1)').forEach(e=>{ if(e.closest(".pqL,.cinfo,.nbp,.topv,.ktrow")) return; const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const pa=n.parentElement; if(!pa||pa.closest(".lpz")||CJK.test(n.nodeValue)||pa.closest(".dn,.mm,b.nm")) continue; const v=tcase(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v } }) }
 function langPass(){
   const CJK=/[㐀-鿿]/, SEL=".en,h1>small,h2>small,nav.tabs a>i,th>i,.steps>span i";
-  document.querySelectorAll(SEL).forEach(el=>{ if(el.parentElement&&el.parentElement.classList.contains("lgp")) return; let n=el.previousSibling;
+  document.querySelectorAll(SEL).forEach(el=>{ if(el._lpd||(el.parentElement&&el.parentElement.classList.contains("lgp"))) return; el._lpd=1; let n=el.previousSibling;
     while(n){ const prev=n.previousSibling;
       if(n.nodeType===3){ if(CJK.test(n.nodeValue)){ const sp=document.createElement("span"); sp.className="zh"; n.replaceWith(sp); sp.appendChild(n) } }
       else if(n.nodeType===1){ if(n.matches(SEL)||n.querySelector(SEL)) break;
@@ -3773,7 +3879,8 @@ function hpRefill(){ const a=Object.values(CARDS).filter(c=>c.p&&c.p.img&&cEd(c)
 function hpNext(used){ if(!HPOOL.l.length) hpRefill(); for(let t=0;t<HPOOL.l.length;t++){ if(HPOOL.i>=HPOOL.l.length) hpRefill(); const c=HPOOL.l[HPOOL.i++]; if(!used||!used.has(c.k)) return c } return null }
 const hpImg=c=>`<img src="${simg(c.p)}" data-k="${esc(c.k)}" alt="" loading="lazy" decoding="async">`;
 window.hpFeed=used=>{ const c=hpNext(used); return c?hpImg(c):"" };
-function heroCols(){ hpRefill(); const n=6, per=8, used=new Set();
+function heroCols(){ if(heroCols.c&&heroCols.n===NAVN) return heroCols.c; heroCols.n=NAVN; return heroCols.c=heroCols0() }
+function heroCols0(){ hpRefill(); const n=6, per=8, used=new Set();
   return `<div class="hcols" aria-hidden="true">${Array.from({length:n},(_,k)=>{ const one=Array.from({length:per},()=>{ const c=hpNext(used); if(!c) return ""; used.add(c.k); return hpImg(c) }).join(""); return `<div class="hcol"><div class="hct" data-lp="y"${k%2?' data-lpr="1"':""} data-lpk="${(.15+(k%3)*.02).toFixed(2)}" data-lpfeed="hpFeed">${one}</div></div>` }).join("")}</div>` }
 function marquee(list,rev){ let l=list.slice(); while(l.length&&l.length<16) l=l.concat(list); const one=l.map((c,i)=>`<figure>${c.id||c.href?`<a href="${c.href||"#card/"+((PM[c.id]&&PM[c.id].ck)||c.id)}" tabindex="-1">`:""}<img src="${c.src}" alt="${esc(c.n)}"${i>=6?' loading="lazy"':""} decoding="async">${c.id?"</a>":""}${c.b||""}<figcaption>${c.nh||esc(c.n)}<br>${esc(c.s)}</figcaption></figure>`).join(""); return `<div class="mqw"><button type="button" class="mqa l" data-mq="-1" aria-label="${isEN()?"Scroll left":"向左看"}">‹</button><div class="mq${rev?" rev":""}"><div class="track" style="animation-duration:${l.length*3.75}s">${one}${one}</div></div><button type="button" class="mqa r" data-mq="1" aria-label="${isEN()?"Scroll right":"向右看"}">›</button></div>` }
 /* v141 改善报告 15 第 5 项：首页「今日焦点 & 卡牌聚光灯」，数据和「行情」页同一份（TCGdex 价格、Cardmarket 近 7 天对比近 30 天均价）。
@@ -3825,7 +3932,7 @@ V.home=()=>{
   ${mktSpot()}
   ${WALL.length?`<section class="stack sec">${H2("晒卡墙","Pull wall")}<div class="wgrid">${WALL.slice(0,4).map(wallItem).join("")}</div><a class="morebtn" href="#wall">${B("看晒卡墙、我也要晒","See the wall and share yours")}</a></section>`:""}
   <section class="fb band cream"><div class="fin"><div class="bandh">${H2("情报","News")}</div>
-    <div class="panel news mag">${NEWS.filter(n=>n.d&&n.d<=DATA_DATE&&!n.h).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,3).map(newsItem).join("")}</div><a class="morebtn" href="#news">${B("查看全部情报","See all news")}</a></div></section>`;
+    <div class="panel news mag">${NEWS.filter(n=>n.d&&n.d<=DATA_DATE&&!n.h).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,4).map(newsItem).join("")}</div><a class="morebtn" href="#news">${B("查看全部情报","See all news")}</a></div></section>`;
 };
 /* 2026-11-19 用户要：评价可以附照片和 15 秒以内的视频。最多 4 张照片 + 1 段视频；照片 8MB 内，视频 50MB 内、15 秒内。文件放 Supabase photos 桶 */
 const rvMed=l=>arr(l).slice(0,5).map(m=>({id:aid(m&&m.id),k:m&&m.k==="vid"?"vid":"img"})).filter(m=>m.id);
@@ -3907,7 +4014,8 @@ function newsCover(n){ const k=Object.keys(NEWSIMG).find(k=>n.u&&n.u.includes(k)
   return `<span class="ncv ic" style="--nc:${col}"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#14254a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CATICON[n.c]}</svg>${n.d?`<b class="ndate">${+n.d.slice(8,10)}<small>${B(+n.d.slice(5,7)+" 月","JanFebMarAprMayJunJulAugSepOctNovDec".substr((+n.d.slice(5,7)-1)*3,3))}</small></b>`:""}</span>` }
 /* v141 第 3 项：首屏标题只在这次打开网站的第一次看到时做入场动画，之后回首页不再重播 */
 let HF0=null;
-function heroFirst(){ if(HF0==null){ try{ if(sessionStorage.getItem("hfIn")) HF0=-1; else { HF0=Date.now(); sessionStorage.setItem("hfIn","1") } }catch(e){ HF0=-1 } } if(HF0<0) return null; const el=Date.now()-HF0; return el<2600?el:null }
+function heroFirst(){ if(heroFirst.n===NAVN) return heroFirst.v; heroFirst.n=NAVN; return heroFirst.v=heroFirst0() }
+function heroFirst0(){ if(HF0==null){ try{ if(sessionStorage.getItem("hfIn")) HF0=-1; else { HF0=Date.now(); sessionStorage.setItem("hfIn","1") } }catch(e){ HF0=-1 } } if(HF0<0) return null; const el=Date.now()-HF0; return el<2600?el:null }
 const newsItem=n=>`<article class="nmag">${n.u?`<a class="ncov" href="${esc(n.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${newsCover(n)}</a>`:`<span class="ncov">${newsCover(n)}</span>`}<div class="nbd"><div class="nmeta"><span class="nchip">${B(NCAT[n.c][0],NCAT[n.c][1])}</span><time>${n.d||B("官网未标日期","Undated")}</time></div><h3>${n.u?`<a href="${esc(n.u)}" target="_blank" rel="noopener">${B(esc(n.t),esc(n.e))}</a>`:B(esc(n.t),esc(n.e))}</h3><p class="nlead">${B(esc(n.b)+(n.u2?" ":""),esc(n.eb||""))}${n.u2?src(isEN()?"Official how-to-play guide":"国际官网玩法教学",n.u2):""}</p><p class="nsrc2">${B("来源","Source")} · ${esc(n.s)}</p></div></article>`;
 V.news=()=>{
   const list=NEWS.filter(n=>ui.ncat==="all"||n.c===ui.ncat).sort((a,b)=>(b.d||"0").localeCompare(a.d||"0"));
@@ -4632,6 +4740,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v146","2026-11-29",["首页背后滚动的卡全部清晰（取消模糊和随机变清楚），标题放在一块浅色底上；电脑也有「往下滑看更多」","系列轮播：每个系列的背景颜色从主打卡的颜色来，黑色的卡用有层次的深黑","今日焦点和卡牌聚光灯整块用行情的天蓝；回到顶部横条和商店的版本切换改用商店青绿和星星","加入购物车：购物车弹跳停下后再等 0.2 秒才慢慢滑出，抽屉提前准备好不掉帧；关掉购物车后「加入购物车」胶囊回到原本的小圆；点过卡再关掉弹窗，滚动的卡不会一直停着","购物车或任何弹窗打开时，顶部导航留在原位","电脑图鉴：鼠标碰到卡，旁边浮出一张大一点的卡图","行情只查得到本店有卖的系列的卡","比赛名次表上下置中、对齐，缺图的卡组补上主角卡图","我的订单「去结账」移到标题同一行；点左上角 Holofen 回首页","语言：没选过的话，手机或电脑是中文就先中文，其他都先英文","手机首页情报放 4 则；手机页脚付款方式排整齐","顺畅：首页只重画有变的那一段，登录后资料一份份到时，滚动的卡、轮播不再闪；每次重画快了 3 倍"]],
  ["v145.2","2026-11-29",["结账时优惠券直接点选：每张券显示面额和门槛，金额够的自动帮你选最大的一张，可以改选或选「不使用」；不够门槛的会写还差多少"]],
  ["v145.1","2026-11-29",["后台打码的商业机密（成本、利润、单价、供应商、每单赚多少）改成员工权限：店主永远直接看得到；员工要在「员工权限」勾「直接看成本和利润（不打码）」才不打码，没勾的照旧打码、点一下看 8 秒"]],
  ["v145","2026-11-29",["所有自动滚动的卡（首页背后、行情 TOP 10 和跑马灯、图鉴商品条、手机卡牌聚光灯）改成同一套：首尾完全接上，一直流畅滚，不会滚完跳回去；碰到会慢慢停，手指可以左右拖","首页背后的卡从行情的卡随机挑，画面上不重复；看不到的那张会悄悄换成还没出现过的卡","手机页脚：店铺、客户服务、信息、购物保障四栏并排，字体调小","看商品或任何弹窗时，背后的页面锁住不动，只滑弹窗里面","手机全站字体、按钮、区块按 Shopee 和淘宝的尺寸缩小：商品详情、会员中心、优惠券、账户管理、订单卡、购物车、会员福利表（改成可以横滑）","加入购物车：圆形 + 慢慢滚开，停住时商品飞进购物车，购物车跳一下，再慢慢滑出","页面左右不再留 8px 白边；有渐层底色的按钮左右边缘不再有一条颜色不对的细边","顺畅度：首页按钮下不再用毛玻璃、商品图在背景解码、商品光晕改在背景计算、轮播只动正在显示的那张、拿掉几个每帧都在跑的旧程序"]],
@@ -5425,12 +5534,12 @@ let lastTap=null; document.addEventListener("pointerdown",e=>{ lastTap=e.target 
 function addFx(p,q,name){ const useCd=typeof cdOpen==="function"&&route!=="admin", rmo=matchMedia("(prefers-reduced-motion:reduce)").matches; let flew=false;
   const vis=el=>el&&el.offsetParent!==null&&el.getBoundingClientRect().width>0, tgt=[$("#cartbtn"),document.querySelector('#btm a[href="#cart"]')].find(vis);
   const host=lastTap&&lastTap.closest&&lastTap.closest(".prod,.qvbox,.loose,.panel,.modal .box"), im=host&&host.querySelector("img");
-  const pad=!rmo&&lastTap&&lastTap.closest&&lastTap.closest(".prod .padd"), wait=pad?720:0; if(pad){ pad.classList.add("adding"); clearTimeout(pad._at); pad._at=setTimeout(()=>pad.classList.remove("adding"),wait+2900) }
+  const pad=!rmo&&lastTap&&lastTap.closest&&lastTap.closest(".prod .padd"), wait=pad?720:0; if(pad){ pad.classList.add("adding"); clearTimeout(pad._at); pad._at=setTimeout(()=>pad.classList.remove("adding"),wait+3500) }
   if(!rmo&&tgt&&im&&vis(im)){ flew=true; setTimeout(()=>{ const a=im.getBoundingClientRect(), b=tgt.getBoundingClientRect(), f=document.createElement("img"); f.src=im.currentSrc||im.src; f.alt=""; f.className="flyimg";
     const w=Math.min(90,a.width), h=w*(a.height/a.width||1.4); f.style.cssText=`left:${a.left+a.width/2-w/2}px;top:${a.top+a.height/2-h/2}px;width:${w}px;height:${h}px`; document.body.appendChild(f);
     const dx=b.left+b.width/2-(a.left+a.width/2), dy=b.top+b.height/2-(a.top+a.height/2);
     const an=f.animate([{transform:"translate3d(0,0,0) scale(1)",opacity:1},{transform:`translate3d(${dx*.35}px,${dy*.35-70}px,0) scale(.78)`,opacity:1,offset:.4},{transform:`translate3d(${dx*.75}px,${dy*.75-30}px,0) scale(.45)`,opacity:.95,offset:.75},{transform:`translate3d(${dx}px,${dy}px,0) scale(.16)`,opacity:.35}],{duration:820,easing:"cubic-bezier(.45,.05,.35,1)"});
-    let done=false; const fin=()=>{ if(done) return; done=true; f.remove(); const cb=tgt; if(cb){ cb.classList.remove("wig"); void cb.offsetWidth; cb.classList.add("wig"); setTimeout(()=>cb.classList.remove("wig"),1200) } else tgt.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:260,easing:"ease-out"}); if(useCd) setTimeout(()=>requestAnimationFrame(()=>cdOpen(p&&p.id)),rmo?0:700) };
+    let done=false; const fin=()=>{ if(done) return; done=true; f.remove(); const cb=tgt; if(cb){ cb.classList.remove("wig"); void cb.offsetWidth; cb.classList.add("wig"); setTimeout(()=>cb.classList.remove("wig"),1200) } else tgt.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:260,easing:"ease-out"}); if(useCd){ if(rmo) cdOpen(p&&p.id); else setTimeout(()=>cdOpen(p&&p.id,340),960) } };
     an.onfinish=fin; setTimeout(fin,1100) },wait) }
   /* v142 改善方面 15：先看到商品飞进购物车，再滑出购物车 */
   if(useCd){ if(!flew) cdOpen(p&&p.id); return }
@@ -5440,6 +5549,9 @@ function addFx(p,q,name){ const useCd=typeof cdOpen==="function"&&route!=="admin
 /* v141 改善报告 15 第 1 项：右侧滑出购物车（参考 Myu Collectibles）。加入购物车或点右上角购物袋时打开，不跳页；
    数量、移除都在这里改；「立即结账」去原来的购物车和结账页填收件资料。 */
 let cdLast=null, cdHi=null;
+/* v146 改善方面 21 第 13 项：点左上角 Holofen 回首页（后台里回后台首页） */
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("#brand"); if(!b) return; e.preventDefault(); if(route==="admin") return; ui.pid=null; ui.mid=null; ui.cid=null; if(route==="home"){ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); render() } else go("home") });
+document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.id==="brand"){ e.preventDefault(); e.target.click() } });
 function cdHTML(){ const n=cart.reduce((a,c)=>a+c.qty,0), sub=cart.reduce((a,c)=>{ const p=item(c.id); return a+(p.quote?0:p.price*c.qty) },0), q=cart.some(c=>item(c.id).quote);
   const rows=cart.map((c,i)=>{ const p=item(c.id), cap=p.stock>0&&!isPre(p)?p.stock:99;
     return `<li class="cdi${cdHi===c.id?" hi":""}"><span class="cdt">${p.svc?buddy(40):`<img src="${simg(p)}" alt="">`}</span><span class="cdb"><b>${esc(p.svc?(isEN()?p.en:p.n):PN(p))}</b><small class="muted">${esc(p.svc?(c.brief?c.brief.format+" · "+c.brief.budget:""):p.s||"")}</small>
@@ -5450,8 +5562,12 @@ function cdHTML(){ const n=cart.reduce((a,c)=>a+c.qty,0), sub=cart.reduce((a,c)=
   :`<div class="cdempty">${buddy(64,"zzz")}<p>${B("购物车还是空的。","Your cart is empty.")}</p><button type="button" class="cdgo" data-cdgo="shop">${B("去逛商店","Go to shop")}</button></div>`}` }
 function cdEl(){ let d=document.getElementById("cdraw"); if(!d){ const ov=document.createElement("div"); ov.id="cdov"; ov.setAttribute("data-cdclose","1"); document.body.appendChild(ov); d=document.createElement("aside"); d.id="cdraw"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true"); d.setAttribute("aria-labelledby","cdttl"); d.tabIndex=-1; document.body.appendChild(d) } return d }
 function cdPaint(){ const d=document.getElementById("cdraw"); if(d&&d.classList.contains("open")) d.innerHTML=cdHTML() }
-function cdOpen(hi){ const d=cdEl(); cdHi=hi||null; if(!d.classList.contains("open")) cdLast=document.activeElement; d.innerHTML=cdHTML(); document.documentElement.classList.add("cdon"); requestAnimationFrame(()=>{ d.classList.add("open"); document.getElementById("cdov").classList.add("open"); const x=d.querySelector(".cdx"); if(x) x.focus({preventScroll:true}) }); clearTimeout(cdOpen.t); cdOpen.t=setTimeout(()=>{ cdHi=null; const h=d.querySelector(".cdi.hi"); if(h) h.classList.remove("hi") },1600) }
-function cdClose(){ const d=document.getElementById("cdraw"); if(!d||!d.classList.contains("open")) return; d.classList.remove("open"); document.getElementById("cdov").classList.remove("open"); document.documentElement.classList.remove("cdon"); if(cdLast&&cdLast.focus&&document.contains(cdLast)) cdLast.focus({preventScroll:true}); cdLast=null }
+function cdOpen(hi,dl){ const d=cdEl(); cdHi=hi||null; if(!d.classList.contains("open")&&!d.classList.contains("prep")) cdLast=document.activeElement; d.innerHTML=cdHTML(); document.documentElement.classList.add("cdon"); d.classList.add("prep"); clearTimeout(cdOpen.w);
+  const go=()=>requestAnimationFrame(()=>{ if(!d.classList.contains("prep")) return; d.classList.add("open"); document.getElementById("cdov").classList.add("open"); const x=d.querySelector(".cdx"); if(x) x.focus({preventScroll:true}) });
+  if(dl) cdOpen.w=setTimeout(go,dl); else requestAnimationFrame(go); clearTimeout(cdOpen.t); cdOpen.t=setTimeout(()=>{ cdHi=null; const h=d.querySelector(".cdi.hi"); if(h) h.classList.remove("hi") },1600) }
+function cdClose(){ const d=document.getElementById("cdraw"); if(!d||!(d.classList.contains("open")||d.classList.contains("prep"))) return; clearTimeout(cdOpen.w); d.classList.remove("open","prep"); document.getElementById("cdov").classList.remove("open"); document.documentElement.classList.remove("cdon");
+  document.querySelectorAll(".padd.adding").forEach(x=>{ clearTimeout(x._at); x.classList.remove("adding") });
+  if(cdLast&&cdLast.focus&&document.contains(cdLast)) try{ cdLast.focus({preventScroll:true,focusVisible:false}) }catch(e){ cdLast.focus({preventScroll:true}) } cdLast=null }
 document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("#cartbtn,[data-cdclose],[data-cdq],[data-cdrm],[data-cdgo]"); if(!t) return;
   if(t.id==="cartbtn"){ if(route==="admin") return; e.preventDefault(); e.stopPropagation(); return cdOpen() }
   e.preventDefault(); e.stopPropagation(); const ds=t.dataset;
@@ -5459,7 +5575,7 @@ document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closes
   if(ds.cdq!=null){ const c=cart[+ds.cdq]; if(!c) return; const p=item(c.id), cap=p.stock>0&&!isPre(p)?p.stock:99; c.qty=Math.min(cap,c.qty+(+ds.d)); if(c.qty<1) cart.splice(+ds.cdq,1); saveCart(); render(); return cdPaint() }
   if(ds.cdrm!=null){ cart.splice(+ds.cdrm,1); saveCart(); render(); return cdPaint() }
   if(ds.cdgo){ cdClose(); ui.pid=null; go(ds.cdgo==="checkout"?"cart":ds.cdgo); if(ds.cdgo==="checkout") setTimeout(()=>{ const f=document.getElementById("checkout"); if(f) f.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"}) },120) } },true);
-document.addEventListener("keydown",e=>{ const d=document.getElementById("cdraw"); if(!d||!d.classList.contains("open")) return; if(e.key==="Escape"){ e.stopPropagation(); return cdClose() }
+document.addEventListener("keydown",e=>{ const d=document.getElementById("cdraw"); if(!d||!(d.classList.contains("open")||d.classList.contains("prep"))) return; if(e.key==="Escape"){ e.stopPropagation(); return cdClose() }
   if(e.key==="Tab"){ const f=[...d.querySelectorAll("button:not([disabled]),a[href]")]; if(!f.length) return; const a=f[0], z=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus() } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus() } } },true);
 function findOrder(u,oid){ const d=all[u]||{orders:[]}; return [d,arr(d.orders).find(o=>cleanId(o.id)===oid)] }
 function patch(u,oid,ch){ const [d,o]=findOrder(u,oid); if(!o) return Promise.resolve(); Object.assign(o,ch); return saveDoc(u,{orders:d.orders}) }
@@ -5654,7 +5770,7 @@ const cartQ=()=>cart.reduce((a,c)=>a+c.qty,0);
 const goPay=()=>!cartQ()?"":`<div class="gopay"><a href="#cart">${ic("bag",15)}${B("去结账","Checkout")}${cartQ()?`<span class="n">${cartQ()}</span>`:""}</a></div>`;
 const goPay2=()=>{ const n=cartQ(); return `<a class="gopay2" href="${n?"#cart":"#shop"}">${buddy(40,n?"wow":"")}<span><b>${n?B(`购物车还有 ${n} 件在等你`,`${n} item${n>1?"s":""} waiting in your cart`):B("想再添点什么？","Fancy something new?")}</b><small>${n?B("趁还有货，去结账吧","Check out while it's in stock"):B("逛逛新到的卡盒和补充包","Browse the latest boxes and packs")}</small></span><span class="go">${n?B("去结账","Checkout"):B("去商店","Shop")} ›</span></a>` };
 
-{ const f=V.orders; V.orders=(...a)=>{ const h=f(...a), g=goPay(); if(!g) return h; const j=h.indexOf('class="otabs"'), k=j>0?h.indexOf("</nav>",j):-1; if(k>0) return h.slice(0,k+6)+g+h.slice(k+6); const e=h.indexOf("</h1>"); return e>0?h.slice(0,e+5)+g+h.slice(e+5):g+h } }
+{ const f=V.orders; V.orders=(...a)=>{ const h=f(...a), g=goPay(); if(!g) return h; const b=h.indexOf("<h1"), e=h.indexOf("</h1>"); return b>=0&&e>b?h.slice(0,b)+`<div class="ohd">`+h.slice(b,e+5)+g+`</div>`+h.slice(e+5):g+h } }
 
 /* v144 手机：首页铺满屏幕、右边位置提示、聚光灯慢慢自己滚 */
 (function(){ const mob=()=>innerWidth<=640, RM=matchMedia("(prefers-reduced-motion:reduce)");
@@ -5679,7 +5795,7 @@ const LP=(function(){
   function hide(el){ el.setAttribute("aria-hidden","true"); el.classList.add("lpc"); if(el.matches("a,button")) el.tabIndex=-1; el.querySelectorAll("a,button").forEach(a=>a.tabIndex=-1) }
   function attach(t){ if(t._lp) return; const box=t.parentElement; box.classList.add("lpbox"); const o={t,box,v:t.dataset.lp==="y",rev:t.dataset.lpr==="1",k:+(t.dataset.lpk||.2),n:t.children.length,rate:1,want:1,vis:true,loops:0}; t._lp=o; box._lp=o; rows.add(o); io.observe(box); ro.observe(box); build(o); if(!o.v) drag(o);
     box.addEventListener("mouseenter",()=>{ if(HOV.matches){ o.hov=1; sync(o) } }); box.addEventListener("mouseleave",()=>{ o.hov=0; sync(o) });
-    box.addEventListener("focusin",()=>{ o.foc=1; sync(o) }); box.addEventListener("focusout",()=>{ o.foc=0; sync(o) }) }
+    box.addEventListener("focusin",e=>{ let fv=false; try{ fv=e.target.matches(":focus-visible") }catch(_){} if(fv){ o.foc=1; sync(o) } }); box.addEventListener("focusout",()=>{ o.foc=0; sync(o) }) }
   function build(o){ const {t,box,v}=o; if(!t.isConnected){ rows.delete(o); return }
     const mq=t.dataset.lpm, on=!RM.matches&&(!mq||innerWidth<=+mq)&&(v?box.offsetHeight:box.offsetWidth)>0;
     if(o.a){ o.f=o.dur?((o.a.currentTime||0)%o.dur)/o.dur:0; o.a.cancel(); o.a=null }
@@ -5711,7 +5827,7 @@ const LP=(function(){
       const tp=document.createElement("template"); tp.innerHTML=h.trim(); const el=tp.content.firstElementChild; if(!el) return;
       for(let c=copies-1;c>=0;c--){ const x=el.cloneNode(true); if(c) hide(x); ch[i+c*n].replaceWith(x) } return } }
   function loopChk(o){ const fn=window[o.t.dataset.lploop]; if(!fn||!o.a||o.dg||o.busy) return; const L=Math.floor((o.a.currentTime||0)/o.dur); if(L<=o.loops) return; o.loops=L;
-    const m=o.box; o.busy=1; m.classList.add("swap"); setTimeout(()=>{ const h=fn(o.t); if(h){ o.t.innerHTML=h; o.n=o.t.children.length; o.f=0; if(o.a){ o.a.cancel(); o.a=null } build(o); o.loops=0; if(o.a) o.a.currentTime=0 } m.classList.remove("swap"); o.busy=0 },470) }
+    const m=o.box; o.busy=1; m.classList.add("swap"); setTimeout(()=>{ const h=fn(o.t); if(h){ o.t.innerHTML=h; try{ langPass() }catch(_){} o.n=o.t.children.length; o.f=0; if(o.a){ o.a.cancel(); o.a=null } build(o); o.loops=0; if(o.a) o.a.currentTime=0 } m.classList.remove("swap"); o.busy=0 },470) }
   setInterval(()=>{ if(document.hidden) return; rows.forEach(o=>{ if(!o.t.isConnected){ rows.delete(o); return } if(o.t.dataset.lpfeed) feed(o); if(o.t.dataset.lploop) loopChk(o) }) },2400);
   function scan(){ document.querySelectorAll("[data-lp]").forEach(attach) }
   const mo=new MutationObserver(()=>{ clearTimeout(mo.t); mo.t=setTimeout(scan,30) }); mo.observe(document.documentElement,{childList:true,subtree:true});
@@ -5724,10 +5840,10 @@ const LP=(function(){
 
 /* v145 改善方面 20 第 3 项：任何弹窗（商品详情、卡牌资料、殿堂名卡、购物车、登录、确认窗）打开时，背后的页面固定不动，只滑弹窗里面 */
 (function(){ let on=false, y=0;
-  function open(){ const m=document.getElementById("modal"); return !!((m&&m.querySelector(".modal"))||document.querySelector(".gmod,.cfm,#cdraw.open")||[...document.querySelectorAll(".lgm")].some(x=>!x.hidden)) }
+  function open(){ const m=document.getElementById("modal"); return !!((m&&m.querySelector(".modal"))||document.querySelector(".gmod,.cfm,#cdraw.open,#cdraw.prep")||[...document.querySelectorAll(".lgm")].some(x=>!x.hidden)) }
   function chk(){ const o=open(); if(o===on) return; on=o; const h=document.documentElement;
-    if(o){ y=scrollY; h.style.setProperty("--sly",-y+"px"); h.classList.add("sl") }
-    else { h.classList.remove("sl"); h.style.removeProperty("--sly"); if(!chk.nav) window.scrollTo({top:y,left:0,behavior:"instant"}); chk.nav=0 } }
+    if(o){ y=scrollY; const b=document.getElementById("bar"), t0=b?b.getBoundingClientRect().top:0; h.style.setProperty("--sly",-y+"px"); h.classList.add("sl"); if(b) h.style.setProperty("--slb",(t0-b.getBoundingClientRect().top)+"px") }
+    else { h.classList.remove("sl"); h.style.removeProperty("--sly"); h.style.removeProperty("--slb"); if(!chk.nav) window.scrollTo({top:y,left:0,behavior:"instant"}); chk.nav=0 } }
   window.slChk=chk;
   addEventListener("hashchange",()=>{ if(on) chk.nav=1 },true);
   let q=0; const mo=new MutationObserver(()=>{ if(q) return; q=1; queueMicrotask(()=>{ q=0; chk() }) });
@@ -5742,12 +5858,24 @@ const LP=(function(){
 (function(){ const fix=root=>{ (root.querySelectorAll?root.querySelectorAll("img:not([decoding])"):[]).forEach(i=>i.decoding="async"); if(root.tagName==="IMG"&&!root.hasAttribute("decoding")) root.decoding="async" };
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1) fix(n) }))).observe(document.documentElement,{childList:true,subtree:true}); if(document.body) fix(document.body) })();
 
+/* v146 改善方面 21 第 9 项：电脑图鉴，鼠标碰到卡，旁边浮出一张大一点的卡图和资料（不受格子挡住） */
+(function(){ const FP=matchMedia("(hover:hover) and (pointer:fine)"); let pv=null, cur=null, t=0;
+  const el=()=>{ if(!pv){ pv=document.createElement("div"); pv.id="cpv"; pv.setAttribute("aria-hidden","true"); document.body.appendChild(pv) } return pv };
+  const hide=()=>{ clearTimeout(t); cur=null; if(pv) pv.classList.remove("on") };
+  function show(c){ if(innerWidth<900||!c.isConnected) return; const k=c.dataset.cid, cd=k&&CARDS[k], pop=c.querySelector(".cpop .cpb"); if(!cd||!pop) return; const v=el();
+    v.innerHTML=`<div class="cpvi">${cImg(cd,true).replace(' loading="lazy"',"")}</div><div class="cpb">${pop.innerHTML}</div>`;
+    const r=c.getBoundingClientRect(), W=300, H=v.offsetHeight||520, gap=14; let x=r.right+gap; if(x+W>innerWidth-12) x=r.left-gap-W; if(x<12) x=Math.min(innerWidth-W-12,Math.max(12,r.left));
+    const y=Math.max(12,Math.min(innerHeight-H-12,r.top+r.height/2-H/2)); v.style.transform=`translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`; v.classList.add("on") }
+  document.addEventListener("pointerover",e=>{ if(!FP.matches||e.pointerType!=="mouse") return; const c=e.target.closest&&e.target.closest(".cgrid .ctl"); if(c===cur) return; clearTimeout(t); if(!c){ hide(); return } cur=c; t=setTimeout(()=>show(c),110) },{passive:true});
+  addEventListener("scroll",hide,{passive:true}); addEventListener("hashchange",hide); document.addEventListener("pointerdown",hide,true); document.addEventListener("mouseleave",hide);
+})();
+
 /* v144 换页：旧页 0.16 秒淡出，再画新页，新页内容一段段浮出 */
 let pgT=0; window.addEventListener("hashchange",()=>{ const v=document.getElementById("view"), rmo=matchMedia("(prefers-reduced-motion:reduce)").matches; if(!v||rmo||route==="admin"){ readHash(); return } clearTimeout(pgT); v.classList.add("pgout"); pgT=setTimeout(()=>{ readHash(); v.classList.remove("pgout") },160) });
 /* v144 改善方面 18：首页背后卡牌随机慢慢变清楚再模糊回去；TOP 10 行随机挑一张慢慢闪一次；换页时内容慢慢浮出 */
 (function(){ const RM=matchMedia("(prefers-reduced-motion:reduce)");
   function vis(el){ const r=el.getBoundingClientRect(); return r.bottom>40&&r.top<innerHeight-40&&r.width>0 }
-  setInterval(()=>{ if(RM.matches||document.hidden) return; const h=document.querySelector(".hcols"); if(!h||!vis(h)) return;
+  if(0) setInterval(()=>{ if(RM.matches||document.hidden) return; const h=document.querySelector(".hcols"); if(!h||!vis(h)) return;
     const no=[...document.querySelectorAll(".hero .hlogo,.hero h1.tag,.hero-cta4")].map(e=>e.getBoundingClientRect()), hit=r=>no.some(q=>r.left<q.right+16&&r.right>q.left-16&&r.top<q.bottom+16&&r.bottom>q.top-16);
     const ims=[...h.querySelectorAll(".hct img:not(.clr)")].filter(im=>vis(im)&&!hit(im.getBoundingClientRect())); for(let k=0;k<2&&ims.length;k++){ const im=ims.splice(Math.floor(Math.random()*ims.length),1)[0]; im.classList.add("clr"); setTimeout(()=>im.classList.remove("clr"),3200+Math.random()*2200) } },1900);
   (function shine(){ setTimeout(()=>{ if(!RM.matches&&!document.hidden){ const l=[...document.querySelectorAll(".ktmq .kti:not(.shn)")].filter(vis); if(l.length){ const k=l[Math.floor(Math.random()*l.length)]; k.classList.add("shn"); setTimeout(()=>k.classList.remove("shn"),2600) } } shine() },2600+Math.random()*4200) })();
