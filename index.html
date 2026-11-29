@@ -2233,6 +2233,215 @@ html.pgin #view>*{animation:pgin .8s cubic-bezier(.22,.8,.26,1) both!important}
  body>footer .ftrust li{font-size:12.5px!important;gap:7px!important}
  body>footer .ftrust ul{gap:8px!important}
 }
+
+/* ===== v145 改善方面 20 ===== */
+/* 1 所有自动滚动的卡统一由 LP 控制（像素位移、首尾对齐），旧的 CSS 循环动画全部停用 */
+.hct,.ktmq .ktrow,.ixtr,.tape .track{animation:none!important}
+.lpon{will-change:transform;backface-visibility:hidden}
+.lpon img{-webkit-user-drag:none;user-select:none}
+.lpbox{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lpbox.lpdg a{pointer-events:none}
+.ktmq{transition:opacity .45s ease}
+.ktmq.swap{opacity:0}
+@media (prefers-reduced-motion:reduce){.ktmq,.ixmq,.tape{overflow-x:auto!important}}
+/* 手机卡牌聚光灯：一样无缝慢慢滚，手指可以拖 */
+@media (max-width:640px){
+ .spbox{overflow:hidden;container-type:inline-size;margin:0 -2px;padding:2px}
+ .spbox .sprow{display:flex!important;width:max-content;overflow:visible!important;gap:10px!important;grid-auto-columns:auto!important}
+ .spbox .sprow>.spc{flex:0 0 calc((100cqw - 20px)/3);width:calc((100cqw - 20px)/3)}
+}
+
+@media (max-width:640px){.spbox{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}}
+/* 2 手机页脚：店铺、客户服务、信息、购物保障四栏并排，字体跟着变小 */
+@media (max-width:640px){
+ body>footer .fcols{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px 8px!important}
+ body>footer .fcols .ftrust{grid-column:auto!important}
+ body>footer .fcols h3{font-size:12.5px!important;margin:0 0 6px!important;line-height:1.3}
+ body>footer .fcols nav{gap:0!important}
+ body>footer .fcols nav a,body>footer .fcols nav button{font-size:11.5px!important;padding:4px 0!important;line-height:1.35!important;overflow-wrap:anywhere}
+ body>footer .ftrust ul{gap:6px!important;margin:0 0 8px!important}
+ body>footer .ftrust li{font-size:10.5px!important;line-height:1.35!important;gap:4px!important;align-items:flex-start!important}
+ body>footer .ftrust li svg{width:13px!important;height:13px!important;flex:none;margin-top:1px}
+ body>footer .ftrust .fpay{gap:4px!important;flex-wrap:wrap}
+ body>footer .ftrust .fpay span{font-size:10px!important;padding:3px 6px!important}
+ body>footer .ftrust .fsoc a{width:28px!important;height:28px!important}
+ body>footer .ftrust .fsoc svg{width:15px;height:15px}
+}
+/* 3 弹窗打开时背后的页面锁住，只有弹窗自己能上下滑（所有弹窗同一套） */
+html.sl,html.sl body{overflow:hidden!important}
+html.sl body{position:fixed;left:0;right:0;top:var(--sly,0px);width:auto}
+.modal .box,.gbox,#cdraw,.lgm .box,.cfm>*{overscroll-behavior:contain}
+.modal{overscroll-behavior:contain;touch-action:pan-y}
+
+/* 4–9 手机尺寸（参考 Shopee、淘宝）：字小一号、区块更紧凑、重要的东西（价钱、状态、主要按钮）才放大 */
+@media (max-width:640px){
+ body{font-size:14px;line-height:1.55}
+ #view h1:not(.tag){font-size:21px!important;line-height:1.25!important;letter-spacing:0}
+ #view h1:not(.tag) img{max-height:30px;width:auto}
+ #view h2:not(.gtitle){font-size:16.5px!important;line-height:1.3!important}
+ #view h3{font-size:14.5px!important}
+ #view .panel{padding:13px;border-radius:14px}
+ #view button:not([class]),#view .btn{min-height:34px;padding:6px 12px;border-radius:10px;font-size:13.5px}
+ #view button.pri,#view a.pri,#view .btnl.pri{min-height:40px;font-size:14.5px;padding:8px 16px}
+ #view .chips button{min-height:32px;padding:4px 13px;font-size:13px}
+ #view .seg button{font-size:13px}
+ #view input,#view select,#view textarea{padding:7px 10px;border-radius:9px}
+ #view label.f,#view div.f{font-size:12.5px;gap:3px}
+ #view .note{font-size:12.5px;padding:8px 11px;line-height:1.55}
+ #view p{line-height:1.55}
+ /* 商店、图鉴、行情：标题下的切换和系列条小一号 */
+ #view .msearch input{min-height:40px!important;height:40px;font-size:16px}
+ #view .msearch{min-height:0}
+ /* 5 商品详情：照片在上、价钱醒目、其他字小一号 */
+ .modal .box{max-height:88vh;max-height:88svh}
+ .modal .qvbox{gap:10px!important;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))!important;font-size:13.5px}
+ .modal .qvbox .qvart{margin:0 -14px;padding:6px 14px 0;background:linear-gradient(180deg,#f6f1e4,#fffdf7)}
+ .modal .qvbox .qvart img{display:block;max-width:none!important;width:auto;height:min(30vh,250px);max-height:250px;object-fit:contain;margin:0 auto!important}
+ .modal .qvbox .qvart .imgcap{font-size:11px;margin:4px 0 8px;line-height:1.4}
+ .modal .qvbox h2{font-size:16.5px!important;line-height:1.35!important;margin:2px 0 0!important}
+ .modal .qvbox h2 small{font-size:12px}
+ .modal .qvbox .slogo{height:18px}
+ .modal .qvbox .bigp{font-size:23px!important;line-height:1.15}
+ .modal .qvbox .stack{gap:9px!important}
+ .modal .qvbox .muted{font-size:12px}
+ .modal .qvbox .note{font-size:12px;padding:7px 10px}
+ .modal .qvbox h3{font-size:14px!important;margin:0 0 4px}
+ .modal .qvbox p{margin:0 0 4px;font-size:13px}
+ .modal .qvbox button{min-height:38px;font-size:13.5px;padding:6px 12px}
+ .modal .qvbox button.pri{min-height:42px;font-size:15px}
+ .modal .qvbox .chip{font-size:11.5px}
+ .modal .qvx{width:34px;height:34px;min-height:34px!important;top:10px;right:10px}
+ .modal .qvbox .loose{padding:10px!important;border-radius:12px}
+ .modal .qvbox .loose b{font-size:14px}
+ /* 6 会员中心：顶部卡片和各区块缩小，数字和按钮才显眼 */
+ #view .mtop{padding:14px!important;gap:10px 12px!important;border-radius:16px!important}
+ #view .mtop .mav{width:52px!important;height:52px!important;font-size:21px!important;flex:none}
+ #view .mtop .mwho b{font-size:16px!important}
+ #view .mtop .mtier{font-size:11px!important;padding:1px 8px!important}
+ #view .mtop .mavx{font-size:11.5px!important;min-height:0!important;padding:0!important}
+ #view .mtop .mstat{gap:8px!important}
+ #view .mtop .mstat a{padding:7px 6px!important;border-radius:11px!important;min-height:0!important}
+ #view .mtop .mstat b{font-size:19px!important;line-height:1.15}
+ #view .mtop .mstat small{font-size:11px!important}
+ #view .mords h2{font-size:15px!important}
+ #view .mords .mgrp a{font-size:11.5px!important;gap:3px!important}
+ #view .mords .mi img,#view .mords .mid{width:36px!important;height:36px!important}
+ #view .rwsec h2{font-size:16px!important}
+ #view .rwsec>div>p{font-size:12.5px}
+ #view .rwgrid{gap:8px!important}
+ #view .rwd{padding:8px!important;font-size:12.5px}
+ #view .rwd button{min-height:30px;font-size:12px;padding:4px 8px}
+ #view #mcp h2{font-size:16px!important}
+ #view #mcp>p{font-size:12.5px}
+ #view .cpgrid{grid-template-columns:1fr!important;gap:8px!important}
+ #view .cpn{display:grid!important;grid-template-columns:88px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:0 10px!important;padding:0!important;border:1px solid #f3c9bd!important;border-radius:10px!important;background:#fff!important;overflow:hidden;min-height:58px}
+ #view .cpn b{grid-row:1/3;align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:17px!important;color:#fff!important;background:linear-gradient(135deg,#d9502f,#f0855a);border-right:2px dashed #fff;padding:0 4px}
+ #view .cpn span{grid-column:2;font-size:13px;font-weight:700;color:#14254a;align-self:end;padding-top:8px}
+ #view .cpn code{grid-column:2;font-size:11.5px;color:#55606f;align-self:start;padding-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #view .cpn small{grid-column:3;grid-row:1/3;font-size:11px;padding:0 10px 0 0;color:#c2410c;white-space:nowrap}
+ #view .cpn.used b{background:#c9c4b8}
+ #view .cpn.used small{color:var(--muted)}
+ #view .mcardx{font-size:12.5px}
+ #view .mcardx b{font-size:14px}
+ #view .evl li{font-size:13px}
+ #view .evl b{font-size:13.5px}
+ /* 7 账户管理：头像、上传区、栏位都改成手机大小 */
+ #view .acct{gap:10px!important}
+ #view .acct h2{font-size:16px!important}
+ #view .acgrid{gap:12px!important}
+ #view .acav{display:grid!important;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;gap:4px 12px!important;align-items:center;justify-items:start!important;text-align:left!important}
+ #view .acav .avdrop{grid-row:1/3;width:64px!important;height:64px!important;font-size:26px!important;margin:0!important}
+ #view .acav .avdrop span{font-size:26px!important}
+ #view .acav .avzone{width:100%;min-height:0!important;padding:8px 10px!important;border-radius:10px!important;align-items:flex-start!important;text-align:left!important}
+ #view .acav .avzone b{font-size:12.5px!important}
+ #view .acav .avzone small{font-size:11px!important}
+ #view .acav .linkbtn{grid-column:2;font-size:12.5px!important;min-height:0!important;padding:0!important}
+ #view #acform{gap:8px!important}
+ #view #acform small{font-size:11.5px}
+ #view .acfull{min-height:40px!important}
+ #view .acset>div{padding:9px 12px!important;gap:2px 10px!important;font-size:13px}
+ #view .acset>div>span:first-child{font-size:12px}
+ #view .acset>div>b{font-size:13.5px}
+ #view .acset .chip{font-size:11px;padding:1px 7px}
+ #view .acset button{min-height:30px!important;padding:3px 12px!important;font-size:12.5px!important}
+ #view .acct>.note{font-size:12px}
+ /* 8 订单卡（参考 Shopee）：一行编号日期状态，商品一行，总计和按钮靠右 */
+ #view .ocard{border-radius:12px}
+ #view .ocard>header{padding:8px 12px!important;gap:4px 8px!important;flex-wrap:nowrap!important;align-items:center}
+ #view .ocard .oid{gap:2px 6px!important;font-size:12px;align-items:center}
+ #view .ocard .oid b{font-size:12.5px;letter-spacing:.01em}
+ #view .ocard .oid .muted{font-size:11px!important}
+ #view .ocard .updchip{font-size:10px;padding:1px 6px}
+ #view .ocard .ost{font-size:12px!important;white-space:nowrap;flex:none;text-align:right}
+ #view .olines{padding:0 12px!important}
+ #view .oline{grid-template-columns:52px minmax(0,1fr) auto!important;gap:10px!important;padding:8px 0!important;align-items:start}
+ #view .oline img,#view .oline>svg{width:52px!important;height:52px!important;border-radius:8px!important}
+ #view .ol-m b{font-size:13px;line-height:1.35}
+ #view .ol-m small{font-size:11.5px!important}
+ #view .ol-q{font-size:11.5px!important}
+ #view .ol-p{font-size:13px!important}
+ #view .omore{font-size:12px!important;min-height:32px!important;padding:5px!important}
+ #view .ocard>footer{padding:8px 12px 10px!important;gap:8px!important;flex-direction:column!important;align-items:stretch!important}
+ #view .osum{text-align:right;font-size:12.5px}
+ #view .osum b{font-size:14.5px!important}
+ #view .oacts{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end!important;gap:6px!important;margin-left:0!important}
+ #view .oacts>*{flex:0 1 auto!important;min-width:0}
+ #view .oacts button,#view .oacts .btnl,#view .oacts a{min-height:32px!important;padding:5px 11px!important;font-size:12.5px!important;white-space:nowrap;border-radius:99px!important;display:inline-flex;align-items:center;gap:4px}
+ #view .oacts .btnl.pri{box-shadow:none!important}
+ #view .otabs button{font-size:13px!important;padding:8px 10px!important;min-height:0!important}
+ #view .olist2{gap:10px!important}
+ /* 9 购物车（参考淘宝）：每件商品一张卡，图在左，名字、价钱、数量排紧凑 */
+ html[data-route="cart"] #view .tw{overflow:visible!important;border:0!important;background:none!important;padding:0!important}
+ html[data-route="cart"] #view .tw table,html[data-route="cart"] #view .tw tbody{display:block;width:100%;border:0}
+ html[data-route="cart"] #view .tw thead{display:none}
+ html[data-route="cart"] #view .tw tr{display:grid;grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:"im nm rm" "im pr qt";gap:4px 10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 8px}
+ html[data-route="cart"] #view .tw td{display:block;padding:0!important;border:0!important;min-width:0;background:none!important}
+ html[data-route="cart"] #view .tw td:nth-child(1){grid-area:im}
+ html[data-route="cart"] #view .tw td:nth-child(1) img{width:72px!important;height:72px!important;max-width:none!important;object-fit:contain;border-radius:8px;background:#f7f4ec}
+ html[data-route="cart"] #view .tw td:nth-child(2){grid-area:nm;font-size:13.5px;font-weight:700;line-height:1.35;align-self:start}
+ html[data-route="cart"] #view .tw td:nth-child(2) .muted{font-size:11.5px;font-weight:400;margin-top:2px}
+ html[data-route="cart"] #view .tw td:nth-child(3){grid-area:pr;text-align:left!important;font:700 15px var(--num);color:#0f5e63;align-self:end}
+ html[data-route="cart"] #view .tw td:nth-child(4){grid-area:qt;align-self:end}
+ html[data-route="cart"] #view .tw td:nth-child(4) button{min-height:28px!important;width:28px;padding:0!important;border-radius:8px;font-size:15px}
+ html[data-route="cart"] #view .tw td:nth-child(4) .price{min-width:24px;text-align:center;font-size:13.5px}
+ html[data-route="cart"] #view .tw td:nth-child(5){display:none}
+ html[data-route="cart"] #view .tw td:nth-child(6){grid-area:rm;align-self:start}
+ html[data-route="cart"] #view .tw td:nth-child(6) button{min-height:0!important;padding:0 2px!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--muted);font-size:12px;text-decoration:underline}
+ html[data-route="cart"] #view .sum{font-size:13px}
+ /* 会员福利表：手机横向滑，不挤成一团 */
+ #view .tierwrap,#view .ptable{overflow-x:auto}
+}
+
+@media (max-width:640px){
+ #view .tiert{min-width:600px;font-size:12.5px}
+ #view .tiert thead th{font-size:13px}
+ #view .tiert thead th:first-child,#view .tiert tbody th{width:78px;white-space:normal;position:sticky;left:0;background:var(--surface);z-index:1}
+ #view .tiert th,#view .tiert td{padding:7px 6px}
+ #view .tiert .chip{white-space:nowrap;font-size:10.5px}
+}
+
+/* 10 加入购物车：圆形 + 慢慢滚开成「加入购物车」，停住时商品飞进购物车，购物车跳一下，再慢慢滑出 */
+.prod .padd.adding{width:100%!important;background-position:left center!important;color:#fff!important;transition:width .7s cubic-bezier(.45,0,.2,1),background-position .7s cubic-bezier(.45,0,.2,1),color .3s ease!important}
+.prod .padd.adding .pfx{transform:rotate(-360deg) scale(.82)!important;background:rgba(255,255,255,.18)!important;transition:transform .75s cubic-bezier(.45,0,.2,1),background .4s ease!important}
+.prod .padd.adding .pfl{opacity:1!important;transition:opacity .3s ease .32s!important}
+.prod .pf:has(.padd.adding) .pfp{opacity:0;transform:translateX(-8px)}
+.flyimg{will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.prod .padd.adding,.prod .padd.adding .pfx,.prod .padd.adding .pfl{transition:none!important}}
+
+/* 11 左右两边：页面本身不留浏览器默认的 8px 白边，顶栏、提示条、首页主视觉和页脚都铺到最边 */
+html,body{margin:0!important;padding:0}
+body>footer{margin:0!important}
+
+/* 11 有渐层底色的按钮和卡片：底色从边框外缘开始画，左右两边不会再出现一条颜色不对的细边 */
+:not(#hf-z),:not(#hf-z)::before,:not(#hf-z)::after{background-origin:border-box!important}
+html body #view :is(button,a,span,div):not(#hf-z){background-origin:border-box!important}
+
+/* 12 首页按钮下面就是一直在动的卡：不用毛玻璃（每一帧都要重新模糊，手机会掉帧），改用实色半透明底 */
+.hero-cta4 a,.hero .hgo,.fmore,.sarr{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* 12 系列轮播：只有正在显示的那一张在轻轻浮动（其他张停住），浮动放到合成层，不再每帧重画阴影 */
+.fsl:not(.on) .fpic img,.fsl:not(.on) .lg{animation-play-state:paused!important}
+.fsl.on .fpic img,.fsl.on .lg{will-change:translate}
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
@@ -2957,13 +3166,12 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&document.querySele
 addEventListener("hashchange",()=>{ document.querySelectorAll(".gmod").forEach(m=>m.remove()) });
 /* v143 改善方面 17 第 12 项：行情页两行 TOP 10 自动滚动。第二行是「本店有卖的系列」随机一个，滚完一轮换另一个系列；每次进来都重新随机。 */
 const KTC=(c,i)=>`<a class="kt10" href="#card/${c.k}" style="--i:${i}"><span class="kti">${cImg(c)}<i>${i+1}</i></span><b>${cNH(c)}</b><small>${esc(c.s)}</small><span class="ktp">${rm(cRM(c))}</span></a>`;
-function ktMq(l,dir){ if(!l.length) return ""; const h=l.map(KTC).join(""); return `<div class="ktmq ${dir}" style="--ktd:${Math.max(24,l.length*4.6)}s"><div class="ktrow">${h}${h.replace(/<a class="kt10"/g,'<a class="kt10" tabindex="-1" aria-hidden="true"')}</div></div>` }
+function ktMq(l,dir){ if(!l.length) return ""; return `<div class="ktmq ${dir}"><div class="ktrow" data-lp="x"${dir==="r"?' data-lpr="1" data-lploop="ktSwap"':""} data-lpk=".2">${l.map(KTC).join("")}</div></div>` }
+window.ktSwap=r=>{ const pool=ktPool().filter(s=>s!==ui.ktset); if(!pool.length) return null; ui.ktset=pool[Math.floor(Math.random()*pool.length)]; const n=r.closest(".ktop")&&r.closest(".ktop").querySelector(".ktsn"); if(n) n.innerHTML=slogo(ui.ktset,"")+`<span>${esc(ui.ktset)}</span>`; return ktTop(ui.ktset).map(KTC).join("") };
 function ktTop(s){ return Object.values(CARDS).filter(c=>c.s===s&&cRM(c)!=null).sort((a,b)=>cRM(b)-cRM(a)).slice(0,10) }
 function ktPool(){ return SETS.filter(s=>P.some(p=>p.s===s&&listed(p))&&ktTop(s).length>=5) }
 function ktSet(){ const pool=ktPool(); if(!pool.length) return null; if(!ui.ktset||!pool.includes(ui.ktset)) ui.ktset=pool[Math.floor(Math.random()*pool.length)]; return ui.ktset }
 addEventListener("hashchange",()=>{ ui.ktset=null });
-document.addEventListener("animationiteration",e=>{ const r=e.target; if(!r.classList||!r.classList.contains("ktrow")||!r.parentElement.classList.contains("r")) return; const pool=ktPool().filter(s=>s!==ui.ktset); if(!pool.length) return; ui.ktset=pool[Math.floor(Math.random()*pool.length)]; const l=ktTop(ui.ktset), h=l.map(KTC).join(""); r.innerHTML=h+h.replace(/<a class="kt10"/g,'<a class="kt10" tabindex="-1" aria-hidden="true"'); r.parentElement.style.setProperty("--ktd",Math.max(24,l.length*4.6)+"s"); const n=r.closest(".ktop").querySelector(".ktsn"); if(n) n.innerHTML=slogo(ui.ktset,"")+`<span>${esc(ui.ktset)}</span>` });
-document.addEventListener("touchstart",e=>{ const m=e.target.closest&&e.target.closest(".ktmq"); document.querySelectorAll(".ktmq.hold").forEach(x=>{ if(x!==m) x.classList.remove("hold") }); if(m){ m.classList.add("hold"); clearTimeout(m._t); m._t=setTimeout(()=>m.classList.remove("hold"),4000) } },{passive:true});
 V.market=()=>{
   const med=ui.med||"";
   const edbar=`<div class="seg edseg" role="group" aria-label="${BT("版本","Edition")}" style="margin:4px 0 8px">${[["","全部版本","All editions"],["en","英文版","English"],["jp","日文版","Japanese"]].map(r=>`<button data-med="${r[0]}" class="${med===r[0]?"on":""}" aria-pressed="${med===r[0]}">${B(r[1],r[2])}</button>`).join("")}</div>`;
@@ -2988,7 +3196,7 @@ V.market=()=>{
    <div class="cgrid">${all.slice(0,ui.mshown||24).map(ctile).join("")||`<p class="muted">${B("没有符合的卡","No cards match")}</p>`}</div>${all.length>(ui.mshown||24)?`<div><button data-mmore="1">${B("再显示 24 张","Show 24 more")}</button></div>`:""}</section>`;
   return `<section class="mhero"><div class="mh1"><span class="tag live">MARKET</span><h1>${B("行情","Market")}</h1>${edbar}<div class="msearch">${ic("search",20)}<input id="mq" type="search" placeholder="输入卡名或编号，例如 月亮伊布 161、Pikachu" value="${esc(ui.mq)}" aria-label="搜索卡牌 Search cards"></div>
     <p class="msay">${BL(`这一周 <b class="up">▲ ${up} 张卡变贵</b>，<b class="down">▼ ${dn} 张卡变便宜</b>。`,`This week <b class="up">▲ ${up} cards went up</b>, <b class="down">▼ ${dn} went down</b>.`)}<small>${B(`价格 ${TD.date} 更新 · 只算 RM20 以上的卡`,`Prices updated ${TD.date} · cards over RM20 only`)}</small></p></div></section>
-  ${q?results:`<div class="tape"><div class="track">${tape}${tape}</div></div>
+  ${q?results:`<div class="tape"><div class="track" data-lp="x" data-lpk=".22">${tape}</div></div>
   <div class="serstrip" role="group" aria-label="选择系列 Set">${`<button class="all${!sel?" on":""}" data-mser="">${B("全部系列","All sets")}</button>`}${SETS.map(s=>`<button data-mser="${esc(s)}" class="${sel===s?"on":""}" aria-pressed="${sel===s}">${slogo(s,"")}<span>${esc(s)}</span></button>`).join("")}</div>
   <section class="kboard" aria-label="${BT("今日卡价升跌榜","Price movers")}"><div class="kbh"><h2>${B("卡价升跌榜","Price Movers")}</h2><span class="muted">${sel?esc(sel):B("全部系列","All sets")} · ${B("近 7 天平均价对比近 30 天","7-day vs 30-day average")}</span></div>
    <div class="kbtab" role="tablist">${[["up","▲ 涨最多","▲ Biggest Gainers"],["dn","▼ 跌最多","▼ Biggest Drops"]].map(t=>`<button type="button" role="tab" data-mcol="${t[0]}" class="${mc===t[0]?"on":""}" aria-selected="${mc===t[0]}">${B(t[1],t[2])}</button>`).join("")}</div>
@@ -3108,8 +3316,11 @@ function cardInfo(p,compact){
 }
 /* 卡图配色阴影：读图片平均色 */
 const GLOW={};
-function glowOf(img){ try{ const k=img.getAttribute("src"); if(GLOW[k]) return GLOW[k]; const c=document.createElement("canvas"); c.width=c.height=10; const x=c.getContext("2d"); x.drawImage(img,0,0,10,10); const d=x.getImageData(0,0,10,10).data; let r=0,g=0,b=0,n=0; for(let i=0;i<d.length;i+=4){ const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]); const w=(mx-mn)/255+.05; if(mx>245&&mn>235) continue; r+=d[i]*w;g+=d[i+1]*w;b+=d[i+2]*w;n+=w } if(!n) return null; return GLOW[k]=`rgba(${r/n|0},${g/n|0},${b/n|0},.6)` }catch(e){ return null } }
-document.addEventListener("load",e=>{ const im=e.target; if(im.tagName!=="IMG") return; const host=im.closest(".prod,.pp"); if(!host) return; const g=glowOf(im); if(g) host.style.setProperty("--glow",g) },true);
+try{ Object.assign(GLOW,JSON.parse(localStorage.getItem("hfglow")||"{}")) }catch(_){}
+function glowSave(){ try{ localStorage.setItem("hfglow",JSON.stringify(GLOW)) }catch(_){} }
+function glowOf(img,key){ try{ const k=key||img.getAttribute("src"); if(GLOW[k]) return GLOW[k]; const c=document.createElement("canvas"); c.width=c.height=10; const x=c.getContext("2d"); x.drawImage(img,0,0,10,10); const d=x.getImageData(0,0,10,10).data; let r=0,g=0,b=0,n=0; for(let i=0;i<d.length;i+=4){ const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]); const w=(mx-mn)/255+.05; if(mx>245&&mn>235) continue; r+=d[i]*w;g+=d[i+1]*w;b+=d[i+2]*w;n+=w } if(!n) return null; return GLOW[k]=`rgba(${r/n|0},${g/n|0},${b/n|0},.6)` }catch(e){ return null } }
+document.addEventListener("load",e=>{ const im=e.target; if(im.tagName!=="IMG") return; const host=im.closest(".prod,.pp"); if(!host) return; const k=im.getAttribute("src"); if(GLOW[k]){ host.style.setProperty("--glow",GLOW[k]); return }
+  if(!window.createImageBitmap||!window.fetch) return; const go=()=>fetch(im.currentSrc||im.src).then(r=>r.blob()).then(bl=>createImageBitmap(bl,{resizeWidth:10,resizeHeight:10,resizeQuality:"low"})).then(bm=>{ const g=glowOf(bm,k); if(bm.close) bm.close(); if(g&&host.isConnected) host.style.setProperty("--glow",g); clearTimeout(glowSave.t); glowSave.t=setTimeout(glowSave,3000) }).catch(()=>{}); (window.requestIdleCallback||setTimeout)(go,{timeout:2000}) },true);
 const PEEK=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 26"><path d="M6 0h28v14a10 10 0 0 1-10 10h-8A10 10 0 0 1 6 14z" fill="#f6b93b" stroke="#14254a" stroke-width="2.4"/><circle cx="6" cy="3" r="3.6" fill="#f6b93b" stroke="#14254a" stroke-width="2"/><circle cx="34" cy="3" r="3.6" fill="#f6b93b" stroke="#14254a" stroke-width="2"/><circle cx="15" cy="10" r="2.4" fill="#14254a"/><circle cx="25" cy="10" r="2.4" fill="#14254a"/><circle cx="10.5" cy="14.5" r="2.4" fill="#f08030" opacity=".7"/><circle cx="29.5" cy="14.5" r="2.4" fill="#f08030" opacity=".7"/><path d="M17 15q3 4 6 0" fill="none" stroke="#14254a" stroke-width="2" stroke-linecap="round"/></svg>`;
 const PEEKUP=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 26"><path d="M6 26V12A10 10 0 0 1 16 2h8a10 10 0 0 1 10 10v14z" fill="#f6b93b" stroke="#14254a" stroke-width="2.4"/><path d="M22 4l-4 6h3l-2 5 5-7h-3z" fill="#0e7c86"/><circle cx="15" cy="16" r="2.4" fill="#14254a"/><circle cx="25" cy="16" r="2.4" fill="#14254a"/><circle cx="6" cy="23" r="3.6" fill="#f6b93b" stroke="#14254a" stroke-width="2"/><circle cx="34" cy="23" r="3.6" fill="#f6b93b" stroke="#14254a" stroke-width="2"/><path d="M17 20q3 3.5 6 0" fill="none" stroke="#14254a" stroke-width="2" stroke-linecap="round"/></svg>`;
 document.documentElement.style.setProperty("--peek",`url("data:image/svg+xml,${encodeURIComponent(PEEK)}")`);
@@ -3183,9 +3394,8 @@ function cbkStrip(side,row){ const n=8; return `<div class="cbks ${side}" data-r
       const t=m.querySelector(".track"), x=(t&&t._x)||0, off=((x%pitch)+pitch)%pitch; st.firstChild.style.transform=`translate3d(${L?pitch-off:-off}px,0,0)`; st.style.overflow=last>.01?"visible":"hidden" }) }
   function scat(){ const sh=document.querySelector(".hero-shell"); if(!sh) return; const r=sh.getBoundingClientRect(); const sp=Math.max(0,Math.min(1,(innerHeight-r.bottom)/(innerHeight*.5)));
     if(Math.abs(sp-last)>.003){ if(sp<last-.01){ sh.classList.add("ret"); clearTimeout(tm); tm=setTimeout(()=>sh.classList.remove("ret"),700) } sh.style.setProperty("--sp",sp.toFixed(3)); last=sp } }
-  function loop(){ if(innerWidth>=1100) strips(); requestAnimationFrame(loop) }
-  requestAnimationFrame(loop);
-  addEventListener("scroll",scat,{passive:true}); addEventListener("resize",()=>{ fit(); scat() });
+  /* v145：首页两侧卡背已停用，不再每帧量位置 */
+  addEventListener("resize",()=>{ fit() });
   addEventListener("hashchange",()=>{ last=-1; setTimeout(()=>{ fit(); scat() },60) }); window.fitHero=()=>{ fit(); scat() }; setTimeout(()=>{ fit(); scat() },300); })();
 /* 可拖动的滚动卡：自动滚，鼠标停留会停，手指或鼠标可以左右拖，放开后继续滚 */
 (function(){ const ST=new WeakMap(); let prev=performance.now(), drag=null;
@@ -3199,8 +3409,8 @@ function cbkStrip(side,row){ const n=8; return `<div class="cbks ${side}" data-r
       else if(!dg&&Math.abs(o.v)>4){ o.x+=o.v*dt; o.v*=Math.pow(.04,dt); o.hold=now+1500 }
       else if(!dg){ o.v=0; o.x+=(o.rev?-1:1)*half/o.dur*dt*o.s }
       o.x=((o.x%half)+half)%half; t._x=o.x; t.style.transform=`translate3d(${-o.x}px,0,0)` });
-    requestAnimationFrame(frame) }
-  requestAnimationFrame(frame);
+    if(document.querySelector(".mq .track")) requestAnimationFrame(frame); else frame.off=1 }
+  if(document.querySelector(".mq .track")) requestAnimationFrame(frame);
   document.addEventListener("pointerdown",e=>{ const m=e.target.closest&&e.target.closest(".mq"); if(!m||e.button>0) return; const t=m.querySelector(".track"), o=st(t); o.v=0; o.tgt=null; drag={t,x0:e.clientX,o0:o.x,moved:false,id:e.pointerId,lx:e.clientX,lt:performance.now(),v:0}; });
   document.addEventListener("pointermove",e=>{ if(!drag||e.pointerId!==drag.id) return; const dx=e.clientX-drag.x0; if(Math.abs(dx)>6) drag.moved=true; if(drag.moved){ st(drag.t).x=drag.o0-dx; drag.t.parentElement.classList.add("dragging") } const n=performance.now(), ddt=Math.max(1,n-drag.lt); drag.v=drag.v*.6+(-(e.clientX-drag.lx)/ddt*1000)*.4; drag.lx=e.clientX; drag.lt=n });
   const end=e=>{ if(!drag) return; const d=drag; drag=null; d.t.parentElement.classList.remove("dragging"); if(d.moved&&performance.now()-d.lt<90) st(d.t).v=Math.max(-3000,Math.min(3000,d.v)); st(d.t).hold=performance.now()+1500; if(d.moved){ const kill=ev=>{ ev.preventDefault(); ev.stopPropagation() }; document.addEventListener("click",kill,{capture:true,once:true}); setTimeout(()=>document.removeEventListener("click",kill,{capture:true}),50) } };
@@ -3500,7 +3710,7 @@ V.set=()=>{
   const promo=PROMOS[s]||[];
   return `<div class="crumb">${B("图鉴","Card Index")} › ${esc(s)}</div>
   <div class="row sethead"><h1 style="margin:0"><span>${esc(s)}</span> ${B("卡牌列表","card list")}</h1></div><p class="muted" style="margin:0">${B(st.date+" 发售","Released "+st.date)} · ${setCnt(s)}</p>
-  ${prods.length?`<section class="ixprod" aria-label="${BT("本系列商品","From this set in our shop")}"><div class="ixph"><h2>${B("本系列商品","From this set in our shop")} <span class="muted">${prods.length}</span></h2><a href="#shop">${B("去商店看全部","See the whole shop")} ›</a></div>${(()=>{ const mini=p=>`<a class="ixm" href="#p/${p.id}" aria-label="${esc(pname(p))}"><img loading="lazy" src="${simg(p)}" alt=""><span>${PZH(p)}</span><b>${p.price>0?rm(p.price):B("价格待定","Price TBD")}</b></a>`, run=prods.length>=4; return `<div class="ixmq${run?" run":""}" style="--ixd:${Math.max(18,prods.length*5)}s"><div class="ixtr">${prods.map(mini).join("")}${run?prods.map(mini).join("").replace(/<a class="ixm"/g,'<a class="ixm" tabindex="-1" aria-hidden="true"'):""}</div></div>` })()}</section>`:""}
+  ${prods.length?`<section class="ixprod" aria-label="${BT("本系列商品","From this set in our shop")}"><div class="ixph"><h2>${B("本系列商品","From this set in our shop")} <span class="muted">${prods.length}</span></h2><a href="#shop">${B("去商店看全部","See the whole shop")} ›</a></div>${(()=>{ const mini=p=>`<a class="ixm" href="#p/${p.id}" aria-label="${esc(pname(p))}"><img loading="lazy" src="${simg(p)}" alt=""><span>${PZH(p)}</span><b>${p.price>0?rm(p.price):B("价格待定","Price TBD")}</b></a>`, run=prods.length>=4; return `<div class="ixmq${run?" run":""}"><div class="ixtr"${run?' data-lp="x" data-lpk=".2"':""}>${prods.map(mini).join("")}</div></div>` })()}</section>`:""}
   <div class="seg2 slang" role="group" aria-label="版本 Edition">${[["",B("英文版","English"),SETS[0]],["ja",B("日文版","Japanese"),JSETS[0]]].filter(x=>x[2]).map(x=>`<a href="${setUrl(x[2])}" class="${(st.ja?"ja":"")===x[0]?"on":""}">${x[1]}</a>`).join("")}</div>
   <nav class="serstrip setsw" aria-label="切换系列 Other sets">${(st.ja?JSETS:SETS).map(x=>`<a href="${setUrl(x)}" class="${x===s?"on":""}" ${x===s?'aria-current="page"':""} style="--sc:${SETC[x]||"#1c8fc4"}">${slogo(x,"")}<span>${esc(x)}</span></a>`).join("")}</nav>
   <a class="svcstrip" href="#build">${buddy(44,"wow")}<span><b>${B("想要一副用 "+s+" 卡牌组成的卡组？","Want a deck with "+s+" cards?")}</b><small>${B("代组服务：说预算和打法，我们帮你配好 60 张，1 天内报价","Deck building: tell us your budget and style, we build the 60 cards and quote within 1 day")}</small></span><span class="go">${B("填需求","Start")} ›</span></a>
@@ -3521,7 +3731,6 @@ V.set=()=>{
 };
 /* v141 图鉴列表模式：一行一张卡（缩图、编号、卡名、稀有度、参考价、涨跌） */
 function crow2(c){ return `<a class="crw" href="#card/${c.k}"><span class="crwi">${cImg(c)}</span><span class="crwn">Nº ${esc(String(c.num).padStart(3,"0"))}</span><span class="crwb"><b>${cNH(c)}</b>${rarB(c.r)}</span><span class="crwp">${cPriceTxt(c)}${trPill(c)}</span></a>` }
-document.addEventListener("touchstart",e=>{ const m=e.target.closest&&e.target.closest(".ixmq.run"); document.querySelectorAll(".ixmq.hold").forEach(x=>{ if(x!==m) x.classList.remove("hold") }); if(m){ m.classList.add("hold"); clearTimeout(m._t); m._t=setTimeout(()=>m.classList.remove("hold"),4000) } },{passive:true});
 document.addEventListener("change",e=>{ const t=e.target; if(!t||!t.id) return; if(t.id==="ix-r"){ ui.crar=t.value; render() } else if(t.id==="ix-k"){ ui.ckind=t.value; render() } else if(t.id==="ix-s"){ ui.csort=t.value; render() } });
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-ixm],[data-cview],[data-cqclr]"); if(!b) return; if(b.dataset.ixm){ ui.ixm=b.dataset.ixm; return render() } if(b.dataset.cview){ ui.cview=b.dataset.cview; return render() } if(b.dataset.cqclr){ ui.cq=""; render() } });
 const backBtn=fb=>`<button type="button" class="backbtn" data-back="${esc(fb)}" aria-label="${BT("返回","Back")}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>${B("返回","Back")}</button>`;
@@ -3543,8 +3752,14 @@ const PROMOS={"30th Celebration":[
    原来的「涨幅前 5 · 跌幅前 5」「名卡巡礼」两条横向滚动合并进来（涨跌已在「今日焦点」显示，不重复）。 */
 /* v142 行情榜每行的走势小线（近 30 天均价 → 近 7 天均价，只有两点，不编造中间数据） */
 function trSpark(c,cls){ if(c.tr==null) return `<span class="${cls}" aria-hidden="true"></span>`; const u=c.tr>=0, y0=u?26:8, y1=u?8:26; return `<svg class="${cls} ${u?"up":"dn"}" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M2 ${y0} C 35 ${y0}, 65 ${y1}, 98 ${y1}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="98" cy="${y1}" r="2.6" fill="currentColor"/></svg>` }
-function heroCols(imgs){ const n=6, cols=Array.from({length:n},()=>[]); imgs.forEach((x,i)=>cols[i%n].push(x));
-  return `<div class="hcols" aria-hidden="true">${cols.map((c,k)=>{ let l=c.slice(); while(l.length&&l.length<5) l=l.concat(c); const one=l.map(x=>`<img src="${x}" alt="" loading="lazy" decoding="async">`).join(""); return `<div class="hcol"><div class="hct" style="animation-duration:${44+(k%3)*9}s">${one}${one}</div></div>` }).join("")}</div>` }
+/* v145 改善方面 20 第 1 项：首页背后的卡从「行情」的卡随机挑，整个画面不重复；看不到的那张会悄悄换成还没出现过的卡 */
+const HPOOL={l:[],i:0};
+function hpRefill(){ const a=Object.values(CARDS).filter(c=>c.p&&c.p.img&&cEd(c)!=="jp"&&cRM(c)!=null&&cRM(c)>=15); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } HPOOL.l=a; HPOOL.i=0 }
+function hpNext(used){ if(!HPOOL.l.length) hpRefill(); for(let t=0;t<HPOOL.l.length;t++){ if(HPOOL.i>=HPOOL.l.length) hpRefill(); const c=HPOOL.l[HPOOL.i++]; if(!used||!used.has(c.k)) return c } return null }
+const hpImg=c=>`<img src="${simg(c.p)}" data-k="${esc(c.k)}" alt="" loading="lazy" decoding="async">`;
+window.hpFeed=used=>{ const c=hpNext(used); return c?hpImg(c):"" };
+function heroCols(){ hpRefill(); const n=6, per=8, used=new Set();
+  return `<div class="hcols" aria-hidden="true">${Array.from({length:n},(_,k)=>{ const one=Array.from({length:per},()=>{ const c=hpNext(used); if(!c) return ""; used.add(c.k); return hpImg(c) }).join(""); return `<div class="hcol"><div class="hct" data-lp="y"${k%2?' data-lpr="1"':""} data-lpk="${(.15+(k%3)*.02).toFixed(2)}" data-lpfeed="hpFeed">${one}</div></div>` }).join("")}</div>` }
 function marquee(list,rev){ let l=list.slice(); while(l.length&&l.length<16) l=l.concat(list); const one=l.map((c,i)=>`<figure>${c.id||c.href?`<a href="${c.href||"#card/"+((PM[c.id]&&PM[c.id].ck)||c.id)}" tabindex="-1">`:""}<img src="${c.src}" alt="${esc(c.n)}"${i>=6?' loading="lazy"':""} decoding="async">${c.id?"</a>":""}${c.b||""}<figcaption>${c.nh||esc(c.n)}<br>${esc(c.s)}</figcaption></figure>`).join(""); return `<div class="mqw"><button type="button" class="mqa l" data-mq="-1" aria-label="${isEN()?"Scroll left":"向左看"}">‹</button><div class="mq${rev?" rev":""}"><div class="track" style="animation-duration:${l.length*3.75}s">${one}${one}</div></div><button type="button" class="mqa r" data-mq="1" aria-label="${isEN()?"Scroll right":"向右看"}">›</button></div>` }
 /* v141 改善报告 15 第 5 项：首页「今日焦点 & 卡牌聚光灯」，数据和「行情」页同一份（TCGdex 价格、Cardmarket 近 7 天对比近 30 天均价）。
    没有成交量和 PSA 价格的来源，所以不做「一周成交王」和 PSA 切换；「新晋热门」= 最新一个英文系列里最贵的卡。 */
@@ -3562,7 +3777,7 @@ function mktSpot(){ const all=Object.values(CARDS).filter(c=>cEd(c)!=="jp"&&cRM(
    <div class="fgrid">${focus(up[0],"up","涨幅王","Top gainer","7D")}${focus(dn[0],"dn","跌幅王","Top loser","7D")}${focus(nw[0],"nw","新晋热门","Newly hot",esc(SETS[0]))}</div>
    <div class="bandh sph">${H2("卡牌聚光灯","Spotlight")}</div>
    <div class="spt" role="tablist" aria-label="${BT("聚光灯分类","Spotlight filter")}">${T.map(t=>`<button type="button" role="tab" data-spot="${t[0]}" class="${cur===t?"on":""}" aria-selected="${cur===t}">${B(t[1],t[2])}</button>`).join("")}</div>
-   <div class="sprow">${six.map(c=>`<a class="spc" href="#card/${c.k}" style="--gl:${glow(c)}"><span class="spi">${cImg(c,true)}</span><b>${cNH(c)}</b><small>${esc(c.s)}</small><span class="frow"><span class="fpr">${rm(cRM(c))}</span>${pct(c)}</span></a>`).join("")}</div>
+   <div class="spbox"><div class="sprow" data-lp="x" data-lpm="640" data-lpk=".22">${six.map(c=>`<a class="spc" href="#card/${c.k}" style="--gl:${glow(c)}"><span class="spi">${cImg(c,true)}</span><b>${cNH(c)}</b><small>${esc(c.s)}</small><span class="frow"><span class="fpr">${rm(cRM(c))}</span>${pct(c)}</span></a>`).join("")}</div></div>
    <div class="ctr"><a class="morebtn" href="#market">${B("查看完整行情榜","See the full market")} →</a></div></div></section>` }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-spot]"); if(!b) return; ui.spot=b.dataset.spot; render() });
 /* v141 改善报告 15 第 6 项：页脚第 4 栏「购物保障」。只写真的：本店只收银行转账和 DuitNow（直接进本店户口），所以不放 VISA、MC、FPX、TNG；社交只放有链接的。 */
@@ -3585,7 +3800,7 @@ V.home=()=>{
    ["contact","客服","Customer service","WhatsApp、IG、FB、小红书都能找到我们","Talk to us","#ffe3d1",`<span style="margin-top:auto;align-self:flex-end;transform:translateY(6px)">${ic("chat",86,"#0e7c86")}</span>`]];
   return `${banner()}
   <div class="hero-shell fb">${[0,1].map(r=>cbkStrip("l",r)+cbkStrip("r",r)).join("")}<section class="hero" aria-label="首页主视觉"><a class="hscroll" href="#" data-hscroll="1">${B("往下滑看更多","Scroll for more")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="aur" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="spot" aria-hidden="true"></div>
-  ${heroCols(row1.concat(row2).map(x=>x.src))}${(el=>`<div class="stack hero-in${el!=null?" first":""}" style="gap:14px${el!=null?";--el:"+el+"ms":""}">`)(heroFirst())}
+  ${heroCols()}${(el=>`<div class="stack hero-in${el!=null?" first":""}" style="gap:14px${el!=null?";--el:"+el+"ms":""}">`)(heroFirst())}
     <img class="hlogo" src="intro/holofen-logo.webp" width="756" height="900" alt="Holofen">
     <h1 class="tag"><span class="htl">${B("马来西亚的宝可梦卡牌店","A Pokémon card shop in Malaysia")}</span><small class="sub">${B("原盒、补充包和礼盒，中文、英文、日文版都有，不登录也能下单。","Sealed boxes, packs and gift sets in Chinese, English and Japanese. No account needed to order.")}</small></h1>
     <div class="hero-cta4">${HERO_GO.map((g,k)=>`<a class="hgo hg-${g[0]}${k?"":" main"}" href="#${g[0]}" style="--hc:${g[5]}"><span class="hi" aria-hidden="true">${g[6]}</span><span class="ht"><b>${B(g[1],g[2])}</b></span><span class="hga" aria-hidden="true">→</span></a>`).join("")}</div></div></section></div>
@@ -3658,7 +3873,7 @@ V.trends=()=>{
   const sg=m=>m.ch>0?"up":m.ch<0?"down":"flat", ar=m=>m.ch>0?"▲":m.ch<0?"▼":"–";
   const tape=sorted.map(m=>`<span>${esc(m.n)} <b class="${sg(m)}">${ar(m)} ${Math.abs(m.pct).toFixed(1)}%</b></span>`).join("");
   return `${H1("涨跌行情","Market movers")}
-  <div class="tape"><div class="track">${tape}${tape}</div></div>
+  <div class="tape"><div class="track" data-lp="x" data-lpk=".22">${tape}</div></div>
   <div class="kpis"><div class="kpi"><span class="muted">${B("上涨","Up")}</span><b class="up">${up}</b></div><div class="kpi"><span class="muted">${B("下跌","Down")}</span><b class="down">${dn}</b></div><div class="kpi"><span class="muted">${B("持平","Flat")}</span><b>${fl}</b></div>
    <div class="kpi"><span class="muted">${B("涨幅最大","Top gainer")}</span><b class="up" style="font-size:18px">▲ ${best.pct.toFixed(1)}%</b><span class="muted">${esc(best.n)}</span></div><div class="kpi"><span class="muted">${B("跌幅最大","Top loser")}</span><b class="down" style="font-size:18px">▼ ${Math.abs(worst.pct).toFixed(1)}%</b><span class="muted">${esc(worst.n)}</span></div></div>
   <div class="note">数据是 PriceCharting 商品页上价格旁边显示的变动额，读取于 ${PC_DATE}，等于最近一次价格更新前后的差。覆盖 ${MOVES.length} 件商品（每个系列最贵的几张单卡）。目前还画不出 K 线或月度走势：历史曲线读不到数字，要从今天起每天记录，或购买 PriceCharting 的付费数据。<br><span class="en">Change = the figure PriceCharting shows next to the price (latest price update). ${MOVES.length} items tracked. No candlestick or monthly history yet.</span></div>
@@ -4402,6 +4617,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v145","2026-11-29",["所有自动滚动的卡（首页背后、行情 TOP 10 和跑马灯、图鉴商品条、手机卡牌聚光灯）改成同一套：首尾完全接上，一直流畅滚，不会滚完跳回去；碰到会慢慢停，手指可以左右拖","首页背后的卡从行情的卡随机挑，画面上不重复；看不到的那张会悄悄换成还没出现过的卡","手机页脚：店铺、客户服务、信息、购物保障四栏并排，字体调小","看商品或任何弹窗时，背后的页面锁住不动，只滑弹窗里面","手机全站字体、按钮、区块按 Shopee 和淘宝的尺寸缩小：商品详情、会员中心、优惠券、账户管理、订单卡、购物车、会员福利表（改成可以横滑）","加入购物车：圆形 + 慢慢滚开，停住时商品飞进购物车，购物车跳一下，再慢慢滑出","页面左右不再留 8px 白边；有渐层底色的按钮左右边缘不再有一条颜色不对的细边","顺畅度：首页按钮下不再用毛玻璃、商品图在背景解码、商品光晕改在背景计算、轮播只动正在显示的那张、拿掉几个每帧都在跑的旧程序"]],
  ["v144","2026-11-28",["首页主视觉：背后 6 列卡牌，随机几张慢慢变清楚、停几秒再模糊回去（不会在 logo 和字后面）；logo 和标题放大，中间留白缩小","入口按钮和殿堂精品滑开时不再回闪；殿堂精品碰到时放大一点；TOP 10 两行改成随机挑一张、慢慢闪一次","页脚换回浅奶油到薄荷","购物车有货才出现「去结账」：我的订单放在订单上方，会员三个分页右边同一行；账户菜单会员中心排在我的订单前","各内容专属颜色：商店和购物相关（按钮、加入购物车、购物车抽屉、结账）用商店青绿，行情用天蓝，图鉴用薄荷绿，代组用金黄；顶部导航当前页也用对应颜色","加入购物车：购物车图标弹跳几下慢慢停，再慢慢滑出抽屉","换页：旧页先淡出，新页内容一段段浮出；修好图鉴和行情换页时卡一下","手机：首页卡牌铺满整个屏幕，底下有「往下滑看更多」；右边有位置条；聚光灯慢慢自己滚；升跌榜涨青跌红；情报一排两则；图鉴网格/列表按钮在搜索框右边；页脚两列，信息右边是购物保障"]],
  ["v143","2026-11-28",["首页主视觉满版，去掉左右卡背条和两边空白","行情、图鉴、代组入口悬停时跟商店一样图案流动、亮光扫过，不再变白","系列轮播的卡图和商品图缓慢漂浮","今日焦点三张资料卡同样大小，新晋热门也有走势线和「新系列」标签","页脚铺满整页，底色换成回到顶部的黄色；删掉重复的版权行","加入购物车：购物车图标先晃一下，抽屉再慢慢滑出来","补齐 Surging Sparks 6 件、Journey Together 7 件商品（PriceCharting 2026-11-28 价格和图片），商店、后台和图鉴都有","图鉴：本系列商品缩小一半、自动滚动（碰到就停），放在英文版/日文版上方；卡牌下方不放价钱和走势符号；排序加「稀有度高到低/低到高」，默认高到低；页面加宽到 1300","行情：最贵 TOP 10 下面加「系列最贵 TOP 10」（本店有卖的系列随机一个，滚完一轮换系列），两行反向自动滚动、卡面闪亮","行情：新增「殿堂精品」30 张名卡（插画家皮卡丘、金星、初版、闪亮等），点开看 PriceCharting 参考价，只供欣赏","会员中心、签到抽奖、会员福利都有「去结账」小链接；我的订单底部有去结账提示卡"]],
  ["v142.1","2026-11-28",["员工权限每位管理员多一格「AI 爬取和截图」；店主永远有","有这项权限的人在员工权限页拿到自己的专用链接（可复制、可换新），用这条链接打开网站，Cloudflare 才放行 AI 和自动截图工具","有权限的人登录后不显示追踪水印，后台截图也不变模糊；成本利润照样打码","收回权限或换新链接，旧链接 5 分钟内失效"]],
@@ -5192,12 +5408,13 @@ let lastTap=null; document.addEventListener("pointerdown",e=>{ lastTap=e.target 
 function addFx(p,q,name){ const useCd=typeof cdOpen==="function"&&route!=="admin", rmo=matchMedia("(prefers-reduced-motion:reduce)").matches; let flew=false;
   const vis=el=>el&&el.offsetParent!==null&&el.getBoundingClientRect().width>0, tgt=[$("#cartbtn"),document.querySelector('#btm a[href="#cart"]')].find(vis);
   const host=lastTap&&lastTap.closest&&lastTap.closest(".prod,.qvbox,.loose,.panel,.modal .box"), im=host&&host.querySelector("img");
-  if(!rmo&&tgt&&im&&vis(im)){ const a=im.getBoundingClientRect(), b=tgt.getBoundingClientRect(), f=document.createElement("img"); f.src=im.currentSrc||im.src; f.alt=""; f.className="flyimg";
+  const pad=!rmo&&lastTap&&lastTap.closest&&lastTap.closest(".prod .padd"), wait=pad?720:0; if(pad){ pad.classList.add("adding"); clearTimeout(pad._at); pad._at=setTimeout(()=>pad.classList.remove("adding"),wait+2900) }
+  if(!rmo&&tgt&&im&&vis(im)){ flew=true; setTimeout(()=>{ const a=im.getBoundingClientRect(), b=tgt.getBoundingClientRect(), f=document.createElement("img"); f.src=im.currentSrc||im.src; f.alt=""; f.className="flyimg";
     const w=Math.min(90,a.width), h=w*(a.height/a.width||1.4); f.style.cssText=`left:${a.left+a.width/2-w/2}px;top:${a.top+a.height/2-h/2}px;width:${w}px;height:${h}px`; document.body.appendChild(f);
     const dx=b.left+b.width/2-(a.left+a.width/2), dy=b.top+b.height/2-(a.top+a.height/2);
-    const an=f.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(.7)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.18)`,opacity:.4}],{duration:650,easing:"cubic-bezier(.5,0,.4,1)"});
-    flew=true; let done=false; const fin=()=>{ if(done) return; done=true; f.remove(); const cb=tgt; if(cb){ cb.classList.remove("wig"); void cb.offsetWidth; cb.classList.add("wig"); setTimeout(()=>cb.classList.remove("wig"),1200) } else tgt.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:260,easing:"ease-out"}); if(useCd) setTimeout(()=>cdOpen(p&&p.id),rmo?0:1050) };
-    an.onfinish=fin; setTimeout(fin,900) }
+    const an=f.animate([{transform:"translate3d(0,0,0) scale(1)",opacity:1},{transform:`translate3d(${dx*.35}px,${dy*.35-70}px,0) scale(.78)`,opacity:1,offset:.4},{transform:`translate3d(${dx*.75}px,${dy*.75-30}px,0) scale(.45)`,opacity:.95,offset:.75},{transform:`translate3d(${dx}px,${dy}px,0) scale(.16)`,opacity:.35}],{duration:820,easing:"cubic-bezier(.45,.05,.35,1)"});
+    let done=false; const fin=()=>{ if(done) return; done=true; f.remove(); const cb=tgt; if(cb){ cb.classList.remove("wig"); void cb.offsetWidth; cb.classList.add("wig"); setTimeout(()=>cb.classList.remove("wig"),1200) } else tgt.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:260,easing:"ease-out"}); if(useCd) setTimeout(()=>requestAnimationFrame(()=>cdOpen(p&&p.id)),rmo?0:700) };
+    an.onfinish=fin; setTimeout(fin,1100) },wait) }
   /* v142 改善方面 15：先看到商品飞进购物车，再滑出购物车 */
   if(useCd){ if(!flew) cdOpen(p&&p.id); return }
   let c=document.getElementById("addok"); if(!c){ c=document.createElement("div"); c.id="addok"; c.setAttribute("role","status"); c.setAttribute("aria-live","polite"); document.body.appendChild(c) }
@@ -5427,10 +5644,85 @@ const goPay2=()=>{ const n=cartQ(); return `<a class="gopay2" href="${n?"#cart":
   addEventListener("resize",hdr); addEventListener("load",hdr); setTimeout(hdr,400); addEventListener("hashchange",()=>setTimeout(hdr,400));
   let pg=null, pt=0; function prog(){ if(!mob()){ return } if(!pg){ pg=document.createElement("div"); pg.id="sprog"; pg.setAttribute("aria-hidden","true"); pg.innerHTML="<i></i>"; document.body.appendChild(pg) } const H=document.documentElement.scrollHeight, v=innerHeight; if(H<=v+20){ pg.style.visibility="hidden"; return } pg.style.visibility=""; const sh=Math.max(10,v/H*100), st=(scrollY/(H-v))*(100-sh); pg.style.setProperty("--sh",sh+"%"); pg.style.setProperty("--st",st+"%"); pg.classList.add("on"); clearTimeout(pt); pt=setTimeout(()=>pg.classList.remove("on"),900) }
   addEventListener("scroll",()=>requestAnimationFrame(prog),{passive:true}); addEventListener("resize",prog); addEventListener("hashchange",()=>setTimeout(prog,500)); setTimeout(prog,800);
-  let hold=0, last=0; document.addEventListener("touchstart",e=>{ const r=e.target.closest&&e.target.closest(".sprow"); if(r){ hold=Date.now()+3500; r._x=null } },{passive:true});
   document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("[data-hscroll]"); if(!a) return; e.preventDefault(); const h=document.querySelector(".hero"); scrollTo({top:h?h.getBoundingClientRect().bottom+scrollY-(document.getElementById("bar")||{offsetHeight:0}).offsetHeight:innerHeight*.8,behavior:RM.matches?"auto":"smooth"}) });
-  (function step(t){ requestAnimationFrame(step); if(!mob()||RM.matches||document.hidden){ last=t; return } const r=document.querySelector(".sprow"); if(!r||Date.now()<hold){ last=t; return } const b=r.getBoundingClientRect(); if(b.bottom<0||b.top>innerHeight){ last=t; return } const dt=Math.min(64,t-(last||t)); last=t; r._x=(r._x==null?r.scrollLeft:r._x)+dt*0.022; if(r._x>=r.scrollWidth-r.clientWidth-1){ r._x=0; hold=Date.now()+2600; r.scrollTo({left:0,behavior:"smooth"}); return } r.scrollLeft=r._x })(0);
 })();
+
+/* v145 改善方面 20 第 1 项：所有自动滚动的卡统一由这里控制（首页背后、行情 TOP 10、行情跑马灯、图鉴商品条、手机聚光灯）。
+   网页里只放一组内容，按画面宽度复制够用，量好一组的真实距离（含间距）后用 Web Animations 按像素循环：
+   首尾完全对齐，不会「滚完跳回去」；动画在合成器上跑，主线程忙也不掉帧。
+   鼠标停留或手指碰到会慢慢停下，手指或鼠标可以左右拖，放开后慢慢继续。
+   有 feed 的行（首页背后）每隔几秒把「完全看不到」的那张换成还没出现过的卡，所以看起来一直是新的卡，又不会当着眼前换。 */
+const LP=(function(){
+  const RM=matchMedia("(prefers-reduced-motion:reduce)"), HOV=matchMedia("(hover:hover)");
+  const rows=new Set();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ const o=e.target._lp; if(!o) return; o.vis=e.isIntersecting; sync(o) }),{rootMargin:"120px"});
+  const ro=new ResizeObserver(es=>es.forEach(e=>{ const o=e.target._lp; if(!o) return; const w=Math.round(e.contentRect.width)+"x"+Math.round(e.contentRect.height); if(w===o.sz) return; o.sz=w; clearTimeout(o.rt); o.rt=setTimeout(()=>build(o),150) }));
+  const pos=(el,v)=>{ const r=el.getBoundingClientRect(); return v?r.top+r.height/2:r.left+r.width/2 };
+  function hide(el){ el.setAttribute("aria-hidden","true"); el.classList.add("lpc"); if(el.matches("a,button")) el.tabIndex=-1; el.querySelectorAll("a,button").forEach(a=>a.tabIndex=-1) }
+  function attach(t){ if(t._lp) return; const box=t.parentElement; box.classList.add("lpbox"); const o={t,box,v:t.dataset.lp==="y",rev:t.dataset.lpr==="1",k:+(t.dataset.lpk||.2),n:t.children.length,rate:1,want:1,vis:true,loops:0}; t._lp=o; box._lp=o; rows.add(o); io.observe(box); ro.observe(box); build(o); if(!o.v) drag(o);
+    box.addEventListener("mouseenter",()=>{ if(HOV.matches){ o.hov=1; sync(o) } }); box.addEventListener("mouseleave",()=>{ o.hov=0; sync(o) });
+    box.addEventListener("focusin",()=>{ o.foc=1; sync(o) }); box.addEventListener("focusout",()=>{ o.foc=0; sync(o) }) }
+  function build(o){ const {t,box,v}=o; if(!t.isConnected){ rows.delete(o); return }
+    const mq=t.dataset.lpm, on=!RM.matches&&(!mq||innerWidth<=+mq)&&(v?box.offsetHeight:box.offsetWidth)>0;
+    if(o.a){ o.f=o.dur?((o.a.currentTime||0)%o.dur)/o.dur:0; o.a.cancel(); o.a=null }
+    while(t.children.length>o.n) t.lastElementChild.remove();
+    t.classList.toggle("lpon",on); box.classList.toggle("lpact",on); if(!on||!o.n) return;
+    const kids=[...t.children]; const add=()=>kids.forEach(k=>{ const c=k.cloneNode(true); hide(c); t.appendChild(c) }); add();
+    const dist=pos(t.children[o.n],v)-pos(t.children[0],v); if(dist<=0) return;
+    const need=Math.ceil((v?box.offsetHeight:box.offsetWidth)/dist)+1; for(let c=2;c<need;c++) add();
+    o.dist=dist; const it=(v?t.children[0].offsetHeight:t.children[0].offsetWidth)||120; o.dur=dist/Math.max(6,it*o.k)*1000;
+    const tr=d=>v?`translate3d(0,${d}px,0)`:`translate3d(${d}px,0,0)`;
+    o.a=t.animate([{transform:tr(0)},{transform:tr(-dist)}],{duration:o.dur,iterations:Infinity,direction:o.rev?"reverse":"normal"});
+    o.a.currentTime=(o.f!=null?o.f:(t.dataset.lploop?0:Math.random()))*o.dur; o.loops=Math.floor(o.a.currentTime/o.dur); o.a.playbackRate=o.rate; sync(o) }
+  function stopped(o){ return o.hov||o.foc||o.dg||o.hold>performance.now() }
+  function sync(o){ if(!o.a) return; if(!o.vis||document.hidden){ o.a.pause(); return } if(o.dg) return; if(o.a.playState!=="running") o.a.play(); ramp(o,stopped(o)?0:1); if(o.hold>performance.now()){ clearTimeout(o.ht); o.ht=setTimeout(()=>sync(o),o.hold-performance.now()+20) } }
+  function ramp(o,w){ o.want=w; if(o.rp) return; let p=performance.now(); const f=now=>{ if(!o.a){ o.rp=0; return } const dt=Math.min(64,now-p); p=now; const d=o.want-o.rate; if(Math.abs(d)<.03){ o.rate=o.want; o.a.playbackRate=o.rate; o.rp=0; return } o.rate+=d*Math.min(1,dt/(o.want?420:200)); o.a.playbackRate=o.rate; o.rp=requestAnimationFrame(f) }; o.rp=requestAnimationFrame(f) }
+  function drag(o){ const {box}=o; let d=null;
+    box.addEventListener("pointerdown",e=>{ if(!o.a||e.button>0) return; d={x:e.clientX,y:e.clientY,ct:o.a.currentTime||0,id:e.pointerId,mv:0,lx:e.clientX,lt:performance.now(),vx:0}; if(e.pointerType==="touch"){ o.hold=performance.now()+3500; sync(o) } });
+    addEventListener("pointermove",e=>{ if(!d||e.pointerId!==d.id||!o.a) return; const dx=e.clientX-d.x, dy=e.clientY-d.y; if(!d.mv){ if(Math.abs(dx)<7) return; if(Math.abs(dy)>Math.abs(dx)){ d=null; return } d.mv=1; o.dg=1; o.a.pause(); box.classList.add("lpdg") }
+      const n=performance.now(); d.vx=(e.clientX-d.lx)/Math.max(1,n-d.lt); d.lx=e.clientX; d.lt=n; let ct=d.ct+(o.rev?dx:-dx)*o.dur/o.dist; ct=((ct%o.dur)+o.dur)%o.dur+o.dur*Math.max(1,o.loops); o.a.currentTime=ct },{passive:true});
+    const up=e=>{ if(!d||e.pointerId!==d.id) return; const was=d.mv, vx=d.vx; d=null; if(!was) return; box.classList.remove("lpdg"); o.dg=0; o.rate=0; o.a&&(o.a.playbackRate=0);
+      if(Math.abs(vx)>.15&&o.a){ let v0=vx, last=performance.now(); const fl=now=>{ const dt=now-last; last=now; v0*=Math.pow(.004,dt/1000); if(Math.abs(v0)<.02||!o.a) return; o.a.currentTime+=(o.rev?v0:-v0)*dt*o.dur/o.dist; requestAnimationFrame(fl) }; requestAnimationFrame(fl) }
+      o.hold=performance.now()+1800; sync(o); const blk=ev=>{ ev.preventDefault(); ev.stopPropagation() }; box.addEventListener("click",blk,{capture:true,once:true}); setTimeout(()=>box.removeEventListener("click",blk,{capture:true}),60) };
+    addEventListener("pointerup",up); addEventListener("pointercancel",up) }
+  function outside(el,br,v){ const r=el.getBoundingClientRect(); return v?(r.bottom<br.top-24||r.top>br.bottom+24):(r.right<br.left-24||r.left>br.right+24) }
+  function feed(o){ const fn=window[o.t.dataset.lpfeed]; if(!fn||!o.a||!o.vis||o.dg) return; const {t,box,v,n}=o, br=box.getBoundingClientRect(), ch=t.children, copies=Math.floor(ch.length/n);
+    const ids=[...Array(n).keys()].sort(()=>Math.random()-.5);
+    for(const i of ids){ let ok=true; for(let c=0;c<copies;c++){ if(!outside(ch[i+c*n],br,v)){ ok=false; break } } if(!ok) continue;
+      const used=new Set(); document.querySelectorAll("[data-lpfeed] [data-k]").forEach(x=>used.add(x.dataset.k)); const h=fn(used); if(!h) return;
+      const tp=document.createElement("template"); tp.innerHTML=h.trim(); const el=tp.content.firstElementChild; if(!el) return;
+      for(let c=copies-1;c>=0;c--){ const x=el.cloneNode(true); if(c) hide(x); ch[i+c*n].replaceWith(x) } return } }
+  function loopChk(o){ const fn=window[o.t.dataset.lploop]; if(!fn||!o.a||o.dg||o.busy) return; const L=Math.floor((o.a.currentTime||0)/o.dur); if(L<=o.loops) return; o.loops=L;
+    const m=o.box; o.busy=1; m.classList.add("swap"); setTimeout(()=>{ const h=fn(o.t); if(h){ o.t.innerHTML=h; o.n=o.t.children.length; o.f=0; if(o.a){ o.a.cancel(); o.a=null } build(o); o.loops=0; if(o.a) o.a.currentTime=0 } m.classList.remove("swap"); o.busy=0 },470) }
+  setInterval(()=>{ if(document.hidden) return; rows.forEach(o=>{ if(!o.t.isConnected){ rows.delete(o); return } if(o.t.dataset.lpfeed) feed(o); if(o.t.dataset.lploop) loopChk(o) }) },2400);
+  function scan(){ document.querySelectorAll("[data-lp]").forEach(attach) }
+  const mo=new MutationObserver(()=>{ clearTimeout(mo.t); mo.t=setTimeout(scan,30) }); mo.observe(document.documentElement,{childList:true,subtree:true});
+  addEventListener("load",scan); setTimeout(scan,0);
+  document.addEventListener("visibilitychange",()=>rows.forEach(sync));
+  RM.addEventListener&&RM.addEventListener("change",()=>rows.forEach(build));
+  let rw=innerWidth; addEventListener("resize",()=>{ if(innerWidth===rw) return; rw=innerWidth; rows.forEach(o=>{ if(o.t.dataset.lpm){ clearTimeout(o.rt); o.rt=setTimeout(()=>build(o),150) } }) });
+  return {scan,rows};
+})();
+
+/* v145 改善方面 20 第 3 项：任何弹窗（商品详情、卡牌资料、殿堂名卡、购物车、登录、确认窗）打开时，背后的页面固定不动，只滑弹窗里面 */
+(function(){ let on=false, y=0;
+  function open(){ const m=document.getElementById("modal"); return !!((m&&m.querySelector(".modal"))||document.querySelector(".gmod,.cfm,#cdraw.open")||[...document.querySelectorAll(".lgm")].some(x=>!x.hidden)) }
+  function chk(){ const o=open(); if(o===on) return; on=o; const h=document.documentElement;
+    if(o){ y=scrollY; h.style.setProperty("--sly",-y+"px"); h.classList.add("sl") }
+    else { h.classList.remove("sl"); h.style.removeProperty("--sly"); if(!chk.nav) window.scrollTo({top:y,left:0,behavior:"instant"}); chk.nav=0 } }
+  window.slChk=chk;
+  addEventListener("hashchange",()=>{ if(on) chk.nav=1 },true);
+  let q=0; const mo=new MutationObserver(()=>{ if(q) return; q=1; queueMicrotask(()=>{ q=0; chk() }) });
+  function obs(){ const m=document.getElementById("modal"); if(m) mo.observe(m,{childList:true}); }
+  const watchKids=()=>[...document.body.children].forEach(c=>{ if(!c._slw&&(c.matches(".lgm,.cfm,.gmod")||c.id==="cdraw")){ c._slw=1; mo.observe(c,{attributes:true,attributeFilter:["hidden","class"]}) } });
+  const mo2=new MutationObserver(()=>{ watchKids(); chk() });
+  function init(){ obs(); watchKids(); mo2.observe(document.body,{childList:true}); chk() }
+  if(document.body) init(); else addEventListener("DOMContentLoaded",init);
+})();
+
+/* v145 改善方面 20 第 12 项：所有图片都在背景解码，滚动和换页时不会因为解码大图而掉帧 */
+(function(){ const fix=root=>{ (root.querySelectorAll?root.querySelectorAll("img:not([decoding])"):[]).forEach(i=>i.decoding="async"); if(root.tagName==="IMG"&&!root.hasAttribute("decoding")) root.decoding="async" };
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1) fix(n) }))).observe(document.documentElement,{childList:true,subtree:true}); if(document.body) fix(document.body) })();
 
 /* v144 换页：旧页 0.16 秒淡出，再画新页，新页内容一段段浮出 */
 let pgT=0; window.addEventListener("hashchange",()=>{ const v=document.getElementById("view"), rmo=matchMedia("(prefers-reduced-motion:reduce)").matches; if(!v||rmo||route==="admin"){ readHash(); return } clearTimeout(pgT); v.classList.add("pgout"); pgT=setTimeout(()=>{ readHash(); v.classList.remove("pgout") },160) });
@@ -5592,7 +5884,7 @@ readHash(); initStore(); initExtra(); initLucky(); initFaq(); initPay(); setTime
     ns.forEach(function(n,i){ if(!nav&&nt[i]<innerHeight) return; n.classList.add("ri"); io.observe(n) });
     if(nav&&!H.classList.contains("pgin")){ H.classList.add("pgin"); clearTimeout(pt); pt=setTimeout(function(){ H.classList.remove("pgin") },1200) } }
   setInterval(function(){ view.querySelectorAll(".ri:not(.in)").forEach(function(n){ var r=n.getBoundingClientRect(); if(r.height&&r.top<innerHeight&&r.bottom>0) n.classList.add("in") }) },1500);
-  addEventListener("scroll",function(){ if(!tick) tick=requestAnimationFrame(show) },{passive:true}); addEventListener("resize",show);
+  addEventListener("scroll",function(){ if(!tick) tick=setTimeout(show,110) },{passive:true}); addEventListener("resize",show);
   new MutationObserver(hook).observe(view,{childList:true}); hook();
 })();
 
