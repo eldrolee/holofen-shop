@@ -2552,6 +2552,7 @@ html[data-lang="zh"] .fpay>span .en,html[data-lang="en"] .fpay>span .lpz{display
 .cpmsg{margin:6px 0 0;font-size:13px;line-height:1.5}.cpmsg.bad{color:var(--red)}.cpmsg.ok{color:#0b7a5a}.cpmsg .linkbtn{font-size:13px;margin-left:6px}
 @media (max-width:640px){.tw:has(.cptab){overflow:visible;border:0;background:none;box-shadow:none}.cptab,.cptab tbody{display:block;width:100%}.cptab thead{display:none}.cptab tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 14px;border:1px solid #e7e1d5;border-radius:14px;margin:0 0 10px;background:#fffdf8}.cptab td{display:block;padding:0!important;border:0!important;text-align:left!important;font-size:14px}.cptab td:nth-child(1){grid-column:1;grid-row:1;align-self:center}.cptab td:nth-child(6){grid-column:2;grid-row:1}.cptab td:nth-child(n+2):nth-child(-n+5){grid-column:1/-1}.cptab td:nth-child(5) br{display:none}.cptab td:nth-child(5) small{margin-left:8px}.cptab td:nth-child(7){grid-column:1/-1;margin-top:8px}}
 .cptab td{vertical-align:middle}.cptab code{font-weight:700;letter-spacing:.04em}.cpact{white-space:nowrap}.chip.cps-on{background:#e3f6ef;color:#0b6b50}.chip.cps-wait{background:#fff4d6;color:#7a5a00}.chip.cps-off{background:#eef0f2;color:#5b6470}
+.rexp{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}.rexp>b{font-size:13px;white-space:nowrap}
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
@@ -4766,6 +4767,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v148","2026-11-30",["进货页的导出分成「进货单」和「询价单」两个，各有 Excel 和 CSV，全部英文。进货单只有 Product、Language、Set、Image、Quantity；商品名写清楚是什么商品（ETB、单包、铁盒、整箱等，日文商品名换成英文系列名）。Excel 版图片直接放进放大的格子里。","询价单照店主样本：封面（询价编号、日期、币种、供应商资料、报价汇总、填写说明）＋报价表（黄色格给供应商填可供量、起订量、单价、交期、箱规等，小计自动算）。"]],
  ["v147","2026-11-30",["后台「设置 › 优惠券」：回购券可以开关、改金额和门槛（改了只影响之后的评价，旧券照旧）；可以新增店铺优惠码（减 RM 或减 %、最多减多少、最低消费、开始和结束日期、总次数、每人次数），可修改、停用、删除（有人用过的只能停用）。","顾客结账时可以输入优惠码，马上显示能不能用和减多少；订单页显示用了哪个码，过期或超过次数的码标红、不计入金额。"]],
  ["v146.1","2026-11-30",["每周更新：情报加入日本冠军联赛千叶站和布宜诺斯艾利斯特别赛，更新接下来的赛程；Limitless 使用率排名重新核对（没有变化）；资料日期改为 11 月 30 日。卡价这次没有更新（价格来源本周读不到），保留 11 月 22 日的价格"]],
  ["v146","2026-11-29",["首页背后滚动的卡全部清晰（取消模糊和随机变清楚），标题放在一块浅色底上；电脑也有「往下滑看更多」","系列轮播：每个系列的背景颜色从主打卡的颜色来，黑色的卡用有层次的深黑","今日焦点和卡牌聚光灯整块用行情的天蓝；回到顶部横条和商店的版本切换改用商店青绿和星星","加入购物车：购物车弹跳停下后再等 0.2 秒才慢慢滑出，抽屉提前准备好不掉帧；关掉购物车后「加入购物车」胶囊回到原本的小圆；点过卡再关掉弹窗，滚动的卡不会一直停着","购物车或任何弹窗打开时，顶部导航留在原位","电脑图鉴：鼠标碰到卡，旁边浮出一张大一点的卡图","行情只查得到本店有卖的系列的卡","比赛名次表上下置中、对齐，缺图的卡组补上主角卡图","我的订单「去结账」移到标题同一行；点左上角 Holofen 回首页","语言：没选过的话，手机或电脑是中文就先中文，其他都先英文","手机首页情报放 4 则；手机页脚付款方式排整齐","顺畅：首页只重画有变的那一段，登录后资料一份份到时，滚动的卡、轮播不再闪；每次重画快了 3 倍"]],
@@ -5333,7 +5335,7 @@ function admStock(){ if(!ui.rstAt){ ui.rstAt=1; loadRestock().then(()=>render())
     <div class="row" style="gap:10px;align-items:center"><button class="pri" type="submit">保存</button><label class="tchk"><input type="checkbox" name="test" ${r.is_test?"checked":""}> 测试进货（不动库存）</label>${r.is_test&&!r.stock_applied?`<button type="button" class="linkbtn tdel" data-rsdel="${r.id}">删除</button>`:""}</div></form>`;
   return `<p class="muted">${B("勾「要进货」会出现在下面，填数量和成本后保存。状态改成「已到货」才把数量加进现在的库存，再保存一次不会再加。订单审核通过时扣的也是这个库存。","Tick Restock to add a line. Stock increases only when the status becomes Arrived, and saving again does not add it twice. Order approval deducts this same stock.")}</p>
   ${ui.rstErr?`<p class="note">${B(esc(ui.rstErr)+"。请先在 Supabase 执行进货迁移。","Database error: "+esc(ui.rstErr)+". Run the restock migration in Supabase first.")}</p>`:""}
-  <div class="row"><input id="stq" type="search" placeholder="${BT("搜索商品","Search products")}" value="${esc(ui.stq||"")}" style="flex:1"><button data-rexp="1">${B("导出进货单 CSV","Export purchase list CSV")}</button></div>
+  <div class="row"><input id="stq" type="search" placeholder="${BT("搜索商品","Search products")}" value="${esc(ui.stq||"")}" style="flex:1"><span class="rexp"><b>${B("进货单","Purchase list")}</b><button data-rexp="px">Excel</button><button data-rexp="p">CSV</button></span><span class="rexp"><b>${B("询价单","Quotation (RFQ)")}</b><button data-rexp="qx">Excel</button><button data-rexp="q">CSV</button></span></div>
   ${stv}
   ${stc}
   ${sstrip}
@@ -5371,7 +5373,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
   if(b.dataset.stl!=null){ ui.stl=b.dataset.stl; ui.sts=""; ui.stn=40; return render() }
   if(b.dataset.sts!=null){ ui.sts=b.dataset.sts; ui.stn=40; return render() }
   if(b.dataset.stmore){ ui.stn=(ui.stn||40)+40; return render() }
-  /* 2026-11-25 店主：进货单 CSV 只列要买的货，并带图片（Excel 365 / Google 表格会用 IMAGE 公式显示图片，另附图片链接） */
+  /* 2026-11-25 店主：进货单 CSV 只列要买的货，并带图片（Excel 365 / Google 表格会用 IMAGE 公式显示图片） */
   const cell=v=>{ let t=v==null?"":String(v); if(/^[=+\-@]/.test(t)) t="'"+t; return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t };
   const q=t=>/[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;
   const abs=p=>{ if(!p) return ""; const u=simg(p); if(!u||/^data:/.test(u)) return ""; try{ return new URL(u,location.origin+"/").href }catch(_){ return "" } };
@@ -5380,11 +5382,69 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
   const list=open.map(r=>{ const p=PM[r.product_id]||null; return {p,id:r.product_id,qty:r.qty,cost:r.unit_cost_cents,sup:r.supplier||"",st:r.status} })
     .concat(stockRows().filter(x=>x.need&&!ids.has(x.p.id)).map(x=>({p:x.p,id:x.p.id,qty:"",cost:x.cost,sup:(x.p.sup||[]).join(" / "),st:"要进货（还没开单）"})));
   if(!list.length) return toast("现在没有要买的货");
-  const head=["图片","商品","系列","数量","单价 RM","小计 RM","供应商","状态","图片链接"].map(cell).join(",");
-  const body=list.map(x=>{ const u=abs(x.p); return [img(u),cell(x.p?PN(x.p):x.id),cell(x.p&&x.p.s||""),cell(x.qty),cell(x.cost?sen(x.cost):""),cell(x.cost&&x.qty?sen(x.cost*x.qty):""),cell(x.sup),cell(x.st),cell(u)].join(",") });
-  const tot=list.reduce((t,x)=>t+(x.cost&&x.qty?x.cost*x.qty:0),0);
-  const csv="\uFEFF"+[head].concat(body,["",",,,,"+cell("合计")+","+cell(sen(tot))]).join("\r\n");
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download="holofen-purchase-list-"+dayStr(Date.now())+".csv"; a.click(); toast(BT(`已导出 ${list.length} 项要买的货`,`Exported ${list.length} items to buy`)) });
+  /* 2026-11-30 店主：进货单要直接发给供应商，全部英文，只留 商品、语言版本、系列、图片、数量。不放单价、供应商、状态、图片链接 */
+  const rows=list.map(x=>({p:x.p,img:abs(x.p),cols:poRow(x.p,x.id),qty:x.qty}));
+  /* 2026-11-30 店主：进货单和询价单两个都要，但分开。进货单 = 要买什么、多少；询价单 = 给供应商填价钱、库存、交期 */
+  const k=b.dataset.rexp, rfq=/^q/.test(k);
+  if(/x$/.test(k)) return poXlsx(rows,rfq).then(n=>toast(BT(`已导出 ${n} 项（${rfq?"询价单":"进货单"} Excel）`,`Exported ${n} items (${rfq?"RFQ":"purchase list"} Excel)`))).catch(()=>toast(BT("Excel 导出失败，请改用 CSV","Excel export failed. Please use CSV.")));
+  const H=rfq?RFQ_COLS.map(c=>c[0]):["Product","Language","Set","Image","Quantity"];
+  const body=rows.map((r,i)=>(rfq?[cell(r.p?r.p.id:""),cell(r.cols[0]),cell(r.cols[1]),cell(r.cols[2]),img(r.img),cell(poUnit(r.p,r.cols[0])),cell(r.qty),"","","","",rfqAmt(i+2),"","","",""]:[cell(r.cols[0]),cell(r.cols[1]),cell(r.cols[2]),img(r.img),cell(r.qty)]).join(","));
+  const csv="\uFEFF"+[H.map(cell).join(",")].concat(body).join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download=(rfq?"holofen-rfq-":"holofen-purchase-list-")+dayStr(Date.now())+".csv"; a.click(); toast(BT(`已导出 ${list.length} 项（${rfq?"询价单":"进货单"} CSV）`,`Exported ${list.length} items (${rfq?"RFQ":"purchase list"} CSV)`)) });
+/* 进货单的英文商品名：写清楚是什么商品（盒装、铁盒、单包、ETB…），日文名换成英文系列名 */
+const PO_LANG=p=>!p?"":p.lang==="jp"||/^jp-/.test(p.id)?"Japanese":p.lang==="cn"?"Chinese":"English";
+function poType(p,n){ const t=n.toLowerCase(), c=p.c;
+  if(/elite trainer box/.test(t)) return "";
+  if(/display/.test(t)) return /tin/.test(t)?"sealed case of mini tins":/bundle/.test(t)?"sealed case of booster bundles":/build & battle/.test(t)?"sealed case of Build & Battle boxes":"sealed display case";
+  if(/\btin\b/.test(t)) return "tin";
+  if(/blister/.test(t)) return "blister pack";
+  if(/booster bundle/.test(t)) return "";
+  if(/booster box/.test(t)) return "sealed booster box";
+  if(/sleeved booster pack/.test(t)) return "single pack in sleeve";
+  if(/booster pack/.test(t)) return "single booster pack";
+  if(/battle deck|league battle deck/.test(t)) return "ready-to-play deck";
+  if(/build & battle box/.test(t)) return "";
+  if(/binder/.test(t)) return "collection box with binder";
+  if(/collection|\bbox\b|upc/.test(t)) return /collection/.test(t)&&/box/.test(t)?"":"collection box";
+  return c==="pack"?"booster pack":c==="box"?"booster box":c==="etb"?"":c==="bundle"?"":"boxed product" }
+function poRow(p,id){ if(!p) return [String(id),"",""];
+  let n=String(p.n||"");
+  if(/[^\x00-\x7f]/.test(n)){ const setEn=String(p.s||"").replace(/\s*\([^)]*\)\s*$/,""); n=(setEn+" "+n.replace(/[^\x00-\x7f]+/g," ")).replace(/\s*\((Japanese|Chinese)\)\s*/ig," ").replace(/\s+/g," ").trim() }
+  n=n.replace(/\s*\[International\]/i," (International)").replace(/Elite Trainer Box(?!\s*\(ETB\))/,"Elite Trainer Box (ETB)").replace(/Ultra[- ]Premium Collection(?!\s*\(UPC\))/,"$& (UPC)");
+  const pk=String(p.zh||"").match(/(\d+)\s*包/), ty=poType(p,n);
+  return [n+(ty?" — "+ty:"")+(pk&&p.c!=="pack"?` (${pk[1]} packs)`:""),PO_LANG(p),String(p.s||"")] }
+/* 询价单栏位（跟店主的样本一样）：前面是我们填的，后面是供应商填的 */
+const RFQ_COLS=[["Store SKU",12],["Product",44],["Language",12],["Set",22],["Image",22],["Unit",10],["Requested qty",12],["Available qty",12],["MOQ",9],["Quoted qty",11],["Unit price (MYR, excl. tax)",14],["Line amount (MYR)",14],["Lead time (days)",11],["Units per case",11],["Supplier SKU / barcode",20],["Notes / seal condition",30]];
+const rfqAmt=r=>`"=IF(AND(J${r}<>"""",K${r}<>""""),J${r}*K${r},"""")"`;
+function poUnit(p,n){ const t=String(n||"").toLowerCase(); if(/display|sealed case/.test(t)) return "case"; if(/blister/.test(t)) return "blister"; if(/\btin\b/.test(t)) return "tin"; if(p&&p.c==="pack") return "pack"; return "box" }
+const rfqNo=()=>"HF-RFQ-"+dayStr(Date.now()).replace(/-/g,"")+"-"+String(new Date().getHours()).padStart(2,"0")+String(new Date().getMinutes()).padStart(2,"0");
+/* Excel 版：图片真的放进格子里，格子放大，打开就能直接发给供应商。ExcelJS 先用网站自己的副本，失败再用 cdnjs */
+function poLib(){ if(window.ExcelJS) return Promise.resolve(window.ExcelJS); const load=src=>new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=()=>window.ExcelJS?ok(window.ExcelJS):no(); s.onerror=no; document.head.appendChild(s) });
+  return load("vendor/exceljs-4.4.0.min.js").catch(()=>load("https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js")) }
+async function poPic(wb,ws,url,col,row,cw,rh){ const bl=await (await fetch(url)).blob(), bm=await createImageBitmap(bl), k=Math.min((cw-8)/bm.width,(rh-8)/bm.height,1), cv=document.createElement("canvas"); cv.width=Math.round(bm.width*k*2); cv.height=Math.round(bm.height*k*2); const g=cv.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,cv.width,cv.height); g.drawImage(bm,0,0,cv.width,cv.height);
+  const id=wb.addImage({base64:cv.toDataURL("image/jpeg",.9),extension:"jpeg"}), w=cv.width/2, h=cv.height/2; ws.addImage(id,{tl:{col:col+(cw-w)/2/cw,row:row+(rh-h)/2/rh},ext:{width:w,height:h},editAs:"oneCell"}) }
+async function poXlsx(rows,rfq){ toast(BT("正在做 Excel…","Preparing Excel…")); const X=await poLib(), wb=new X.Workbook(), RH=118, PX=1.333, hdFill={type:"pattern",pattern:"solid",fgColor:{argb:"FFE6F4EF"}}, sup={type:"pattern",pattern:"solid",fgColor:{argb:"FFFFF7E0"}}, thin={style:"thin",color:{argb:"FFD9D9D9"}};
+  wb.creator="Holofen"; const no=rfqNo(), today=dayStr(Date.now());
+  if(rfq){ const cv=wb.addWorksheet("Cover",{pageSetup:{paperSize:9,orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0}}); cv.columns=[{width:30},{width:34},{width:26},{width:30}];
+    const put=(r,a)=>{ const row=cv.getRow(r); a.forEach((v,i)=>{ row.getCell(i+1).value=v }); return row };
+    put(1,["HOLOFEN  |  REQUEST FOR QUOTATION"]).font={bold:true,size:16}; cv.mergeCells("A1:D1"); cv.getRow(1).height=30;
+    [["Buyer","Holofen","RFQ No.",no],["Issued",today,"Currency","MYR"],["Supplier","","Quote date",""],["Contact","","Valid until",""],["Phone / Email","","Payment terms",""],["Ship to","","Delivery terms",""],["Buyer contact","holofenn@gmail.com","Supplier quote ref.",""]].forEach((a,i)=>{ const row=put(i+2,a); row.height=22; [1,3].forEach(c=>{ row.getCell(c).font={bold:true}; row.getCell(c).fill=hdFill }); [2,4].forEach(c=>{ row.getCell(c).border={bottom:thin} }); if(a[1]==="") row.getCell(2).fill=sup; if(a[3]==="") row.getCell(4).fill=sup });
+    const n=rows.length+1; put(10,["QUOTATION SUMMARY"]).font={bold:true,size:13};
+    put(11,["Goods (MYR)",{formula:`SUM('Quotation'!L2:L${n})`},"Priced lines",{formula:`COUNT('Quotation'!K2:K${n})`}]); put(12,["Freight (MYR)","","Tax / fees (MYR)",""]); put(13,["Total (MYR)",{formula:"IF(AND(B12<>\"\",D12<>\"\"),B11+B12+D12,\"\")"}]);
+    [11,12,13].forEach(r=>{ const row=cv.getRow(r); row.height=22; [1,3].forEach(c=>{ if(row.getCell(c).value){ row.getCell(c).font={bold:true}; row.getCell(c).fill=hdFill } }); [2,4].forEach(c=>{ row.getCell(c).numFmt="#,##0.00" }) }); cv.getCell("B12").fill=sup; cv.getCell("D12").fill=sup;
+    put(15,["HOW TO QUOTE"]).font={bold:true,size:13};
+    ["Yellow cells are for the supplier. We have filled in the products and the quantities we need.","Quote a unit price in MYR before tax for each line, and fill in available stock, MOQ, lead time and units per case. If an item is out of stock, say so in Notes.","Line amount = Quoted qty × Unit price. The total shows after you fill in freight and tax (enter 0 if there are none).","Please state the seal condition, where loose packs come from, and any substitute versions.","This is a request for quotation only. We will confirm a purchase order separately."].forEach((t,i)=>{ const r=put(16+i,[(i+1)+". "+t]); cv.mergeCells(`A${16+i}:D${16+i}`); r.alignment={wrapText:true,vertical:"top"}; r.height=32 }) }
+  const ws=wb.addWorksheet(rfq?"Quotation":"Purchase list",{pageSetup:{paperSize:9,orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:"1:1"}}), C=rfq?RFQ_COLS:[["Product",46],["Language",13],["Set",24],["Image",22],["Quantity",11]], ic=rfq?4:3;
+  ws.columns=C.map(c=>({header:c[0],width:c[1]}));
+  const hr=ws.getRow(1); hr.height=34; hr.font={bold:true}; hr.alignment={vertical:"middle",wrapText:true}; hr.eachCell((c,i)=>{ c.fill=rfq&&i>=8&&i!==12?sup:hdFill; c.border={bottom:thin} });
+  ws.views=[{state:"frozen",ySplit:1}];
+  for(let i=0;i<rows.length;i++){ const r=rows[i], q=r.qty===""?null:Number(r.qty), R=i+2;
+    const vals=rfq?[r.p?r.p.id:"",r.cols[0],r.cols[1],r.cols[2],"",poUnit(r.p,r.cols[0]),q,null,null,null,null,{formula:`IF(AND(J${R}<>"",K${R}<>""),J${R}*K${R},"")`},null,null,"",""]:[r.cols[0],r.cols[1],r.cols[2],"",q];
+    const row=ws.addRow(vals); row.height=RH*0.75; row.alignment={vertical:"middle",wrapText:true};
+    row.eachCell({includeEmpty:true},(c,ci)=>{ c.border={bottom:thin}; if(rfq&&ci>=8&&ci!==12) c.fill=sup; if(typeof vals[ci-1]==="number"||ci===C.length&&!rfq) c.alignment={vertical:"middle",horizontal:"center"} });
+    if(rfq){ row.getCell(11).numFmt="#,##0.00"; row.getCell(12).numFmt="#,##0.00" }
+    if(r.img){ try{ await poPic(wb,ws,r.img,ic,i+1,C[ic][1]*7+5,RH) }catch(_){ row.getCell(ic+1).value="(no image)" } } }
+  const buf=await wb.xlsx.writeBuffer(), a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})); a.download=(rfq?"holofen-rfq-":"holofen-purchase-list-")+today+".xlsx"; a.click(); return rows.length }
 function nmId(id){ const p=PM[id]; return p?PN(p):id }
 { const _adm=V.admin; V.admin=()=>owner&&ui.atab==="lucky"?admLucky():_adm() }
 /* ---------- 后台精简（v69）：一件事只在一个地方。5 页：订单、商品、用户、审核、设置 ----------
