@@ -2618,6 +2618,11 @@ body>footer .ftrust .fpay>span{white-space:nowrap;max-width:100%;box-sizing:bord
  .hnews .nmag .nchip{font-size:10.5px!important;padding:1px 7px!important;white-space:nowrap}
  .hnews .nmag:nth-child(4){display:grid!important}
 }
+.spq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.spq .sm{font-size:12.5px}
+.sptab td{vertical-align:middle}.sptab .stp{min-width:220px}
+.linkbtn.pedit{font:inherit;font-weight:700;color:inherit;text-align:left;padding:0;background:none;border:0;cursor:pointer;text-decoration:underline dotted rgba(0,0,0,.35);text-underline-offset:3px}.linkbtn.pedit:hover{color:var(--blue,#1c8fc4)}
+.aedit .ainfo{margin-top:4px}
+@media (max-width:640px){.sptab thead{display:none}.sptab,.sptab tbody{display:block}.sptab tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}.sptab td{display:block;padding:0;border:0;text-align:left!important}.sptab td:first-child,.sptab td:last-child{grid-column:1/-1}.sptab td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted,#667)}.sptab td:last-child{display:flex;gap:8px;justify-content:flex-end}}
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
@@ -2823,7 +2828,9 @@ const rules = () => { const r={...RULES0}; const x=CAT.rules||{}; Object.keys(RU
 function applyCatalog(){
   const items=(CAT.items&&typeof CAT.items==="object")?CAT.items:{};
   arr(CAT.added).slice(0,500).forEach(a=>{ const id=cleanId(a&&a.id); if(!id||!/^n/.test(id)) return; if(!own(PM,id)){ const np={id,s:"",n:"",zh:"",t:"S",no:"",usd:0,myr:0,loc:null,price:0,img:null,src:"",c:"single",added:1}; PM[id]=np; ALLP.push(np); ORIG[id]={price:0,n:"",zh:""} } });
-  ALLP.forEach(p=>{ const o=ORIG[p.id]||{}; p.price=o.price; p.n=o.n; p.zh=o.zh; ["desc","stock","cond","lng","photo","hidden","sup","wg"].forEach(k=>delete p[k]);
+  ALLP.forEach(p=>{ const o=ORIG[p.id]||{}; p.price=o.price; p.n=o.n; p.zh=o.zh; ["desc","stock","cond","lng","photo","hidden","sup","wg","rd"].forEach(k=>delete p[k]);
+    /* 2026-11-30 店主要：后台每件商品的细节（系列、类别、包数、发售日期、来源链接）都能改。先还原资料原值再套后台改的 */
+    if(!p._o) p._o={s:p.s,c:p.c,t:p.t,packs:p.packs,src:p.src,off1:p.off1}; if(!p.added) Object.assign(p,p._o);
     /* 2026-11-19 用户要：英文版和日文版分开。没在后台改过的商品按资料默认：日文资料=日文版，中文资料=中文版，其余英文版 */
     if(!p.svc&&p.c!=="single") p.lng=p.lang==="jp"?"日文版":p.lang==="cn"?"中文版":"英文版";
     const x=own(items,p.id)&&items[p.id]&&typeof items[p.id]==="object"?items[p.id]:null; if(!x) return;
@@ -2834,6 +2841,10 @@ function applyCatalog(){
     if(typeof x.cond==="string") p.cond=cleanTxt(x.cond,20); if(typeof x.lng==="string"&&x.lng) p.lng=cleanTxt(x.lng,20);
     if(typeof x.photo==="string"&&/^[A-Za-z0-9_-]{6,64}$/.test(x.photo)) p.photo=x.photo;
     if(p.added){ if(typeof x.s==="string") p.s=cleanTxt(x.s,60); if(typeof x.c==="string"&&own(CATS,x.c)) p.c=x.c; p.t=p.c==="single"?"S":"X" }
+    else { if(typeof x.s==="string"&&x.s.trim()) p.s=cleanTxt(x.s,60); if(typeof x.c==="string"&&own(CATS,x.c)&&x.c!==p.c){ p.c=x.c; p.t=p.c==="single"?"S":"X" } }
+    { const pk=num(x.packs); if(isFinite(pk)&&pk>=0) p.packs=Math.round(pk)||undefined }
+    if(typeof x.rd==="string"&&/^\d{4}-\d{2}(-\d{2})?$/.test(x.rd)) p.rd=x.rd;
+    const okU=u=>typeof u==="string"&&(u===""||/^https:\/\/[^\s"'<>]{3,400}$/.test(u)); if(okU(x.src)) p.src=x.src; if(okU(x.off1)) p.off1=x.off1;
     if(Array.isArray(x.sup)) p.sup=x.sup.filter(v=>typeof v==="string").map(v=>cleanTxt(v,60).trim()).filter(Boolean).slice(0,12);
     { const w=num(x.wg); if(w>0&&w<=50000) p.wg=Math.round(w) }
     if(x.hidden===true) p.hidden=true; });
@@ -3430,7 +3441,7 @@ function mdetail(p){ const m=MV[p.id];
 const TR={"卡牌店铺":"Card Shop","品牌名待定":"name to come","小红书":"Xiaohongshu","比赛页":"Event page","Limitless 原页":"Limitless page","阶段一":"Stage 1","阶段二":"Stage 2","阶段三":"Stage 3","店主后台":"Admin","购物车":"Cart"};
 /* 英文模式的补充翻译：后台、提示信息、零散标签。langPass 和 toast 都会查这里。 */
 Object.assign(TR,{
-"只在后台":"Back-office only","导出 CSV":"Export CSV","现在的库存、成本和利润":"Current stock, cost and profit","商品":"Product","售价":"Price","成本 RM":"Cost RM","单件利润":"Profit per item","要进货":"Restock","再显示 40 件":"Show 40 more","没有待处理的进货。":"No restocks waiting.","进货记录":"Restock records","还没有到货记录。":"No arrivals recorded yet.","低库存":"Low stock","测试进货（不动库存）":"Test restock (stock not changed)","测试":"Test","待进货":"To order","已下单":"Ordered","已到货":"Arrived","单价成本 RM":"Unit cost RM","供应商":"Supplier","单价":"Unit cost","最后修改":"Last edited","售罄":"Sold out","不够发":"Not enough to ship","快没了":"Running low","未录入":"Not entered",
+"只在后台":"Back-office only","导出 CSV":"Export CSV","现在的库存、成本和利润":"Current stock, cost and profit","商品":"Product","售价":"Price","成本 RM":"Cost RM","单件利润":"Profit per item","供应商最低价":"Lowest supplier price","要进货":"Restock","再显示 40 件":"Show 40 more","没有待处理的进货。":"No restocks waiting.","进货记录":"Restock records","还没有到货记录。":"No arrivals recorded yet.","低库存":"Low stock","测试进货（不动库存）":"Test restock (stock not changed)","测试":"Test","待进货":"To order","已下单":"Ordered","已到货":"Arrived","单价成本 RM":"Unit cost RM","供应商":"Supplier","单价":"Unit cost","最后修改":"Last edited","售罄":"Sold out","不够发":"Not enough to ship","快没了":"Running low","未录入":"Not entered",
 "单卡":"Single","自己新增":"Added by you","已改动":"Edited","会员":"Member","保存":"Save","保存规则":"Save rules","全部":"All","库存检测":"Stock check","电邮 holofenn@gmail.com":"Email holofenn@gmail.com","全部系列":"All sets","上架":"List","下架":"Unlist","上传照片":"Upload photo","中文名":"Chinese name","英文名":"English name","卡况":"Condition","可用积分":"Points available","已得积分":"Points earned","在售中":"On sale","已下架":"Unlisted","已售完":"Sold out","库存":"Stock","库存未录入":"Stock not entered","改过的":"Edited","预购":"Pre-order","预购到货月份":"Pre-order arrival month","（新商品）":"(New item)","＋ 新增商品":"+ Add item","移除":"Remove","等级":"Tier","类别":"Category","系列":"Set","累计消费":"Total spent","近 12 个月消费":"Spent in last 12 months","订单":"Orders","语言":"Language","还原":"Reset","顾客":"Customer","编辑":"Edit","编辑商品":"Edit item","生日月":"Birthday month","自己新增 ·":"Added by you ·",
 "商品详情（顾客在商品页看到）":"Item details (shown on the product page)","填了就算没库存也能下单；到货后清空":"If set, customers can order even with no stock. Clear it when stock arrives.","填好名字和售价再按保存":"Fill in the name and price, then press Save",
 "「编辑」改价格、照片、名字、详情、库存和预购；「上架 / 下架」决定顾客在商店看不看得到。库存填 0 会显示缺货；不填表示还没录入。已经审核通过的订单按当时的价格算，改价不影响。":"Use Edit to change price, photo, name, details, stock and pre-order. List / Unlist decides whether customers see the item in the shop. Stock 0 shows as sold out; empty means not entered yet. Approved orders keep the price at approval, so price changes don't affect them.",
@@ -4389,7 +4400,7 @@ const opt=(l,v)=>l.map(x=>`<option value="${esc(x)}" ${x===v?"selected":""}>${es
 /* 2026-11-23 改版需求 3：后台商品库每件商品都写清楚：名称、系列、类别、版本、发售日期、图片、SKU、来源、启用状态、供应商（可以多个）。
    供应商名单＝所有商品填过的供应商＋进货单里写过的供应商，勾选即可，也可以直接加新的。 */
 const supList=()=>{ const S=new Set(); ALLP.forEach(p=>(p.sup||[]).forEach(v=>S.add(v))); (typeof RST!=="undefined"?RST:[]).forEach(r=>{ if(r.supplier) String(r.supplier).split(/[,，、]/).map(v=>v.trim()).filter(Boolean).forEach(v=>S.add(v)) }); return [...S].sort((a,b)=>a.localeCompare(b)) };
-function admInfo(p){ const d=p.code?(jDate(p.code)||""):(SI[p.s]&&SI[p.s].date)||"", on=listed(p)||tbdShow(p);
+function admInfo(p){ const d=p.rd||(p.code?(jDate(p.code)||""):(SI[p.s]&&SI[p.s].date)||""), on=listed(p)||tbdShow(p);
   const lk=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:"";
   return `<dl class="ainfo"><div><dt>SKU</dt><dd><code>${esc(p.id)}</code></dd></div><div><dt>${B("系列","Series")}</dt><dd>${esc(p.s||"—")}${p.code?` · ${esc(p.code)}`:""}${p.jn?` · ${esc(p.jn)}`:""}</dd></div><div><dt>${B("类别","Type")}</dt><dd>${BT(CATS[p.c][0],CATS[p.c][1])}${p.packs?` · ${p.packs} ${BT("包","packs")}`:""}</dd></div><div><dt>${B("版本","Edition")}</dt><dd>${esc(lngT(p.lng||""))||"—"}</dd></div><div><dt>${B("发售日期","Release date")}</dt><dd>${esc(d||"—")}</dd></div><div><dt>${B("来源","Source")}</dt><dd>${[lk(p.src,B("商品页","Product page")),lk(p.off1,B("官方页","Official page"))].filter(Boolean).join(" · ")||B("待补","To add")}</dd></div><div><dt>${B("状态","Status")}</dt><dd>${on?B("已启用（商店看得到）","Enabled (visible in shop)"):p.cat0?B("只在后台商品库，定价并上架后才启用","Back-office only. Set a price and list it to enable"):B("未启用","Not enabled")}</dd></div></dl>` }
 function admRow(p){ const x=own(CAT.items,p.id)?CAT.items[p.id]:{}, ch=Object.keys(x).length>0, k=p.id;
@@ -4406,7 +4417,11 @@ function admRow(p){ const x=own(CAT.items,p.id)?CAT.items[p.id]:{}, ch=Object.ke
     <label class="f">语言<select id="a-lng-${k}">${opt(LNGS,p.lng||"")}</select></label>
     <label class="f">卡况<select id="a-cond-${k}">${opt(CONDS,p.cond||"")}</select></label>
     ${p.svc?"":`<label class="f">${B("重量（克）","Weight (g)")}<input id="a-wg-${k}" type="number" min="0" max="50000" step="1" inputmode="numeric" value="${p.wg||""}" placeholder="${BT("例如 450","e.g. 450")}"><small class="muted">${B("只有后台看得到，用来算运费","Admin only, used for shipping")}</small></label>`}
-    ${p.added?`<label class="f">系列<input id="a-s-${k}" value="${esc(p.s)}" list="setlist" maxlength="60"></label><label class="f">类别<select id="a-c-${k}">${Object.entries(CATS).map(([c,v])=>`<option value="${c}" ${p.c===c?"selected":""}>${v[0]}</option>`).join("")}</select></label>`:""}
+    <label class="f">${B("系列","Series")}<input id="a-s-${k}" value="${esc(p.s)}" list="setlist" maxlength="60"></label><label class="f">${B("类别","Type")}<select id="a-c-${k}">${Object.entries(CATS).map(([c,v])=>`<option value="${c}" ${p.c===c?"selected":""}>${BT(v[0],v[1])}</option>`).join("")}</select></label>
+    ${p.svc?"":`<label class="f">${B("每盒几包","Packs per box")}<input id="a-packs-${k}" type="number" min="0" max="999" step="1" inputmode="numeric" value="${p.packs||""}" placeholder="${BT("单包或不适用就留空","Leave blank if not a box")}"></label>`}
+    <label class="f">${B("发售日期","Release date")}<input id="a-rd-${k}" type="date" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(p.rd||"")?p.rd:"")}"><small class="muted">${B("不填就用系列的发售日期","Blank uses the set's release date")}${(()=>{ const d0=p.code?(jDate(p.code)||""):(SI[p.s]&&SI[p.s].date)||""; return d0?`：${esc(d0)}`:"" })()}</small></label>
+    <label class="f">${B("商品页链接（来源）","Product page link (source)")}<input id="a-src-${k}" type="url" maxlength="400" value="${esc(p.src||"")}" placeholder="https://"></label>
+    <label class="f">${B("官方页链接","Official page link")}<input id="a-off1-${k}" type="url" maxlength="400" value="${esc(p.off1||"")}" placeholder="https://"></label>
    </div>
    ${admInfo(p)}
    <fieldset class="asup"><legend>${B("供应商（可多选）","Suppliers (pick any)")}</legend>${supList().map(v=>`<label class="tchk"><input type="checkbox" data-asup="${k}" value="${esc(v)}" ${(p.sup||[]).includes(v)?"checked":""}> ${esc(v)}</label>`).join("")||`<span class="muted">${B("还没有供应商","No suppliers yet")}</span>`}<input id="a-supnew-${k}" maxlength="200" placeholder="${BT("新增供应商，多个用逗号分开","Add suppliers, separated by commas")}"></fieldset>
@@ -4448,7 +4463,6 @@ function admProducts(){
   const byQ=inL.filter(p=>(!q||(p.n+" "+p.zh+" "+p.s+" "+p.no).toLowerCase().includes(q))&&(!ser||p.s===ser));
   const inC=byQ.filter(p=>c==="all"||p.c===c), l=inC.filter(p=>astOk(p,f)), n=ui.ashown||24;
   const chip=(k,t,cnt,on)=>`<button class="fchip${on?" on":""}" data-aps="${k}">${t} <b>${cnt}</b></button>`;
-  const ed=ui.aedit&&own(PM,ui.aedit)?PM[ui.aedit]:null;
   return `<p class="muted">「编辑」改价格、照片、名字、详情、库存和预购；「上架 / 下架」决定顾客在商店看不看得到。库存填 0 会显示缺货；不填表示还没录入。已经审核通过的订单按当时的价格算，改价不影响。</p>
 
   ${lgs.length>1?`<div class="seg2 slang" role="group" aria-label="版本 Edition">${[["",B("全部版本","All editions")]].concat(lgs.map(l=>[l,B(l,LNGEN[l]||l)])).map(x=>`<button data-alng="${x[0]}" class="${alng===x[0]?"on":""}" aria-pressed="${alng===x[0]}">${x[1]}${x[0]?` <small class="muted">${AP.filter(p=>p.lng===x[0]).length}</small>`:""}</button>`).join("")}</div>`:""}
@@ -4461,7 +4475,9 @@ function admProducts(){
   ${(()=>{ const ids=l.slice(0,n).map(p=>p.id), k=Object.keys(ui.asel||{}).filter(id=>ui.asel[id]).length; return `<div class="abulk"><span>${k?`已选 <b>${k}</b> 件`:`共 ${l.length} 件`}</span><button class="sm" data-aselall="${esc(ids.join(","))}">全选这页（${ids.length}）</button>${k?`<button class="sm pri" data-abulk="1">批量上架</button><button class="sm" data-abulk="0">批量下架</button><button class="sm" data-aselnone="1">取消选择</button>`:`<span class="muted">勾选商品上方的「选择」，可以一次上架或下架多件</span>`}</div>` })()}
   ${l.length?`<div class="grid">${l.slice(0,n).map(admCard).join("")}</div>`:`<p class="muted">没有符合的商品。</p>`}
   ${l.length>n?`<div><button data-amore="1">再显示 24 件（还有 ${l.length-n} 件）</button></div>`:""}`}
-  ${ed?`<div class="aedit-bg" data-aclose="1"><div class="aedit" role="dialog" aria-label="编辑商品"><div class="row" style="justify-content:space-between"><b>编辑商品</b><button data-aclose="1" aria-label="关闭">✕</button></div>${admRow(ed)}</div></div>`:""}` }
+  ${aeditPop()}` }
+/* 2026-11-30 店主要：后台任何地方点商品名字，都弹出同一个编辑窗改商品资料 */
+function aeditPop(){ const ed=ui.aedit&&own(PM,ui.aedit)?PM[ui.aedit]:null; return ed?`<div class="aedit-bg" data-aclose="1"><div class="aedit" role="dialog" aria-modal="true" aria-label="${BT("编辑商品","Edit product")}"><div class="row" style="justify-content:space-between"><b>${B("编辑商品","Edit product")}</b><button data-aclose="1" aria-label="${BT("关闭","Close")}">✕</button></div>${admRow(ed)}</div>${route==="admin"&&ui.atab!=="products"?`<datalist id="setlist">${SETS.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>`:""}</div>`:"" }
 function admMembers(){
   const R=rules(), us=Object.keys(all).map(u=>[u,member(u),arr(all[u].orders).length]).sort((a,b)=>b[1].spend-a[1].spend);
   const fld=(k,t,st)=>`<label class="f">${t}<input id="r-${k}" type="number" min="0" step="${st||1}" value="${R[k]}"></label>`;
@@ -4476,7 +4492,11 @@ function admCollect(k,p){ const g=f=>val("a-"+f+"-"+k), x={};
   if(g("n")) x.n=g("n"); x.zh=g("zh"); x.desc=cleanTxt(document.getElementById("a-desc-"+k).value,1500);
   const st=g("stock"); if(st!==""){ const n=num(st); if(!isFinite(n)||n<0) return toast("库存要填 0 或以上的整数"),null; x.stock=Math.round(n) }
   { const w=g("wg"); if(w!==""){ const n=num(w); if(!isFinite(n)||n<0||n>50000) return toast("重量要填 0 到 50000 克"),null; if(n>0) x.wg=Math.round(n) } }
-  x.lng=g("lng"); x.cond=g("cond"); { const pre=g("pre"); if(/^\d{4}-\d{2}$/.test(pre)) x.pre=pre } if(p.added){ x.s=g("s"); x.c=g("c") }
+  x.lng=g("lng"); x.cond=g("cond"); { const pre=g("pre"); if(/^\d{4}-\d{2}$/.test(pre)) x.pre=pre }
+  if(p.added){ x.s=g("s"); x.c=g("c") } else { const o=p._o||{}; if(g("s")&&g("s")!==o.s) x.s=cleanTxt(g("s"),60); if(own(CATS,g("c"))&&g("c")!==o.c) x.c=g("c") }
+  if(!p.svc){ const pk=g("packs"); if(pk!==""){ const n=num(pk); if(!isFinite(n)||n<0||n>999) return toast(BT("包数要填 0 到 999","Packs must be 0 to 999")),null; if(Math.round(n)!==(p._o||{}).packs) x.packs=Math.round(n) } else if((p._o||{}).packs) x.packs=0 }
+  { const rd=g("rd"); if(/^\d{4}-\d{2}-\d{2}$/.test(rd)) x.rd=rd }
+  for(const f of ["src","off1"]){ const u=g(f).trim(); if(u&&!/^https:\/\/[^\s"'<>]{3,400}$/.test(u)) return toast(BT("链接要用 https:// 开头","Links must start with https://")),null; if(u!==((p._o||{})[f]||"")) x[f]=u }
   
   { const S=new Set([...document.querySelectorAll('[data-asup="'+k+'"]:checked')].map(i=>i.value)); val("a-supnew-"+k).split(/[,，、\n]/).map(v=>cleanTxt(v,60).trim()).filter(Boolean).forEach(v=>S.add(v)); x.sup=[...S].slice(0,12) }
   const old=own(CAT.items,k)?CAT.items[k]:{}; if(old.photo) x.photo=old.photo; if(typeof old.off==="boolean") x.off=old.off;
@@ -4835,6 +4855,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v150","2026-11-30",["后台「进货」加「供应商价格」：记录每个供应商每个商品的单价（可选币种）、起订量、交期、箱规、可供量、供应商货号、报价日期和备注，改价时旧价格留在历史里，标出最便宜的一家。资料只有店主和有进货权限的员工看得到。","跟进货连起来：进货卡片保存时自动记下这个供应商的单价；进货卡片列出各供应商报价，点一下就填好；库存表多一栏「供应商最低价」；导出进货单可以选供应商（只列跟这家买的货），询价单会带上这家的货号；供应商填好的询价单 Excel 可以直接导入，价格一次更新。","进货记录每一笔都能勾「测试」或删除：已到货加进库存的，改成测试或删除时会先把库存扣回（库存不够扣就不让删），每一步都要二次确认。","商品资料都能改：编辑窗多了系列、类别、每盒几包、发售日期、商品页和官方页链接；在进货、供应商价格页点商品名字，也会弹出同一个编辑窗。"]],
  ["v149","2026-11-30",["改善方面22：首页背后的卡改成一横排一横排左右滚动，中间加回白色柔光；系列轮播全部改成深色有质感的底、系列主色从卡那边慢慢亮起来，Black Bolt（深黑配电光蓝）和 White Flare（珍珠白配火红）分开颜色；手机系列轮播拿掉箭头。","会自动滚的卡（商品、图鉴、行情 TOP 10 等）碰到就停，放开 2 秒后才慢慢继续；换速度改用平顺的方式，碰了又放不会卡。","全站背景换成跟页脚一样的奶油到薄荷渐变；手机首页四个入口排整齐、英文不超出格子，「往下滑看更多」放到按钮下面；手机页脚付款标签不再凸出；手机首页情报改成精简列表。"]],
  ["v148","2026-11-30",["进货页的导出分成「进货单」和「询价单」两个，各有 Excel 和 CSV，全部英文。进货单只有 Product、Language、Set、Image、Quantity；商品名写清楚是什么商品（ETB、单包、铁盒、整箱等，日文商品名换成英文系列名）。Excel 版图片直接放进放大的格子里。","询价单照店主样本：封面（询价编号、日期、币种、供应商资料、报价汇总、填写说明）＋报价表（黄色格给供应商填可供量、起订量、单价、交期、箱规等，小计自动算）。"]],
  ["v147","2026-11-30",["后台「设置 › 优惠券」：回购券可以开关、改金额和门槛（改了只影响之后的评价，旧券照旧）；可以新增店铺优惠码（减 RM 或减 %、最多减多少、最低消费、开始和结束日期、总次数、每人次数），可修改、停用、删除（有人用过的只能停用）。","顾客结账时可以输入优惠码，马上显示能不能用和减多少；订单页显示用了哪个码，过期或超过次数的码标红、不计入金额。"]],
@@ -5376,14 +5397,18 @@ ATABS.splice(ATABS.length-1,0,["lucky","抽奖","Lucky draw"]);
 /* 进货：成本在 product_stock / restocks（只有 staff 能读）。到货只经 save_restock 加一次目录里的 stock，审核扣的是同一个数字。 */
 const sen=n=>{ n=Math.trunc(Number(n)||0); const s=n<0?"-":""; const a=Math.abs(n); return s+Math.floor(a/100)+"."+String(a%100).padStart(2,"0") };
 const toSen=s=>{ const t=String(s??"").trim(); if(!/^\d+(\.\d{1,2})?$/.test(t)) return null; const [w,f=""]=t.split("."); return Number(w)*100+Number((f+"00").slice(0,2)) };
-let RST=[], PCOST={};
+let RST=[], PCOST={}, SP=[];
 async function loadRestock(){ const sb=window.HOLO_AUTH&&HOLO_AUTH.client&&HOLO_AUTH.client(); if(!sb){ ui.rstErr=BT("数据库没连上","not connected"); return }
-  const [a,b]=await Promise.all([sb.from("restocks").select("*").order("updated_at",{ascending:false}).limit(500), sb.from("product_stock").select("*")]);
+  const [a,b,c]=await Promise.all([sb.from("restocks").select("*").order("updated_at",{ascending:false}).limit(500), sb.from("product_stock").select("*"), sb.from("supplier_prices").select("*").order("updated_at",{ascending:false}).limit(5000)]);
+  SP=c&&!c.error?(c.data||[]):[]; ui.spErr=c&&c.error?c.error.message:"";
   if((a.error||b.error)){ ui.rstErr=(a.error||b.error).message; RST=[]; PCOST={}; return }
   ui.rstErr=""; RST=a.data||[]; PCOST=Object.fromEntries((b.data||[]).map(x=>[x.product_id,x])); }
 function stockRows(){ const pq=pendQty(); return ALLP.filter(p=>listed(p)&&!p.svc&&!isPre(p)).map(p=>{ const c=PCOST[p.id]||{}, cost=c.cost_cents||0, open=RST.some(r=>r.product_id===p.id&&r.status!=="已到货");
   return {p, cost, need:!!c.needs_restock||open, lv:skLevel(p,pq), av:p.stock==null?null:p.stock-(pq[p.id]||0)} }) }
 function admStock(){ if(!ui.rstAt){ ui.rstAt=1; loadRestock().then(()=>render()) }
+  /* 2026-11-30 店主要：后台记录每个供应商每个商品的价格，跟进货单、询价单连接。进货页分「库存和进货」「供应商价格」两块 */
+  const sv=`<div class="seg2" role="group" aria-label="${BT("进货页面","Restock view")}">${[["",B("库存和进货","Stock & restock")],["sp",B("供应商价格","Supplier prices")+` <small class="muted">${SP.length}</small>`]].map(x=>`<button type="button" data-stv="${x[0]}" class="${(ui.stv2||"")===x[0]?"on":""}" aria-pressed="${(ui.stv2||"")===x[0]}">${x[1]}</button>`).join("")}</div>${spDL()}`;
+  if(ui.stv2==="sp") return sv+admSP()+aeditPop();
   /* 2026-11-25 店主要：进货也要有跟商品页一样的版本切换和系列条 */
   const all0=stockRows(), lgs=["英文版","日文版","中文版"].filter(l=>all0.some(x=>x.p.lng===l)); if(ui.stl&&!lgs.includes(ui.stl)) ui.stl=""; const stl=ui.stl||"";
   const inL=all0.filter(x=>!stl||x.p.lng===stl), sers=serSort([...new Set(inL.map(x=>x.p.s).filter(Boolean))],stl); if(ui.sts&&!sers.includes(ui.sts)) ui.sts=""; const sts=ui.sts||"";
@@ -5391,7 +5416,7 @@ function admStock(){ if(!ui.rstAt){ ui.rstAt=1; loadRestock().then(()=>render())
   const stv=lgs.length>1?`<div class="seg2 slang" role="group" aria-label="版本 Edition">${[["",B("全部版本","All editions")]].concat(lgs.map(l=>[l,B(l,LNGEN[l]||l)])).map(x=>`<button type="button" data-stl="${x[0]}" class="${stl===x[0]?"on":""}" aria-pressed="${stl===x[0]}">${x[1]}${x[0]?` <small class="muted">${all0.filter(y=>y.p.lng===x[0]).length}</small>`:""}</button>`).join("")}</div>`:"";
   const sstrip=`<div class="serstrip" role="group" aria-label="选择系列 Series"><button type="button" class="all${sts===""?" on":""}" data-sts="">全部系列<span class="en">All sets</span></button>${sers.map(x=>`<button type="button" data-sts="${esc(x)}" class="${sts===x?"on":""}" aria-pressed="${sts===x}" title="${esc(x)}" style="--sc:${SETC[x]||"#1c8fc4"}">${slogo(x,"")}<span>${esc(x)}</span></button>`).join("")}</div>`;
   /* 2026-11-23 店主要：进货也要有商品图片和分类选择（分类跟商店一样） */
-  const thumb=p=>`<img class="stth" src="${simg(p)}" alt="" loading="lazy">`, pc=p=>`<div class="stp">${thumb(p)}<div><b>${esc(PN(p))}</b><div class="muted">${esc(p.s||"")}${p.lng?" · "+esc(lngT(p.lng)):""}</div></div></div>`;
+  const thumb=p=>`<img class="stth" src="${simg(p)}" alt="" loading="lazy">`, pc=p=>`<div class="stp">${thumb(p)}<div><b><button type="button" class="linkbtn pedit" data-aedit="${esc(p.id)}" title="${BT("编辑商品资料","Edit product details")}">${esc(PN(p))}</button></b><div class="muted">${esc(p.s||"")}${p.lng?" · "+esc(lngT(p.lng)):""}</div></div></div>`;
   const cats=Object.entries(CATS).filter(([k])=>k!=="single"&&all.some(x=>x.p.c===k)), stc=`<div class="chips" role="group" aria-label="${BT("分类","Category")}"><button data-stc="" class="${!ui.stc?"on":""}">全部 <span class="cnt">${all.length}</span></button>${cats.map(([k,v])=>`<button data-stc="${k}" class="${ui.stc===k?"on":""}">${BT(v[0],v[1])} <span class="cnt">${all.filter(x=>x.p.c===k).length}</span></button>`).join("")}</div>`;
   const low=rows.filter(x=>x.lv==="low"||x.lv==="out"||x.lv==="short");
   const open=RST.filter(r=>r.status!=="已到货"), done=RST.filter(r=>r.status==="已到货");
@@ -5399,22 +5424,23 @@ function admStock(){ if(!ui.rstAt){ ui.rstAt=1; loadRestock().then(()=>render())
   const tb=r=>r.is_test?` <i class="tbadge">测试</i>`:"";
   /* 2026-11-23 店主要：进货也能勾「测试」，用来试每个功能。测试进货不加库存、不改成本，可以删除 */
   const card=r=>`<form class="panel stack${r.is_test?" istest":""}" data-rs="${r.id}" style="gap:8px">${PM[r.product_id]?pc(PM[r.product_id]):`<b>${esc(nm(r.product_id))}</b>`}<div class="muted">${tb(r)} ${esc(r.status)} · 创建 ${esc(r.created_by||"")} · 最后改 ${esc(r.updated_by||"")}${r.stock_applied?` · 已计入库存 ${r.stock_applied}`:""}</div>
-    <div class="row"><label class="f">数量<input name="qty" inputmode="numeric" value="${r.qty}"></label><label class="f">单价成本 RM<input name="cost" inputmode="decimal" value="${sen(r.unit_cost_cents)}"></label><label class="f">供应商<input name="supplier" maxlength="120" value="${esc(r.supplier||"")}"></label>
+    <div class="row"><label class="f">数量<input name="qty" inputmode="numeric" value="${r.qty}"></label><label class="f">单价成本 RM<input name="cost" inputmode="decimal" value="${sen(r.unit_cost_cents)}"></label><label class="f">供应商<input name="supplier" maxlength="120" list="splist" value="${esc(r.supplier||"")}"></label>
     <label class="f">状态<select name="status">${["待进货","已下单","已到货"].map(s=>`<option ${r.status===s?"selected":""}>${s}</option>`).join("")}</select></label></div>
-    <div class="row" style="gap:10px;align-items:center"><button class="pri" type="submit">保存</button><label class="tchk"><input type="checkbox" name="test" ${r.is_test?"checked":""}> 测试进货（不动库存）</label>${r.is_test&&!r.stock_applied?`<button type="button" class="linkbtn tdel" data-rsdel="${r.id}">删除</button>`:""}</div></form>`;
-  return `<p class="muted">${B("勾「要进货」会出现在下面，填数量和成本后保存。状态改成「已到货」才把数量加进现在的库存，再保存一次不会再加。订单审核通过时扣的也是这个库存。","Tick Restock to add a line. Stock increases only when the status becomes Arrived, and saving again does not add it twice. Order approval deducts this same stock.")}</p>
+    ${spChips(r.product_id)}
+    <div class="row" style="gap:10px;align-items:center"><button class="pri" type="submit">保存</button><label class="tchk"><input type="checkbox" name="test" ${r.is_test?"checked":""}> 测试进货（不动库存）</label><button type="button" class="linkbtn tdel" data-rsdel="${r.id}"${r.stock_applied?` data-rsstk="${r.stock_applied}"`:""}>删除</button></div></form>`;
+  return `${aeditPop()}${sv}<p class="muted">${B("勾「要进货」会出现在下面，填数量和成本后保存。状态改成「已到货」才把数量加进现在的库存，再保存一次不会再加。订单审核通过时扣的也是这个库存。","Tick Restock to add a line. Stock increases only when the status becomes Arrived, and saving again does not add it twice. Order approval deducts this same stock.")}</p>
   ${ui.rstErr?`<p class="note">${B(esc(ui.rstErr)+"。请先在 Supabase 执行进货迁移。","Database error: "+esc(ui.rstErr)+". Run the restock migration in Supabase first.")}</p>`:""}
-  <div class="row"><input id="stq" type="search" placeholder="${BT("搜索商品","Search products")}" value="${esc(ui.stq||"")}" style="flex:1"><span class="rexp"><b>${B("进货单","Purchase list")}</b><button data-rexp="px">Excel</button><button data-rexp="p">CSV</button></span><span class="rexp"><b>${B("询价单","Quotation (RFQ)")}</b><button data-rexp="qx">Excel</button><button data-rexp="q">CSV</button></span></div>
+  <div class="row"><input id="stq" type="search" placeholder="${BT("搜索商品","Search products")}" value="${esc(ui.stq||"")}" style="flex:1"><label class="rexp"><b>${B("给哪个供应商","For supplier")}</b><select id="rexsup"><option value="">${BT("全部","All")}</option>${spSups().map(s=>`<option ${ui.rexSup===s?"selected":""}>${esc(s)}</option>`).join("")}</select></label><span class="rexp"><b>${B("进货单","Purchase list")}</b><button data-rexp="px">Excel</button><button data-rexp="p">CSV</button></span><span class="rexp"><b>${B("询价单","Quotation (RFQ)")}</b><button data-rexp="qx">Excel</button><button data-rexp="q">CSV</button></span></div>
   ${stv}
   ${stc}
   ${sstrip}
   ${low.length?`<h3>低库存</h3><div class="tw"><table><tbody>${low.map(x=>`<tr><td>${pc(x.p)}</td><td class="n">${x.p.stock==null?"未录入":x.p.stock}</td><td>${x.lv==="out"?"售罄":x.lv==="short"?"不够发":"快没了"}</td></tr>`).join("")}</tbody></table></div>`:""}
   <h3>现在的库存、成本和利润</h3>
-  <div class="tw"><table><thead><tr><th>商品</th><th class="n">库存</th><th class="n">售价</th><th>成本 RM</th><th class="n">单件利润</th><th>要进货</th></tr></thead><tbody>${rows.slice(0,ui.stn||40).map(x=>{ const profit=x.p.price?Math.round(x.p.price*100)-x.cost:null;
-    return `<tr><td>${pc(x.p)}</td><td class="n">${x.p.stock==null?"—":x.p.stock}</td><td class="n">${x.p.price?rm(x.p.price):"—"}</td><td><input data-rcost="${esc(x.p.id)}" inputmode="decimal" value="${sen(x.cost)}" aria-label="${esc(PN(x.p))} ${BT("成本","cost")}" style="width:7em"></td><td class="n">${profit==null?"—":rm(profit/100)}</td><td><label class="row" style="gap:6px"><input type="checkbox" data-rneed="${esc(x.p.id)}" ${x.need?"checked":""}>要进货</label></td></tr>` }).join("")||`<tr><td colspan="6" class="muted">没有在售的实物商品。</td></tr>`}</tbody></table></div>
+  <div class="tw"><table><thead><tr><th>商品</th><th class="n">库存</th><th class="n">售价</th><th>成本 RM</th><th class="n">单件利润</th><th>供应商最低价</th><th>要进货</th></tr></thead><tbody>${rows.slice(0,ui.stn||40).map(x=>{ const profit=x.p.price?Math.round(x.p.price*100)-x.cost:null;
+    return `<tr><td>${pc(x.p)}</td><td class="n">${x.p.stock==null?"—":x.p.stock}</td><td class="n">${x.p.price?rm(x.p.price):"—"}</td><td><input data-rcost="${esc(x.p.id)}" inputmode="decimal" value="${sen(x.cost)}" aria-label="${esc(PN(x.p))} ${BT("成本","cost")}" style="width:7em"></td><td class="n">${profit==null?"—":rm(profit/100)}</td><td>${spBest(x.p.id)}</td><td><label class="row" style="gap:6px"><input type="checkbox" data-rneed="${esc(x.p.id)}" ${x.need?"checked":""}>要进货</label></td></tr>` }).join("")||`<tr><td colspan="7" class="muted">没有在售的实物商品。</td></tr>`}</tbody></table></div>
   ${rows.length>(ui.stn||40)?`<div><button data-stmore="1">再显示 40 件</button></div>`:""}
   <h3>要进货</h3>${open.map(card).join("")||`<p class="muted">没有待处理的进货。</p>`}
-  <h3>进货记录</h3>${done.length?`<div class="tw"><table><thead><tr><th>商品</th><th class="n">数量</th><th class="n">单价</th><th>供应商</th><th>创建</th><th>最后修改</th></tr></thead><tbody>${done.map(r=>`<tr${r.is_test?' class="istest"':""}><td>${PM[r.product_id]?pc(PM[r.product_id]):esc(nm(r.product_id))}${tb(r)}${r.is_test&&!r.stock_applied?` <button type="button" class="linkbtn tdel" data-rsdel="${r.id}">删除</button>`:""}</td><td class="n">${r.qty}</td><td class="n">RM${sen(r.unit_cost_cents)}</td><td>${esc(r.supplier||"")}</td><td>${esc(r.created_by||"")}</td><td>${esc(r.updated_by||"")}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">还没有到货记录。</p>`}` }
+  <h3>进货记录</h3>${done.length?`<div class="tw"><table><thead><tr><th>商品</th><th class="n">数量</th><th class="n">单价</th><th>供应商</th><th>创建</th><th>最后修改</th><th></th></tr></thead><tbody>${done.map(r=>`<tr${r.is_test?' class="istest"':""}><td>${PM[r.product_id]?pc(PM[r.product_id]):esc(nm(r.product_id))}${tb(r)}</td><td class="n">${r.qty}</td><td class="n">RM${sen(r.unit_cost_cents)}</td><td>${esc(r.supplier||"")}</td><td>${esc(r.created_by||"")}</td><td>${esc(r.updated_by||"")}</td><td class="cpact"><label class="tchk"><input type="checkbox" data-rstest="${r.id}" ${r.is_test?"checked":""}> ${B("测试","Test")}</label> <button type="button" class="sm linkbtn tdel" data-rsdel="${r.id}"${r.stock_applied?` data-rsstk="${r.stock_applied}"`:""}>${B("删除","Delete")}</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">还没有到货记录。</p>`}` }
 document.addEventListener("input",e=>{ if(e.target.id==="stq"){ ui.stq=e.target.value; clearTimeout(admStock.t); admStock.t=setTimeout(render,200) } });
 document.addEventListener("change",async e=>{ const t=e.target;
   if(!owner||!admAllowed("stock")) return; const sb=window.HOLO_AUTH&&window.HOLO_AUTH.client(); if(!sb) return; const who=(window.HOLO_AUTH.user()||{}).email||"";
@@ -5433,10 +5459,22 @@ document.addEventListener("submit",async e=>{ const f=e.target.closest&&e.target
   const row=RST.find(x=>x.id===f.dataset.rs); if(!row) return; const sb=window.HOLO_AUTH.client();
   const test=!!(f.test&&f.test.checked), r=await sb.rpc("save_restock",{p_id:f.dataset.rs,p_product_id:row.product_id,p_qty:qty,p_cost:cost,p_supplier:f.supplier.value.trim(),p_status:f.status.value,p_test:test});
   if(r.error) return toast(/stock_short/.test(r.error.message)?"库存不够，没法把已到货改回去":/stock_locked/.test(r.error.message)?"请用保存来改到货状态":r.error.message);
+  /* 进货保存时，顺便把这个供应商这次的单价记进「供应商价格」（价格有变才写） */
+  const sup=f.supplier.value.trim(); if(sup&&cost>0&&!test){ const old=SP.find(x=>x.supplier===sup&&x.product_id===row.product_id); if(!old||old.unit_price_cents!==cost||old.currency!=="MYR") await sb.from("supplier_prices").upsert({supplier:sup,product_id:row.product_id,unit_price_cents:cost,currency:"MYR",quoted_on:dayStr(Date.now()),source:"manual"},{onConflict:"supplier,product_id"}) }
   const d=r.data||{}; if(d.changed&&d.product_id!=null&&d.stock!=null){ const it={...CAT.items}; it[d.product_id]={...(it[d.product_id]||{}),stock:d.stock}; CAT.items=it; applyCatalog() }
   await loadRestock(); render(); toast(test?(d.changed?"已改成测试进货，之前加上的库存已扣回":"测试进货已保存，库存没有变"):f.status.value==="已到货"?"已到货，库存已加上":"进货已保存") });
 document.addEventListener("click",async e=>{ const b=e.target.closest&&e.target.closest("[data-rsdel]"); if(!b||!owner||!admAllowed("stock")) return; const sb=window.HOLO_AUTH&&window.HOLO_AUTH.client(); if(!sb) return;
-  const r=await sb.from("restocks").delete().eq("id",b.dataset.rsdel).eq("is_test",true).eq("stock_applied",0); if(r.error) return toast(r.error.message); await loadRestock(); render(); toast("测试进货已删除") });
+  /* 2026-11-30 店主要：进货记录都可以删除。已经加进库存的，先扣回库存（等于改成测试），再删 */
+  const row=RST.find(x=>x.id===b.dataset.rsdel); if(!row) return; const rsE=m=>/stock_short/.test(m)?BT("库存不够扣回（可能已经卖掉了），没法删除","Not enough stock left to take back (some may be sold), so it can't be deleted"):m;
+  if(row.stock_applied){ const u=await sb.rpc("save_restock",{p_id:row.id,p_product_id:row.product_id,p_qty:row.qty,p_cost:row.unit_cost_cents,p_supplier:row.supplier||"",p_status:row.status,p_test:true}); if(u.error) return toast(rsE(u.error.message)); rsCat(u.data) }
+  const r=await sb.from("restocks").delete().eq("id",row.id).eq("stock_applied",0); if(r.error) return toast(r.error.message); await loadRestock(); render(); toast(row.stock_applied?BT(`已删除，库存扣回 ${row.stock_applied} 件`,`Deleted; ${row.stock_applied} taken back out of stock`):BT("进货记录已删除","Restock deleted")) });
+function rsCat(d){ d=d||{}; if(d.changed&&d.product_id!=null&&d.stock!=null){ const it={...CAT.items}; it[d.product_id]={...(it[d.product_id]||{}),stock:d.stock}; CAT.items=it; applyCatalog() } }
+/* 进货记录里直接勾「测试」：已到货的真实记录改成测试会扣回库存，测试改回真实会加上库存 */
+document.addEventListener("change",async e=>{ const t=e.target; if(!t||!t.dataset||t.dataset.rstest==null||!owner||!admAllowed("stock")) return; const row=RST.find(x=>x.id===t.dataset.rstest); if(!row) return;
+  const want=t.checked; t.checked=!want; const msg=want?(row.stock_applied?[`确认改成测试进货？之前加进库存的 ${row.stock_applied} 件会扣回。`,`Mark as a test restock? The ${row.stock_applied} added to stock will be taken back out.`]:["确认改成测试进货？","Mark as a test restock?"]):(row.status==="已到货"?[`确认改回真实进货？库存会加上 ${row.qty} 件。`,`Mark as a real restock? ${row.qty} will be added to stock.`]:["确认改回真实进货？","Mark as a real restock?"]);
+  if(!(await cfmAsk(msg))) return; const sb=window.HOLO_AUTH&&window.HOLO_AUTH.client(); if(!sb) return;
+  const u=await sb.rpc("save_restock",{p_id:row.id,p_product_id:row.product_id,p_qty:row.qty,p_cost:row.unit_cost_cents,p_supplier:row.supplier||"",p_status:row.status,p_test:want}); if(u.error) return toast(/stock_short/.test(u.error.message)?BT("库存不够扣回（可能已经卖掉了）","Not enough stock left to take back"):u.error.message);
+  rsCat(u.data); await loadRestock(); render(); toast(want?BT("已改成测试进货","Marked as test"):BT("已改回真实进货","Marked as real")) });
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-stmore],[data-rexp],[data-stc],[data-stl],[data-sts]"); if(!b||!owner) return;
   if(b.dataset.stc!=null){ ui.stc=b.dataset.stc; ui.stn=40; return render() }
   if(b.dataset.stl!=null){ ui.stl=b.dataset.stl; ui.sts=""; ui.stn=40; return render() }
@@ -5452,14 +5490,16 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
     .concat(stockRows().filter(x=>x.need&&!ids.has(x.p.id)).map(x=>({p:x.p,id:x.p.id,qty:"",cost:x.cost,sup:(x.p.sup||[]).join(" / "),st:"要进货（还没开单）"})));
   if(!list.length) return toast("现在没有要买的货");
   /* 2026-11-30 店主：进货单要直接发给供应商，全部英文，只留 商品、语言版本、系列、图片、数量。不放单价、供应商、状态、图片链接 */
-  const rows=list.map(x=>({p:x.p,img:abs(x.p),cols:poRow(x.p,x.id),qty:x.qty}));
+  const sel=ui.rexSup||"", k0=b.dataset.rexp, list2=sel&&!/^q/.test(k0)?list.filter(x=>String(x.sup||"").trim()===sel):list;
+  if(!list2.length) return toast(BT(`没有要跟「${sel}」买的货。请先在进货卡片填供应商。`,`Nothing to buy from ${sel}. Fill in the supplier on the restock lines first.`));
+  const rows=list2.map(x=>{ const s=sel?SP.find(y=>y.supplier===sel&&y.product_id===x.id):null; return {p:x.p,img:abs(x.p),cols:poRow(x.p,x.id),qty:x.qty,ssku:s?s.supplier_sku||"":"",sup:sel} });
   /* 2026-11-30 店主：进货单和询价单两个都要，但分开。进货单 = 要买什么、多少；询价单 = 给供应商填价钱、库存、交期 */
   const k=b.dataset.rexp, rfq=/^q/.test(k);
-  if(/x$/.test(k)) return poXlsx(rows,rfq).then(n=>toast(BT(`已导出 ${n} 项（${rfq?"询价单":"进货单"} Excel）`,`Exported ${n} items (${rfq?"RFQ":"purchase list"} Excel)`))).catch(()=>toast(BT("Excel 导出失败，请改用 CSV","Excel export failed. Please use CSV.")));
+  if(/x$/.test(k)) return poXlsx(rows,rfq,sel).then(n=>toast(BT(`已导出 ${n} 项（${rfq?"询价单":"进货单"} Excel）`,`Exported ${n} items (${rfq?"RFQ":"purchase list"} Excel)`))).catch(()=>toast(BT("Excel 导出失败，请改用 CSV","Excel export failed. Please use CSV.")));
   const H=rfq?RFQ_COLS.map(c=>c[0]):["Product","Language","Set","Image","Quantity"];
-  const body=rows.map((r,i)=>(rfq?[cell(r.p?r.p.id:""),cell(r.cols[0]),cell(r.cols[1]),cell(r.cols[2]),img(r.img),cell(poUnit(r.p,r.cols[0])),cell(r.qty),"","","","",rfqAmt(i+2),"","","",""]:[cell(r.cols[0]),cell(r.cols[1]),cell(r.cols[2]),img(r.img),cell(r.qty)]).join(","));
+  const body=rows.map((r,i)=>(rfq?[cell(r.p?r.p.id:""),cell(r.cols[0]),cell(r.cols[1]),cell(r.cols[2]),img(r.img),cell(poUnit(r.p,r.cols[0])),cell(r.qty),"","","","",rfqAmt(i+2),"","",cell(r.ssku),""]:[cell(r.cols[0]),cell(r.cols[1]),cell(r.cols[2]),img(r.img),cell(r.qty)]).join(","));
   const csv="\uFEFF"+[H.map(cell).join(",")].concat(body).join("\r\n");
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download=(rfq?"holofen-rfq-":"holofen-purchase-list-")+dayStr(Date.now())+".csv"; a.click(); toast(BT(`已导出 ${list.length} 项（${rfq?"询价单":"进货单"} CSV）`,`Exported ${list.length} items (${rfq?"RFQ":"purchase list"} CSV)`)) });
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download=(rfq?"holofen-rfq-":"holofen-purchase-list-")+(sel?sel.replace(/[^\w\u4e00-\u9fff-]+/g,"_")+"-":"")+dayStr(Date.now())+".csv"; a.click(); toast(BT(`已导出 ${list.length} 项（${rfq?"询价单":"进货单"} CSV）`,`Exported ${list.length} items (${rfq?"RFQ":"purchase list"} CSV)`)) });
 /* 进货单的英文商品名：写清楚是什么商品（盒装、铁盒、单包、ETB…），日文名换成英文系列名 */
 const PO_LANG=p=>!p?"":p.lang==="jp"||/^jp-/.test(p.id)?"Japanese":p.lang==="cn"?"Chinese":"English";
 function poType(p,n){ const t=n.toLowerCase(), c=p.c;
@@ -5492,12 +5532,12 @@ function poLib(){ if(window.ExcelJS) return Promise.resolve(window.ExcelJS); con
   return load("vendor/exceljs-4.4.0.min.js").catch(()=>load("https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js")) }
 async function poPic(wb,ws,url,col,row,cw,rh){ const bl=await (await fetch(url)).blob(), bm=await createImageBitmap(bl), k=Math.min((cw-8)/bm.width,(rh-8)/bm.height,1), cv=document.createElement("canvas"); cv.width=Math.round(bm.width*k*2); cv.height=Math.round(bm.height*k*2); const g=cv.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,cv.width,cv.height); g.drawImage(bm,0,0,cv.width,cv.height);
   const id=wb.addImage({base64:cv.toDataURL("image/jpeg",.9),extension:"jpeg"}), w=cv.width/2, h=cv.height/2; ws.addImage(id,{tl:{col:col+(cw-w)/2/cw,row:row+(rh-h)/2/rh},ext:{width:w,height:h},editAs:"oneCell"}) }
-async function poXlsx(rows,rfq){ toast(BT("正在做 Excel…","Preparing Excel…")); const X=await poLib(), wb=new X.Workbook(), RH=118, PX=1.333, hdFill={type:"pattern",pattern:"solid",fgColor:{argb:"FFE6F4EF"}}, sup={type:"pattern",pattern:"solid",fgColor:{argb:"FFFFF7E0"}}, thin={style:"thin",color:{argb:"FFD9D9D9"}};
+async function poXlsx(rows,rfq,sel){ toast(BT("正在做 Excel…","Preparing Excel…")); const X=await poLib(), wb=new X.Workbook(), RH=118, PX=1.333, hdFill={type:"pattern",pattern:"solid",fgColor:{argb:"FFE6F4EF"}}, sup={type:"pattern",pattern:"solid",fgColor:{argb:"FFFFF7E0"}}, thin={style:"thin",color:{argb:"FFD9D9D9"}};
   wb.creator="Holofen"; const no=rfqNo(), today=dayStr(Date.now());
   if(rfq){ const cv=wb.addWorksheet("Cover",{pageSetup:{paperSize:9,orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0}}); cv.columns=[{width:30},{width:34},{width:26},{width:30}];
     const put=(r,a)=>{ const row=cv.getRow(r); a.forEach((v,i)=>{ row.getCell(i+1).value=v }); return row };
     put(1,["HOLOFEN  |  REQUEST FOR QUOTATION"]).font={bold:true,size:16}; cv.mergeCells("A1:D1"); cv.getRow(1).height=30;
-    [["Buyer","Holofen","RFQ No.",no],["Issued",today,"Currency","MYR"],["Supplier","","Quote date",""],["Contact","","Valid until",""],["Phone / Email","","Payment terms",""],["Ship to","","Delivery terms",""],["Buyer contact","holofenn@gmail.com","Supplier quote ref.",""]].forEach((a,i)=>{ const row=put(i+2,a); row.height=22; [1,3].forEach(c=>{ row.getCell(c).font={bold:true}; row.getCell(c).fill=hdFill }); [2,4].forEach(c=>{ row.getCell(c).border={bottom:thin} }); if(a[1]==="") row.getCell(2).fill=sup; if(a[3]==="") row.getCell(4).fill=sup });
+    [["Buyer","Holofen","RFQ No.",no],["Issued",today,"Currency","MYR"],["Supplier",sel||"","Quote date",""],["Contact","","Valid until",""],["Phone / Email","","Payment terms",""],["Ship to","","Delivery terms",""],["Buyer contact","holofenn@gmail.com","Supplier quote ref.",""]].forEach((a,i)=>{ const row=put(i+2,a); row.height=22; [1,3].forEach(c=>{ row.getCell(c).font={bold:true}; row.getCell(c).fill=hdFill }); [2,4].forEach(c=>{ row.getCell(c).border={bottom:thin} }); if(a[1]==="") row.getCell(2).fill=sup; if(a[3]==="") row.getCell(4).fill=sup });
     const n=rows.length+1; put(10,["QUOTATION SUMMARY"]).font={bold:true,size:13};
     put(11,["Goods (MYR)",{formula:`SUM('Quotation'!L2:L${n})`},"Priced lines",{formula:`COUNT('Quotation'!K2:K${n})`}]); put(12,["Freight (MYR)","","Tax / fees (MYR)",""]); put(13,["Total (MYR)",{formula:"IF(AND(B12<>\"\",D12<>\"\"),B11+B12+D12,\"\")"}]);
     [11,12,13].forEach(r=>{ const row=cv.getRow(r); row.height=22; [1,3].forEach(c=>{ if(row.getCell(c).value){ row.getCell(c).font={bold:true}; row.getCell(c).fill=hdFill } }); [2,4].forEach(c=>{ row.getCell(c).numFmt="#,##0.00" }) }); cv.getCell("B12").fill=sup; cv.getCell("D12").fill=sup;
@@ -5508,12 +5548,88 @@ async function poXlsx(rows,rfq){ toast(BT("正在做 Excel…","Preparing Excel�
   const hr=ws.getRow(1); hr.height=34; hr.font={bold:true}; hr.alignment={vertical:"middle",wrapText:true}; hr.eachCell((c,i)=>{ c.fill=rfq&&i>=8&&i!==12?sup:hdFill; c.border={bottom:thin} });
   ws.views=[{state:"frozen",ySplit:1}];
   for(let i=0;i<rows.length;i++){ const r=rows[i], q=r.qty===""?null:Number(r.qty), R=i+2;
-    const vals=rfq?[r.p?r.p.id:"",r.cols[0],r.cols[1],r.cols[2],"",poUnit(r.p,r.cols[0]),q,null,null,null,null,{formula:`IF(AND(J${R}<>"",K${R}<>""),J${R}*K${R},"")`},null,null,"",""]:[r.cols[0],r.cols[1],r.cols[2],"",q];
+    const vals=rfq?[r.p?r.p.id:"",r.cols[0],r.cols[1],r.cols[2],"",poUnit(r.p,r.cols[0]),q,null,null,null,null,{formula:`IF(AND(J${R}<>"",K${R}<>""),J${R}*K${R},"")`},null,null,r.ssku||"",""]:[r.cols[0],r.cols[1],r.cols[2],"",q];
     const row=ws.addRow(vals); row.height=RH*0.75; row.alignment={vertical:"middle",wrapText:true};
     row.eachCell({includeEmpty:true},(c,ci)=>{ c.border={bottom:thin}; if(rfq&&ci>=8&&ci!==12) c.fill=sup; if(typeof vals[ci-1]==="number"||ci===C.length&&!rfq) c.alignment={vertical:"middle",horizontal:"center"} });
     if(rfq){ row.getCell(11).numFmt="#,##0.00"; row.getCell(12).numFmt="#,##0.00" }
     if(r.img){ try{ await poPic(wb,ws,r.img,ic,i+1,C[ic][1]*7+5,RH) }catch(_){ row.getCell(ic+1).value="(no image)" } } }
-  const buf=await wb.xlsx.writeBuffer(), a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})); a.download=(rfq?"holofen-rfq-":"holofen-purchase-list-")+today+".xlsx"; a.click(); return rows.length }
+  const buf=await wb.xlsx.writeBuffer(), a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})); a.download=(rfq?"holofen-rfq-":"holofen-purchase-list-")+(sel?sel.replace(/[^\w\u4e00-\u9fff-]+/g,"_")+"-":"")+today+".xlsx"; a.click(); return rows.length }
+
+/* ---------- 2026-11-30 供应商价格：每个供应商 × 每个商品一行目前价格（旧价格留在 history），只有有进货权限的人看得到 ---------- */
+const spRM=x=>x.unit_price_cents==null?"—":(x.currency==="MYR"?"RM":x.currency+" ")+sen(x.unit_price_cents);
+const spOf=pid=>SP.filter(x=>x.product_id===pid&&x.unit_price_cents!=null).sort((a,b)=>(a.currency==="MYR"?0:1)-(b.currency==="MYR"?0:1)||a.unit_price_cents-b.unit_price_cents);
+function spSups(){ return [...new Set(SP.map(x=>x.supplier).concat(RST.map(r=>r.supplier||""),ALLP.flatMap(p=>p.sup||[])).map(s=>String(s||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)) }
+function spBest(pid){ const s=spOf(pid); return s.length?`<b>${spRM(s[0])}</b><br><small class="muted">${esc(s[0].supplier)}${s.length>1?BT(` 等 ${s.length} 家`,` +${s.length-1}`):""}</small>`:`<span class="muted">—</span>` }
+function spChips(pid){ const s=spOf(pid); return s.length?`<div class="spq"><span class="muted">${B("供应商报价（点一下填进去）：","Supplier prices (tap to use):")}</span>${s.map(x=>`<button type="button" class="sm" data-spfill="${esc(x.id)}">${esc(x.supplier)} ${spRM(x)}</button>`).join("")}</div>`:"" }
+const spPL=()=>ALLP.filter(p=>p.c!=="single"&&!p.svc);
+const spPV=p=>`${p.id} · ${PN(p)} · ${p.s||""}${p.lng?" · "+lngT(p.lng):""}`;
+function spDL(){ return `<datalist id="splist">${spSups().map(s=>`<option value="${esc(s)}">`).join("")}</datalist>` }
+function admSP(){ const sups=spSups(), f=ui.spf||"", q=(ui.spq||"").toLowerCase(), E=ui.spE, I=ui.spImp;
+  const nm=x=>{ const p=PM[x.product_id]; return p?PN(p)+" "+(p.s||""):x.product_id };
+  const list=SP.filter(x=>(!f||x.supplier===f)&&(!q||(nm(x)+" "+x.product_id+" "+x.supplier+" "+(x.supplier_sku||"")).toLowerCase().includes(q))).sort((a,b)=>nm(a).localeCompare(nm(b))||(a.unit_price_cents??1e12)-(b.unit_price_cents??1e12));
+  const best={}; SP.forEach(x=>{ if(x.unit_price_cents==null||x.currency!=="MYR") return; const b=best[x.product_id]; if(b==null||x.unit_price_cents<b) best[x.product_id]=x.unit_price_cents });
+  const pc=p=>`<div class="stp"><img class="stth" src="${simg(p)}" alt="" loading="lazy"><div><b><button type="button" class="linkbtn pedit" data-aedit="${esc(p.id)}" title="${BT("编辑商品资料","Edit product details")}">${esc(PN(p))}</button></b><div class="muted">${esc(p.s||"")}${p.lng?" · "+esc(lngT(p.lng)):""}</div></div></div>`;
+  const ed=E&&E.id?SP.find(x=>x.id===E.id):null, v=ed||E||{};
+  const form=E?`<form class="panel stack" id="spform" data-spform="1" style="gap:10px"><h3 style="margin:0">${ed?B("修改供应商价格","Edit supplier price"):B("新增供应商价格","Add supplier price")}</h3>
+    <label class="f">${B("商品","Product")}<input name="p" list="splp" required value="${esc(v.product_id&&PM[v.product_id]?spPV(PM[v.product_id]):v.product_id||"")}" placeholder="${BT("打商品名字或系列来找","Type a product or set name")}" ${ed?"readonly":""}></label>
+    <datalist id="splp">${E&&!ed?spPL().map(p=>`<option value="${esc(spPV(p))}">`).join(""):""}</datalist>
+    <div class="row"><label class="f" style="flex:1 1 200px">${B("供应商","Supplier")}<input name="s" list="splist" maxlength="120" required value="${esc(v.supplier||ui.spf||"")}" ${ed?"readonly":""}></label><label class="f" style="flex:0 1 150px">${B("单价","Unit price")}<input name="pr" inputmode="decimal" value="${v.unit_price_cents==null?"":sen(v.unit_price_cents)}"></label><label class="f" style="flex:0 1 110px">${B("币种","Currency")}<select name="cur">${["MYR","USD","SGD","JPY","CNY","HKD","TWD"].map(c=>`<option ${c===(v.currency||"MYR")?"selected":""}>${c}</option>`).join("")}</select></label></div>
+    <div class="row"><label class="f" style="flex:0 1 120px">${B("起订量","MOQ")}<input name="moq" inputmode="numeric" value="${v.moq??""}"></label><label class="f" style="flex:0 1 120px">${B("交期（天）","Lead days")}<input name="ld" inputmode="numeric" value="${v.lead_days??""}"></label><label class="f" style="flex:0 1 130px">${B("箱规（每箱几件）","Units per case")}<input name="uc" inputmode="numeric" value="${v.units_per_case??""}"></label><label class="f" style="flex:0 1 120px">${B("可供量","Available")}<input name="av" inputmode="numeric" value="${v.available_qty??""}"></label></div>
+    <div class="row"><label class="f" style="flex:1 1 200px">${B("供应商货号 / 条码","Supplier SKU / barcode")}<input name="sku" maxlength="80" value="${esc(v.supplier_sku||"")}"></label><label class="f" style="flex:0 1 180px">${B("报价日期","Quote date")}<input name="d" type="date" value="${esc(v.quoted_on||dayStr(Date.now()))}"></label></div>
+    <label class="f">${B("备注（原封状态、散包来源等）","Notes (seal condition, loose-pack source, etc.)")}<input name="n" maxlength="500" value="${esc(v.note||"")}"></label>
+    <div class="row"><button class="pri" type="submit">${B("保存供应商价格","Save supplier price")}</button><button type="button" data-spcancel="1">${B("取消","Cancel")}</button></div></form>`:"";
+  const imp=I?`<div class="panel stack" style="gap:10px"><h3 style="margin:0">${B("核对供应商报价","Check the supplier's quote")}</h3><p class="muted" style="margin:0">${B(`从「${esc(I.file)}」读到 ${I.rows.length} 个有填价钱或资料的商品${I.skip?`，${I.skip} 行没填或找不到商品，已跳过`:""}。确认供应商名字后保存，会更新这个供应商的价格（旧价格会留在历史里）。`,`Read ${I.rows.length} filled lines from ${esc(I.file)}${I.skip?`; skipped ${I.skip}`:""}. Check the supplier name, then save. Old prices are kept in the history.`)}</p>
+    <div class="row"><label class="f" style="flex:1 1 220px">${B("供应商","Supplier")}<input id="spi-s" list="splist" maxlength="120" value="${esc(I.sup||"")}"></label><label class="f" style="flex:0 1 180px">${B("报价日期","Quote date")}<input id="spi-d" type="date" value="${esc(I.d||dayStr(Date.now()))}"></label></div>
+    <div class="tw"><table><thead><tr><th>${B("商品","Product")}</th><th class="n">${B("单价","Price")}</th><th class="n">MOQ</th><th class="n">${B("可供量","Avail.")}</th><th class="n">${B("交期","Lead")}</th><th class="n">${B("箱规","Case")}</th><th>${B("货号","SKU")}</th><th>${B("备注","Notes")}</th></tr></thead><tbody>${I.rows.map(r=>`<tr><td>${pc(PM[r.product_id])}</td><td class="n">${r.unit_price_cents==null?"—":"RM"+sen(r.unit_price_cents)}</td><td class="n">${r.moq??"—"}</td><td class="n">${r.available_qty??"—"}</td><td class="n">${r.lead_days??"—"}</td><td class="n">${r.units_per_case??"—"}</td><td>${esc(r.supplier_sku||"")}</td><td>${esc(r.note||"")}</td></tr>`).join("")}</tbody></table></div>
+    <div class="row"><button class="pri" data-spisave="1">${B(`保存这 ${I.rows.length} 个报价`,`Save these ${I.rows.length} prices`)}</button><button type="button" data-spicancel="1">${B("取消","Cancel")}</button></div></div>`:"";
+  return `<p class="muted">${B("这里记每个供应商每个商品的进价。三个地方会自动连起来：进货卡片保存时会把这次的单价记进来；进货卡片会列出各供应商的报价，点一下就填好；导出询价单发给供应商，对方填好后在这里「导入」，价格就全部更新。","Prices from each supplier for each product. Saving a restock line records its unit cost here; restock lines list supplier prices to fill in with one tap; export an RFQ, and import the supplier's filled-in file here to update all prices.")}</p>
+  ${ui.spErr?`<p class="note">${B("供应商价格表读不到："+esc(ui.spErr),"Can't read supplier prices: "+esc(ui.spErr))}</p>`:""}
+  <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="pri" data-spnew="1">${B("＋ 新增价格","＋ Add a price")}</button><label class="upshot">${B("导入供应商填好的询价单（Excel）","Import a filled-in RFQ (Excel)")}<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-spimp="1" hidden></label><input id="spq" type="search" placeholder="${BT("搜索商品、供应商、货号","Search product, supplier, SKU")}" value="${esc(ui.spq||"")}" style="flex:1 1 200px"></div>
+  ${imp}${form}
+  ${sups.length?`<div class="chips" role="group" aria-label="${BT("供应商","Supplier")}"><button data-spf="" class="${!f?"on":""}">${BT("全部供应商","All suppliers")} <span class="cnt">${SP.length}</span></button>${sups.map(s=>`<button data-spf="${esc(s)}" class="${f===s?"on":""}">${esc(s)} <span class="cnt">${SP.filter(x=>x.supplier===s).length}</span></button>`).join("")}</div>`:""}
+  ${list.length?`<div class="tw"><table class="sptab"><thead><tr><th>${B("商品","Product")}</th><th>${B("供应商","Supplier")}</th><th class="n">${B("单价","Price")}</th><th class="n">MOQ</th><th class="n">${B("交期","Lead")}</th><th class="n">${B("箱规","Case")}</th><th class="n">${B("可供量","Avail.")}</th><th>${B("货号","SKU")}</th><th>${B("报价日期","Quoted")}</th><th>${B("上次价格","Previous")}</th><th></th></tr></thead><tbody>${list.map(x=>{ const p=PM[x.product_id], h=Array.isArray(x.history)&&x.history[0], lo=x.currency==="MYR"&&x.unit_price_cents!=null&&best[x.product_id]===x.unit_price_cents&&SP.filter(y=>y.product_id===x.product_id).length>1;
+    return `<tr><td>${p?pc(p):esc(x.product_id)}</td><td data-l="${BT("供应商","Supplier")}">${esc(x.supplier)}${x.source==="rfq"?` <small class="chip">${BT("询价单","RFQ")}</small>`:""}</td><td data-l="${BT("单价","Price")}" class="n"><b>${spRM(x)}</b>${lo?`<br><small class="chip cps-on">${BT("最便宜","Lowest")}</small>`:""}</td><td data-l="${BT("MOQ","MOQ")}" class="n">${x.moq??"—"}</td><td data-l="${BT("交期","Lead")}" class="n">${x.lead_days!=null?x.lead_days+BT(" 天"," d"):"—"}</td><td data-l="${BT("箱规","Case")}" class="n">${x.units_per_case??"—"}</td><td data-l="${BT("可供量","Avail.")}" class="n">${x.available_qty??"—"}</td><td data-l="${BT("货号","SKU")}">${esc(x.supplier_sku||"")}</td><td data-l="${BT("报价日期","Quoted")}">${esc(x.quoted_on||"")}</td><td data-l="${BT("上次价格","Previous")}">${h?`${(h.c==="MYR"?"RM":h.c+" ")+sen(h.p)}<br><small class="muted">${esc(h.d||"")}${x.unit_price_cents!=null&&h.c===x.currency?` ${x.unit_price_cents>h.p?"↑":x.unit_price_cents<h.p?"↓":""}`:""}</small>`:`<span class="muted">—</span>`}</td><td class="cpact"><button type="button" class="sm" data-spedit="${esc(x.id)}">${B("修改","Edit")}</button> <button class="sm linkbtn" data-spdel="${esc(x.id)}">${B("删除","Delete")}</button></td></tr>` }).join("")}</tbody></table></div>`:`<p class="muted">${SP.length?B("没有符合的价格。","No matching prices."):B("还没有供应商价格。可以按「新增价格」，或导入供应商填好的询价单。","No supplier prices yet. Add one, or import a filled-in RFQ.")}</p>`}` }
+async function spParse(file){ const X=await poLib(), wb=new X.Workbook(); await wb.xlsx.load(await file.arrayBuffer());
+  const T=v=>{ if(v==null) return ""; if(typeof v==="object"){ if(v instanceof Date) return v.toISOString().slice(0,10); if(v.result!=null) return T(v.result); if(v.text!=null) return String(v.text); if(v.richText) return v.richText.map(r=>r.text).join(""); return "" } return String(v).trim() };
+  let sup="", d="";
+  const cv=wb.worksheets.find(w=>/cover|封面/i.test(w.name)); if(cv) cv.eachRow(r=>{ r.eachCell((c,i)=>{ const t=T(c.value); if(/^(supplier|供应商)\b/i.test(t)&&!/quote|ref|货号/i.test(t)) sup=sup||T(r.getCell(i+1).value); if(/quote date|报价日期/i.test(t)) d=d||T(r.getCell(i+1).value) }) });
+  const ws=wb.worksheets.find(w=>/quotation|rfq|报价|进货明细/i.test(w.name))||wb.worksheets[wb.worksheets.length-1]; if(!ws) throw 0;
+  let hr=0, col={}; const pats={sku:/store sku|网站货号/i,pr:/unit price|单价/i,moq:/\bmoq\b|起订/i,av:/available|可供/i,ld:/lead|交期/i,uc:/per case|箱规/i,ss:/supplier sku|barcode|条码/i,n:/notes?\b|备注/i};
+  for(let r=1;r<=6&&!hr;r++){ const row=ws.getRow(r), c={}; row.eachCell((cl,i)=>{ const t=T(cl.value); for(const k in pats) if(c[k]==null&&pats[k].test(t)) c[k]=i }); if(c.sku){ hr=r; col=c } }
+  if(!hr) throw new Error("nohead");
+  const out=[]; let skip=0; const n=x=>{ const t=String(x).replace(/[, ]/g,""); if(!t) return null; const v=Math.round(Number(t)); return isFinite(v)&&v>=0?v:null };
+  for(let r=hr+1;r<=ws.rowCount;r++){ const row=ws.getRow(r), g=k=>col[k]?T(row.getCell(col[k]).value):"", pid=g("sku"); if(!pid) continue; if(!PM[pid]){ skip++; continue }
+    const ps=g("pr").replace(/[^\d.]/g,""), pr=ps?toSen((+ps).toFixed(2)):null, x={product_id:pid,unit_price_cents:pr,moq:n(g("moq")),available_qty:n(g("av")),lead_days:n(g("ld")),units_per_case:n(g("uc")),supplier_sku:g("ss").slice(0,80),note:g("n").slice(0,500)};
+    if(x.unit_price_cents==null&&x.moq==null&&x.available_qty==null&&x.lead_days==null&&!x.note){ skip++; continue } out.push(x) }
+  return {file:file.name,sup,d:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:"",rows:out,skip} }
+document.addEventListener("change",async e=>{ const t=e.target; if(!t||!owner) return;
+  if(t.id==="rexsup"){ ui.rexSup=t.value; return }
+  if(t.dataset&&t.dataset.spimp){ const f=t.files&&t.files[0]; t.value=""; if(!f) return; toast(BT("正在读报价…","Reading the quote…")); try{ const r=await spParse(f); if(!r.rows.length) return toast(BT("这个文件里没有填好的价格","No filled-in prices in this file")); ui.spImp=r; render() }catch(_){ toast(BT("读不到这个文件，请用我们导出的询价单（Excel）","Can't read this file. Please use the RFQ Excel we exported.")) } } });
+document.addEventListener("input",e=>{ if(e.target.id==="spq"){ ui.spq=e.target.value; clearTimeout(admSP.t); admSP.t=setTimeout(render,200) } });
+document.addEventListener("click",async e=>{ const b=e.target.closest&&e.target.closest("[data-stv],[data-spf],[data-spnew],[data-spedit],[data-spcancel],[data-spdel],[data-spfill],[data-spisave],[data-spicancel]"); if(!b||!owner) return; const ds=b.dataset;
+  if(ds.stv!=null){ ui.stv2=ds.stv; return render() }
+  if(ds.spf!=null){ ui.spf=ds.spf; return render() }
+  if(ds.spnew){ ui.spE={}; render(); const f=document.getElementById("spform"); if(f) f.scrollIntoView({block:"start",behavior:"smooth"}); return }
+  if(ds.spedit){ ui.spE={id:ds.spedit}; render(); const f=document.getElementById("spform"); if(f) f.scrollIntoView({block:"start",behavior:"smooth"}); return }
+  if(ds.spcancel){ ui.spE=null; return render() }
+  if(ds.spicancel){ ui.spImp=null; return render() }
+  if(ds.spfill){ const x=SP.find(y=>y.id===ds.spfill), f=b.closest("form"); if(!x||!f) return; f.supplier.value=x.supplier; if(x.currency==="MYR"&&x.unit_price_cents!=null) f.cost.value=sen(x.unit_price_cents); else toast(BT("这个报价不是马币，单价请自己换算","This price isn't in MYR; please convert the cost yourself")); return }
+  if(!admAllowed("stock")) return; const sb=window.HOLO_AUTH&&window.HOLO_AUTH.client&&window.HOLO_AUTH.client(); if(!sb) return toast(BT("数据库没连上","Database not connected"));
+  if(ds.spdel){ const r=await sb.from("supplier_prices").delete().eq("id",ds.spdel); if(r.error) return toast(r.error.message); await loadRestock(); render(); return toast(BT("已删除","Deleted")) }
+  if(ds.spisave){ const I=ui.spImp; if(!I) return; const sup=(document.getElementById("spi-s").value||"").trim(), d=document.getElementById("spi-d").value||null; if(!sup) return toast(BT("请填供应商名字","Please enter the supplier name"));
+    const rows=I.rows.map(x=>({...x,supplier:sup,currency:"MYR",quoted_on:d,source:"rfq"})); const r=await sb.from("supplier_prices").upsert(rows,{onConflict:"supplier,product_id"}); if(r.error) return toast(r.error.message);
+    ui.spImp=null; ui.spf=sup; await loadRestock(); render(); return toast(BT(`已保存 ${rows.length} 个「${sup}」的报价`,`Saved ${rows.length} prices from ${sup}`)) } });
+document.addEventListener("submit",async e=>{ const f=e.target.closest&&e.target.closest("[data-spform]"); if(!f||!owner) return; e.preventDefault(); if(!admAllowed("stock")) return;
+  const ed=ui.spE&&ui.spE.id?SP.find(x=>x.id===ui.spE.id):null, pid=ed?ed.product_id:String(f.p.value||"").split(" · ")[0].trim(), sup=ed?ed.supplier:String(f.s.value||"").trim();
+  if(!PM[pid]) return toast(BT("请从清单里选一个商品","Please pick a product from the list")); if(!sup) return toast(BT("请填供应商","Please enter the supplier"));
+  const prS=f.pr.value.trim(), pr=prS?toSen(prS):null; if(prS&&pr==null) return toast(BT("单价请填数字，例如 12.50","Price must be a number, e.g. 12.50"));
+  const n=v=>{ const t=String(v||"").trim(); if(!t) return null; const x=Number(t); return Number.isInteger(x)&&x>=0?x:NaN }, moq=n(f.moq.value), ld=n(f.ld.value), uc=n(f.uc.value), av=n(f.av.value);
+  if([moq,ld,uc,av].some(x=>Number.isNaN(x))) return toast(BT("起订量、交期、箱规、可供量请填整数","MOQ, lead days, case and available must be whole numbers"));
+  if(!ed&&SP.some(x=>x.supplier===sup&&x.product_id===pid)) return toast(BT("这个供应商已经有这个商品的价格，请按「修改」","This supplier already has a price for this product. Use Edit."));
+  const sb=window.HOLO_AUTH&&window.HOLO_AUTH.client&&window.HOLO_AUTH.client(); if(!sb) return toast(BT("数据库没连上","Database not connected"));
+  const row={supplier:sup,product_id:pid,unit_price_cents:pr,currency:f.cur.value,moq,lead_days:ld,units_per_case:uc,available_qty:av,supplier_sku:f.sku.value.trim().slice(0,80),note:f.n.value.trim().slice(0,500),quoted_on:f.d.value||null,source:"manual"};
+  const r=ed?await sb.from("supplier_prices").update(row).eq("id",ed.id):await sb.from("supplier_prices").insert(row); if(r.error) return toast(/duplicate|unique/.test(r.error.message)?BT("这个供应商已经有这个商品的价格","This supplier already has a price for this product"):r.error.message);
+  ui.spE=null; await loadRestock(); render(); toast(BT("供应商价格已保存","Supplier price saved")) });
 function nmId(id){ const p=PM[id]; return p?PN(p):id }
 { const _adm=V.admin; V.admin=()=>owner&&ui.atab==="lucky"?admLucky():_adm() }
 /* ---------- 后台精简（v69）：一件事只在一个地方。5 页：订单、商品、用户、审核、设置 ----------
@@ -6274,6 +6390,7 @@ readHash(); initStore(); initExtra(); initLucky(); initFaq(); initPay(); setTime
     ['[data-cpsave]',["确认保存这个优惠码？保存后顾客马上就能用。","Save this promo code? Customers can use it right away."]],
     ['[data-cpoff]',el=>el.dataset.v==="1"?["确认重新启用这个优惠码？","Turn this promo code back on?"]:["确认停用这个优惠码？停用后顾客就不能再用，已经下的单不受影响。","Turn off this promo code? Customers can't use it any more; existing orders are not affected."]],
     ['[data-cpdel]',["确认删除这个优惠码？删除后不能恢复。","Delete this promo code? This can't be undone."]],
+    ['[data-spdel]',["确认删除这个供应商价格？删除后不能恢复。","Delete this supplier price? This can't be undone."]],
     ['[data-rwsent="1"]',["确认这份会员奖励已经安排好？","Mark this reward as arranged?"]],
     ['[data-rwsave]',["确认保存会员奖励？保存后顾客马上看得到。","Save member rewards? Customers will see them right away."]],
     ['[data-abulk="1"]',["确认把选中的商品全部上架？","List all selected products?"]],
@@ -6289,7 +6406,8 @@ readHash(); initStore(); initExtra(); initLucky(); initFaq(); initPay(); setTime
     ['[data-sfsave]',["确认保存运费设置？顾客结账时马上按新的运费算。","Save shipping settings? Checkout uses the new fees right away."]],
     ['[data-sfdel]',["确认删掉这一行重量区间？（按「保存运费设置」后才生效）","Remove this weight row? (Takes effect when you save.)"]],
     ['[data-sfrm]',["确认删除这个寄送方式？（按「保存运费设置」后才生效）","Delete this delivery method? (Takes effect when you save.)"]],
-    ['[data-rsdel]',["确认删除这笔测试进货？删除后不能恢复。","Delete this test restock? This can't be undone."]],
+    ['[data-rsdel][data-rsstk]',el=>[`确认删除这笔进货记录？已加进库存的 ${el.dataset.rsstk} 件会扣回，删除后不能恢复。`,`Delete this restock? The ${el.dataset.rsstk} added to stock will be taken back out. This can't be undone.`]],
+    ['[data-rsdel]',["确认删除这笔进货记录？删除后不能恢复。","Delete this restock record? This can't be undone."]],
     ['form[data-rs] button[type=submit]',el=>{ const f=el.form, t=f&&f.test&&f.test.checked, st=f&&f.status&&f.status.value; return t?["确认保存这笔测试进货？测试进货不会动库存。","Save this test restock? It won't change stock."]:st==="已到货"?["确认这批货已经到了？数量会加进库存。","Confirm this stock has arrived? The quantity will be added to stock."]:["确认保存这笔进货？","Save this restock?"] }],
   ];
   const KW=/保存|删除|移除|确认|发送|寄出|通过|公开|上架|下架|报价|还原|退回|完成|标记|计入/, SKIP=/取消选择|全选|刷新|下载|搜索|新增|加一个/;
@@ -6300,11 +6418,13 @@ readHash(); initStore(); initExtra(); initLucky(); initFaq(); initPay(); setTime
     const t=label(b)||b.value||"", zh=(()=>{ const c=b.cloneNode(true); c.querySelectorAll(".en,.tr,svg").forEach(x=>x.remove()); return c.textContent })(); if(!t||SKIP.test(zh)||!KW.test(zh)) return null;
     return [b,["确认「"+t+"」？","Confirm: "+t+"?"]] }
   let pass=null;
-  function ask(el,m){ const old=document.getElementById("cfm"); if(old) old.remove();
+  /* 给勾选框之类不是按钮的操作用：弹同一个二次确认，按确认才回 true */
+  window.cfmAsk=m=>new Promise(res=>{ const b=document.createElement("button"); b.type="button"; b.hidden=true; document.body.appendChild(b); b.onclick=()=>res(true); ask(b,m,()=>{ b.remove(); res(false) }) });
+  function ask(el,m,onx){ const old=document.getElementById("cfm"); if(old) old.remove();
     const E=typeof isEN==="function"&&isEN(), d=document.createElement("div"); d.id="cfm"; d.className="cfm"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true");
     d.innerHTML='<div class="cfbox"><p class="cft"></p><p class="cfs">'+(E?"Tap Confirm to go ahead.":"这一步按了就生效，请再确认一次。")+'</p><div class="cfrow"><button type="button" data-cfno="1">'+(E?"Cancel":"取消")+'</button><button type="button" class="pri" data-cfok="1">'+(E?"Confirm":"确认")+'</button></div></div>';
     d.querySelector(".cft").textContent=E?m[1]:m[0]; document.body.appendChild(d);
-    const close=()=>{ d.remove(); document.removeEventListener("keydown",key,true) }, key=e=>{ if(e.key==="Escape"){ e.preventDefault(); close() } };
+    const close=()=>{ d.remove(); document.removeEventListener("keydown",key,true); if(onx) setTimeout(onx,0) }, key=e=>{ if(e.key==="Escape"){ e.preventDefault(); close() } };
     document.addEventListener("keydown",key,true);
     d.addEventListener("click",e=>{ if(e.target===d||e.target.closest("[data-cfno]")) return close();
       if(e.target.closest("[data-cfok]")){ close(); if(!el.isConnected) return; pass=el; try{ el.click() } finally { pass=null } } });
