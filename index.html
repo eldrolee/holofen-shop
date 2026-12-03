@@ -1,8 +1,12 @@
 <!doctype html>
 <meta charset="utf-8">
+<script>/* 2026-12-03 搜索引擎用的商品页 /p/<编号>、系列页 /set/<系列>：一打开就换回网站平常的 /#p/… 网址，其余照旧 */(function(){var m=/^\/(p|set)\/([^\/]+)\/?$/.exec(location.pathname);if(m){try{history.replaceState(null,"","/#"+m[1]+"/"+m[2])}catch(e){}}})()</script>
 <title>Holofen 宝可梦卡牌店</title>
 <meta name="description" content="Holofen：马来西亚宝可梦卡牌店，卖中文、英文、日文版原盒和补充包，也做代组服务，寄马来西亚、新加坡和中国。Pokémon TCG sealed products shipped from Malaysia.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://holofen-shop.eldrolee.workers.dev/">
+<meta property="og:url" content="https://holofen-shop.eldrolee.workers.dev/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://holofen-shop.eldrolee.workers.dev/#org","name":"Holofen","url":"https://holofen-shop.eldrolee.workers.dev/","logo":"https://holofen-shop.eldrolee.workers.dev/intro/holofen-mark.webp","email":"holofenn@gmail.com","sameAs":["https://www.instagram.com/holofen/"],"areaServed":["MY","SG","CN"]},{"@type":"OnlineStore","name":"Holofen 宝可梦卡牌店","alternateName":"Holofen Pokémon TCG","url":"https://holofen-shop.eldrolee.workers.dev/","parentOrganization":{"@id":"https://holofen-shop.eldrolee.workers.dev/#org"}},{"@type":"WebSite","name":"Holofen","url":"https://holofen-shop.eldrolee.workers.dev/","inLanguage":["zh","en"]}]}</script>
 <meta property="og:site_name" content="Holofen">
 <meta property="og:title" content="Holofen 宝可梦卡牌店">
 <meta property="og:description" content="中文、英文、日文版宝可梦卡原盒和补充包，马来西亚发货。Pokémon TCG sealed products shipped from Malaysia.">
@@ -2670,7 +2674,7 @@ body>footer .ftrust .fpay>span{white-space:nowrap;max-width:100%;box-sizing:bord
 })();
 </script>
 <div class="bgleaf v77" aria-hidden="true"><i style="--c:#0b6672;left:2.3%;--d:26.4s;animation-delay:-26.0s;--z:0.74"></i><i style="--c:#5fae7a;left:9.8%;--d:29.9s;animation-delay:-2.3s;--z:1.0"></i><i style="--c:#9fd3a8;left:14.4%;--d:30.9s;animation-delay:-2.8s;--z:0.75"></i><i style="--c:#f0c050;left:22.6%;--d:37.2s;animation-delay:-5.0s;--z:0.83"></i><i style="--c:#8ec9e6;left:30.1%;--d:39.2s;animation-delay:-23.1s;--z:0.94"></i><i style="--c:#e9a8a0;left:38.1%;--d:24.7s;animation-delay:-34.3s;--z:0.87"></i><i style="--c:#0b6672;left:41.4%;--d:25.9s;animation-delay:-12.3s;--z:1.19"></i><i style="--c:#5fae7a;left:48.2%;--d:33.3s;animation-delay:-25.6s;--z:0.92"></i><i style="--c:#9fd3a8;left:56.3%;--d:25.0s;animation-delay:-2.4s;--z:0.82"></i><i style="--c:#f0c050;left:63.5%;--d:30.8s;animation-delay:-12.6s;--z:1.05"></i><i style="--c:#8ec9e6;left:69.2%;--d:28.8s;animation-delay:-31.8s;--z:1.12"></i><i style="--c:#e9a8a0;left:75.0%;--d:33.2s;animation-delay:-21.0s;--z:1.23"></i><i style="--c:#0b6672;left:83.6%;--d:28.6s;animation-delay:-39.2s;--z:0.77"></i><i style="--c:#5fae7a;left:89.0%;--d:36.1s;animation-delay:-6.1s;--z:0.99"></i><b style="left:5.7%;top:64.1%;animation-delay:-4.6s;--z:0.94"></b><b style="left:85.2%;top:34.4%;animation-delay:-4.2s;--z:0.96"></b><b style="left:57.1%;top:46.3%;animation-delay:-5.0s;--z:1.17"></b><b style="left:47.0%;top:63.8%;animation-delay:-0.4s;--z:1.02"></b><b style="left:63.5%;top:91.4%;animation-delay:-4.9s;--z:0.77"></b><b style="left:38.7%;top:64.2%;animation-delay:-0.1s;--z:0.88"></b><b style="left:18.0%;top:17.8%;animation-delay:-0.4s;--z:1.06"></b><b style="left:14.3%;top:28.8%;animation-delay:-2.3s;--z:1.12"></b><b style="left:9.7%;top:45.7%;animation-delay:-3.3s;--z:1.13"></b><b style="left:79.8%;top:80.6%;animation-delay:-1.7s;--z:0.85"></b><em class="cn a"></em><em class="cn b"></em></div>
-<main><div class="wrap stack" id="view"></div></main>
+<main><div class="wrap stack" id="view"></div></main><script>document.querySelectorAll(".seo-pre").forEach(function(e){e.remove()});if(document.querySelector('link[rel="canonical"][href*="/p/"],link[rel="canonical"][href*="/set/"]')){addEventListener("hashchange",function f(){document.title="Holofen 宝可梦卡牌店";removeEventListener("hashchange",f)})}</script>
 <footer style="padding:0;border:0"><div id="band"></div><div class="wrap row" id="foot" style="padding-block:20px 40px"></div></footer>
 <div id="modal"></div>
 <div class="toast" id="toast" hidden></div>
@@ -4855,6 +4859,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v151","2026-12-03",["让 Google、Bing 等搜索引擎更容易搜到：每件在卖的商品有自己的网址 /p/商品编号，每个系列有 /set/系列名，搜索结果会显示该商品的名字、图片和马币价格（结构化资料 Product / Offer）；打开后还是同一个网站，直接弹出那件商品。价格和上下架按后台即时算。","新增 sitemap.xml（列出首页、所有在卖商品和系列），robots.txt 写上 sitemap 位置；首页加上店铺资料（Holofen、邮箱、IG）。AI 爬虫照样挡住，Google 和 Bing 不受影响。"]],
  ["v150","2026-11-30",["后台「进货」加「供应商价格」：记录每个供应商每个商品的单价（可选币种）、起订量、交期、箱规、可供量、供应商货号、报价日期和备注，改价时旧价格留在历史里，标出最便宜的一家。资料只有店主和有进货权限的员工看得到。","跟进货连起来：进货卡片保存时自动记下这个供应商的单价；进货卡片列出各供应商报价，点一下就填好；库存表多一栏「供应商最低价」；导出进货单可以选供应商（只列跟这家买的货），询价单会带上这家的货号；供应商填好的询价单 Excel 可以直接导入，价格一次更新。","进货记录每一笔都能勾「测试」或删除：已到货加进库存的，改成测试或删除时会先把库存扣回（库存不够扣就不让删），每一步都要二次确认。","商品资料都能改：编辑窗多了系列、类别、每盒几包、发售日期、商品页和官方页链接；在进货、供应商价格页点商品名字，也会弹出同一个编辑窗。"]],
  ["v149","2026-11-30",["改善方面22：首页背后的卡改成一横排一横排左右滚动，中间加回白色柔光；系列轮播全部改成深色有质感的底、系列主色从卡那边慢慢亮起来，Black Bolt（深黑配电光蓝）和 White Flare（珍珠白配火红）分开颜色；手机系列轮播拿掉箭头。","会自动滚的卡（商品、图鉴、行情 TOP 10 等）碰到就停，放开 2 秒后才慢慢继续；换速度改用平顺的方式，碰了又放不会卡。","全站背景换成跟页脚一样的奶油到薄荷渐变；手机首页四个入口排整齐、英文不超出格子，「往下滑看更多」放到按钮下面；手机页脚付款标签不再凸出；手机首页情报改成精简列表。"]],
  ["v148","2026-11-30",["进货页的导出分成「进货单」和「询价单」两个，各有 Excel 和 CSV，全部英文。进货单只有 Product、Language、Set、Image、Quantity；商品名写清楚是什么商品（ETB、单包、铁盒、整箱等，日文商品名换成英文系列名）。Excel 版图片直接放进放大的格子里。","询价单照店主样本：封面（询价编号、日期、币种、供应商资料、报价汇总、填写说明）＋报价表（黄色格给供应商填可供量、起订量、单价、交期、箱规等，小计自动算）。"]],

@@ -32,4 +32,7 @@ Disallow: /
 User-agent: *
 Disallow: /ctx/
 Disallow: /supabase/
+Disallow: /seo/
 Allow: /
+
+Sitemap: https://holofen-shop.eldrolee.workers.dev/sitemap.xml
