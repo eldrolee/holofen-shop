@@ -2273,7 +2273,7 @@ html.pgin #view>*{animation:pgin .8s cubic-bezier(.22,.8,.26,1) both!important}
 }
 /* 3 弹窗打开时背后的页面锁住，只有弹窗自己能上下滑（所有弹窗同一套） */
 html.sl,html.sl body{overflow:hidden!important}
-html.sl body{position:fixed;left:0;right:0;top:var(--sly,0px);width:auto}
+html.sl.ios body{position:fixed;left:0;right:0;top:var(--sly,0px);width:auto}
 .modal .box,.gbox,#cdraw,.lgm .box,.cfm>*{overscroll-behavior:contain}
 .modal{overscroll-behavior:contain;touch-action:pan-y}
 
@@ -2713,7 +2713,7 @@ button.pri>small,button.sun>small{display:block;font-size:11.5px;font-weight:700
  #cdraw .cdtrust li{display:flex;align-items:center;gap:8px;font-size:13px;color:#33475b}
  #cdraw .cdtrust li svg{width:18px;height:18px;color:var(--hf-teal,#0e7c86);flex:none}
  #cdraw .cdtrust .fpay{display:flex;gap:6px;flex-wrap:wrap}
- #cdraw .cdtrust .fpay span{font-size:12px;font-weight:700;padding:4px 10px;border:1px solid #e3dccb;border-radius:8px;background:#fff;color:var(--ink)}
+ #cdraw .cdtrust .fpay>span{font-size:12px;font-weight:700;padding:4px 10px;border:1px solid #e3dccb;border-radius:8px;background:#fff;color:var(--ink)}
  #cdraw .cdempty+.cdf{border-top:0;margin-top:auto}
 }
 @media (max-width:640px){
@@ -2735,6 +2735,86 @@ button.pri>small,button.sun>small{display:block;font-size:11.5px;font-weight:700
  body>footer .fcols{grid-template-columns:repeat(3,auto)!important;justify-content:space-between!important;column-gap:12px!important}
  body>footer .fcols .fbr{grid-column:1/-1}
  body>footer .fin:last-child{padding-bottom:56px!important}
+}
+/* ===== v154 改善方面 25 ===== */
+html{scrollbar-gutter:stable}
+/* 1 电脑首页：雾面范围再小一点点 */
+@media (min-width:641px){
+ .hcols::after{background:radial-gradient(ellipse 44% 58% at 50% 50%,rgba(255,255,255,.86) 0%,rgba(255,255,255,.76) 46%,rgba(255,255,255,.42) 70%,rgba(255,255,255,.08) 92%,rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(250,248,238,.34) 0,rgba(250,248,238,0) 14%,rgba(250,248,238,0) 86%,rgba(250,248,238,.4) 100%)!important}
+}
+.hchips{display:none}
+@media (max-width:640px){
+ /* 2 手机首页：只留「商店」一个按钮；logo 放中间；标题下面三个小标签代替长句子 */
+ .hero-cta4 .hgo:not(.main){display:none!important}
+ .hero .hero-in{align-content:center;min-height:100%}
+ .hero .hlogo{height:190px!important;margin-top:0!important}
+ .hero h1.tag{font-size:21px!important;padding:9px 18px 10px!important;border-radius:16px!important}
+ .hchips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;list-style:none;margin:-4px 0 0;padding:0}
+ .hchips li{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.92);box-shadow:0 4px 12px -8px rgba(15,50,70,.5),0 0 0 1px rgba(15,94,99,.1);font-size:12.5px;font-weight:700;color:#14254a;white-space:nowrap}
+ .hchips li b{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 4px;border-radius:6px;background:#0f5e63;color:#fff;font:800 10px/1 var(--display)}
+ .hchips li b+b{margin-left:-2px}
+ .hchips li i{font-style:normal;font-weight:600;color:#0f5e63;font-size:11px}
+ .hero-cta4 .hg-shop{min-height:52px!important;width:min(100%,320px);justify-self:center}
+ /* 8 手机首页背后的卡：三列，卡更大，不那么杂 */
+ .hcols{inset:0!important;padding:10px 0!important;gap:10px!important;justify-content:stretch!important}
+ .hcol:nth-child(n+5){display:none!important}
+ .hcol,.hcol:nth-child(n){flex:1 1 0!important;min-height:0}
+ .hct{height:100%}
+ .hct img,.hct img.clr{height:100%!important}
+}
+/* 3 手机购物车：购物保障字小一点，付款方式放右边，小计和结账放最下面 */
+@media (max-width:640px){
+ #cdraw .cdl{flex:1 1 auto}
+ #cdraw .cdtrust{display:grid!important;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;column-gap:10px;margin:0;padding:10px 18px!important;border-top:1px dashed #e6dcc8;background:#fffdf9}
+ #cdraw .cdtrust h3{grid-column:1/-1;font-size:13px!important;margin:0 0 6px!important}
+ #cdraw .cdtrust ul{margin:0!important;gap:5px!important}
+ #cdraw .cdtrust li{font-size:12px!important;gap:6px!important}
+ #cdraw .cdtrust li svg{width:15px!important;height:15px!important}
+ #cdraw .cdtrust .fpay{grid-column:2;grid-row:2;flex-direction:column;align-self:center;gap:6px!important}
+ #cdraw .cdtrust .fpay span{font-size:11px!important;padding:4px 9px!important;text-align:center}
+ #cdraw .cdempty{flex:1 1 auto}
+}
+/* 4 卡牌资料里「看价格走势和相似卡」：用行情的天蓝色 */
+.cmtrend{background:linear-gradient(115deg,#1d63bd 0%,#2f80e0 55%,#5fa9ee 100%)!important;color:#fff!important;border:0!important;box-shadow:0 4px 0 #123a6b,0 10px 18px -10px #1f6fd1!important;transition:transform .15s ease,box-shadow .15s ease!important}
+.cmtrend:hover{transform:translateY(-1px)}
+.cmtrend:active{transform:translateY(3px);box-shadow:0 1px 0 #123a6b!important}
+/* 5 商品详情：选中的语言版本和「加入散包」用跟「加入购物车」一样的青绿星星底 */
+.loose .lgsel .chip.on,.loose .lgsel .chip[aria-pressed="true"],.lq.lcus [data-addq],.loose .lq .sun:not(:disabled){background:var(--shopg)!important;background-size:26px 26px,auto!important;color:#fff!important;border-color:transparent!important;box-shadow:0 3px 0 #0b4a4e!important}
+.loose .lq .sun:not(:disabled) .muted,.loose .lq .sun:not(:disabled) small{color:rgba(255,255,255,.88)!important}
+/* 6 爱心大一点 */
+.wbtn:not(.big){width:38px!important;height:38px!important}
+.wbtn:not(.big) svg{width:21px!important;height:21px!important}
+@media (max-width:640px){.wbtn:not(.big){width:34px!important;height:34px!important}.wbtn:not(.big) svg{width:19px!important;height:19px!important}}
+/* 7 殿堂精品弹窗：淡入不掉帧，X 在圆圈正中，标签和标题对齐，行情按钮 */
+.gmod{opacity:0;transition:opacity .2s ease}
+.gmod.in{opacity:1}
+.gmod .gbox{transform:translateY(10px) scale(.985);transition:transform .28s cubic-bezier(.2,.8,.2,1);contain:layout paint}
+.gmod.in .gbox{transform:none}
+.gmod .gx{padding:0!important;min-height:0!important;line-height:0;border:1px solid #eadfca;background:#fff;color:var(--ink)}
+.gmod .gx svg{display:block}
+.gmod .chip{margin-left:0!important}
+.gmod h2{margin-left:0!important;padding-left:0}
+.gmod .stack>div:first-child>*{margin-left:0}
+.gmk{display:flex;align-items:center;gap:12px;margin-top:4px;padding:10px 16px 10px 10px;border-radius:16px;text-decoration:none!important;color:#fff!important;background:linear-gradient(115deg,#1d63bd 0%,#2f80e0 55%,#5fa9ee 100%);box-shadow:0 4px 0 #123a6b,0 14px 24px -14px #1f6fd1;transition:transform .15s ease,box-shadow .15s ease}
+.gmk .gmi{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.2)}
+.gmk .gmt{display:flex;flex-direction:column;line-height:1.25;min-width:0}.gmk b{font-size:15px}.gmk small{font-size:12px;opacity:.88}
+.gmk .gma{margin-left:auto;font-weight:800;font-size:18px;transition:transform .2s ease}
+.gmk:hover{transform:translateY(-1px)}.gmk:hover .gma{transform:translateX(4px)}
+.gmk:active{transform:translateY(3px);box-shadow:0 1px 0 #123a6b}
+@media (prefers-reduced-motion:reduce){.gmod,.gmod .gbox{transition:none}}
+/* 9 会员中心「查看全部订单」 */
+.mall{display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:99px;background:var(--shopg);background-size:26px 26px,auto;color:#fff!important;font-weight:700;font-size:13px;text-decoration:none!important;box-shadow:0 3px 0 #0b4a4e;transition:transform .15s ease,box-shadow .15s ease}
+.mall i{display:grid;place-items:center;width:24px;height:24px;border-radius:99px;background:#fff;color:#0f5e63;transition:transform .2s ease}
+.mall:hover i{transform:translateX(3px)}
+.mall:active{transform:translateY(2px);box-shadow:0 1px 0 #0b4a4e}
+/* 12 手机图鉴：系列 logo 格子和商店一样大小 */
+@media (max-width:640px){.setsw{gap:8px!important;padding-bottom:6px}.setsw a{width:92px!important;height:56px!important;padding:4px!important;border-radius:12px!important;font-size:10px!important;gap:2px!important}.setsw a img{height:26px!important}}
+/* 10 电脑会员中心：订单状态的小鹿图标和字放大 */
+@media (min-width:641px){
+ .mgrp{gap:8px}
+ .mgrp a{gap:10px;padding:12px 4px;font-size:16px;font-weight:600}
+ .mgrp .mi .mid{width:96px!important;height:96px!important}
+ .mgrp .mi b{top:0;right:-6px;min-width:24px;height:24px;font-size:13px}
 }
 </style>
 
@@ -3494,10 +3574,10 @@ function grailSec(){ return `<section class="grail" aria-label="${BT("殿堂精�
   <p class="gsub">${B("从宝可梦卡牌推出以来，玩家最想要的名卡：比赛奖品、金星、初版、闪亮和限定卡。价格来自 PriceCharting（"+GR_DATE+"），只供欣赏，本店不出售。","The cards collectors chase most since the game began: prizes, Gold Stars, 1st Editions, Shinings and promos. Prices from PriceCharting ("+GR_DATE+"). Display only, not for sale.")}</p>
   <div class="ggrid">${GRAILS.map((g,i)=>`<button type="button" class="gcard" data-grail="${i}"><span class="gim"><img loading="lazy" src="${g.img}" alt=""><span class="gtg">${B(g.tg,GRTG[g.tg]||g.tg)}</span></span><b>${esc(isEN()||!g.zh?g.n:g.zh)}</b><small>${esc(g.s)}</small><span class="gp">${g.psa?"PSA 10 "+grRM(g.psa):g.raw?grRM(g.raw):B("成交太少","Too few sales")}</span></button>`).join("")}</div></section>` }
 const GRTG={"插画比赛奖品":"Contest prize","金星":"Gold Star","初版":"1st Edition","会员限定":"Members only","人气支援者":"Fan favourite","闪亮":"Shining","杂志附录":"Magazine promo","赛事奖杯":"Trophy card","中文版":"Chinese","日文版":"Japanese"};
-function grOpen(i){ const g=GRAILS[i]; if(!g) return; grClose(); const m=document.createElement("div"); m.className="gmod"; m.innerHTML=`<div class="gbox" role="dialog" aria-modal="true" aria-label="${esc(g.n)}"><button class="gx" data-gx="1" aria-label="${BT("关闭","Close")}">✕</button><img src="${g.img}" alt="${esc(g.n)}"><div class="stack" style="gap:10px"><div><span class="chip">${B(g.tg,GRTG[g.tg]||g.tg)}</span><h2>${esc(isEN()||!g.zh?g.n:g.zh)}</h2>${g.zh&&!isEN()?`<div class="muted">${esc(g.n)}</div>`:""}<div class="muted">${esc(g.s)}</div></div>
+function grOpen(i){ const g=GRAILS[i]; if(!g) return; grClose(); const m=document.createElement("div"); m.className="gmod"; m.innerHTML=`<div class="gbox" role="dialog" aria-modal="true" aria-label="${esc(g.n)}"><button class="gx" data-gx="1" aria-label="${BT("关闭","Close")}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img src="${g.img}" alt="${esc(g.n)}"><div class="stack" style="gap:10px"><div><span class="chip">${B(g.tg,GRTG[g.tg]||g.tg)}</span><h2>${esc(isEN()||!g.zh?g.n:g.zh)}</h2>${g.zh&&!isEN()?`<div class="muted">${esc(g.n)}</div>`:""}<div class="muted">${esc(g.s)}</div></div>
   <div class="gpr"><span class="muted">${B("没评级","Ungraded")}</span><b>${g.raw?grRM(g.raw)+` <small class="muted" style="font:500 12px var(--body)">≈ US$${g.raw.toLocaleString("en-US")}</small>`:B("成交太少，没有参考价","Too few sales to show")}</b>${g.psa?`<span class="muted">PSA 10</span><b>${grRM(g.psa)} <small class="muted" style="font:500 12px var(--body)">≈ US$${g.psa.toLocaleString("en-US")}</small></b>`:""}</div>
   <p class="muted" style="font-size:12.5px;margin:0">${B(`价格是 PriceCharting 的成交参考价，${GR_DATE} 读取，按 1 USD = RM${FX.toFixed(4)} 换算。名卡成交很少，价格可能差很多。只供欣赏，本店不出售，也不是投资建议。`,`PriceCharting sale reference, read ${GR_DATE}, at 1 USD = RM${FX.toFixed(4)}. Few sales, so prices can swing a lot. Display only, not for sale, not investment advice.`)}</p>
-  <a href="${g.u}" target="_blank" rel="noopener">${B("在 PriceCharting 看成交记录","See sales on PriceCharting")} ›</a></div></div>`; document.body.appendChild(m); grOpen.last=document.activeElement; const x=m.querySelector(".gx"); if(x) x.focus() }
+  <a class="gmk" href="${g.u}" target="_blank" rel="noopener"><span class="gmi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="gmt"><b>${BT("看这张卡的行情","See this card's market")}</b><small>${BT("PriceCharting 历史成交价","Past sale prices on PriceCharting")}</small></span><span class="gma" aria-hidden="true">→</span></a></div></div>`; const im=m.querySelector("img"); im.decoding="async"; const show=()=>{ if(!m.isConnected&&!document.querySelector(".gmod")){ document.body.appendChild(m); requestAnimationFrame(()=>m.classList.add("in")); const x=m.querySelector(".gx"); if(x) x.focus({preventScroll:true}) } }; grOpen.last=document.activeElement; Promise.race([im.decode?im.decode().catch(()=>{}):Promise.resolve(),new Promise(r=>setTimeout(r,220))]).then(show); return; document.body.appendChild(m); grOpen.last=document.activeElement; const x=m.querySelector(".gx"); if(x) x.focus() }
 function grClose(){ document.querySelectorAll(".gmod").forEach(m=>m.remove()); if(grOpen.last&&grOpen.last.focus) try{ grOpen.last.focus({preventScroll:true}) }catch(_){} grOpen.last=null }
 document.addEventListener("click",e=>{ const g=e.target.closest&&e.target.closest("[data-grail]"); if(g) return grOpen(+g.dataset.grail); if(e.target.closest&&(e.target.closest("[data-gx]")||e.target.classList.contains("gmod"))) grClose() });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&document.querySelector(".gmod")) grClose() });
@@ -3505,14 +3585,14 @@ addEventListener("hashchange",()=>{ document.querySelectorAll(".gmod").forEach(m
 /* v143 改善方面 17 第 12 项：行情页两行 TOP 10 自动滚动。第二行是「本店有卖的系列」随机一个，滚完一轮换另一个系列；每次进来都重新随机。 */
 const KTC=(c,i)=>`<a class="kt10" href="#card/${c.k}" style="--i:${i}"><span class="kti">${cImg(c)}<i>${i+1}</i></span><b>${cNH(c)}</b><small>${esc(c.s)}</small><span class="ktp">${rm(cRM(c))}</span></a>`;
 /* 2026-12-03 改善方面23：两排 TOP 10 都从 1 排到 10，自动从左往右看过去，看到第 10 张就停；下面那排等上面滚了 3 秒才开始。手指可以自己滑。 */
-function ktMq(l,dir){ if(!l.length) return ""; return `<div class="ktmq kpan ${dir}" data-kpd="${dir==="r"?3000:0}"><div class="ktrow">${l.map(KTC).join("")}</div></div>` }
+function ktMq(l,dir){ if(!l.length) return ""; const h=l.map(KTC); if(dir==="r") h.reverse(); return `<div class="ktmq kpan ${dir}" data-kpd="${dir==="r"?1200:0}"><div class="ktrow">${h.join("")}</div></div>` }
 /* v153 改善方面24 第 5 项：行情 TOP 10 一直慢慢往左滚、首尾相接不停（店主手机开了「减少动态效果」也照样滚，跟开头视频一样）。
    手指碰到就停，可以自己左右滑；放开 2.5 秒后从当前位置接着滚。看不到时不动，省电。 */
 (function(){
   function run(box){ if(box.dataset.kp) return; box.dataset.kp="1"; const row=box.firstElementChild; if(!row) return;
     const items=[...row.children]; if(items.length<2) return;
     items.forEach(c=>{ const k=c.cloneNode(true); k.setAttribute("aria-hidden","true"); k.inert=true; k.querySelectorAll("a,button").forEach(x=>x.tabIndex=-1); row.appendChild(k) });
-    const sp=window.innerWidth<641?34:42; let x=0, last=0, hold=Date.now()+900+(+box.dataset.kpd||0), seen=true, raf=0;
+    const rev=box.classList.contains("r"), sp=(window.innerWidth<641?34:42)*(rev?-1:1); let x=0, last=0, hold=Date.now()+900+(+box.dataset.kpd||0), seen=true, raf=0;
     const loopW=()=>row.children[items.length].offsetLeft-row.children[0].offsetLeft;
     const pause=()=>{ hold=Infinity }, resume=()=>{ hold=Date.now()+2500; x=box.scrollLeft };
     box.addEventListener("pointerdown",pause,{passive:true}); box.addEventListener("touchstart",pause,{passive:true});
@@ -3521,10 +3601,11 @@ function ktMq(l,dir){ if(!l.length) return ""; return `<div class="ktmq kpan ${d
     box.addEventListener("mouseenter",pause); box.addEventListener("mouseleave",resume);
     box.addEventListener("focusin",pause); box.addEventListener("focusout",resume);
     if("IntersectionObserver" in window) new IntersectionObserver(es=>{ seen=es[0].isIntersecting; if(seen&&!raf) raf=requestAnimationFrame(step) }).observe(box);
+    if(rev){ const L0=loopW(); x=Math.max(0,L0-box.clientWidth); box.scrollLeft=x }
     function step(t){ raf=0; if(!box.isConnected) return; if(!seen||document.hidden){ last=0; return }
       const dt=last?Math.min(64,t-last):0; last=t;
-      if(Date.now()>=hold){ const L=loopW(); x+=dt/1000*sp; if(L>0&&x>=L) x-=L; box.scrollLeft=x }
-      else { const L=loopW(); if(L>0&&box.scrollLeft>=L){ box.scrollLeft-=L; x=box.scrollLeft } }
+      if(Date.now()>=hold){ const L=loopW(); x+=dt/1000*sp; if(L>0&&x>=L) x-=L; if(L>0&&x<0) x+=L; box.scrollLeft=x }
+      else { const L=loopW(); if(L>0&&box.scrollLeft>=L){ box.scrollLeft-=L; x=box.scrollLeft } else if(L>0&&rev&&box.scrollLeft<=0){ box.scrollLeft+=L; x=box.scrollLeft } }
       raf=requestAnimationFrame(step) }
     document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&!raf) raf=requestAnimationFrame(step) });
     raf=requestAnimationFrame(step) }
@@ -3652,7 +3733,7 @@ function langPass(root){ const R=root&&root.nodeType===1?root:null;
   lpWrap(R);
 }
 /* v153 改善方面24 第 6 项：弹窗、购物车抽屉这类不经过 render() 加进来的内容，也要在画到屏幕前就换好语言，不再先闪中文 */
-(function(){ let busy=0; const mo=new MutationObserver(ms=>{ if(busy) return; const roots=new Set(); for(const m of ms) for(const n of m.addedNodes){ const e=n.nodeType===1?n:n.parentElement; if(e&&e.isConnected&&!e.closest(".zh,.tr,.lpz,script,style")) roots.add(e.parentElement||e) } if(!roots.size) return; busy=1; try{ roots.forEach(r=>{ if(r.isConnected) langPass(r) }) }catch(_){} mo.takeRecords(); busy=0 }); window.lpFlush=()=>mo.takeRecords();
+(function(){ let busy=0; const mo=new MutationObserver(ms=>{ if(busy) return; const roots=new Set(); for(const m of ms) for(const n of m.addedNodes){ const e=n.nodeType===1?n:n.parentElement; if(e&&e.isConnected&&e!==document.body&&!e.closest(".zh,.tr,.lpz,script,style")) roots.add(n.nodeType===1&&e.parentElement===document.body?e:(e.parentElement&&e.parentElement!==document.body?e.parentElement:e)) } if(!roots.size) return; busy=1; try{ roots.forEach(r=>{ if(r.isConnected) langPass(r) }) }catch(_){} mo.takeRecords(); busy=0 }); window.lpFlush=()=>mo.takeRecords();
   const go=()=>mo.observe(document.body,{childList:true,subtree:true}); if(document.body) go(); else addEventListener("DOMContentLoaded",go) })();
 
 /* ---------- v19：单卡资料、系列 logo、商品页 ---------- */
@@ -4004,7 +4085,7 @@ function cardModal(k){ const c=CARDS[k]; if(!c) return ""; const p=c.p;
   return `<div class="modal"><div class="box cm" role="dialog" aria-label="${esc(cN(c))}"><div class="cmimg">${cImg(c,1)}</div>
   <div class="stack" style="gap:12px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div><div class="muted" style="font-family:var(--mono);font-size:12px">${cNum(c)} · ${esc(c.r)}</div><h2>${esc(cN(c))}</h2><div class="row" style="gap:6px">${slogo(c.s)}<span class="muted">${esc(c.s)}</span></div></div><button data-close="1" aria-label="关闭 Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div><span class="muted">${B("目前市场价","Market price now")}</span><div class="row" style="gap:10px;align-items:baseline"><span class="bigp" style="font-size:30px;color:var(--ink)">${cPriceTxt(c)}</span>${p&&MV[p.id]?chgPill(p):""}</div><span class="muted" style="font-size:12px">${cSrcTxt(c)}</span></div>
-  <a class="btnl pri cmtrend" href="#card/${c.k}">${ic("up",16)} ${B("看价格走势和相似卡","Price Trend & Similar Cards")}</a>
+  <a class="btnl cmtrend" href="#card/${c.k}">${ic("up",16)} ${B("看价格走势和相似卡","Price Trend & Similar Cards")}</a>
   ${offJ(c)}
   <dl class="cfacts">${RARX[c.r]?`<div><dt>${B("稀有度","Rarity")}</dt><dd>${rarB(c.r)} ${B(RARX[c.r][0],RARX[c.r][1])}</dd></div>`:""}<div><dt>${B("种类","Type")}</dt><dd>${kindTxt(c,1)}</dd></div>${c.hp?`<div><dt>HP</dt><dd>${esc(c.hp)}${c.ty?" · "+(TYPEC[c.ty]?B(TYPEC[c.ty][1]+"属性",c.ty):esc(c.ty)):""}</dd></div>`:""}${c.art?`<div><dt>${B("插画师","Illustrator")}</dt><dd>${esc(c.art)}</dd></div>`:""}</dl>
   ${ctxPanel(c)}
@@ -4177,7 +4258,8 @@ V.home=()=>{
   <div class="hero-shell fb">${[0,1].map(r=>cbkStrip("l",r)+cbkStrip("r",r)).join("")}<section class="hero" aria-label="首页主视觉"><a class="hscroll" href="#" data-hscroll="1">${B("往下滑看更多","Scroll for more")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="aur" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="spot" aria-hidden="true"></div>
   ${heroCols()}${(el=>`<div class="stack hero-in${el!=null?" first":""}" style="gap:14px${el!=null?";--el:"+el+"ms":""}">`)(heroFirst())}
     <img class="hlogo" src="intro/holofen-logo.webp" width="756" height="900" alt="Holofen">
-    <h1 class="tag"><span class="htl">${B("下一张闪卡，从这一盒开始","Your next big pull starts here")}</span><small class="sub">${B("英文、日文、中文版原盒和补充包，马来西亚发货，也寄新加坡和中国。不用注册，直接下单。","English, Japanese and Chinese booster boxes and packs, shipped from Malaysia to MY, SG and China. No sign-up needed.")}</small></h1>
+    <h1 class="tag"><span class="htl">${B("下一张闪卡，从这盒开始","Your next big pull starts here")}</span><small class="sub">${B("英文、日文、中文版原盒和补充包，马来西亚发货，也寄新加坡和中国。不用注册，直接下单。","English, Japanese and Chinese booster boxes and packs, shipped from Malaysia to MY, SG and China. No sign-up needed.")}</small></h1>
+    <ul class="hchips" aria-label="${BT("本店特色","What we offer")}"><li aria-label="${BT("英文、日文、中文版","English, Japanese and Chinese editions")}"><b>EN</b><b>JP</b><b>中</b></li><li><span>${BT("马来西亚发货","Ships from Malaysia")}</span></li><li><span>${BT("免注册下单","No sign-up")}</span></li></ul>
     <div class="hero-cta4">${HERO_GO.map((g,k)=>`<a class="hgo hg-${g[0]}${k?"":" main"}" href="#${g[0]}" style="--hc:${g[5]}"><span class="hi" aria-hidden="true">${g[6]}</span><span class="ht"><b>${B(g[1],g[2])}</b></span><span class="hga" aria-hidden="true">→</span></a>`).join("")}</div></div></section></div>
   ${serCarousel()}
   ${pubRev.length?`<section class="stack sec">${H2("顾客评价","Customer reviews")}${reviewList()}</section>`:""}
@@ -5004,6 +5086,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v154","2026-12-04",["电脑首页标题改「下一张闪卡，从这盒开始」，中间雾面范围再小一点","手机首页只留「商店」按钮，logo 放中间，标题下面用三个小标签（EN/JP/中、马来西亚发货、免注册下单）；背后的卡改四排、更大","手机购物车：购物保障字小一点，DuitNow 和银行转账放右边，小计和结账放最下面","卡牌资料「看价格走势和相似卡」改行情天蓝；商品详情选中的语言版本和「加入散包」改成跟「加入购物车」一样的青绿星星底；爱心放大","殿堂精品弹窗：图片解码好才淡入、X 放正中、链接改成行情天蓝按钮「看这张卡的行情」；弹窗锁背景只在 iPhone/iPad 固定整页，其它设备不再整页重排，打开不掉帧","会员中心「查看全部订单」改成按钮；电脑版订单状态小鹿图标和字放大","行情 TOP 10：上排往左、下排往右，两排都从第 1 名开始","手机图鉴的系列 logo 格子和商店一样大小"]],
  ["v153","2026-12-04",["手机首页只留一行大标题，标题格子变小，logo 往下；行情、图鉴、代组三个链接和商店一样宽，一行一个","手机页脚：店铺、客户服务、信息三栏按内容平均分开，公司资料下面多留一点底色","商店页去掉「图鉴」按钮","行情 TOP 10 恢复一直滚动、首尾相接（手机开了减少动态效果也照样滚），手指碰到就停、放开 2.5 秒后接着滚","英文模式：卡牌详情、殿堂精品、购物车抽屉这类弹出内容一出来就是英文，不再先闪中文；底部导航和「更多」里的会员中心、晒卡墙、我的订单、图鉴改成英文","手机购物保障从结账页移到购物车抽屉的结账按钮下面","电脑系列展示：Pitch Black 背景光改灰色；Prismatic Evolutions 背景按 Umbreon ex 卡面的紫蓝色","电脑首页中间雾面浓度减一点"]],
  ["v152","2026-12-03",["改善方面23：电脑首页背后只留三排卡、卡更大，标题改成「下一张闪卡，从这一盒开始」，白色柔光扩大到 logo 和四个链接后面；四个链接的字放中间；商店图标改成购物袋","系列展示除了 Pitch Black，背景改成按展示卡颜色的亮色底，卡后面的光也跟卡色","有数量和价格的加购按钮（加入购物车、加入散包）改成两行字、用商店青绿色，大小跟加减格一样；英文版补回「1 pack」","图鉴系列页去掉标题区，版本和系列选择放最上面；没选中的版本字看得清；商店去掉「共 N 件，点图片看详情」那行","手机：首页标题变小、logo 往下、链接矮一点；情报格子的图标和日期放正中间；页脚的购物保障移到购物车商品下面变成一小条，页脚改三栏；图鉴商品条的卡变小","行情两排 TOP 10 都从 1 排到 10，自动从左往右看到第 10 张就停，下排晚 3 秒开始，可以用手指滑"]],
  ["v151.1","2026-12-03",["页脚、客服和购物保障的联系方式加上 Facebook 专页；首页店铺资料也写上 Facebook，方便 Google 认出是同一家店。"]],
@@ -5929,7 +6012,7 @@ V.member=()=>{ const E=isEN();
   const cps=couponsOf(uid);
   const unr=new Set(openOrders().map(x=>x[0])), GR=[["unpaid","待付款","To pay","M3 7h18v12H3zM3 11h18M7 15h3"],["review","待审核","In review","M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM8.5 12l2.5 2.5 4.5-5"],["approved","备货中","Packing","M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"],["shipped","已寄出","Shipped","M2 6h12v10H2zM14 10h4l3 3v3h-7zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"],["delivered","待评价","To review","M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"]];
   const top=`<section class="panel mtop"><label class="mav" data-avpick="1" title="${isEN()?"Change avatar":"换头像"}">${avUrl(ME.av)?`<img src="${esc(avUrl(ME.av))}" alt="">`:esc(String(nm)[0]||"?").toUpperCase()}</label><div class="mwho"><b>${esc(nm)}</b><span class="mtier">${B(m.tier[0],m.tier[1])}</span><button type="button" class="linkbtn mavx" data-avpick="1">${B("换头像","Change avatar")}</button></div><div class="mstat"><a href="#member" data-mjump="mcp"><b>${cps.filter(c=>!c.used).length}</b><small>${B("优惠券","Coupons")}</small></a><a href="#member" data-mjump="mrw"><b>${m.left}</b><small>${B("可用积分","Points")}</small></a></div></section>
-  <section class="panel mords"><div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:17px">${B("我的订单","My orders")}</h2><a href="#orders" data-ofl="">${B("查看全部","View all")} ›</a></div><div class="mgrp">${GR.map(g=>{ const n=os.filter(o=>o.status===g[0]).length, u=os.some(o=>o.status===g[0]&&unr.has(o.id)); return `<a href="#orders" data-ofl="${g[0]}"><span class="mi"><img class="mid" src="trk/trk-${g[0]}.webp" alt="" width="44" height="44" loading="lazy">${n?`<b class="${u?"u":""}">${n}</b>`:""}</span>${B(g[1],g[2])}</a>` }).join("")}</div></section>`;
+  <section class="panel mords"><div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:17px">${B("我的订单","My orders")}</h2><a class="mall" href="#orders" data-ofl=""><span>${BT("查看全部订单","View all orders")}</span><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></i></a></div><div class="mgrp">${GR.map(g=>{ const n=os.filter(o=>o.status===g[0]).length, u=os.some(o=>o.status===g[0]&&unr.has(o.id)); return `<a href="#orders" data-ofl="${g[0]}"><span class="mi"><img class="mid" src="trk/trk-${g[0]}.webp" alt="" width="44" height="44" loading="lazy">${n?`<b class="${u?"u":""}">${n}</b>`:""}</span>${B(g[1],g[2])}</a>` }).join("")}</div></section>`;
   return `${H1("会员中心","Membership")}${top}${rewardSec(m)}${couponSec(cps)}${memberCard(1)}${stampCard()}${acctSec(nm)}${histSec}
   <section class="panel stack" style="gap:10px">${H2("活动计划","What's on")}<ul class="evl">${ev.map(e=>`<li class="${e[3]?"on":""}"><i aria-hidden="true"></i><div><b>${e[0]}</b><p class="muted">${e[1]}</p></div><span>${e[2]}</span></li>`).join("")}</ul></section>
 ` };
@@ -6042,8 +6125,8 @@ function cdHTML(){ const n=cart.reduce((a,c)=>a+c.qty,0), sub=cart.reduce((a,c)=
       <span class="cdr">${p.svc?`<span class="muted">${B("1 份","1 request")}</span>`:`<span class="cdq"><button type="button" data-cdq="${i}" data-d="-1" aria-label="${BT("少一件","One less")}">−</button><span aria-live="polite">${c.qty}</span><button type="button" data-cdq="${i}" data-d="1" aria-label="${BT("多一件","One more")}"${c.qty>=cap?" disabled":""}>+</button></span>`}<button type="button" class="cdrm" data-cdrm="${i}">${B("移除","Remove")}</button></span></span>
       <span class="cdp">${p.quote?`<small class="muted">${B("待报价","To be quoted")}</small>`:rm(p.price*c.qty)}${!p.quote&&c.qty>1?`<small class="muted">${rm(p.price)} × ${c.qty}</small>`:""}</span></li>` }).join("");
   return `<div class="cdh"><h2 id="cdttl">${B("购物车","Your cart")} <span class="cdn">(${n})</span></h2><button type="button" class="cdx" data-cdclose="1" aria-label="${BT("关闭购物车","Close cart")}">×</button></div>
-  ${cart.length?`<ul class="cdl">${rows}</ul><div class="cdf"><div class="cdsum"><span>${B("小计","Subtotal")}</span><b>${rm(sub)}${q?` <small class="muted">+ ${B("代组报价","deck quote")}</small>`:""}</b></div><p class="muted">${B("运费在结账时按重量和寄送地区计算。","Shipping is worked out at checkout by weight and destination.")}</p><button type="button" class="cdgo" data-cdgo="checkout">${B("立即结账","Checkout")}</button>${trustCol(1)}</div>`
-  :`<div class="cdempty">${buddy(64,"zzz")}<p>${B("购物车还是空的。","Your cart is empty.")}</p><button type="button" class="cdgo" data-cdgo="shop">${B("去逛商店","Go to shop")}</button></div><div class="cdf">${trustCol(1)}</div>`}` }
+  ${cart.length?`<ul class="cdl">${rows}</ul>${trustCol(1)}<div class="cdf"><div class="cdsum"><span>${B("小计","Subtotal")}</span><b>${rm(sub)}${q?` <small class="muted">+ ${B("代组报价","deck quote")}</small>`:""}</b></div><p class="muted">${B("运费在结账时按重量和寄送地区计算。","Shipping is worked out at checkout by weight and destination.")}</p><button type="button" class="cdgo" data-cdgo="checkout">${B("立即结账","Checkout")}</button></div>`
+  :`<div class="cdempty">${buddy(64,"zzz")}<p>${B("购物车还是空的。","Your cart is empty.")}</p><button type="button" class="cdgo" data-cdgo="shop">${B("去逛商店","Go to shop")}</button></div>${trustCol(1)}`}` }
 function cdEl(){ let d=document.getElementById("cdraw"); if(!d){ const ov=document.createElement("div"); ov.id="cdov"; ov.setAttribute("data-cdclose","1"); document.body.appendChild(ov); d=document.createElement("aside"); d.id="cdraw"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true"); d.setAttribute("aria-labelledby","cdttl"); d.tabIndex=-1; document.body.appendChild(d) } return d }
 function cdPaint(){ const d=document.getElementById("cdraw"); if(d&&d.classList.contains("open")) d.innerHTML=cdHTML() }
 function cdOpen(hi,dl){ const d=cdEl(); cdHi=hi||null; if(!d.classList.contains("open")&&!d.classList.contains("prep")) cdLast=document.activeElement; d.innerHTML=cdHTML(); document.documentElement.classList.add("cdon"); d.classList.add("prep"); clearTimeout(cdOpen.w);
@@ -6328,6 +6411,8 @@ const LP=(function(){
 
 /* v145 改善方面 20 第 3 项：任何弹窗（商品详情、卡牌资料、殿堂名卡、购物车、登录、确认窗）打开时，背后的页面固定不动，只滑弹窗里面 */
 (function(){ let on=false, y=0;
+  /* v153 改善方面25：只有 iPhone/iPad 才需要把整页固定住（其它手机和电脑用 overflow:hidden 就锁得住），不然打开弹窗时整页重新排版会掉帧 */
+  if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)) document.documentElement.classList.add("ios");
   function open(){ const m=document.getElementById("modal"); return !!((m&&m.querySelector(".modal"))||document.querySelector(".gmod,.cfm,#cdraw.open,#cdraw.prep")||[...document.querySelectorAll(".lgm")].some(x=>!x.hidden)) }
   function chk(){ const o=open(); if(o===on) return; on=o; const h=document.documentElement;
     if(o){ y=scrollY; const b=document.getElementById("bar"), t0=b?b.getBoundingClientRect().top:0; h.style.setProperty("--sly",-y+"px"); h.classList.add("sl"); if(b) h.style.setProperty("--slb",(t0-b.getBoundingClientRect().top)+"px") }
