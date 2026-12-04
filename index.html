@@ -2699,6 +2699,43 @@ button.pri>small,button.sun>small{display:block;font-size:11.5px;font-weight:700
  .ixm{width:96px!important;padding:5px!important}.ixm img{height:72px!important}.ixm span{font-size:11px!important}.ixm b{font-size:12px!important}
  .seg2.slang a{padding:5px 12px!important;font-size:13px!important}
 }
+/* ===== v153 改善方面 24 ===== */
+/* 11 电脑首页：雾面范围不变，雾的浓度减一点，后面的卡多透出来一点 */
+@media (min-width:641px){
+ .hcols::after{background:radial-gradient(ellipse 50% 66% at 50% 50%,rgba(255,255,255,.86) 0%,rgba(255,255,255,.76) 46%,rgba(255,255,255,.42) 70%,rgba(255,255,255,.08) 92%,rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(250,248,238,.34) 0,rgba(250,248,238,0) 14%,rgba(250,248,238,0) 86%,rgba(250,248,238,.4) 100%)!important}
+}
+/* 7 购物车抽屉里的购物保障：只在手机显示（电脑版在页脚） */
+#cdraw .cdtrust{display:none}
+@media (max-width:640px){
+ #cdraw .cdtrust{display:block;margin-top:4px;padding:12px 2px 0;border-top:1px dashed #e6dcc8}
+ #cdraw .cdtrust h3{font-size:14.5px;margin:0 0 8px;font-family:var(--display);color:var(--ink)}
+ #cdraw .cdtrust ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:7px}
+ #cdraw .cdtrust li{display:flex;align-items:center;gap:8px;font-size:13px;color:#33475b}
+ #cdraw .cdtrust li svg{width:18px;height:18px;color:var(--hf-teal,#0e7c86);flex:none}
+ #cdraw .cdtrust .fpay{display:flex;gap:6px;flex-wrap:wrap}
+ #cdraw .cdtrust .fpay span{font-size:12px;font-weight:700;padding:4px 10px;border:1px solid #e3dccb;border-radius:8px;background:#fff;color:var(--ink)}
+ #cdraw .cdempty+.cdf{border-top:0;margin-top:auto}
+}
+@media (max-width:640px){
+ /* 1 手机首页：只留一行英文/中文大标题，格子小一点，logo 往下 */
+ .hero h1.tag .sub{display:none!important}
+ .hero h1.tag{padding:7px 16px 8px!important;border-radius:14px!important;font-size:18px!important}
+ .hero .hlogo{margin-top:34px!important}
+ /* 2 四个链接：行情、图鉴、代组和商店一样宽，一行一个，图标在左、字在中间、箭头在右 */
+ .hero-cta4{grid-template-columns:1fr!important;gap:8px!important}
+ .hero-cta4 .hgo,.hero-cta4 .hgo.main,.hero-cta4 .hgo:not(.main){grid-column:auto!important;flex-direction:row!important;align-items:center!important;min-height:44px!important;padding:5px 14px 5px 5px!important;gap:8px!important}
+ .hero-cta4 .hgo .hi{width:34px!important;height:34px!important}
+ .hero-cta4 .hgo .hi svg{width:18px;height:18px}
+ .hero-cta4 .hgo .ht{padding-right:24px}
+ .hero-cta4 .hgo .ht b{font-size:15.5px!important}
+ .hero-cta4 .hg-shop .ht b{font-size:17px!important}
+ .hero-cta4 .hgo .hga{display:block!important;position:absolute;right:14px}
+ .hero-cta4 .hg-shop{min-height:48px!important}
+ /* 3 页脚：三栏按内容宽度平均分开（左、中、右对齐），公司资料下面多留一点底色 */
+ body>footer .fcols{grid-template-columns:repeat(3,auto)!important;justify-content:space-between!important;column-gap:12px!important}
+ body>footer .fcols .fbr{grid-column:1/-1}
+ body>footer .fin:last-child{padding-bottom:56px!important}
+}
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
@@ -2955,7 +2992,7 @@ const $ = s => document.querySelector(s);
 const pname = p => p.n + (p.no ? " #" + p.no : "");
 /* 中文模式先显示中文名、英文官方名做副标；英文模式只显示英文名 */
 const PZ = p => p.svc?(lang==="en"?p.en:p.n):(lang!=="en"&&p.zh)?p.zh:p.n, PN = p => PZ(p)+(p.no?" #"+p.no:""), PNs = p => "";
-const B = (zh,en) => zh===en?`${zh}`:`${zh} <span class="en">${en}</span>`;
+const B = (zh,en) => zh===en?`${zh}`:`<span class="zh">${zh}</span> <span class="en">${en}</span>`;
 const BL = (zh,en) => `<span class="zh">${zh}</span><span class="en">${en}</span>`;
 const H1 = (zh,en) => `<h1>${zh}<small>${en}</small></h1>`;
 const H2 = (zh,en) => `<h2>${zh}<small>${en}</small></h2>`;
@@ -3260,7 +3297,7 @@ function renderCore(){
   $("#cartbtn").classList.toggle("here",route==="cart");
   const cq=cart.reduce((a,c)=>a+c.qty,0);
   $("#btm").hidden=adm; { const cur=PARENT[route]||route, inMore=BTM_MORE.some(t=>t[0]===cur||t[0]===route);
-  setHTML("#btm",adm?"":BTM.map(t=>t[0]==="more"?`<a href="#" data-msheet="1" class="${inMore||ui.msheet?"on":""}" aria-expanded="${!!ui.msheet}">${t[2]}<span>${t[1]}</span></a>`:`<a href="#${t[0]}" class="${cur===t[0]?"on":""}">${t[2]}<span>${t[1]}</span>${t[0]==="cart"&&cq?`<b>${cq}</b>`:""}</a>`).join("")+(ui.msheet?`<div class="msheet" role="menu">${BTM_MORE.map(t=>`<a href="#${t[0]}" role="menuitem" class="${cur===t[0]||route===t[0]?"on":""}">${t[2]}<span>${t[1]}</span></a>`).join("")}</div>`:"")); }
+  setHTML("#btm",adm?"":BTM.map(t=>t[0]==="more"?`<a href="#" data-msheet="1" class="${inMore||ui.msheet?"on":""}" aria-expanded="${!!ui.msheet}">${t[2]}<span>${btl(t)}</span></a>`:`<a href="#${t[0]}" class="${cur===t[0]?"on":""}">${t[2]}<span>${btl(t)}</span>${t[0]==="cart"&&cq?`<b>${cq}</b>`:""}</a>`).join("")+(ui.msheet?`<div class="msheet" role="menu">${BTM_MORE.map(t=>`<a href="#${t[0]}" role="menuitem" class="${cur===t[0]||route===t[0]?"on":""}">${t[2]}<span>${btl(t)}</span></a>`).join("")}</div>`:"")); }
   applyLang();
   $("#cartbtn").hidden=adm; { const bb=$("#backbtn"); if(bb) bb.hidden=!adm } { const ob=$("#ownbtn"); if(ob) ob.hidden=adm||!owner } { const lb=$("#loginbtn"); if(lb){ lb.hidden=adm; if(window.HOLO_AUTH) HOLO_AUTH.paint() } } { const kf=document.querySelector(".kfbtn"); if(kf) kf.hidden=adm||!CONTACT.some(c=>c[3]) } { const wb=$("#wishbtn"); if(wb){ wb.hidden=adm; const wn=arr(ME.wish).length, al=alerts().length; wb.classList.toggle("has",wn>0); wb.innerHTML=wb.innerHTML.replace(/<b class="hb"[^>]*>.*?<\/b>/,"")+(al||wn?`<b class="hb" aria-hidden="true">${al||wn}</b>`:""); wb.setAttribute("aria-label",isEN()?`Wishlist${wn?" ("+wn+")":""}`:`收藏${wn?"（"+wn+" 件）":""}`); if(route==="wish") wb.setAttribute("aria-current","page"); else wb.removeAttribute("aria-current") } } { const mb=$("#mebtn"); if(mb){ mb.hidden=true; if(!adm){ const al=alerts().length; const nci=!ciDone(); mb.innerHTML=meBtn(); mb.href=al?"#wish":nci?"#lucky":"#orders"; mb.title=al?"有新提醒，去看收藏":nci?"今天还没签到":"我的会员和订单"; mb.setAttribute("aria-label",(al?al+" 条新提醒，":"")+"我的会员 My membership"); mb.classList.toggle("here",route==="orders"||route==="wish") } } } saveCart();
   setHTML("#band",adm?"":band());
@@ -3271,7 +3308,7 @@ function renderCore(){
   const vch=setView(subnav()+(V[route]||V.home)());
   $("#view").classList.toggle("hassub",!!GROUPS[PARENT[route]]);
   setHTML("#modal",ui.avPick&&ME?avPicker():ui.kf?kfModal():ui.pid&&PM[ui.pid]?detail(PM[ui.pid]):ui.mid&&PM[ui.mid]?mdetail(PM[ui.mid]):ui.cid?cardModal(ui.cid):"");
-  langPass(); titlePass();
+  langPass(); titlePass(); if(window.lpFlush) lpFlush();
   if(vch&&route==="home"&&window.fitHero) requestAnimationFrame(window.fitHero);
   if(window.fitBar) window.fitBar();
   if(keep){ const el=document.getElementById(keep); if(el){ el.focus(); try{el.setSelectionRange(pos,pos)}catch(e){} } }
@@ -3329,6 +3366,9 @@ const BTM=[["home","首页",`<svg width="22" height="22" viewBox="0 0 24 24" fil
   const M=Object.fromEntries(BTM.map(t=>[t[0],t]));
   window.BTM_MORE=[M.news,M.about,["member","会员中心",sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')],["orders","我的订单",sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>')]];
   BTM.splice(0,BTM.length,M.home,M.shop,M.series,M.market,M.decks,["more","更多",sv('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>')]) })();
+/* v153 改善方面24 第 8 项：底部导航和「更多」里的字直接按语言输出（英文模式不再出现「图鉴、会员中心、晒卡墙、我的订单」） */
+const BTEN={home:"Home",shop:"Shop",series:"Card Index",market:"Market",decks:"Decks",more:"More",news:"News",about:"About",member:"Membership",orders:"My orders",wall:"Pull wall",cart:"Cart",lucky:"Check-in"};
+const btl=t=>isEN()&&BTEN[t[0]]?BTEN[t[0]]:t[1];
 const CARTICON=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h15l-1.3 11.3a1.5 1.5 0 0 1-1.5 1.2H7.3a1.5 1.5 0 0 1-1.5-1.2z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>`;
 const DECKIMG=(()=>{ const d=n=>"deck/"+n+".jpg", m={"Dragapult ex":d("dragapult"),"Basic Box":d("kangaskhan"),"Basic Box (Ogerpon)":d("kangaskhan"),"Slowking Seek Inspiration":d("slowking"),"Slowking":d("slowking"),"N's Zoroark ex":d("zoroark"),"Alakazam Powerful Hand":d("alakazam"),"Festival Lead":d("dipplin"),"Hydrapple ex":d("hydrapple"),"Dhelmise Hide n' Sneak":d("dhelmise"),"Mega Lopunny ex":d("lopunny"),"Crustle Mysterious Rock Inn":d("crustle"),"Crustle":d("crustle"),"Mega Excadrill ex":d("excadrill"),"Rocket's Honchkrow":d("honchkrow"),"Mega Sharpedo ex":d("sharpedo")}; if(PM.p113) m["Mega Lucario ex"]="big/"+PM.p113.img+".jpg"; return m })();
 const NEWSIMG={"tournaments/570":"Dragapult ex","tournaments/574":"N's Zoroark ex","tournaments/584":"Slowking","tournaments/583":"Dragapult ex","tournaments/582":"Basic Box (Ogerpon)","tournaments/581":"Dragapult ex","06-November-2026":"img:p001:big","pokemon-tcg-november-2026-releases":"img:p006","auraseeker":"","63514":"img:p009","63295":"img:p064:big"};
@@ -3380,7 +3420,8 @@ const ic=(k,sz=22,c="currentColor")=>`<svg width="${sz}" height="${sz}" viewBox=
 const FPAL={"24r2uwboeoy2uexv":["#3ea3bf","#447da6",0],"275t24kfepzjatvd":["#912754","#bf2a55",1],"2ne2uibiu6lzpfba":["#914f47","#4e496c",0],"2z2r3eie25dtigmj":["#b26757","#965762",0],"3389a61cc33823580cc2913c5d51c3726bc770793df7dd39e304f14add947371":["#9c905b","#95704c",0],"35rjakgoqmd3t7ir":["#c9aa1e","#c9aa1e",0],"3qh4l5dpr2ibltif":["#50b966","#d73f2f",0],"40893e095554c649cc354db0e34da039c08dbec893bb4f44a93f8c2b45b81380":["#cbb567","#cbb567",0],"45p2gg4dpmtrjpbb":["#d1b835","#4c8db9",0],"4ezajguq4zdzrruc":["#d76c98","#64b5d3",0],"4lqfdmhksmwp6fqq":["#448f9c","#4ca99f",0],"6r6knf54ojeslct2":["#8cc9db","#8cc9db",0],"7oz4bqhshtlejjp7":["#3e4771","#403c5e",0],"ab6950121405a4449775da793ab7b795d0bf2592720d3544ff7adec92c000c20":["#e9ce4f","#e9ce4f",0],"abihddbtjdya34zt":["#bf9769","#cfbc6c",0],"afgrjrbb6aqnlhzb":["#d4bd5e","#dfaa6e",0],"bbtd2tuihgusrxnx":["#e6b57d","#b8aa54",0],"bhuwbyqimvkydixu":["#d5816b","#dcb488",0],"bovnogsztm6srgu2":["#9696a0","#9696a0",0],"bqzqcukdxh5uyipy":["#cbb252","#c58c48",0],"br63idkozy4kdqvm":["#df73a7","#dbc14b",0],"corr4ooleui5ulkvqth4":["#454c7b","#403b66",0],"corr6a7wcqus23mjcpgs":["#c57760","#be8557",0],"corrdxpvbeab6acgb5l4":["#c85a72","#566289",0],"corrwmlppq373ctbgmo2":["#b5a744","#b74f60",0],"corrymyzva25quez3byw":["#aa372c","#aa372c",1],"ddhdbtifd3a7uzh3":["#c9a915","#c9a915",0],"djbw66rbwkumuwcr":["#72a7ca","#71afc6",0],"ewvbwtc27a2urlz3":["#9696a0","#9696a0",0],"fsbqea5aod5mejp5":["#286695","#31a1c6",0],"fykyefr47nppncle":["#d9c86e","#d8a167",0],"g2cfrfohotrmitfl":["#a47465","#b59377",0],"gkjfupnvk4aombaw":["#e6933b","#eec830",0],"gr-blastoise-1st":["#4993c4","#3a98be",0],"gr-charizard-1st":["#c47c6c","#b47c38",0],"gr-espeon-gs":["#bb6b76","#88a470",0],"gr-illustrator":["#b9a64e","#d19142",0],"gr-latios-gs-en":["#807854","#3c635c",0],"gr-latios-gs-jp":["#367380","#948d5c",0],"gr-lillie-397":["#dec051","#d79c57",0],"gr-lugia-1st":["#4a6b91","#a79a56",0],"gr-mew-ex-play":["#8b70a2","#272e4e",0],"gr-rayquaza-gs":["#395468","#ae9e6b",0],"gr-shining-gyarados":["#5c8fb0","#75a6b9",0],"gr-shining-mew":["#735198","#735198",0],"gr-torchic-gs-en":["#d1a079","#cb6f54",0],"gr-torchic-gs-jp":["#cd7f69","#d4a884",0],"gr-trophy-pikachu":["#bfa94d","#c0966a",0],"gr-umbreon-gs":["#c76247","#bdac78",0],"gujyekycyvkiimeg":["#958e2a","#666b39",1],"gydzzxb7yzuc62rs":["#cb7d6c","#daaa7d",0],"h2cijxy7salok2z5":["#ebe196","#81d8ec",0],"h4qy2anz3sxckxq7":["#1c6b9e","#baaa68",0],"hea34yuopqm73hrw":["#7b72ab","#737db0",0],"i75h7boqafwuy5tk":["#a27c58","#9f6152",0],"ik5y5lbb25s4zs4u":["#e88c9d","#c9bf70",0],"ix4ihcimka4gqvo6":["#436ba6","#586ba2",0],"jq63fh7urcftkih3":["#bd705d","#b88f6e",0],"lgb6dlzm4vdloms6":["#d1af15","#d1af15",0],"lqrkoyfj36t6yweb":["#9696a0","#9696a0",0],"mccmp4ruhseaeri7":["#ccad13","#ccad13",0],"o4ihirhxbu6n5pe6":["#5d6caf","#6992c6",0],"o4qakohgyp75apyb":["#d9544c","#d9544c",0],"o7oe255flanpc7fa":["#d0b84b","#9da85a",0],"ofuyhiy5i54djsy3":["#ea292e","#e25049",0],"ow3mnsp4zyq7odgp":["#2d63a8","#5dabc5",0],"paxw3aeklcjxpkua":["#e92a2f","#df5049",0],"penghaop5svpkfg2":["#81ad52","#66a357",0],"pifh7ilyhjsczrkp":["#a42939","#a2b44f",0],"pkxgasfmpkn27trm":["#ceac0c","#ceac0c",0],"plnhpzwn5jpycuqx":["#c3a31a","#c3a31a",0],"qa24zph4ud2igr2l":["#cf5f4c","#d89c62",0],"quf6u6kbtusde3vz":["#3fa2c4","#ba6054",0],"quy4qk4ujdqwxt3q":["#b5a130","#c3513f",0],"qyljmpsmt2by5p63":["#cdac12","#cdac12",0],"r5ettdtcb4wicypy":["#9696a0","#9696a0",1],"r6lwxt4acnirw7gn":["#c27b31","#b5442b",0],"s53p4sjdrmr4gduu":["#1769a4","#2592b9",0],"t3f42qkhxrhiid2d":["#e4ca3f","#c5925a",0],"ua57gb5y3zqkuuxq":["#cdab14","#cdab14",0],"umviqp323gwji5pf":["#ce5b41","#d4873e",0],"vbjoy65x7iumbei3":["#a29831","#cf83a7",0],"vksxt37uciqjik25":["#7d4d3e","#a87651",0],"w6z4nkxybsqyfefn":["#d67e66","#d18b45",0],"wfjh6irdonspohww":["#cab54e","#b98957",0],"wpxbmlx6h5br654j":["#c6b97a","#a7ae6e",0],"wvulrwkgfps34roz":["#e2c134","#cb8731",0],"xdt76jz6l4g7fhrj":["#b45161","#d16c5d",0],"yezfz6bowy7ynw5d":["#9c8c4f","#845f36",0],"yy6wqulrkf55qioj":["#c3b261","#af8863",0],"yyu7htauida7hdbb":["#ac5137","#a17354",0],"Surging Sparks":["#eed959","#c5d160",0],"Journey Together":["#40a575","#ea92a0",0]};
 /* v149 改善方面22 第 2、3 项：每个系列都用深色底＋系列主色从右边慢慢亮起来（跟 Pitch Black 一样有质感）；黑、白两个系列不共用颜色：Black Bolt 深黑配电光蓝，White Flare 珍珠白配火红 */
 const FPSET={"Black Bolt":["#2aa8e0","#0e3550","bk"],"White Flare":["#e2483c","#f1d9cf","wt"]};
-function fpal(s,c){ /* 2026-12-03 改善方面23：只有 Pitch Black 保留深色底，其余系列按展示卡的颜色做亮色底 */ if(s==="Pitch Black"){ const r=fpal0(s,c); return [r[0]+" pkb",r[1]] } return fpal0(s,c) }
+function fpal(s,c){ /* 2026-12-03 改善方面23：只有 Pitch Black 保留深色底，其余系列按展示卡的颜色做亮色底 */ if(s==="Pitch Black"){ const r=fpal0(s,c); return [r[0]+" pkb",";--pa:#9aa1ab;--pb:#5d636d"] /* v153 第 9 项：背景亮光改灰色 */ }
+  if(s==="Prismatic Evolutions"&&c&&/Umbreon/.test(c.n)) return [" pal",";--pa:#5b55b8;--pb:#e0a93a"] /* v153 第 10 项：按 Umbreon ex 卡面的紫蓝色 */; return fpal0(s,c) }
 function fpal0(s,c){ const o=FPSET[s]; if(o) return [" pal "+o[2],";--pa:"+o[0]+";--pb:"+o[1]]; const p=(c&&c.big&&FPAL[c.img])||(!c&&FPAL[s]); if(!p) return [" pal",""]; return [" pal"+(p[2]?" dk":""),";--pa:"+p[0]+";--pb:"+p[1]] }
 function setFeature(s){ const c=SINGLES.filter(p=>p.s===s&&p.big).sort((a,b)=>mp(b)-mp(a))[0]||SINGLES.filter(p=>p.s===s).sort((a,b)=>mp(b)-mp(a))[0]; const bx=P.filter(p=>p.s===s&&(p.c==="box"||p.c==="etb"||p.c==="bundle")).sort((a,b)=>b.price-a.price)[0]; return [c,bx] }
 /* 没有本店单卡照片的系列：用卡表里最贵的那张卡做代表（卡图来自 TCGdex） */
@@ -3465,11 +3506,28 @@ addEventListener("hashchange",()=>{ document.querySelectorAll(".gmod").forEach(m
 const KTC=(c,i)=>`<a class="kt10" href="#card/${c.k}" style="--i:${i}"><span class="kti">${cImg(c)}<i>${i+1}</i></span><b>${cNH(c)}</b><small>${esc(c.s)}</small><span class="ktp">${rm(cRM(c))}</span></a>`;
 /* 2026-12-03 改善方面23：两排 TOP 10 都从 1 排到 10，自动从左往右看过去，看到第 10 张就停；下面那排等上面滚了 3 秒才开始。手指可以自己滑。 */
 function ktMq(l,dir){ if(!l.length) return ""; return `<div class="ktmq kpan ${dir}" data-kpd="${dir==="r"?3000:0}"><div class="ktrow">${l.map(KTC).join("")}</div></div>` }
-(function(){ const RM=matchMedia("(prefers-reduced-motion: reduce)");
-  function run(box){ if(box.dataset.kp) return; box.dataset.kp="1"; box.scrollLeft=0; if(RM.matches) return; let stop=false, t0=0, x0=0; const sp=46;
-    const quit=()=>{ stop=true }; ["pointerdown","wheel","touchstart","keydown"].forEach(ev=>box.addEventListener(ev,quit,{passive:true,once:true}));
-    setTimeout(()=>{ if(stop||!box.isConnected) return; const max=box.scrollWidth-box.clientWidth; if(max<=2) return; x0=box.scrollLeft;
-      const step=t=>{ if(stop||!box.isConnected) return; if(!t0) t0=t; const x=Math.min(max,x0+(t-t0)/1000*sp); box.scrollLeft=x; if(x<max) requestAnimationFrame(step) }; requestAnimationFrame(step) }, 900+(+box.dataset.kpd||0)) }
+/* v153 改善方面24 第 5 项：行情 TOP 10 一直慢慢往左滚、首尾相接不停（店主手机开了「减少动态效果」也照样滚，跟开头视频一样）。
+   手指碰到就停，可以自己左右滑；放开 2.5 秒后从当前位置接着滚。看不到时不动，省电。 */
+(function(){
+  function run(box){ if(box.dataset.kp) return; box.dataset.kp="1"; const row=box.firstElementChild; if(!row) return;
+    const items=[...row.children]; if(items.length<2) return;
+    items.forEach(c=>{ const k=c.cloneNode(true); k.setAttribute("aria-hidden","true"); k.inert=true; k.querySelectorAll("a,button").forEach(x=>x.tabIndex=-1); row.appendChild(k) });
+    const sp=window.innerWidth<641?34:42; let x=0, last=0, hold=Date.now()+900+(+box.dataset.kpd||0), seen=true, raf=0;
+    const loopW=()=>row.children[items.length].offsetLeft-row.children[0].offsetLeft;
+    const pause=()=>{ hold=Infinity }, resume=()=>{ hold=Date.now()+2500; x=box.scrollLeft };
+    box.addEventListener("pointerdown",pause,{passive:true}); box.addEventListener("touchstart",pause,{passive:true});
+    ["pointerup","pointercancel","touchend","touchcancel"].forEach(ev=>box.addEventListener(ev,resume,{passive:true}));
+    box.addEventListener("wheel",()=>{ hold=Date.now()+2500; x=box.scrollLeft },{passive:true});
+    box.addEventListener("mouseenter",pause); box.addEventListener("mouseleave",resume);
+    box.addEventListener("focusin",pause); box.addEventListener("focusout",resume);
+    if("IntersectionObserver" in window) new IntersectionObserver(es=>{ seen=es[0].isIntersecting; if(seen&&!raf) raf=requestAnimationFrame(step) }).observe(box);
+    function step(t){ raf=0; if(!box.isConnected) return; if(!seen||document.hidden){ last=0; return }
+      const dt=last?Math.min(64,t-last):0; last=t;
+      if(Date.now()>=hold){ const L=loopW(); x+=dt/1000*sp; if(L>0&&x>=L) x-=L; box.scrollLeft=x }
+      else { const L=loopW(); if(L>0&&box.scrollLeft>=L){ box.scrollLeft-=L; x=box.scrollLeft } }
+      raf=requestAnimationFrame(step) }
+    document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&!raf) raf=requestAnimationFrame(step) });
+    raf=requestAnimationFrame(step) }
   const scan=()=>document.querySelectorAll(".ktmq.kpan:not([data-kp])").forEach(run);
   new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true}); addEventListener("load",scan) })();
 window.ktSwap=r=>{ const cur=ui.ktLive||ui.ktset, pool=ktPool().filter(s=>s!==cur); if(!pool.length) return null; const nx=ui.ktLive=pool[Math.floor(Math.random()*pool.length)]; const n=r.closest(".ktop")&&r.closest(".ktop").querySelector(".ktsn"); if(n) n.innerHTML=slogo(nx,"")+`<span>${esc(nx)}</span>`; return ktTop(nx).map(KTC).join("") };
@@ -3562,8 +3620,8 @@ function trT(t){ if(lang!=="en"||typeof t!=="string") return t; const k=t.trim()
 window.trT=trT;
 /* 2026-11-23 店主要：换语言只换文字，不换排版。中文和英文叠在同一个格子里（.lgp），宽高取两者较大的那个，
    切换时只是显示哪一个，所以按钮、标题、段落的位置和大小都不会跳。 */
-function lpWrap(){
-  document.querySelectorAll(".en,.tr,h1>small,h2>small,nav.tabs a>i,th>i,.steps>span i").forEach(el=>{
+function lpWrap(root){
+  (root||document).querySelectorAll(".en,.tr,h1>small,h2>small,nav.tabs a>i,th>i,.steps>span i").forEach(el=>{
     if(el._lw||el.parentElement&&el.parentElement.classList.contains("lgp")||el.closest(".backbtn")) return; el._lw=1;
     const zs=[]; let n=el.previousSibling;
     const brs=[]; while(n&&(n.nodeType===3&&!n.nodeValue.trim()||n.nodeName==="BR")){ if(n.nodeName==="BR") brs.push(n); n=n.previousSibling }
@@ -3579,20 +3637,23 @@ const TC_SMALL=new Set("a an and as at but by for in of on or the to vs via per 
 function tcase(t){ let i=0; return t.replace(/\p{L}[\p{L}'’]*/gu,w=>{ const first=i++===0; if(/\p{Lu}/u.test(w)||!/^[a-z]/.test(w)||w==="ex"||w==="pts"||w==="pt") return w; if(!first&&TC_SMALL.has(w)) return w; return w[0].toUpperCase()+w.slice(1) }) }
 function titlePass(){ if(lang!=="en") return; const CJK=/[\u3040-\u9fff]/;
   document.querySelectorAll('#view h2, #view h3, nav.tabs a, .morebtn, .fmore, .idxbtn, .kbtab button, .fcols h3, .fcols nav a, #view h1:not(.pqL h1):not(.hero h1)').forEach(e=>{ if(e.closest(".pqL,.cinfo,.nbp,.topv,.ktrow")) return; const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const pa=n.parentElement; if(!pa||pa.closest(".lpz")||CJK.test(n.nodeValue)||pa.closest(".dn,.mm,b.nm")) continue; const v=tcase(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v } }) }
-function langPass(){
+function langPass(root){ const R=root&&root.nodeType===1?root:null;
   const CJK=/[㐀-鿿]/, SEL=".en,h1>small,h2>small,nav.tabs a>i,th>i,.steps>span i";
-  document.querySelectorAll(SEL).forEach(el=>{ if(el._lpd||(el.parentElement&&el.parentElement.classList.contains("lgp"))) return; el._lpd=1; let n=el.previousSibling;
+  (R||document).querySelectorAll(SEL).forEach(el=>{ if(el._lpd||(el.parentElement&&el.parentElement.classList.contains("lgp"))) return; el._lpd=1; let n=el.previousSibling;
     while(n){ const prev=n.previousSibling;
       if(n.nodeType===3){ if(CJK.test(n.nodeValue)){ const sp=document.createElement("span"); sp.className="zh"; n.replaceWith(sp); sp.appendChild(n) } }
       else if(n.nodeType===1){ if(n.matches(SEL)||n.querySelector(SEL)) break;
         if(CJK.test(n.textContent)){ n.classList.add("zh"); const d=getComputedStyle(n).display; if(d!=="inline"&&d!=="inline-block") break } }
       n=prev } });
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:t=>CJK.test(t.nodeValue)&&!t.parentElement.closest(".zh,.tr,script,style")?1:3});
+  const w=document.createTreeWalker(R||document.body,NodeFilter.SHOW_TEXT,{acceptNode:t=>CJK.test(t.nodeValue)&&t.parentElement&&!t.parentElement.closest(".zh,.tr,script,style")?1:3});
   const todo=[]; while(w.nextNode()) todo.push(w.currentNode);
   todo.forEach(t=>{ const v=trT(t.nodeValue); if(v===t.nodeValue) return; if(t.parentElement&&t.parentElement.closest("option")){ t.nodeValue=v; return } const a=document.createElement("span"); a.className="zh"; const b=document.createElement("span"); b.className="tr"; b.textContent=v; t.replaceWith(a,b); a.appendChild(t) });
-  if(lang==="en") document.querySelectorAll("[placeholder],[title],[aria-label],img[alt]").forEach(el=>{ for(const at of ["placeholder","title","aria-label","alt"]){ const p=el.getAttribute(at); if(!p||!CJK.test(p)) continue; let v=trT(p); if(v===p){ const m=p.match(/[A-Za-z][^\u3400-\u9fff]*$/); if(m) v=m[0] } if(v!==p) el.setAttribute(at,v) } });
-  lpWrap();
+  if(lang==="en") (R||document).querySelectorAll("[placeholder],[title],[aria-label],img[alt]").forEach(el=>{ for(const at of ["placeholder","title","aria-label","alt"]){ const p=el.getAttribute(at); if(!p||!CJK.test(p)) continue; let v=trT(p); if(v===p){ const m=p.match(/[A-Za-z][^\u3400-\u9fff]*$/); if(m) v=m[0] } if(v!==p) el.setAttribute(at,v) } });
+  lpWrap(R);
 }
+/* v153 改善方面24 第 6 项：弹窗、购物车抽屉这类不经过 render() 加进来的内容，也要在画到屏幕前就换好语言，不再先闪中文 */
+(function(){ let busy=0; const mo=new MutationObserver(ms=>{ if(busy) return; const roots=new Set(); for(const m of ms) for(const n of m.addedNodes){ const e=n.nodeType===1?n:n.parentElement; if(e&&e.isConnected&&!e.closest(".zh,.tr,.lpz,script,style")) roots.add(e.parentElement||e) } if(!roots.size) return; busy=1; try{ roots.forEach(r=>{ if(r.isConnected) langPass(r) }) }catch(_){} mo.takeRecords(); busy=0 }); window.lpFlush=()=>mo.takeRecords();
+  const go=()=>mo.observe(document.body,{childList:true,subtree:true}); if(document.body) go(); else addEventListener("DOMContentLoaded",go) })();
 
 /* ---------- v19：单卡资料、系列 logo、商品页 ---------- */
 const TYPEC={Fire:["#f08030","火","R"],Water:["#4a8fe0","水","W"],Grass:["#5fae3e","草","G"],Lightning:["#e8b400","雷","L"],Psychic:["#c05aa8","超","P"],Fighting:["#c0612b","斗","F"],Darkness:["#3d4a5c","恶","D"],Metal:["#8a95a8","钢","M"],Dragon:["#a08a2a","龙","N"],Colorless:["#a8a8a0","无","C"]};
@@ -4095,9 +4156,9 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
 /* 2026-12-03 改善方面23：手机版页脚不放「购物保障」，改成购物车商品下面一条小的 */
 function ctrust(){ const li=(d,z,e)=>`<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>${B(z,e)}</li>`;
   return `<ul class="ctrust" aria-label="${BT("购物保障","Why shop with us")}">${li('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>',"100% 正品","100% authentic")}${li('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',"付款进本店户口","Paid to our own account")}${li('<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',"马来西亚发货","Ships from Malaysia")}<li class="cpay">${BT("DuitNow · 银行转账","DuitNow · Bank transfer")}</li></ul>` }
-function trustCol(){ const so=CONTACT.filter(c=>c[3]&&c[0]!=="mail");
+function trustCol(cd){ const so=cd?[]:CONTACT.filter(c=>c[3]&&c[0]!=="mail");
   const li=(d,z,e)=>`<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>${B(z,e)}</li>`;
-  return `<div class="ftrust"><h3>${B("购物保障","Why shop with us")}</h3><ul>${li('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>',"100% 正品保证","100% authentic products")}${li('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',"付款直接进本店户口","Pay straight to our own account")}${li('<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',"马来西亚本地发货","Shipped from Malaysia")}</ul>
+  return `<div class="ftrust${cd?" cdtrust":""}"><h3>${B("购物保障","Why shop with us")}</h3><ul>${li('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>',"100% 正品保证","100% authentic products")}${li('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',"付款直接进本店户口","Pay straight to our own account")}${li('<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',"马来西亚本地发货","Shipped from Malaysia")}</ul>
    <div class="fpay" aria-label="${BT("付款方式","Payment methods")}"><span>DuitNow</span><span>${B("银行转账","Bank transfer")}</span></div>
    ${so.length?`<div class="fsoc">${so.map(c=>`<a href="${c[3]}" target="_blank" rel="noopener" aria-label="${esc(c[1])}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c[4].replace(/fill="#fff"/g,'fill="currentColor"')}</svg></a>`).join("")}</div>`:""}</div>` }
 function homeCi(){ const g=isGuest(), d=!g&&ciDone(), R=rules(), st=g?0:ciStreak(XU);
@@ -4163,7 +4224,7 @@ V.shop=()=>{
   <div class="row"><input id="q" type="search" placeholder="搜索卡名或编号" value="${esc(ui.q)}" style="flex:1 1 220px">
    <details class="filt" ${ui.fopen?"open":""}><summary>排序 <span class="en">Sort</span>${(ui.sort||"rec")!=="rec"?" ·":""}</summary><div class="row">
    <select id="sort" aria-label="排序"><option value="rec" ${(ui.sort||"rec")==="rec"?"selected":""}>推荐（RM50–300 优先）</option><option value="hi" ${ui.sort==="hi"?"selected":""}>价格从高到低</option><option value="lo" ${ui.sort==="lo"?"selected":""}>价格从低到高</option><option value="az" ${ui.sort==="az"?"selected":""}>按名称</option></select></div></details></div>
-  <div class="shopidx"><a class="idxbtn" href="${ui.series&&SI[ui.series]?setUrl(ui.series):"#series"}">${ic("cards",18)}${B("图鉴","Card Index")}</a></div>
+
   ${list.length?`<div class="grid">${svcCard()}${list.slice(0,ui.shown).map(prodCard).join("")}</div>`:`<div class="grid">${svcCard()}</div><p class="muted">没有符合的商品，换个关键词试试。 No items match.</p>`}
   ${list.length>ui.shown?`<div><button data-more="1">再显示 24 件 <span class="en">Show 24 more</span></button></div>`:""}`;
 };
@@ -4331,7 +4392,7 @@ V.cart=()=>{
   const t=cartTotals(), cps=couponsOf(uid).filter(c=>!c.used);
   return `${H1("结账","Checkout")}<div class="row" style="gap:10px;margin-top:-6px">${cartLinks()}</div><div class="two"><div class="stack">
   <div class="tw"><table><thead><tr><th></th>${TH("商品","Item")}${TH("单价","Price",1)}${TH("数量","Qty")}${TH("小计","Subtotal",1)}<th></th></tr></thead><tbody>${cart.map((c,i)=>{const p=item(c.id);return `<tr><td class="th">${p.svc?buddy(30):`<img src="${simg(p)}" alt="">`}</td><td>${esc(p.svc?(lang==="en"?p.en:p.n):PN(p))}<div class="muted">${esc(p.svc?(c.brief?`${c.brief.format} · ${c.brief.budget} · ${c.brief.want}`:""):(PNs(p)?PNs(p)+" · ":"")+p.s)}${!p.svc&&isPre(p)?`<div class="up">${B(`预购，预计 ${preTxt(p)}到货`,`Pre-order, expected ${isPre(p)}`)}</div>`:""}</div></td><td class="n">${p.quote?`<span class="muted">${B("待报价","To be quoted")}</span>`:rm(p.price)}</td><td>${p.svc?"1":`<span class="row" style="gap:4px;flex-wrap:nowrap"><button data-qty="${i}" data-d="-1" aria-label="减少">−</button><span class="price">${c.qty}</span><button data-qty="${i}" data-d="1" aria-label="增加">+</button></span>`}</td><td class="n">${rm(p.price*c.qty)}</td><td><button data-rm="${i}">移除</button></td></tr>`}).join("")}</tbody></table></div>
-  ${ctrust()}<form class="panel stack" id="checkout">${H2("收件资料","Delivery details")}${signedIn()?`<p class="muted" style="margin:0">${myEmail()?`${B("登录账号","Signed in as")}：${esc(myEmail())}。`:""}${profOK()?B("已带入你保存的资料，可以直接改；这次填的会更新到「我的资料」。","Filled in from your saved details. Changes here update your saved details."):B("这次填的会保存到「我的资料」，下次不用重填。","What you enter here is saved to your details for next time.")}</p>`:""}
+  <form class="panel stack" id="checkout">${H2("收件资料","Delivery details")}${signedIn()?`<p class="muted" style="margin:0">${myEmail()?`${B("登录账号","Signed in as")}：${esc(myEmail())}。`:""}${profOK()?B("已带入你保存的资料，可以直接改；这次填的会更新到「我的资料」。","Filled in from your saved details. Changes here update your saved details."):B("这次填的会保存到「我的资料」，下次不用重填。","What you enter here is saved to your details for next time.")}</p>`:""}
    <div class="row"><label class="f">${B("姓名","Name")}<input id="c-name" required value="${esc(ui.cname||"")}"></label><label class="f">${B("手机号码","Phone")}<input id="c-phone" required inputmode="tel" placeholder="${(SHIP.find(x=>x.k===shipK())||{}).cc==="sg"?"+65 xxxx xxxx":(SHIP.find(x=>x.k===shipK())||{}).cc==="cn"?"+86 1xx xxxx xxxx":"01x-xxxxxxx"}" value="${esc(ui.cphone||"")}"></label></div>
    ${`<label class="f">${B("电子邮件","Email")}<input id="c-email" type="email" required autocomplete="email" value="${esc(ui.cemail||ME.email||myEmail()||"")}"><small class="muted">${B("订单进度会寄到这个邮箱。","We'll email your order updates here.")}</small></label>`}
    ${t.onlySvc?`<p class="muted">只买组牌服务不需要寄送。 No shipping needed for the deck service.</p>`:`<label class="f">${B("地址","Address")}<input id="c-addr" required value="${esc(ui.caddr||"")}"></label>
@@ -4943,6 +5004,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v153","2026-12-04",["手机首页只留一行大标题，标题格子变小，logo 往下；行情、图鉴、代组三个链接和商店一样宽，一行一个","手机页脚：店铺、客户服务、信息三栏按内容平均分开，公司资料下面多留一点底色","商店页去掉「图鉴」按钮","行情 TOP 10 恢复一直滚动、首尾相接（手机开了减少动态效果也照样滚），手指碰到就停、放开 2.5 秒后接着滚","英文模式：卡牌详情、殿堂精品、购物车抽屉这类弹出内容一出来就是英文，不再先闪中文；底部导航和「更多」里的会员中心、晒卡墙、我的订单、图鉴改成英文","手机购物保障从结账页移到购物车抽屉的结账按钮下面","电脑系列展示：Pitch Black 背景光改灰色；Prismatic Evolutions 背景按 Umbreon ex 卡面的紫蓝色","电脑首页中间雾面浓度减一点"]],
  ["v152","2026-12-03",["改善方面23：电脑首页背后只留三排卡、卡更大，标题改成「下一张闪卡，从这一盒开始」，白色柔光扩大到 logo 和四个链接后面；四个链接的字放中间；商店图标改成购物袋","系列展示除了 Pitch Black，背景改成按展示卡颜色的亮色底，卡后面的光也跟卡色","有数量和价格的加购按钮（加入购物车、加入散包）改成两行字、用商店青绿色，大小跟加减格一样；英文版补回「1 pack」","图鉴系列页去掉标题区，版本和系列选择放最上面；没选中的版本字看得清；商店去掉「共 N 件，点图片看详情」那行","手机：首页标题变小、logo 往下、链接矮一点；情报格子的图标和日期放正中间；页脚的购物保障移到购物车商品下面变成一小条，页脚改三栏；图鉴商品条的卡变小","行情两排 TOP 10 都从 1 排到 10，自动从左往右看到第 10 张就停，下排晚 3 秒开始，可以用手指滑"]],
  ["v151.1","2026-12-03",["页脚、客服和购物保障的联系方式加上 Facebook 专页；首页店铺资料也写上 Facebook，方便 Google 认出是同一家店。"]],
  ["v151","2026-12-03",["让 Google、Bing 等搜索引擎更容易搜到：每件在卖的商品有自己的网址 /p/商品编号，每个系列有 /set/系列名，搜索结果会显示该商品的名字、图片和马币价格（结构化资料 Product / Offer）；打开后还是同一个网站，直接弹出那件商品。价格和上下架按后台即时算。","新增 sitemap.xml（列出首页、所有在卖商品和系列），robots.txt 写上 sitemap 位置；首页加上店铺资料（Holofen、邮箱、IG）。AI 爬虫照样挡住，Google 和 Bing 不受影响。"]],
@@ -5980,8 +6042,8 @@ function cdHTML(){ const n=cart.reduce((a,c)=>a+c.qty,0), sub=cart.reduce((a,c)=
       <span class="cdr">${p.svc?`<span class="muted">${B("1 份","1 request")}</span>`:`<span class="cdq"><button type="button" data-cdq="${i}" data-d="-1" aria-label="${BT("少一件","One less")}">−</button><span aria-live="polite">${c.qty}</span><button type="button" data-cdq="${i}" data-d="1" aria-label="${BT("多一件","One more")}"${c.qty>=cap?" disabled":""}>+</button></span>`}<button type="button" class="cdrm" data-cdrm="${i}">${B("移除","Remove")}</button></span></span>
       <span class="cdp">${p.quote?`<small class="muted">${B("待报价","To be quoted")}</small>`:rm(p.price*c.qty)}${!p.quote&&c.qty>1?`<small class="muted">${rm(p.price)} × ${c.qty}</small>`:""}</span></li>` }).join("");
   return `<div class="cdh"><h2 id="cdttl">${B("购物车","Your cart")} <span class="cdn">(${n})</span></h2><button type="button" class="cdx" data-cdclose="1" aria-label="${BT("关闭购物车","Close cart")}">×</button></div>
-  ${cart.length?`<ul class="cdl">${rows}</ul><div class="cdf"><div class="cdsum"><span>${B("小计","Subtotal")}</span><b>${rm(sub)}${q?` <small class="muted">+ ${B("代组报价","deck quote")}</small>`:""}</b></div><p class="muted">${B("运费在结账时按重量和寄送地区计算。","Shipping is worked out at checkout by weight and destination.")}</p><button type="button" class="cdgo" data-cdgo="checkout">${B("立即结账","Checkout")}</button></div>`
-  :`<div class="cdempty">${buddy(64,"zzz")}<p>${B("购物车还是空的。","Your cart is empty.")}</p><button type="button" class="cdgo" data-cdgo="shop">${B("去逛商店","Go to shop")}</button></div>`}` }
+  ${cart.length?`<ul class="cdl">${rows}</ul><div class="cdf"><div class="cdsum"><span>${B("小计","Subtotal")}</span><b>${rm(sub)}${q?` <small class="muted">+ ${B("代组报价","deck quote")}</small>`:""}</b></div><p class="muted">${B("运费在结账时按重量和寄送地区计算。","Shipping is worked out at checkout by weight and destination.")}</p><button type="button" class="cdgo" data-cdgo="checkout">${B("立即结账","Checkout")}</button>${trustCol(1)}</div>`
+  :`<div class="cdempty">${buddy(64,"zzz")}<p>${B("购物车还是空的。","Your cart is empty.")}</p><button type="button" class="cdgo" data-cdgo="shop">${B("去逛商店","Go to shop")}</button></div><div class="cdf">${trustCol(1)}</div>`}` }
 function cdEl(){ let d=document.getElementById("cdraw"); if(!d){ const ov=document.createElement("div"); ov.id="cdov"; ov.setAttribute("data-cdclose","1"); document.body.appendChild(ov); d=document.createElement("aside"); d.id="cdraw"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true"); d.setAttribute("aria-labelledby","cdttl"); d.tabIndex=-1; document.body.appendChild(d) } return d }
 function cdPaint(){ const d=document.getElementById("cdraw"); if(d&&d.classList.contains("open")) d.innerHTML=cdHTML() }
 function cdOpen(hi,dl){ const d=cdEl(); cdHi=hi||null; if(!d.classList.contains("open")&&!d.classList.contains("prep")) cdLast=document.activeElement; d.innerHTML=cdHTML(); document.documentElement.classList.add("cdon"); d.classList.add("prep"); clearTimeout(cdOpen.w);
