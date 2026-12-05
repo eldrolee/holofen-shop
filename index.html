@@ -2964,7 +2964,7 @@ html[data-route="card"] .backbtn:active,html[data-route="market"] .backbtn:activ
 .pbox::after{content:"";position:absolute;inset:-40% -10% auto auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,203,5,.28),transparent 70%);pointer-events:none}
 .pbox .pbh{display:flex;gap:10px;align-items:center}.pbox .pbh b{display:block;font-size:15px;margin-top:3px;line-height:1.3}
 .pbox .prebadge{background:#ffcb05;color:#14254a}
-.pbox .pbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pbox .pbg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pbox .pret{display:block;font-size:11px;opacity:.75}
 .pbox .pbg>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 10px;min-width:0}
 .pbox .pbg span{display:block;font-size:11.5px;opacity:.8}.pbox .pbg b{display:block;font-family:var(--num);font-size:16px;color:#ffcb05;overflow-wrap:anywhere}
 .pcdw{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(255,203,5,.12);border:1px dashed rgba(255,203,5,.55);border-radius:12px;padding:8px 12px;font-size:13px}
@@ -3014,7 +3014,46 @@ fieldset.apre legend{display:inline-flex;align-items:center;gap:6px;font-weight:
 .apkv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}.apkv div{min-width:0}.apkv dt{font-size:11.5px;color:var(--muted)}.apkv dd{margin:0;font-weight:700;font-size:13.5px;overflow-wrap:anywhere}
 .apbtn{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:900px){.aprow{grid-template-columns:56px minmax(0,1fr)}.apkv{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}.apbtn{grid-column:1/-1;justify-content:stretch}.apbtn button{flex:1}}
-@media (max-width:640px){.pbox .pbg{grid-template-columns:1fr 1fr}.pbox .pbg>div:last-child{grid-column:1/-1}}
+@media (max-width:900px){.pbox .pbg{grid-template-columns:1fr 1fr}}
+/* 改善 27 商品五区 */
+.zbar{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin:10px 0 6px}
+.zgrp{display:grid;gap:6px;padding:10px;border-radius:16px;background:#f2f7f6;border:1px solid #dbe9e6;min-width:0}
+.zgrp.zpre{background:#f3f5fb;border-color:#d8deee}
+.zl{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#0f5e63;letter-spacing:.04em}.zpre .zl{color:#14254a}
+.zrow{display:flex;align-items:stretch;gap:6px;min-width:0}
+.zar{align-self:center;color:#9aa7a5;font-size:18px;flex:none}
+.zbtn{position:relative;flex:1 1 0;min-width:0;display:grid;gap:1px;text-align:left;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid #dfe7e5;min-height:0;color:#14303a;box-shadow:none}
+.zbtn small{font-size:10.5px;color:#7b8b89;font-weight:700}.zbtn b{font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}
+.zbtn i{position:absolute;top:8px;right:9px;font-style:normal;font-size:11.5px;font-weight:800;min-width:20px;text-align:center;padding:1px 6px;border-radius:99px;background:#e6f1ef;color:#0f5e63}
+.zbtn.on{background:#0f5e63;border-color:#0f5e63;color:#fff}.zbtn.on small{color:#cfe7e3}.zbtn.on i{background:#fff;color:#0f5e63}
+.zbtn.zp.on{background:#14254a;border-color:#14254a}.zbtn.zp.on i{background:#ffcb05;color:#14254a}.zbtn.zp i{background:#eceffa;color:#14254a}
+.zhelp{margin:6px 0 10px;font-size:13px}
+@media (max-width:900px){.zbar{grid-template-columns:1fr}}
+@media (max-width:640px){.zrow{flex-wrap:wrap}.zar{display:none}.zbtn{flex:1 1 calc(33% - 6px)}.zpre .zbtn{flex-basis:calc(50% - 6px)}.zbtn b{font-size:13px}.zbtn i{position:static;justify-self:start;margin-top:2px}}
+.zc .zkv{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:8px 0}.zc .zkv div{min-width:0}.zc .zkv .zw{grid-column:1/-1}
+.zc .zkv dt{font-size:11px;color:var(--muted)}.zc .zkv dd{margin:0;font-weight:700;font-size:13.5px;overflow-wrap:anywhere}.zc .zkv dd small{font-weight:700;color:#1e7a46}.zc .zkv dd small.neg{color:#c0392b}
+.zc .zkv input{width:100%;min-width:0;padding:4px 8px;font-size:13px;height:30px}
+.zc .nm{display:block;text-align:left;font-weight:700;padding:0;color:inherit;margin-top:4px}
+.zc .afoot{flex-wrap:wrap;gap:6px}.zc .afoot button{flex:1 1 auto}.zc .afoot .linkbtn{flex-basis:100%;text-align:center}
+.zc .parr{background:#ffcb05!important;color:#14254a!important;border-color:#e0b100!important;flex-basis:100%}
+.z-pon,.z-poff{border-top:4px solid #14254a}.z-poff{border-top-color:#c3c9d8}
+.atags i.ok{background:#e3f4ea;color:#1e7a46}
+.pprog{display:grid;gap:4px;padding:8px 14px 4px}.pprog .pbar{height:8px;border-radius:99px;background:#e6e9f2;overflow:hidden}.pprog .pbar i{display:block;height:100%;background:linear-gradient(90deg,#14254a,#ffcb05);border-radius:99px}.pprog span{font-size:13px}.pprog em{font-style:normal;color:#b23a26;font-weight:700}
+.utw{overflow-x:visible}.utab2{width:100%;table-layout:fixed;border-collapse:collapse}.utab2 th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.utab2 td{padding:10px 8px;vertical-align:middle;font-size:13.5px;overflow:hidden}.utab2 .nw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.utab2 .un{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.utab2 .un b{overflow-wrap:anywhere}.utab2 .ue{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uact{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media (max-width:900px){.utab2 colgroup{display:none}.utab2,.utab2 tbody,.utab2 tr,.utab2 td{display:block;width:auto}.utab2 thead{display:none}.utab2 tr{border:1px solid #e6e9f2;border-radius:12px;margin-bottom:8px;padding:6px 4px;background:#fff}.utab2 td{padding:3px 8px}}
+.udov{position:fixed;inset:0;background:rgba(15,30,40,.35);z-index:80}.udraw{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fffdf8;z-index:81;padding:20px;overflow:auto;box-shadow:-12px 0 30px -12px rgba(0,0,0,.35);display:grid;gap:12px;align-content:start}
+.udl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}.udl div{min-width:0}.udl dt{font-size:11.5px;color:var(--muted)}.udl dd{margin:0;font-weight:600;overflow-wrap:anywhere}.uol{margin:0;padding-left:18px;display:grid;gap:4px}
+.mbar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 12px}.mseg{display:flex;flex-wrap:wrap;gap:6px}.mseg button{padding:6px 12px;border-radius:99px;border:1px solid #dfe7e5;background:#fff;font-size:13px;min-height:0}.mseg button i{font-style:normal;font-size:11px;color:var(--muted);margin-left:2px}.mseg button.on{background:#0f5e63;border-color:#0f5e63;color:#fff}.mseg button.on i{color:#cfe7e3}
+.mlist{display:grid;gap:10px;margin-bottom:22px}.mcard{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #e6e9f2;border-left:4px solid #e0b100}.mcard.pub{border-left-color:#0f5e63}.mcard.rej{border-left-color:#dc2626;opacity:.8}.mcard p{margin:0;overflow-wrap:anywhere}
+.mcard header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mstar{color:#e0a400;letter-spacing:1px}.mstar s{text-decoration:none;color:#d9dde6}
+.mst{margin-left:auto;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:99px;background:#fff3cd;color:#8a5a00}.mst.pub{background:#e2f2ef;color:#0f5e63}.mst.rej{background:#fde8e8;color:#dc2626}
+.mact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.mact .mpub{background:#0f5e63;color:#fff;border-color:#0f5e63;min-width:84px}.mact .mpub:disabled{opacity:.45}.mact .mrej{background:#fff5f5;color:#dc2626;border:1.5px solid #dc2626;min-width:84px}
+.mcard.wl{grid-template-columns:110px minmax(0,1fr);align-items:start}.mcard.wl>div{display:grid;gap:6px;min-width:0}.mimg img{width:110px;height:140px;object-fit:cover;border-radius:10px;display:block}
+@media (max-width:520px){.mcard.wl{grid-template-columns:84px minmax(0,1fr)}.mimg img{width:84px;height:110px}.mst{margin-left:0}}
+.lowtip{border:1px solid #f1d27a;background:#fff8e1;border-radius:14px;padding:10px 14px;margin:10px 0}.lowtip ul{margin:6px 0 0;padding-left:18px;display:grid;gap:2px;font-size:13.5px}
+.rkhd{align-items:center;gap:10px;margin:10px 0}.rktab{width:100%}.rktab tr.on{background:#f2f8f7}.rktab td{vertical-align:middle}
+.rkrep{position:fixed;z-index:81;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 24px));max-height:calc(100% - 40px);overflow:auto;background:#fffdf8;border-radius:18px;padding:18px;display:grid;gap:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.rkt{width:100%}.rkt tfoot td{border-top:2px solid #0f5e63}.rkbtn{gap:8px;justify-content:flex-end;flex-wrap:wrap}
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
@@ -3396,16 +3435,19 @@ const item = id => own(PM,id)?PM[id]:own(SERVICES,id)?SERVICES[id]:preV(id);
 var PREV={};
 function preCfg(p){ const b=p&&p.preOf?PM[p.preOf]:p; if(!b||b.svc) return null; const x=own(CAT.items,b.id)?CAT.items[b.id]:null, v=x&&own(x,"pre")?x.pre:b.pre0, okM=s=>typeof s==="string"&&/^\d{4}-\d{2}$/.test(s)?s:"";
   if(typeof v==="string") return okM(v)?{on:1,eta:v,price:0,end:"",at:0,stop:0}:null; if(!v||typeof v!=="object") return null;
-  return {on:v.on?1:0,eta:okM(v.eta),cap:Math.max(0,Math.min(9999,Math.round(num(v.cap)||0))),price:Math.max(0,Math.round((num(v.price)||0)*100)/100),end:typeof v.end==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v.end)?v.end:"",at:num(v.at)||0,stop:num(v.stop)||0} }
+  return {on:v.on?1:0,eta:okM(v.eta),start:typeof v.start==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v.start)?v.start:"",dep:Math.max(0,Math.round((num(v.dep)||0)*100)/100),retail:Math.max(0,Math.round((num(v.retail)||0)*100)/100),cap:Math.max(0,Math.min(9999,Math.round(num(v.cap)||0))),price:Math.max(0,Math.round((num(v.price)||0)*100)/100),end:typeof v.end==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v.end)?v.end:"",at:num(v.at)||0,stop:num(v.stop)||0} }
 function preEndAt(c){ return c&&c.end?Date.parse(c.end+":00+08:00")||0:0 }
 function prePrice(b){ if(b&&b.preOf) b=PM[b.preOf]; const c=preCfg(b); return c&&c.price>0?c.price:(b&&b.price)||0 }
-function preSt(b){ if(b&&b.preOf) b=PM[b.preOf]; const c=preCfg(b); if(!c) return ""; if(!c.on) return c.stop?"stop":"off"; if(!c.eta) return "off"; const e=preEndAt(c); if(e&&Date.now()>=e) return "end"; if(!(prePrice(b)>0)) return "noprice"; if(c.cap&&preLeft(b)<=0) return "full"; const x=own(CAT.items,b.id)?CAT.items[b.id]:null; if(b.hidden||(x&&x.off===true)) return "hid"; return "on" }
+function preSt(b){ if(b&&b.preOf) b=PM[b.preOf]; const c=preCfg(b); if(!c) return ""; if(!c.on) return c.stop?"stop":"off"; if(!c.eta) return "off"; const e=preEndAt(c), s0=c.start?Date.parse(c.start+":00+08:00")||0:0; if(s0&&Date.now()<s0) return "soon"; if(e&&Date.now()>=e) return "end"; if(!(prePrice(b)>0)) return "noprice"; if(c.cap&&preLeft(b)<=0) return "full"; const x=own(CAT.items,b.id)?CAT.items[b.id]:null; if(b.hidden||(x&&x.off===true)) return "hid"; return "on" }
 function preAct(b){ return preSt(b)==="on"?preCfg(b):null }
 function preV(id){ const m=/^(.+)-pre$/.exec(typeof id==="string"?id:""); if(!m||!own(PM,m[1])) return undefined; const b=PM[m[1]]; if(b.svc) return undefined; const v=PREV[id]||(PREV[id]={}); for(const k in v) delete v[k]; Object.assign(v,b,{id,preOf:b.id,price:prePrice(b)}); delete v.stock; delete v.hidden; return v }
 /* 2026-12-05 店主：预购数量上限由店家在后台自己设。已预购件数从数据库 pre_counts()（所有人的预购单加总，不含已取消和测试单）来 */
 var PRECNT={};
 function preUsed(b){ const id=(b.preOf||b.id)+"-pre"; let n=num(PRECNT[id])||0; if(typeof owner!=="undefined"&&owner&&typeof preQty==="function") n=Math.max(n,preQty(b.preOf||b.id)[0]); return n }
 function preLeft(b){ if(b&&b.preOf) b=PM[b.preOf]; const c=preCfg(b); return c&&c.cap?Math.max(0,c.cap-preUsed(b)):Infinity }
+/* 2026-12-06 改善 27：每件订金默认预购价 1/3，店主可以改 */
+function depOf(b){ if(b&&b.preOf) b=PM[b.preOf]; const c=preCfg(b)||{}, pr=prePrice(b); return c.dep>0?Math.min(c.dep,pr):preDep(pr) }
+function preStartAt(c){ return c&&c.start?Date.parse(c.start+":00+08:00")||0:0 }
 function preId(b){ return (b.preOf||b.id)+"-pre" }
 function isPre(p){ if(!p||!p.preOf) return ""; const c=preCfg(p); return c&&c.eta||"" }
 /* 现货能不能买：有库存数字就照库存；开过预购的商品没填库存就只卖预购（免得没货也被当现货卖） */
@@ -3442,6 +3484,7 @@ async function initStore(){
         db.collection("orders").onSnapshot(s=>{ all={}; s.docs.forEach(d=>all[d.id]={orders:arr(d.data().orders)}); render() },()=>{});
         db.collection("status").onSnapshot(s=>{ admS={}; s.docs.forEach(d=>admS[d.id]=d.data()||{}); render() },()=>{});
         db.collection("reviews").onSnapshot(s=>{ myReviews={}; s.docs.forEach(d=>myReviews[d.id]=arr(d.data().list)); render() },()=>{});
+        db.doc("site/mod").onSnapshot(s=>{ const d=s.exists?(s.data()||{}):{}; MODX={rv:arr(d.rv).filter(x=>typeof x==="string"),wl:arr(d.wl).filter(x=>typeof x==="string")}; render() },()=>{});
       } else {
         db.doc("status/"+uid).onSnapshot(s=>{ admS={[uid]:s.exists?(s.data()||{}):{}}; render() },()=>{});
         db.doc("reviews/"+uid).onSnapshot(s=>{ myReviews={[uid]:s.exists?arr(s.data().list):[]}; render() },()=>{});
@@ -4888,10 +4931,10 @@ function admRow(p){ const x=own(CAT.items,p.id)?CAT.items[p.id]:{}, ch=Object.ke
 /* 2026-11-21 店主要：日文版单包也要是商店里的独立商品。还没定价的先显示「价格待定」，不能下单；店主在后台下架的就不显示 */
 function tbdShow(p){ /* 2026-11-23 改版需求 1：日文版盒装没定价也要在系列里看得到 */ if(!p||p.hidden||p.lang!=="jp"||p.price>0) return false; const x=own(CAT.items,p.id)?CAT.items[p.id]:null; if(p.cat0) return !!(x&&x.off===false); return !(x&&x.off===true) }
 function listed(p){ return listed0(p)||(!!p&&!p.preOf&&!p.svc&&!!preAct(p)) }
-function listed0(p){ if(!p||p.hidden) return false; if(!p.svc&&!(p.price>0)) return false; const x=own(CAT.items,p.id)?CAT.items[p.id]:null; if(x&&typeof x.off==="boolean") return !x.off&&!(p.added&&!(p.n&&p.price>0)); return p.c!=="single"&&!(p.added&&!(p.n&&p.price>0)) }
+function listed0(p){ if(!p||p.hidden) return false; if(!p.svc&&!(p.price>0)) return false; const x=own(CAT.items,p.id)?CAT.items[p.id]:null; if(x&&x.stage==="draft") return false; if(x&&typeof x.off==="boolean") return !x.off&&!(p.added&&!(p.n&&p.price>0)); return p.c!=="single"&&!(p.added&&!(p.n&&p.price>0)) }
 function setListed(ids,on){ if(!owner) return; const it={...CAT.items}; let skip=0, n=0;
-  ids.forEach(id=>{ const p=PM[id]; if(!p) return; if(on&&p.added&&!(p.n&&p.price>0)){ skip++; return } const x={...(own(it,id)?it[id]:{})}; x.off=!on; delete x.hidden; it[id]=x; n++ });
-  CAT.items=it; ui.asel={}; if(skip) toast(skip+" 件缺名字或售价，没有上架"); return n?saveCat():render() }
+  ids.forEach(id=>{ const p=PM[id]; if(!p) return; if(on&&p.added&&!(p.n&&p.price>0)){ skip++; return } const x={...(own(it,id)?it[id]:{})}; x.off=!on; if(on) delete x.stage; delete x.hidden; it[id]=x; n++ });
+  CAT.items=it; ui.asel={}; if(skip) toast(skip+" 件缺名字或售价，没有上架"); else if(on&&ids.some(id=>PM[id]&&PM[id].stock===0)) toast("库存是 0 的会留在下架区（已售完），补了库存就会自动上架"); return n?saveCat():render() }
 /* v86 库存检测：在售的实物商品按"可卖数量"从少到多排；可卖＝库存 − 还没审核订单里的数量（审核通过时才扣库存）。 */
 const pendQty=()=>{ const m={}; Object.entries(all).forEach(([u,d])=>liveO(u,d.orders).forEach(o=>{ const x=eff(u,o); if(x.status==="review"&&!x.test) x.items.forEach(c=>{ m[c.id]=(m[c.id]||0)+c.qty }) })); return m };
 const skLevel=(p,pq)=>p.stock==null?"tbd":p.stock-(pq[p.id]||0)<0?"short":p.stock===0?"out":p.stock-(pq[p.id]||0)<=2?"low":"ok";
@@ -4914,23 +4957,23 @@ function admCard(p){ const tags=[], on=listed(p), sel=!!(ui.asel&&ui.asel[p.id])
   <div class="foot afoot"><button class="sun" data-aedit="${p.id}">编辑</button>${p.svc?"":`<button class="apreb${preAct(p)?" on":""}" data-apre="${p.id}">${preLogo(15)}${preAct(p)?"预购中":"预购"}</button>`}<button class="${on?"":"pri"}" data-alist="${p.id}" data-on="${on?0:1}">${on?"下架":"上架"}</button></div></div></div>` }
 function admProducts(){
   /* 2026-11-20 用户要求：后台的分类和显示方式跟前台商店一样（版本切换 → 类别 → 系列条 → 搜索），后台另外多「状态」筛选 */
-  const q=(ui.apq||"").toLowerCase(), c=own(CATS,ui.apc)?ui.apc:"all", f=ui.aps||"all";
+  if(!ZONES.some(z=>z[0]===ui.aps)) ui.aps="on"; const q=(ui.apq||"").toLowerCase(), c=own(CATS,ui.apc)?ui.apc:"all", f=ui.aps;
   const AP=ALLP.filter(p=>p.c!=="single"), lgs=["英文版","日文版","中文版"].filter(l=>AP.some(p=>p.lng===l)); if(ui.alng&&!lgs.includes(ui.alng)) ui.alng=""; const alng=ui.alng||"";
   const inL=AP.filter(p=>!alng||p.lng===alng), series=serSort([...new Set(inL.map(p=>p.s).filter(Boolean))],alng); if(ui.aser&&!series.includes(ui.aser)) ui.aser=""; const ser=ui.aser||"";
   const byQ=inL.filter(p=>(!q||(p.n+" "+p.zh+" "+p.s+" "+p.no).toLowerCase().includes(q))&&(!ser||p.s===ser));
-  const inC=byQ.filter(p=>c==="all"||p.c===c), l=inC.filter(p=>astOk(p,f)), n=ui.ashown||24;
+  const inC=byQ.filter(p=>c==="all"||p.c===c), l=inC.filter(p=>inZ(p,f)), n=ui.ashown||24;
   const chip=(k,t,cnt,on)=>`<button class="fchip${on?" on":""}" data-aps="${k}">${t} <b>${cnt}</b></button>`;
-  return `<p class="muted">「编辑」改价格、照片、名字、详情、库存和预购；「上架 / 下架」决定顾客在商店看不看得到。库存填 0 会显示缺货；不填表示还没录入。已经审核通过的订单按当时的价格算，改价不影响。</p>
+  return `
 
   ${lgs.length>1?`<div class="seg2 slang" role="group" aria-label="版本 Edition">${[["",B("全部版本","All editions")]].concat(lgs.map(l=>[l,B(l,LNGEN[l]||l)])).map(x=>`<button data-alng="${x[0]}" class="${alng===x[0]?"on":""}" aria-pressed="${alng===x[0]}">${x[1]}${x[0]?` <small class="muted">${AP.filter(p=>p.lng===x[0]).length}</small>`:""}</button>`).join("")}</div>`:""}
   <div class="chips" role="group" aria-label="产品类别"><button data-apc="all" class="${c==="all"?"on":""}">全部 <span class="en">All</span></button>${Object.entries(CATS).filter(([k])=>k!=="single").map(([k,v])=>`<button data-apc="${k}" class="${c===k?"on":""}">${v[0]} <span class="en">${v[1]}</span> <span class="cnt">${byQ.filter(p=>p.c===k).length}</span></button>`).join("")}</div>
   <div class="serstrip" role="group" aria-label="选择系列 Series"><button class="all${ser===""?" on":""}" data-aser="">全部系列<span class="en">All sets</span></button>${series.map(x=>`<button data-aser="${esc(x)}" class="${ser===x?"on":""}" aria-pressed="${ser===x}" title="${esc(x)}" style="--sc:${SETC[x]||"#1c8fc4"}">${slogo(x,"")}<span>${esc(x)}</span></button>`).join("")}</div>
   <div class="row"><input id="apq" type="search" placeholder="搜索名字、系列、编号" value="${esc(ui.apq||"")}" style="flex:1 1 220px"><button class="pri" data-anew="1">＋ 新增商品</button></div>
-  ${(ui._pq=pendQty(),"")}<div class="fbar">${AST.map(([k,t])=>chip(k,t,inC.filter(p=>astOk(p,k)).length,f===k)).join("")}</div>
-  ${f==="chk"?stockChk(inC):`
+  ${zoneBar(inC)}<p class="muted zhelp">${B(ZHELP[f][0],ZHELP[f][1])}</p>
+  ${`
   <datalist id="setlist">${SETS.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
-  ${(()=>{ const ids=l.slice(0,n).map(p=>p.id), k=Object.keys(ui.asel||{}).filter(id=>ui.asel[id]).length; return `<div class="abulk"><span>${k?`已选 <b>${k}</b> 件`:`共 ${l.length} 件`}</span><button class="sm" data-aselall="${esc(ids.join(","))}">全选这页（${ids.length}）</button>${k?`<button class="sm pri" data-abulk="1">批量上架</button><button class="sm" data-abulk="0">批量下架</button><button class="sm" data-aselnone="1">取消选择</button>`:`<span class="muted">勾选商品上方的「选择」，可以一次上架或下架多件</span>`}</div>` })()}
-  ${l.length?`<div class="grid">${l.slice(0,n).map(admCard).join("")}</div>`:`<p class="muted">没有符合的商品。</p>`}
+  ${(()=>{ const ids=l.slice(0,n).map(p=>p.id), k=Object.keys(ui.asel||{}).filter(id=>ui.asel[id]).length; return f!=="off"&&f!=="on"?"":`<div class="abulk"><span>${k?`已选 <b>${k}</b> 件`:`共 ${l.length} 件`}</span><button class="sm" data-aselall="${esc(ids.join(","))}">全选这页（${ids.length}）</button>${k?`<button class="sm pri" data-abulk="1">批量上架</button><button class="sm" data-abulk="0">批量下架</button><button class="sm" data-aselnone="1">取消选择</button>`:`<span class="muted">勾选商品上方的「选择」，可以一次上架或下架多件</span>`}</div>` })()}
+  ${l.length?`<div class="grid">${l.slice(0,n).map(zCard).join("")}</div>`:`<p class="muted">${B("这一区现在没有商品。","Nothing in this area.")}</p>`}
   ${l.length>n?`<div><button data-amore="1">再显示 24 件（还有 ${l.length-n} 件）</button></div>`:""}`}
   ${aeditPop()}` }
 /* 2026-11-30 店主要：后台任何地方点商品名字，都弹出同一个编辑窗改商品资料 */
@@ -5311,6 +5354,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v158","2026-12-06",["改善方面 27：后台商品管理改成现货三步「后台货架 → 下架区 → 上架区」和预购两区「预购下架区 → 预购上架区」，拿掉旧的 9 个筛选卡；同一件可以同时卖现货和预购（Products now flow Back shelf → Unlisted → Listed, plus Pre-order setup → Pre-order live）","上架区卖到库存 0 自动回到下架区标「已售完」；下架区可以直接调库存、上架、设为预购、列为进货、退回后台货架","预购设定多了开放时间、订金（默认 1/3 可改）、尾款、非预购原价；预购下架区可「发布预购」或「彻底移除预购」；预购上架区按「货到了 · 通知补尾款」一次通知所有已付订金的顾客","顾客的预购单显示「已付 RM100 / RM300（待付尾款 RM200）」进度条，到货前不开放付尾款","进货区只放「列为进货」的商品，填数量勾选后生成进货报表（复制、打印、Excel、CSV）；上面有库存 ≤ 3 的纯文字提醒","用户表改成 6 栏一屏看完，日期单行，详情放右边抽屉","评价审核加 1–5 星和状态筛选、显示顾客名字、绿色「公开」和红色「取消」；晒卡墙审核同样做法"]],
  ["v157","2026-12-06",["预购限量：每件商品可设「限量几件」，按所有人的预购单加总（不含已取消和测试单），卖到就自动停并显示「预购名额已满」；商品页显示剩几件（Pre-order limits per item, auto-closing when full）","到不了货：后台预购单可选新的到货月份「延期并电邮通知顾客」，或「全额退订金并取消」并可送一张折扣码，顾客的预购页和电邮都会显示","日文版商品名字前面都加系列编号（例如 M7、SV2a），后台商品编辑可改「系列编号」，日文版必填"]],
  ["v156","2026-12-05",["预购改成店主手动控制：任何商品都能在后台商品卡按「预购」开启，有库存的话现货和预购同时卖（Pre-orders are now switched on by the owner per product; in-stock items can sell and take pre-orders at the same time）","每件商品的预购价、预计到货月份、预购截止时间（马来西亚时间）都能自己调，也可以随时「结束预购」；资料里自带的自动预购现在能关掉","后台多一个「预购」货架：正在预购的商品、截止倒数、已预购件数、要核对的订金和尾款","商品页有专属的预购区：预购价、1/3 订金、预计到货、截止倒数和金色「加入预购」按钮，按下去有时钟跳出的动画；预购截止后显示「预购已截止」","买家「我的订单 › 待出货」上面有预购专区，预购单停在付尾款前，付清后才进入一般出货流程；商店顶部有预购专区入口"]],
  ["v155","2026-12-05",["预购：没现货的商品开预购，购物车分「现货 / 预购」分开结账；预购先付商品价 1/3 订金，货到后店主按「货到了」，系统电邮顾客用预购链接补尾款（含运费），付清后转入一般备货、寄出流程","预购专页 #pre 和每张预购单的链接 #pre/单号，有自己的预购标志、进度条和订金 / 尾款卡；我的订单上面有预购入口","有现货的商品不会显示成预购","后台订单加「预购单」分页，订金确认、货到了、再寄通知、取消、退回上一步都有二次确认","后台顶部改成大货架按钮（订单、商品、进货、用户、审核、设置，带待处理数量）；商品状态筛选改成大按钮","后台商品勾选后自动出现利润计算：售价 − 成本 − 每件费用，可改数量，合计营业额、成本、利润和利润率","改善方面26：手机底部栏每个分页用电脑一样的颜色；单卡页返回按钮、全部卡价、看价格走势按钮改成行情天蓝折线底，点的时候有光扫过；手机点链接不再闪蓝框，换页只淡入、点了马上退回不卡；系列价值最高的卡价钱改黑色；手机语言按钮改正圆；手机首页拿掉三个小标签，雾小一点淡一点，电脑首页雾也淡一点；按钮太长自动换行不超出；手机购物车整体缩小，小计金额和结账按钮保持醒目；属性能量球和字对齐","进货单 / 询价单 Excel 日文版、英文版分开两张表，每张先按系列分段（新的在前），同系列里按整盒、ETB、6 包小盒、散包、其他排；日文版写上系列代号（M1L / M1S、M2a 等）"]],
@@ -5498,8 +5542,16 @@ function admUsers(){ loadUsers(); const E=isEN(), now=Date.now(), dago=n=>myDay(
   <div class="kpis">${kpi(tot,"登录过的用户","Signed-in users")}${kpi(ncu+" / "+nst,"客户 / 店主和员工","Customers / owner & staff")}${kpi(a7,"近 7 天来过","Active in 7 days")}${kpi(fil,"已填资料","Details filled in")}${kpi(buy,"下过单","Have ordered")}</div>
   ${mailPanel(window.UROWS||[])}${typeof expBar==="function"?expBar("users"):""}${AUSERS===null?`<p class="muted">${BL("读取中…","Loading…")}</p>`:""}
   <div class="row"><input id="uq" type="search" value="${esc(ui.uq||"")}" placeholder="${E?"Search name, email, phone or HF- code":"搜索名字、邮箱、手机或截图编号 HF-"}" aria-label="${E?"Search users":"搜索用户"}" style="flex:1;min-width:180px"><select id="usort" aria-label="${E?"Sort":"排序"}">${[["last","最近来过","Last active"],["new","最新注册","Newest"],["act","最活跃","Most active"],["spend","消费最多","Top spend"]].map(o=>`<option value="${o[0]}" ${srt===o[0]?"selected":""}>${E?o[2]:o[1]}</option>`).join("")}</select><button data-urefresh="1">${B("刷新","Refresh")}</button></div>
-  ${rows.length?`<div class="tw"><table class="utab"><thead><tr><th>${B("用户","User")}</th><th>${B("手机","Phone")}</th><th>${B("收件地址","Address")}</th><th>${B("注册","Joined")}</th><th>${B("最近来过","Last active")}</th><th>${B("活跃度","Activity")}</th><th class="n">${B("来访","Visits")}</th><th class="n">${B("签到","Check-ins")}</th><th class="n">${B("订单","Orders")}</th><th class="n">${B("累计消费","Spent")}</th><th class="n">${B("可用积分","Points")}</th><th>${B("等级","Tier")}</th></tr></thead><tbody>${rows.slice(0,ui.ushown||50).map(r=>{ const L=lvl(r); return `<tr><td><b>${esc(r.name||(E?"(no name yet)":"（还没填名字）"))}</b> ${RB(r.role)}<div class="muted">${esc(r.email||"—")}${r.prov==="google"?" · Google":""}</div><div class="muted wmc" title="${BT("截图追踪编号","Screenshot trace code")}">${esc(r.wm)}</div></td><td>${esc(r.phone||"—")}</td><td>${esc(r.addr||"—")}</td><td>${fd(r.first)}</td><td>${ago(r.last)}</td><td><span class="chip" style="color:${L[1]};background:${L[2]};border-color:transparent">${L[0]}</span><div class="muted">${E?`${r.d7} of 7 days · ${r.d30} of 30`:`近 7 天 ${r.d7} 天 · 近 30 天 ${r.d30} 天`}</div></td><td class="n">${r.visits}</td><td class="n">${r.ci}</td><td class="n">${r.orders}</td><td class="n">${rm(r.life)}</td><td class="n">${r.pts}</td><td>${r.tier?(E&&r.tier[1]?r.tier[1]:r.tier[0]):"—"}</td></tr>` }).join("")}</tbody></table></div>${rows.length>(ui.ushown||50)?`<div><button data-umore="1">${B("再显示 50 位","Show 50 more")}</button></div>`:""}`:`<p class="muted">${AUSERS===null?"":BL(q?"没有符合的用户。":"还没有人登录过。","No users "+(q?"match.":"have signed in yet."))}</p>`}` }
+  ${rows.length?`<div class="tw utw"><table class="utab2"><colgroup><col style="width:26%"><col style="width:13%"><col style="width:15%"><col style="width:12%"><col style="width:14%"><col style="width:20%"></colgroup><thead><tr><th>${B("用户","User")}</th><th>${B("手机","Phone")}</th><th>${B("地区","Area")}</th><th>${B("注册日期","Joined")}</th><th>${B("活跃状态","Activity")}</th><th>${B("互动 / 操作","Activity / action")}</th></tr></thead><tbody>${rows.slice(0,ui.ushown||50).map(r=>{ const L=lvl(r), pf=(MEALL[r.u]||{}).prof||{}, lo=arr((all[r.u]||{}).orders).slice(-1)[0]||{}, st=cleanTxt(pf.state||lo.state||"",30), po=cleanTxt(pf.post||lo.post||"",10); return `<tr><td><div class="un"><b>${esc(r.name||(E?"(no name yet)":"（还没填名字）"))}</b>${RB(r.role)}</div><div class="muted ue">${esc(r.email||"—")}</div></td><td class="nw">${esc(r.phone||"—")}</td><td class="nw">${esc([st,po].filter(Boolean).join(" · ")||"—")}</td><td class="nw">${r.first?dayStr(r.first):"—"}</td><td><span class="chip" style="color:${L[1]};background:${L[2]};border-color:transparent">${L[0]}</span><div class="muted nw">${ago(r.last)}</div></td><td><div class="uact"><span class="muted nw" title="${BT("来访 · 签到 · 订单","Visits · check-ins · orders")}">${r.visits} · ${r.ci} · ${r.orders}</span><button type="button" class="sm" data-udet="${esc(r.u)}">${B("详情","Details")}</button></div></td></tr>` }).join("")}</tbody></table></div><p class="muted" style="font-size:12px">${B("互动数字依次是：来访 · 签到 · 订单","Numbers: visits · check-ins · orders")}</p>${rows.length>(ui.ushown||50)?`<div><button data-umore="1">${B("再显示 50 位","Show 50 more")}</button></div>`:""}`:`<p class="muted">${AUSERS===null?"":BL(q?"没有符合的用户。":"还没有人登录过。","No users "+(q?"match.":"have signed in yet."))}</p>`}` }
 ATABS.splice(3,0,["users","用户","Users"]);
+/* 2026-12-06 改善 27：用户主表只留 6 栏，其余资料在「详情」抽屉里看 */
+function uDet(){ const r=arr(window.UROWS).find(x=>x.u===ui.udet); if(!r) return ""; const E=isEN(), os=arr((all[r.u]||{}).orders).slice(-5).reverse(), kv=(z,e,v)=>`<div><dt>${B(z,e)}</dt><dd>${v}</dd></div>`, fdt=t=>t?new Date(t).toLocaleString(E?"en-MY":"zh-CN"):"—";
+  return `<div class="udov" data-udx="1"></div><aside class="udraw" role="dialog" aria-modal="true" aria-label="${BT("用户详情","User details")}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(r.name||"—")} ${RB(r.role)}</h2><button type="button" data-udx="1" aria-label="${BT("关闭","Close")}">✕</button></div>
+  <dl class="udl">${kv("邮箱","Email",esc(r.email||"—"))}${kv("手机","Phone",esc(r.phone||"—"))}${kv("收件地址","Address",esc(r.addr||"—"))}${kv("注册","Joined",fdt(r.first))}${kv("最近来过","Last active",fdt(r.last))}${kv("近 7 / 30 天来过","Days active (7 / 30)",`${r.d7} / ${r.d30}`)}${kv("来访次数","Visits",r.visits)}${kv("签到","Check-ins",r.ci)}${kv("订单","Orders",r.orders)}${kv("累计消费","Spent",rm(r.life))}${kv("可用积分","Points",r.pts)}${kv("等级","Tier",r.tier?(E&&r.tier[1]?r.tier[1]:r.tier[0]):"—")}${kv("登录方式","Sign-in",esc(r.prov||"—"))}${kv("截图追踪编号","Trace code",esc(r.wm))}</dl>
+  ${os.length?`<h3>${B("最近订单","Recent orders")}</h3><ul class="uol">${os.map(o=>`<li><b class="price">${esc(cleanId(o.id))}</b> <span class="muted">${o.at?dayStr(num(o.at)):""}</span> ${rm(num(o.total)||0)}</li>`).join("")}</ul>`:""}</aside>` }
+{ const f=admUsers; admUsers=function(){ return f.apply(this,arguments)+(ui.udet?uDet():"") } }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-udet],[data-udx]"); if(!b) return; ui.udet=b.dataset.udet||null; render() });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ui.udet){ ui.udet=null; render() } });
 { const _admU=V.admin; V.admin=()=>owner&&ui.atab==="users"?admUsers():_admU() }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-urefresh],[data-umore]"); if(!b) return; if(b.dataset.umore){ ui.ushown=(ui.ushown||50)+50; return render() } AUSERS=null; loadUsers(true); render() });
 document.addEventListener("change",e=>{ if(e.target.id==="usort"){ ui.usort=e.target.value; render() } });
@@ -6469,7 +6521,7 @@ document.addEventListener("click",async e=>{
   if(ds.asave){ if(!owner) return; const k=ds.asave, p=PM[k]; if(!p) return; const x=admCollect(k,p); if(!x) return; CAT.items={...CAT.items,[k]:x}; ui.aedit=null; return saveCat() }
   if(ds.areset){ if(!owner) return; const it={...CAT.items}; const ph=PM[ds.areset]&&PM[ds.areset].added; delete it[ds.areset]; CAT.items=it; if(ph) CAT.added=arr(CAT.added).filter(a=>a.id!==ds.areset); return saveCat() }
   if(ds.aphotorm){ if(!owner) return; const k=ds.aphotorm, x={...(CAT.items[k]||{})}; delete x.photo; CAT.items={...CAT.items,[k]:x}; return saveCat() }
-  if(ds.anew){ if(!owner) return; const id="n"+Date.now().toString(36); CAT.added=arr(CAT.added).concat({id}); CAT.items={...CAT.items,[id]:{price:0,s:SETS[0]||"",c:"single"}}; applyCatalog(); ui.apc="all"; ui.aps="all"; ui.aser=""; ui.apq=""; ui.aedit=id; render(); return toast("填好名字和售价再按保存") }
+  if(ds.anew){ if(!owner) return; const id="n"+Date.now().toString(36); CAT.added=arr(CAT.added).concat({id}); CAT.items={...CAT.items,[id]:{price:0,s:SETS[0]||"",c:"box",stage:"draft",off:true}}; applyCatalog(); ui.apc="all"; ui.aps="draft"; ui.aser=""; ui.apq=""; ui.aedit=id; render(); return toast("填好名字和售价再按保存") }
   if(ds.apc){ ui.apc=ds.apc; ui.ashown=24; return render() }
   if(ds.skgo){ e.preventDefault(); ui.atab="products"; ui.aps="chk"; ui.apc="all"; ui.aser=""; ui.apq=""; return render() }
   if(ds.skset){ if(!owner) return; const id=ds.skset, v=(document.getElementById("sk-"+id)||{}).value, n=num(v); if(v===""||!isFinite(n)||n<0) return toast("库存要填 0 或以上的整数"); const it={...CAT.items}; it[id]={...(own(it,id)?it[id]:{}),stock:Math.round(n)}; CAT.items=it; return saveCat() }
@@ -6560,7 +6612,7 @@ document.addEventListener("submit",e=>{
     const o={id,at:Date.now(),agree:TERMS_V,name:val("c-name"),phone:val("c-phone"),addr:val("c-addr"),post:val("c-post"),state:t.onlySvc?"":val("c-state"),note:val("c-note"),pay:val("c-pay"),
       email:cleanTxt(val("c-email"),120)||myEmail(),shipKey:t.onlySvc?"none":t.sh.k,couponCode:t.cp?t.cp.code:null,pointsUsed:t.pts||0,total:t.total,
       items:cart.map(c=>{const r={id:c.id,qty:c.qty}; if(c.brief) r.brief=c.brief; return r})};
-    if(_g==="pre"){ o.pre=1; o.eta=cart.map(c=>isPre(item(c.id))).filter(Boolean).sort().pop()||"" }
+    if(_g==="pre"){ o.pre=1; o.eta=cart.map(c=>isPre(item(c.id))).filter(Boolean).sort().pop()||""; o.depA=r2(cart.reduce((a,c)=>{ const p=item(c.id); return a+(p&&p.preOf?depOf(p)*c.qty:0) },0)) }
     if(signedIn()){ const pf=normProf({name:o.name,phone:o.phone,ship:t.onlySvc?ME.prof.ship:(t.sh.k==="pickup"?ME.prof.ship:t.sh.k),addr:o.addr||ME.prof.addr,post:o.post||ME.prof.post,state:t.onlySvc?ME.prof.state:(o.state||ME.prof.state),at:Date.now()}); ME.prof=pf; saveMe() }
     { const mk=!!(document.getElementById("c-mkt")||{}).checked; if(mk!==ME.mkt||(o.email&&o.email!==ME.email)){ ME.mkt=mk; ME.mktAt=Date.now(); if(o.email) ME.email=o.email } }
     cart=[]; ui.coupon=null; ui.pts=0; saveCart();
@@ -6585,17 +6637,18 @@ const goPay2=()=>{ const n=cartQ(); return `<a class="gopay2" href="${n?"#cart":
    预购单有自己的结账页（购物车分「现货 / 预购」两组分开结账）、自己的页面 #pre 和 #pre/<单号>、自己的标志。
    状态：pdep 待付订金 → pdrev 订金核对 → pwait 等到货（店主确认订金）→ pbal 待补尾款（店主按「货到了」，电邮顾客）→ pbrev 尾款核对 → approved 之后跟一般订单一样 ===== */
 const PFLOW=[["pdep","付订金","Deposit"],["pdrev","核对订金","Deposit check"],["pwait","等待到货","Awaiting stock"],["pbal","补尾款","Pay balance"],["pbrev","核对尾款","Balance check"],["ship","转入发货","To shipping"]];
-const PSTN={pdep:["待付订金","Deposit due","p"],pdrev:["订金核对中","Checking deposit","s"],pwait:["等待到货","Awaiting stock","s"],pbal:["货到了 · 待补尾款","Arrived · balance due","p"],pbrev:["尾款核对中","Checking balance","s"]};
+const PSTN={pdep:["待付订金","Deposit due","p"],pdrev:["订金核对中","Checking deposit","s"],pwait:["预购备货中 · 等到货通知","Preparing · awaiting arrival","s"],pbal:["货到了 · 待补尾款","Arrived · balance due","p"],pbrev:["尾款核对中","Checking balance","s"]};
 function preLogo(n){ n=n||18; return `<svg class="plogo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffcb05"/><circle cx="12" cy="12" r="8.2" fill="#14254a"/><path d="M12 7.2v5l3.2 2" stroke="#ffcb05" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 3.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="#fff"/></svg>` }
 const preBadge=()=>`<span class="prebadge">${preLogo(16)}<b>${B("预购","PRE-ORDER")}</b></span>`;
 const cgOf=c=>{ const p=item(c.id); return p&&!p.svc&&isPre(p)?"pre":"now" };
 function cgrp(){ const hasP=cart.some(c=>cgOf(c)==="pre"), hasN=cart.some(c=>cgOf(c)==="now"); return hasP&&(!hasN||ui.cgrp==="pre")?"pre":"now" }
 const preDep=t=>Math.ceil(t*100/3)/100;
+const cartDep=l=>r2((l||cart).reduce((a,c)=>{ const p=item(c.id); return a+(p&&p.preOf?depOf(p)*c.qty:0) },0));
 const cgSum=g=>cart.filter(c=>cgOf(c)===g).reduce((a,c)=>{ const p=item(c.id); return a+(p.quote?0:p.price*c.qty) },0);
 function cdRows(A){ const pre=A.filter((h,i)=>cgOf(cart[i])==="pre"), now=A.filter((h,i)=>cgOf(cart[i])!=="pre"); if(!pre.length) return now.join(""); if(!now.length) return `<li class="cdgh pre">${preBadge()}<span>${B("先付 1/3 订金，货到再补尾款","Pay 1/3 now, the rest on arrival")}</span></li>`+pre.join("");
   return `<li class="cdgh">${B("现货","In stock")} <small class="muted">${B("马上可以寄","Ships now")}</small></li>${now.join("")}<li class="cdgh pre">${preBadge()}<span>${B("另外结账 · 先付 1/3","Separate checkout · 1/3 now")}</span></li>${pre.join("")}` }
 function cdBtns(){ const hp=cart.some(c=>cgOf(c)==="pre"), hn=cart.some(c=>cgOf(c)==="now"), ps=cgSum("pre");
-  const pb=`<button type="button" class="cdgo cdpre" data-cdgo="precheckout">${preLogo(18)}${B("预购结账","Pre-order checkout")}<small>${B("订金","Deposit")} ${rm(preDep(ps))}</small></button>`;
+  const pb=`<button type="button" class="cdgo cdpre" data-cdgo="precheckout">${preLogo(18)}${B("预购结账","Pre-order checkout")}<small>${B("订金","Deposit")} ${rm(cartDep())}</small></button>`;
   if(hp&&!hn) return pb; if(hp&&hn) return `<button type="button" class="cdgo" data-cdgo="checkout">${B("现货结账","Checkout in-stock")}<small>${rm(cgSum("now"))}</small></button>${pb}`;
   return `<button type="button" class="cdgo" data-cdgo="checkout">${B("立即结账","Checkout")}</button>` }
 /* 结账页：只放这一组的商品；两组都有时上面可以切换 */
@@ -6604,7 +6657,7 @@ function cdBtns(){ const hp=cart.some(c=>cgOf(c)==="pre"), hn=cart.some(c=>cgOf(
   const e=h.indexOf("</h1>"); if(e<0) return h; h=h.slice(0,e+5)+sw+h.slice(e+5);
   if(g!=="pre") return h;
   h=h.replace(/<h1>结账<small>Checkout<\/small><\/h1>/,`<h1 class="preh">${preLogo(30)}预购结账<small>Pre-order checkout</small></h1>`);
-  const d=preDep(Math.max(0,t.total-t.fee)), eta=part.map(c=>isPre(item(c.id))).filter(Boolean).sort().pop()||"";
+  const d=Math.min(cartDep(part),Math.max(0,t.total-t.fee)), eta=part.map(c=>isPre(item(c.id))).filter(Boolean).sort().pop()||"";
   const how=`<div class="prehow">${preBadge()}<ol><li><b>${B("现在付商品价 1/3 订金","Pay 1/3 of the item price now")}</b><span>${rm(d)}</span></li><li><b>${B("货到了电邮通知你","We email you on arrival")}</b><span>${eta?B(`预计 ${etaTxt(eta)}`,`Expected ${eta}`):""}</span></li><li><b>${B("用预购链接补尾款 + 运费","Pay the balance + shipping via your link")}</b><span>${rm(r2(t.total-d))}</span></li><li><b>${B("付清后马上寄出","Ships once paid in full")}</b><span></span></li></ol></div>`;
   h=h.replace(`<div class="two">`,how+`<div class="two">`);
   const i=h.indexOf("店主确认收到款、确认有货后才会寄出。"), j=i<0?-1:h.lastIndexOf(`<p class="muted">`,i);
@@ -6612,7 +6665,7 @@ function cdBtns(){ const hp=cart.some(c=>cgOf(c)==="pre"), hn=cart.some(c=>cgOf(
   return h.replace(/提交订单（不会扣款） <span class="en">Place order \(no charge\)<\/span>/,`提交预购单 <span class="en">Place pre-order</span>`) } }
 /* 我的预购 */
 function myPre(){ return typeof mine==="undefined"||!mine?[]:liveO(uid,mine.orders).filter(o=>o&&o.pre).map(o=>eff(uid,o)).map(x=>{ const raw=arr(mine.orders).find(o=>cleanId(o.id)===x.id)||{}; x.pre=1; if(!x.delayed) x.eta=/^\d{4}-\d{2}$/.test(raw.eta||"")?raw.eta:""; return x }).sort((a,b)=>b.at-a.at) }
-{ const f0=eff; eff=function(u,o){ const x=f0(u,o); if(o&&o.pre){ const a=((admS[u]||{}).o||{})[x.id]||{}; x.pre=1; x.dep=preDep(Math.max(0,x.total-x.fee)); x.bal=r2(x.total-x.dep); x.ref2=cleanTxt(o.ref2,60); x.payShot2=aid(o.payShot2); x.paid2At=num(o.paid2At)||0; x.depOkAt=num(a.depOkAt)||0; x.arrivedAt=num(a.arrivedAt)||0; x.eta=/^\d{4}-\d{2}$/.test(a.eta2||"")?a.eta2:/^\d{4}-\d{2}$/.test(o.eta||"")?o.eta:""; x.delayed=/^\d{4}-\d{2}$/.test(a.eta2||""); x.comp=cleanTxt(a.comp,24) } return x } }
+{ const f0=eff; eff=function(u,o){ const x=f0(u,o); if(o&&o.pre){ const a=((admS[u]||{}).o||{})[x.id]||{}; x.pre=1; { const da=num(o.depA), tt=Math.max(0,x.total-x.fee); x.dep=da>0?Math.min(r2(da),tt):preDep(tt) } x.bal=r2(x.total-x.dep); x.ref2=cleanTxt(o.ref2,60); x.payShot2=aid(o.payShot2); x.paid2At=num(o.paid2At)||0; x.depOkAt=num(a.depOkAt)||0; x.arrivedAt=num(a.arrivedAt)||0; x.eta=/^\d{4}-\d{2}$/.test(a.eta2||"")?a.eta2:/^\d{4}-\d{2}$/.test(o.eta||"")?o.eta:""; x.delayed=/^\d{4}-\d{2}$/.test(a.eta2||""); x.comp=cleanTxt(a.comp,24) } return x } }
 const etaTxt=v=>{ if(!v) return ""; const [y,m]=v.split("-"); return isEN()?new Date(+y,+m-1,1).toLocaleDateString("en-MY",{month:"short",year:"numeric"}):`${y} 年 ${+m} 月` };
 function preBar(o){ const i0=PFLOW.findIndex(f=>f[0]===o.status), idx=i0<0?(["approved","shipped","delivered","done"].includes(o.status)?PFLOW.length-1:0):i0;
   return `<div class="steps sx psteps" style="--p:${idx/(PFLOW.length-1)}">${PFLOW.map((f,i)=>`<span class="${i<idx?"done":i===idx?"now":""}" style="--i:${i}">${i<idx?'<b class="ck" aria-hidden="true">✓</b>':""}${f[1]}<i>${f[2]}</i></span>`).join("")}</div>` }
@@ -6651,6 +6704,7 @@ document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closes
 function preCard(o){ const st=PSTN[o.status]||(o.status==="rejected"?["已取消","Cancelled","x"]:["已转入发货","In shipping","d"]), n=o.items.reduce((a,c)=>a+c.qty,0), due=o.status==="pdep"?o.dep:o.status==="pbal"?o.bal:0;
   return `<article class="ocard pcard2"><header><span class="oid"><b class="price">${o.id}</b><span class="muted">${new Date(o.at).toLocaleDateString(isEN()?"en-MY":"zh-CN")}</span></span><span class="ost s-${st[2]}">${B(st[0],st[1])}</span></header>
   <a class="olines" href="#pre/${o.id}">${o.items.slice(0,2).map(c=>oLine(o,c)).join("")}</a>
+  ${o.status==="rejected"?"":(()=>{ const paid=/^p(wait|bal|brev)$/.test(o.status)?o.dep:/^p/.test(o.status)?0:o.total, left=r2(o.total-paid); return `<div class="pprog"><div class="pbar"><i style="width:${Math.round(paid/Math.max(o.total,.01)*100)}%"></i></div><span>${B(`已付 <b>${rm(paid)}</b> / ${rm(o.total)}`,`Paid <b>${rm(paid)}</b> / ${rm(o.total)}`)}${left>0?` <em>${B(`（待付尾款 ${rm(o.status==="pdep"||o.status==="pdrev"?o.bal:left)}）`,`(Balance due: ${rm(o.status==="pdep"||o.status==="pdrev"?o.bal:left)})`)}</em>`:""}</span>${o.status==="pwait"?`<small class="muted">${B("备货中 · 货到了会通知你，到时才开放付尾款","Preparing · we'll notify you on arrival; balance opens then")}</small>`:""}</div>` })()}
   <footer><span class="osum">${B(`共 ${n} 件 · 总价 `,`${n} item${n>1?"s":""} · total `)}<b>${rm(o.total)}</b>${o.eta?` <span class="muted">· ${B("预计","ETA")} ${etaTxt(o.eta)}</span>`:""}</span><span class="oacts"><a class="btnl pri" href="#pre/${o.id}">${due?B(`付 ${rm(due)}`,`Pay ${rm(due)}`):B("查看进度","View")} ›</a></span></footer></article>` }
 V.pre=()=>{ const L=myPre(), hd=`<div class="prehero">${preLogo(56)}<div><span class="prebadge lg">${B("预购","PRE-ORDER")}</span><h1>${B("我的预购","My pre-orders")}</h1><p>${B("先付 1/3 订金帮你留货，货到了我们电邮通知你，用这里的链接补尾款，付清后马上寄出。","Pay a 1/3 deposit to reserve. When stock lands we email you; pay the balance here and we ship right away.")}</p></div></div>`;
   if(ui.prid){ const o=L.find(x=>x.id===ui.prid); if(!o) return `<a class="oback" href="#pre">‹ ${B("我的预购","My pre-orders")}</a>${hd}<p class="muted">${B("找不到这张预购单。请先用下单时的账号登录，或者联系客服。","Pre-order not found. Sign in with the account you ordered with, or contact us.")}</p><div class="row"><button data-contact="1">${B("联系客服","Contact us")}</button></div>`;
@@ -6701,22 +6755,26 @@ document.addEventListener("change",e=>{ const t=e.target; if(!t) return; if(t.id
 function cdTxt(e){ const d=e-Date.now(); if(d<=0) return BT("已截止","Closed"); const s=Math.floor(d/1000), D=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60, z=n=>String(n).padStart(2,"0"); return (D?(isEN()?D+"d ":D+" 天 "):"")+z(h)+":"+z(m)+":"+z(x) }
 setInterval(()=>{ let gone=0; document.querySelectorAll(".pcd[data-end]").forEach(el=>{ const e=+el.dataset.end, t=cdTxt(e); if(el.textContent!==t) el.textContent=t; if(e<=Date.now()&&!el.dataset.gone){ el.dataset.gone=1; gone=1 } }); if(gone) setTimeout(render,300) },1000);
 function preBox(p){ if(!p||p.svc||p.preOf) return ""; const st=preSt(p); if(!st||st==="off"||st==="hid"||st==="noprice") return ""; const c=preCfg(p);
+  if(st==="soon"){ const s0=preStartAt(c); return `<div class="pbox closed">${preLogo(26)}<div><b>${B("预购即将开放","Pre-orders open soon")}</b><small>${B("开放倒数","Opens in")} <span class="pcd" data-end="${s0}">${cdTxt(s0)}</span> · ${B("预购价","Pre-order price")} ${rm(pr)}</small></div></div>` }
   if(st!=="on") return `<div class="pbox closed">${preLogo(26)}<div><b>${st==="full"?B("预购名额已满","Pre-order spots are full"):B("这件的预购已截止","Pre-orders for this item have closed")}</b><small>${B("已经预购的顾客，货到了会收到补尾款的电邮。","If you pre-ordered, we'll email you when stock arrives.")}</small></div></div>`;
-  const pr=prePrice(p), d=preDep(pr), e=preEndAt(c), both=nowSell(p);
+  const pr=prePrice(p), d=depOf(p), e=preEndAt(c), both=nowSell(p);
   return `<div class="pbox"><div class="pbh">${preLogo(34)}<div><span class="prebadge">${B("预购","PRE-ORDER")}</span><b>${both?B("现货之外，也开放预购下一批","In stock now, and open for pre-order"):B("先预购留货，到货第一批寄出","Reserve now, ships first when it lands")}</b></div></div>
-  <div class="pbg"><div><span>${B("预购价","Pre-order price")}</span><b>${rm(pr)}</b></div><div><span>${B("现在付订金 1/3","Deposit now (1/3)")}</span><b>${rm(d)}</b></div><div><span>${B("预计到货","Expected")}</span><b>${etaTxt(c.eta)}</b></div></div>
+  <div class="pbg"><div><span>${B("预购价","Pre-order price")}</span><b>${rm(pr)}</b>${c.retail>pr?`<small class="pret">${B("正式发售价","Regular price")} <s>${rm(c.retail)}</s></small>`:""}</div><div><span>${B("现在付订金","Deposit now")}</span><b>${rm(d)}</b></div><div><span>${B("到货后付尾款","Balance on arrival")}</span><b>${rm(r2(pr-d))}</b></div><div><span>${B("预计到货","Expected")}</span><b>${etaTxt(c.eta)}</b></div></div>
   ${e||c.cap?`<div class="pcdw">${e?`<span>${B("预购截止还有","Pre-orders close in")}</span><b class="pcd" data-end="${e}">${cdTxt(e)}</b>`:""}${c.cap?`<span class="pleft">${B(`限量 ${c.cap} 件 · 剩 <b>${preLeft(p)}</b> 件`,`Limited to ${c.cap} · <b>${preLeft(p)}</b> left`)}</span>`:""}</div>`:""}
   <button class="prebtn" data-add="${preId(p)}" data-pre="1">${preLogo(22)}<span>${B("加入预购","Add to pre-order")}</span><small>${B("订金","Deposit")} ${rm(d)}</small></button>
   <p class="muted">${B("预购和现货分开结账。货到了我们电邮通知你，用预购链接补尾款和运费，付清后马上寄出。到货时间以官方和代理商为准。到不了货时，我们会通知你延期；不想等的话，订金全额退回，另外送你一张折扣券。","Pre-orders check out separately. When stock lands we email you to pay the balance and shipping, then ship right away. Arrival depends on the official release. If stock can't arrive on time we'll tell you the new date; if you'd rather not wait, we refund the deposit in full and give you a discount coupon.")}</p></div>` }
 /* 后台：商品编辑里的预购区 */
 function preQty(id){ let n=0, o=0; const v=id+"-pre"; Object.entries(all||{}).forEach(([u,d])=>liveO(u,d&&d.orders).forEach(x=>{ if(!x||x.test) return; const st=rawStatus(u,x)[0]; if(st==="rejected") return; let hit=0; arr(x.items).forEach(c=>{ if(c&&(c.id===v||(x.pre&&c.id===id))){ n+=clampN(c.qty,1,99); hit=1 } }); o+=hit })); return [n,o] }
-const PRESTX={full:["已卖到限量，自动停了","bad","Sold out (limit reached)"],on:["预购进行中","ok","Pre-order open"],end:["过了截止时间，顾客不能再预购","bad","Past the closing time"],stop:["你已经结束预购","off","Closed by you"],off:["没开预购","off","Not on pre-order"],noprice:["要填预购价或售价才会显示","bad","Needs a price to show"],hid:["商品下架中，预购不显示","off","Item unlisted"],"":["没开预购","off","Not on pre-order"]};
+const PRESTX={soon:["已发布，等开放时间","ok","Opens soon"],full:["已卖到限量，自动停了","bad","Sold out (limit reached)"],on:["预购进行中","ok","Pre-order open"],end:["过了截止时间，顾客不能再预购","bad","Past the closing time"],stop:["你已经结束预购","off","Closed by you"],off:["没开预购","off","Not on pre-order"],noprice:["要填预购价或售价才会显示","bad","Needs a price to show"],hid:["商品下架中，预购不显示","off","Item unlisted"],"":["没开预购","off","Not on pre-order"]};
 function preFs(p){ const c=preCfg(p)||{on:0,eta:"",price:0,end:""}, k=p.id, st=preSt(p), sx=PRESTX[st]||PRESTX[""], [q,oc]=preQty(k);
   return `<fieldset class="apre${ui.apreF===k?" hl":""}" id="apre-${k}"><legend>${preLogo(18)} 预购</legend>
   <label class="tgl"><input type="checkbox" id="a-pon-${k}" ${c.on?"checked":""}><span><b>开放预购</b><small>打开后顾客在商品页按「加入预购」；有库存的话现货和预购同时卖。</small></span></label>
   <div class="agrid">
    <label class="f">预购价 RM<input id="a-ppr-${k}" type="number" min="0" step="0.1" inputmode="decimal" value="${c.price||""}" placeholder="${p.price>0?"不填＝跟售价 "+rm(p.price):"例如 350"}"><small class="muted">顾客先付这个价钱的 1/3 订金</small></label>
+   <label class="f">订金 RM<input id="a-pdep-${k}" type="number" min="0" step="0.1" inputmode="decimal" value="${c.dep||""}" placeholder="不填＝预购价 1/3（${rm(preDep(prePrice(p)))}）"><small class="muted">尾款＝预购价 − 订金：${rm(r2(prePrice(p)-depOf(p)))}</small></label>
+   <label class="f">非预购原价 RM<input id="a-pret-${k}" type="number" min="0" step="0.1" inputmode="decimal" value="${c.retail||""}" placeholder="正式发售时卖多少"><small class="muted">前台会划线显示，让顾客看到预购省多少</small></label>
    <label class="f">预计到货月份<input id="a-peta-${k}" type="month" value="${esc(c.eta||"")}"></label>
+   <label class="f">开放时间（马来西亚时间）<input id="a-pst-${k}" type="datetime-local" value="${esc(c.start||"")}"><small class="muted">不填＝发布就马上开放</small></label>
    <label class="f">限量几件<input id="a-pcap-${k}" type="number" min="0" max="9999" step="1" inputmode="numeric" value="${c.cap||""}" placeholder="不填＝不限量"><small class="muted">按供应商给你的数量填，卖到就自动停${c.cap?`（已预购 ${preUsed(p)}，剩 ${preLeft(p)}）`:""}</small></label>
    <label class="f">预购截止（马来西亚时间）<input id="a-pend-${k}" type="datetime-local" value="${esc(c.end||"")}"><small class="muted">不填＝一直开，到你按「结束预购」为止</small></label>
   </div>
@@ -6726,11 +6784,13 @@ function preFs(p){ const c=preCfg(p)||{on:0,eta:"",price:0,end:""}, k=p.id, st=p
 function preCollect(k,p,bp){ const on=document.getElementById("a-pon-"+k).checked, eta=val("a-peta-"+k), pr=val("a-ppr-"+k), end=val("a-pend-"+k), old=preCfg(p);
   if(!on&&!old&&!eta&&!pr&&!end) return 0;
   const n=pr===""?0:num(pr); if(!isFinite(n)||n<0) return toast("预购价要填 0 或以上的数字"),null;
+  const dp=val("a-pdep-"+k), dn=dp===""?0:num(dp), rp=val("a-pret-"+k), rn=rp===""?0:num(rp), st0=val("a-pst-"+k); if(!isFinite(dn)||dn<0||!isFinite(rn)||rn<0) return toast("订金和原价要填 0 或以上的数字"),null; if(dn>0&&dn>(n>0?n:bp)) return toast("订金不能比预购价高"),null;
   const cp=val("a-pcap-"+k), cn=cp===""?0:num(cp); if(!isFinite(cn)||cn<0||cn>9999) return toast("限量要填 0 到 9999 件"),null;
   if(on&&!/^\d{4}-\d{2}$/.test(eta)) return toast("开预购要填预计到货月份"),null;
   if(on&&!(n>0||bp>0)) return toast("开预购要填预购价（或售价）"),null;
   const ok=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(end); if(on&&ok&&Date.parse(end+":00+08:00")<=Date.now()&&!(old&&old.end===end)) return toast("截止时间要在现在之后"),null;
-  return {on:on?1:0,eta:/^\d{4}-\d{2}$/.test(eta)?eta:"",cap:Math.round(cn),price:Math.round(n*100)/100,end:ok?end:"",at:on?(old&&old.on&&old.at?old.at:Date.now()):(old?old.at:0),stop:on?0:(old&&old.on?Date.now():(old?old.stop:0))} }
+  const sok=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(st0); if(sok&&ok&&st0>=end) return toast("开放时间要比截止时间早"),null;
+  return {on:on?1:0,eta:/^\d{4}-\d{2}$/.test(eta)?eta:"",start:sok?st0:"",dep:Math.round(dn*100)/100,retail:Math.round(rn*100)/100,cap:Math.round(cn),price:Math.round(n*100)/100,end:ok?end:"",at:on?(old&&old.on&&old.at?old.at:Date.now()):(old?old.at:0),stop:on?0:(old&&old.on?Date.now():(old?old.stop:0))} }
 function preSave(k,ch){ const p=PM[k]; if(!p) return; const x={...(own(CAT.items,k)?CAT.items[k]:{})}; x.pre={...(preCfg(p)||{}),...ch}; CAT.items={...CAT.items,[k]:x}; return saveCat() }
 /* 后台「预购」货架 */
 function preKpi(){ let act=0, need=0, wait=0; ALLP.forEach(p=>{ if(preSt(p)==="on") act++ }); Object.entries(all||{}).forEach(([u,d])=>liveO(u,d&&d.orders).forEach(o=>{ const [st,a]=rawStatus(u,o); if(a.test) return; if(st==="pdrev"||st==="pbrev") need++; if(st==="pwait"||st==="pdep"||st==="pbal") wait++ })); return {act,need,wait} }
@@ -6776,6 +6836,109 @@ addEventListener("hashchange",()=>{ if(/^#(pre|cart)/.test(location.hash)) loadP
 /* 旧购物车里没库存的预购商品（v155 以前用原本的编号）自动换成预购 */
 function cartPreFix(){ let ch=0; cart.forEach(c=>{ const p=PM[c.id]; if(p&&!p.svc&&!nowSell(p)&&preAct(p)){ c.id=preId(p); ch=1 } }); if(ch){ const m={}; cart=cart.filter(c=>{ if(m[c.id]){ m[c.id].qty=Math.min(99,m[c.id].qty+c.qty); return false } m[c.id]=c; return true }); saveCart() } }
 { const f=applyCatalog; applyCatalog=function(){ const r=f.apply(this,arguments); try{ cartPreFix() }catch(e){} return r } }
+
+/* ===== 2026-12-06 改善方面 27：商品管理 = 现货三步（后台货架 → 下架区 → 上架区）+ 预购两区（预购下架区 → 预购上架区） =====
+   一件商品在现货轨只会在一个区；预购是另一条轨（CAT.items[id].pre），同一件可以同时在上架区和预购上架区。 */
+const ZONES=[["draft","后台货架","Back shelf","现货 1","Stock 1"],["off","下架区","Unlisted","现货 2","Stock 2"],["on","上架区","Listed","现货 3","Stock 3"],["poff","预购下架区","Pre-order setup","预购 1","Pre 1"],["pon","预购上架区","Pre-order live","预购 2","Pre 2"]];
+function zoneOf(p){ const x=own(CAT.items,p.id)?CAT.items[p.id]:null; if((x&&x.stage==="draft")||(p.added&&!(p.n&&p.price>0))) return "draft"; return nowSell(p)?"on":"off" }
+function pzoneOf(p){ const c=preCfg(p); if(!c) return ""; return c.on&&preSt(p)!=="end"?"pon":"poff" }
+const inZ=(p,z)=>z==="pon"||z==="poff"?pzoneOf(p)===z:zoneOf(p)===z;
+const soldOut=p=>{ const x=own(CAT.items,p.id)?CAT.items[p.id]:null; return p.stock===0&&!(x&&x.off===true)&&p.price>0 };
+function preOrders(id){ const L=[], v=id+"-pre"; Object.entries(all||{}).forEach(([u,d])=>liveO(u,d&&d.orders).forEach(o=>{ if(!o||!arr(o.items).some(c=>c&&(c.id===v||(o.pre&&c.id===id)))) return; const [st,a]=rawStatus(u,o); if(a.test) return; L.push({u,o,st}) })); return L }
+function stSet(ids,fn){ if(!owner) return; const it={...CAT.items}; ids.forEach(id=>{ if(!PM[id]) return; const x={...(own(it,id)?it[id]:{})}; fn(x,PM[id]); it[id]=x }); CAT.items=it; return saveCat() }
+function zoneBar(base){ const z=ui.aps, cnt=k=>base.filter(p=>inZ(p,k)).length, btn=x=>`<button type="button" class="zbtn${z===x[0]?" on":""}${x[0][0]==="p"?" zp":""}" data-aps="${x[0]}" aria-pressed="${z===x[0]}"><small>${B(x[3],x[4])}</small><b>${B(x[1],x[2])}</b><i>${cnt(x[0])}</i></button>`;
+  return `<div class="zbar"><div class="zgrp"><span class="zl">${B("现货","In stock")}</span><div class="zrow">${ZONES.slice(0,3).map((x,i)=>(i?`<span class="zar" aria-hidden="true">›</span>`:"")+btn(x)).join("")}</div></div><div class="zgrp zpre"><span class="zl">${preLogo(14)}${B("预购","Pre-order")}</span><div class="zrow">${ZONES.slice(3).map((x,i)=>(i?`<span class="zar" aria-hidden="true">›</span>`:"")+btn(x)).join("")}</div></div></div>` }
+const ZHELP={draft:["新增的商品先放这里。填好成本、售价、名字、照片和系列，再按「推入下架区」。","New items start here. Fill in cost, price, names, photo and set, then push to Unlisted."],off:["还没在卖的商品都在这里：刚推上来的、你下架的、卖完的（标「已售完」）。可以调库存、上架、设为预购、列为进货，或退回后台货架。","Everything not on sale: newly pushed, unlisted by you, or sold out."],on:["顾客现在买得到的现货。库存卖到 0 会自动回到下架区并标「已售完」。","What customers can buy now. Items that hit 0 stock move back to Unlisted as Sold out."],poff:["从下架区「设为预购」的商品先在这里设定开放和截止时间、订金、尾款、原价，再按「发布预购」。截止或你结束的预购也回到这里。","Set up pre-orders here, then publish. Closed pre-orders come back here."],pon:["前台正在预购的商品。货到了按「货到了 · 通知补尾款」，所有已付订金的顾客都会收到电邮和尾款链接。","Live pre-orders. When stock arrives, notify everyone to pay the balance."]};
+function zCard(p){ const z=ui.aps, x=own(CAT.items,p.id)?CAT.items[p.id]:{}, sel=!!(ui.asel&&ui.asel[p.id]), pz=z==="pon"||z==="poff", [cst]=pfCost(p.id), pr=p.price||0;
+  const tags=[]; if(!pz){ if(z==="off"&&soldOut(p)) tags.push(["已售完","bad"]); if(pzoneOf(p)==="pon") tags.push(["也在预购","pre"]); if(x.rk) tags.push(["在进货区","ok"]) } else { const st=preSt(p), sx=PRESTX[st]||PRESTX[""]; tags.push([sx[0],sx[1]==="ok"?"pre":sx[1]]); if(zoneOf(p)==="on") tags.push(["现货也在卖","ok"]) }
+  const head=`${z==="off"||z==="on"?`<label class="asel" title="选择"><input type="checkbox" data-asel="${p.id}" ${sel?"checked":""} aria-label="选择 ${esc(p.n||"新商品")}"><span>选择</span></label>`:""}<div class="pic"><img loading="lazy" src="${simg(p)}" alt=""><span class="atags">${tags.map(t=>`<i class="${t[1]}">${t[0]}</i>`).join("")}</span></div>`;
+  const nm=`${p.lng?`<span class="lgc lg-${{"日文版":"ja","中文版":"zh"}[p.lng]||"en"}">${esc(lngT(p.lng))}</span>`:""}<button type="button" class="linkbtn nm" data-aedit="${p.id}">${esc(PZ(p)||"（未命名新商品）")}</button><div class="muted set">${p.s?slogo(p.s):""}<span>${esc(p.s||"")}</span></div>`;
+  let body, act;
+  if(!pz){ const prof=cst!=null&&pr>0?r2(pr-cst):null;
+    body=`<dl class="zkv"><div><dt>${B("售价","Price")}</dt><dd>${pr?rm(pr):"未定价"}</dd></div><div><dt>${B("成本","Cost")}</dt><dd>${z==="draft"?`<input data-rcost="${esc(p.id)}" inputmode="decimal" value="${cst!=null?cst.toFixed(2):""}" placeholder="RM" aria-label="进货成本">`:cst!=null?rm(cst):"—"}</dd></div><div><dt>${B("毛利","Profit")}</dt><dd>${prof==null?"—":`${rm(prof)} <small class="${prof<0?"neg":""}">${Math.round(prof/pr*100)}%</small>`}</dd></div>${z==="draft"?"":`<div><dt>${B("现货库存","Stock")}</dt><dd><input data-astk="${p.id}" type="number" min="0" step="1" inputmode="numeric" value="${p.stock==null?"":p.stock}" placeholder="${BT("未填","Not set")}" aria-label="${BT("库存","Stock")}"></dd></div>`}</dl>`;
+    act=z==="draft"?`<button class="sun" data-aedit="${p.id}">编辑资料</button><button class="pri" data-zgo="off" data-id="${p.id}">推入下架区 ›</button>`
+      :z==="off"?`<button class="pri" data-alist="${p.id}" data-on="1">上架</button>${pzoneOf(p)?"":`<button class="apreb" data-zpre="${p.id}">${preLogo(14)}设为预购</button>`}<button data-zrk="${p.id}">${x.rk?"已在进货区":"列为进货"}</button><button class="linkbtn" data-zgo="draft" data-id="${p.id}">‹ 退回后台货架</button>`
+      :`<button data-alist="${p.id}" data-on="0">下架</button><button class="sun" data-aedit="${p.id}">编辑</button>`; }
+  else { const c=preCfg(p), e=preEndAt(c), L=preOrders(p.id), q=L.filter(r=>r.st!=="rejected").reduce((a,r)=>a+arr(r.o.items).filter(i=>i.id===p.id+"-pre"||i.id===p.id).reduce((s,i)=>s+clampN(i.qty,1,99),0),0), wait=L.filter(r=>r.st==="pwait").length, pp=prePrice(p), d=depOf(p);
+    body=`<dl class="zkv"><div><dt>预购价</dt><dd>${rm(pp)}</dd></div><div><dt>订金 / 尾款</dt><dd>${rm(d)} / ${rm(r2(pp-d))}</dd></div><div><dt>非预购原价</dt><dd>${c.retail?rm(c.retail):"—"}</dd></div><div><dt>${z==="pon"?"截止倒数":"截止"}</dt><dd>${e?(z==="pon"&&e>Date.now()?`<span class="pcd" data-end="${e}">${cdTxt(e)}</span>`:new Date(e).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})):"不限"}</dd></div><div class="zw"><dt>累计预购</dt><dd>${q}${c.cap?" / "+c.cap:""} 件 · ${L.filter(r=>r.st!=="rejected").length} 单${wait?` · <b>${wait} 单等到货</b>`:""}</dd></div></dl>`;
+    act=`<button class="sun" data-apre="${p.id}">编辑预购</button>${wait?`<button class="pri parr" data-parr="${p.id}" data-n="${wait}">货到了 · 通知 ${wait} 位补尾款</button>`:""}${z==="pon"?`<button data-preend="${p.id}">下架预购</button>`:`<button class="pri" data-ppub="${p.id}">发布预购 ›</button><button class="linkbtn tdel" data-prm="${p.id}">彻底移除预购</button>`}`; }
+  return `<div class="prod acard zc z-${z}${sel?" sel":""}">${head}<div class="info">${nm}${body}<div class="foot afoot">${act}</div></div></div>` }
+/* 动作 */
+document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-zgo],[data-zpre],[data-zrk],[data-ppub],[data-prm],[data-parr]"); if(!t||!owner) return; const ds=t.dataset;
+  if(ds.zgo){ const id=ds.id, p=PM[id]; if(!p) return; if(ds.zgo==="off"&&!(p.n&&p.price>0)) return toast("先填好英文名和售价，才能推入下架区"); return Promise.resolve(stSet([id],x=>{ x.off=true; if(ds.zgo==="draft") x.stage="draft"; else delete x.stage })).then(()=>toast(ds.zgo==="off"?"已推入下架区":"已退回后台货架")) }
+  if(ds.zpre){ const id=ds.zpre, p=PM[id]; return Promise.resolve(stSet([id],x=>{ x.pre={on:0,eta:"",price:p.price||0,at:0,stop:0} })).then(()=>{ ui.aps="poff"; ui.aedit=id; ui.apreF=id; render(); setTimeout(()=>{ const f=document.getElementById("apre-"+id); if(f) f.scrollIntoView({block:"center"}); const cb=document.getElementById("a-pon-"+id); if(cb) cb.checked=false },80); toast("已放进预购下架区，填好设定再发布") }) }
+  if(ds.zrk){ const id=ds.zrk; let on; return Promise.resolve(stSet([id],x=>{ on=!x.rk; if(on) x.rk=1; else delete x.rk })).then(()=>toast(on?"已列为进货，在「进货」货架看得到":"已从进货区拿掉")) }
+  if(ds.ppub){ const p=PM[ds.ppub], c=preCfg(p)||{}; if(!c.eta) return toast("先按「编辑预购」填预计到货月份"); if(!(prePrice(p)>0)) return toast("先填预购价"); if(c.end&&preEndAt(c)<=Date.now()) return toast("截止时间已经过了，先在「编辑预购」改截止时间");
+    return Promise.resolve(preSave(p.id,{on:1,stop:0,at:Date.now()})).then(()=>{ ui.aps="pon"; render(); toast("预购已发布，前台马上看得到") }) }
+  if(ds.prm){ const id=ds.prm; return Promise.resolve(stSet([id],x=>{ x.pre=null })).then(()=>toast("这件的预购已彻底移除，现货不受影响")) }
+  if(ds.parr){ const id=ds.parr, L=preOrders(id).filter(r=>r.st==="pwait"); if(!L.length) return toast("没有等到货的预购单");
+    return (async()=>{ let n=0; for(const r of L){ const oid=cleanId(r.o.id); try{ await saveAdm(r.u,oid,{status:"arrived",arrivedAt:Date.now()}); n++; preMail(r.u,oid,"arr") }catch(_){} } toast(`已通知 ${n} 位顾客补尾款`); render() })() } });
+document.addEventListener("change",e=>{ const t=e.target; if(!t.dataset||!t.dataset.astk||!owner) return; const v=t.value.trim(), n=v===""?null:num(v); if(n!=null&&(!isFinite(n)||n<0)) return toast("库存要填 0 或以上的整数");
+  stSet([t.dataset.astk],x=>{ if(n==null) delete x.stock; else x.stock=Math.round(n) }); toast("库存已更新") });
+/* 旧的「预购」货架并进商品管理的两个预购区 */
+{ const i=ATABS.findIndex(t=>t[0]==="pre"); if(i>=0) ATABS.splice(i,1) }
+{ const f=V.admin; V.admin=()=>{ if(ui.atab==="pre"){ ui.atab="products"; ui.aps="pon" } return f() } }
+
+/* ===== 2026-12-06 改善 27：评价和晒卡审核。1–5 星筛选、显示顾客名字、绿色「公开」/ 红色「取消」，两边同一个样子。取消的记在 site/mod ===== */
+var MODX={rv:[],wl:[]};
+async function setMod(k,list){ MODX={...MODX,[k]:list.slice(-500)}; render(); if(window.XDB){ try{ await XDB.doc("site/mod").set(MODX) }catch(e){ toast("保存失败 Could not save") } } }
+function uName(u,o){ const pf=((typeof MEALL!=="undefined"&&MEALL[u])||{}).prof||{}; return cleanTxt(pf.name||(o&&o.name)||arr((all[u]||{}).orders).map(x=>x.name).filter(Boolean).pop()||"",40)||BT("顾客","Customer") }
+const MSEG=(attr,cur,L)=>`<div class="mseg" role="group">${L.map(x=>`<button type="button" ${attr}="${x[0]}" class="${cur===x[0]?"on":""}" aria-pressed="${cur===x[0]}">${x[1]}${x[2]!=null?` <i>${x[2]}</i>`:""}</button>`).join("")}</div>`;
+function admRev(){ const rs=[]; Object.entries(myReviews).forEach(([u,l])=>arr(l).forEach(r=>{ const o=arr((all[u]||{}).orders).find(x=>cleanId(x.id)===cleanId(r.orderId)), key=u+":"+cleanId(r.orderId), pub=pubRev.some(p=>p.key===key); rs.push({u,r,o,key,ok:!!o&&rawStatus(u,o)[0]==="done",pub,rej:!pub&&MODX.rv.includes(key),n:clampN(r.rating,1,5),at:num(r.at)||num(o&&o.ratedAt)||0}) })); rs.sort((a,b)=>b.at-a.at);
+  const S=ui.rvS||"all", F=ui.rvF||"all", st=x=>x.pub?"pub":x.rej?"rej":"pend", bySt=rs.filter(x=>F==="all"||st(x)===F), L=bySt.filter(x=>S==="all"||String(x.n)===S);
+  const card=x=>`<article class="mcard${x.pub?" pub":x.rej?" rej":""}"><header><span class="mstar" aria-label="${x.n} 星">${"★".repeat(x.n)}<s>${"★".repeat(5-x.n)}</s></span><b>${esc(uName(x.u,x.o))}</b><span class="muted">${esc(cleanId(x.r.orderId))}${x.at?" · "+new Date(x.at).toLocaleDateString(isEN()?"en-MY":"zh-CN"):""}</span><span class="mst ${st(x)}">${B({pub:"已公开",rej:"已取消",pend:"待审核"}[st(x)],{pub:"Public",rej:"Cancelled",pend:"Pending"}[st(x)])}</span></header>
+    <p>${esc(cleanTxt(x.r.text,500)||BT("（没有写文字）","(No text)"))}</p>${rvShow(x.r.media)}${x.ok?"":`<small class="muted">${B("订单还没完成，暂时不能公开","Order not complete yet, can't publish")}</small>`}
+    <div class="mact">${x.pub?"":`<button type="button" class="mpub" data-pub="${esc(x.key)}" ${x.ok?"":"disabled"}>${B("公开","Publish")}</button>`}${x.rej?"":`<button type="button" class="mrej" data-mrej="rv" data-k="${esc(x.key)}">${B("取消","Cancel")}</button>`}</div></article>`;
+  return `${H2("收到的评价","Reviews")}<p class="muted">${B("按「公开」才会出现在首页和商品页；按红色「取消」会驳回或撤下这条评价。","Publish to show it on the home and product pages; Cancel rejects or takes it down.")}</p>
+  <div class="mbar">${MSEG("data-rvs",S,[["all",BT("全部","All"),bySt.length]].concat([5,4,3,2,1].map(n=>[String(n),n+" ★",bySt.filter(x=>x.n===n).length])))}${MSEG("data-rvf",F,[["all",BT("全部状态","All"),rs.length],["pend",BT("待审核","Pending"),rs.filter(x=>st(x)==="pend").length],["pub",BT("已公开","Public"),rs.filter(x=>x.pub).length],["rej",BT("已取消","Cancelled"),rs.filter(x=>x.rej).length]])}</div>
+  ${L.length?`<div class="mlist">${L.map(card).join("")}</div>`:`<p class="muted">${B("这里没有评价。","No reviews here.")}</p>`}` }
+function admWall2(){ const rows=[]; Object.entries(PULLALL).forEach(([u,l])=>arr(l).forEach(w=>rows.push({u,w,key:u+":"+cleanId(w.id)}))); rows.sort((a,b)=>(num(b.w.at)||0)-(num(a.w.at)||0)); const pub=new Set(WALL.map(w=>w.key));
+  const st=r=>pub.has(r.key)?"pub":MODX.wl.includes(r.key)?"rej":"pend", F=ui.wlF||"all", L=rows.filter(r=>F==="all"||st(r)===F);
+  const card=r=>{ const s0=st(r); return `<article class="mcard wl${s0==="pub"?" pub":s0==="rej"?" rej":""}"><a class="mimg" href="${esc(BLOB(aid(r.w.img)))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(BLOB(aid(r.w.img)))}" alt=""></a><div><header><b>${esc(cleanTxt(r.w.nick,20)||uName(r.u))}</b><span class="muted">${new Date(num(r.w.at)||0).toLocaleDateString(isEN()?"en-MY":"zh-CN")}</span><span class="mst ${s0}">${B({pub:"已公开",rej:"已取消",pend:"待审核"}[s0],{pub:"Public",rej:"Cancelled",pend:"Pending"}[s0])}</span></header>
+    <p><b>${esc(cleanTxt(r.w.name,60))}</b> <span class="muted">${esc(cleanTxt(r.w.set,60))}</span></p>${r.w.text?`<p>${esc(cleanTxt(r.w.text,120))}</p>`:""}
+    <div class="mact">${s0==="pub"?"":`<button type="button" class="mpub" data-wpub="${esc(r.key)}">${B("公开","Publish")}</button>`}${s0==="rej"?"":`<button type="button" class="mrej" data-mrej="wl" data-k="${esc(r.key)}">${B("取消","Cancel")}</button>`}</div></div></article>` };
+  return `${H2("晒卡墙","Pull wall")}<p class="muted">${B("顾客上传的晒卡按「公开」才会出现在晒卡墙和首页；红色「取消」会驳回或撤下。点图片可以看大图。","Publish to show on the wall and home page; Cancel rejects or takes it down. Tap a photo to enlarge.")}</p>
+  <div class="mbar">${MSEG("data-wlf",F,[["all",BT("全部","All"),rows.length],["pend",BT("待审核","Pending"),rows.filter(r=>st(r)==="pend").length],["pub",BT("已公开","Public"),rows.filter(r=>st(r)==="pub").length],["rej",BT("已取消","Cancelled"),rows.filter(r=>st(r)==="rej").length]])}</div>
+  ${L.length?`<div class="mlist">${L.map(card).join("")}</div>`:`<p class="muted">${B("这里没有晒卡。","No posts here.")}</p>`}` }
+{ const f=V.admin; V.admin=()=>{ if(!(owner&&route==="admin"&&ui.atab==="review"&&admAllowed("review"))) return f(); return ashelf()+H1("审核","Approve")+admRev()+admWall2() } }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-rvs],[data-rvf],[data-wlf],[data-mrej]"); if(!b) return; const ds=b.dataset;
+  if(ds.rvs) ui.rvS=ds.rvs; else if(ds.rvf) ui.rvF=ds.rvf; else if(ds.wlf) ui.wlF=ds.wlf;
+  else if(ds.mrej&&owner){ const k=ds.k; if(ds.mrej==="rv"){ if(pubRev.some(p=>p.key===k)) setPub(pubRev.filter(p=>p.key!==k)); return setMod("rv",MODX.rv.filter(x=>x!==k).concat(k)).then(()=>toast(BT("评价已取消","Review cancelled"))) } else { if(WALL.some(w=>w.key===k)) setWall(WALL.filter(w=>w.key!==k)); return setMod("wl",MODX.wl.filter(x=>x!==k).concat(k)).then(()=>toast(BT("晒卡已取消","Post cancelled"))) } }
+  render() });
+/* 重新公开时从「已取消」拿掉 */
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-pub],[data-wpub]"); if(!b||!owner) return; const k=b.dataset.pub||b.dataset.wpub, t=b.dataset.pub?"rv":"wl"; if(MODX[t].includes(k)) setMod(t,MODX[t].filter(x=>x!==k)) },true);
+
+/* ===== 2026-12-06 改善 27：进货区只放在下架区按「列为进货」的商品，一直保留到你移出；填数量、勾选、一键生成进货报表。上面是库存 ≤ 3 的纯文字提醒 ===== */
+const rkList=()=>ALLP.filter(p=>!p.svc&&own(CAT.items,p.id)&&CAT.items[p.id].rk);
+function rkRows(){ const Q=ui.rkq||{}, S=ui.rksel||{}; return rkList().filter(p=>S[p.id]&&(+Q[p.id]||0)>0).map(p=>{ const [c]=pfCost(p.id), q=+Q[p.id]; return {p,q,c:c==null?0:c,sub:r2((c||0)*q)} }) }
+function rkRep(){ const R=rkRows(), tot=r2(R.reduce((a,x)=>a+x.sub,0)), n=R.reduce((a,x)=>a+x.q,0);
+  return `<div class="udov" data-rkx="1"></div><div class="rkrep" role="dialog" aria-modal="true" aria-label="${BT("进货报表","Purchase report")}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${B("进货报表","Purchase report")} <small class="muted">${dayStr(Date.now())}</small></h2><button type="button" data-rkx="1" aria-label="${BT("关闭","Close")}">✕</button></div>
+  <div class="tw"><table class="rkt"><thead><tr><th>#</th><th>SKU</th><th>${B("品名","Item")}</th><th>${B("系列","Set")}</th><th class="n">${B("数量","Qty")}</th><th class="n">${B("参考单价","Unit cost")}</th><th class="n">${B("小计","Subtotal")}</th></tr></thead><tbody>${R.map((x,i)=>`<tr><td>${i+1}</td><td><code>${esc(x.p.id)}</code></td><td><b>${esc(x.p.n)}</b>${x.p.zh?`<div class="muted">${esc(jpN(x.p,x.p.zh))}</div>`:""}</td><td>${esc(x.p.s||"")}</td><td class="n">${x.q}</td><td class="n">${x.c?rm(x.c):"—"}</td><td class="n">${x.c?rm(x.sub):"—"}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="4"><b>${B("合计","Total")}</b></td><td class="n"><b>${n}</b></td><td></td><td class="n"><b>${rm(tot)}</b></td></tr></tfoot></table></div>
+  <div class="row rkbtn"><button type="button" data-rkout="copy">${B("复制","Copy")}</button><button type="button" data-rkout="print">${B("打印","Print")}</button><button type="button" class="pri" data-rkout="xlsx">Excel</button><button type="button" data-rkout="csv">CSV</button></div></div>` }
+{ const f=admStock; admStock=function(){ if(ui.stv2==="sp") return f.apply(this,arguments); const h=f.apply(this,arguments), i=h.indexOf("<h3>要进货</h3>"), rest=i>=0?h.slice(i):"";
+  const sv=`<div class="seg2" role="group" aria-label="${BT("进货页面","Restock view")}">${[["",B("进货区","Restock")],["sp",B("供应商价格","Supplier prices")+` <small class="muted">${SP.length}</small>`]].map(x=>`<button type="button" data-stv="${x[0]}" class="${(ui.stv2||"")===x[0]?"on":""}" aria-pressed="${(ui.stv2||"")===x[0]}">${x[1]}</button>`).join("")}</div>`;
+  const low=ALLP.filter(p=>!p.svc&&p.c!=="single"&&typeof p.stock==="number"&&p.stock<=3&&(listed0(p)||own(CAT.items,p.id)&&CAT.items[p.id].rk)).sort((a,b)=>a.stock-b.stock);
+  const L=rkList(), Q=ui.rkq||{}, S=ui.rksel||{}, k=L.filter(p=>S[p.id]).length;
+  const row=p=>{ const [c]=pfCost(p.id); return `<tr class="${S[p.id]?"on":""}"><td><input type="checkbox" data-rksel="${p.id}" ${S[p.id]?"checked":""} aria-label="${BT("这次要进","Buy this time")}"></td><td><div class="stp"><img class="stth" src="${simg(p)}" alt="" loading="lazy"><div><b><button type="button" class="linkbtn pedit" data-aedit="${esc(p.id)}">${esc(PN(p))}</button></b><div class="muted">${esc(p.s||"")}</div></div></div></td><td class="n">${p.stock==null?"—":p.stock}</td><td><input data-rcost="${esc(p.id)}" inputmode="decimal" value="${c!=null?c.toFixed(2):""}" placeholder="RM" aria-label="${BT("进货成本","Cost")}" style="width:6.5em"></td><td><input type="number" min="0" max="9999" step="1" inputmode="numeric" data-rkq="${p.id}" value="${Q[p.id]||""}" placeholder="0" aria-label="${BT("进几件","Qty")}" style="width:5.5em"></td><td><button type="button" class="linkbtn" data-zrk="${p.id}">${B("移出","Remove")}</button></td></tr>` };
+  return `${aeditPop()}${sv}
+  ${low.length?`<div class="lowtip" role="note"><b>${B("低库存补货提醒（库存 ≤ 3）","Low stock (3 or fewer)")}</b><ul>${low.map(p=>`<li>${esc(PN(p))} — ${B("剩余库存","in stock")} ${p.stock}</li>`).join("")}</ul></div>`:""}
+  <p class="muted">${B("这里只放你在商品「下架区」按「列为进货」的商品，会一直留着方便下次补货。填这次要进的数量、勾选，再按「生成进货报表」。","Only items you added from Unlisted with Add to restock. They stay here for next time. Enter quantities, tick, then make the report.")}</p>
+  ${L.length?`<div class="row rkhd"><span>${k?B(`已选 <b>${k}</b> 件`,`<b>${k}</b> selected`):B(`共 ${L.length} 件`,`${L.length} items`)}</span><button type="button" class="sm" data-rkall="1">${B("全选","Select all")}</button><span style="flex:1"></span><button type="button" class="pri" data-rkrep="1">${B("生成进货报表","Make purchase report")}</button></div>
+  <div class="tw"><table class="rktab"><thead><tr><th></th><th>${B("商品","Item")}</th><th class="n">${B("现货库存","Stock")}</th><th>${B("进货成本","Cost")}</th><th>${B("这次进几件","Qty")}</th><th></th></tr></thead><tbody>${L.map(row).join("")}</tbody></table></div>`:`<div class="buddy">${buddy(48,"zzz")}<div>${B("进货区还是空的。去「商品 › 下架区」，在商品卡上按「列为进货」。","Nothing here yet. In Products › Unlisted, tap Add to restock.")}</div></div>`}
+  ${ui.rkrep?rkRep():""}
+  ${rest}` } }
+document.addEventListener("input",e=>{ const t=e.target; if(t.dataset&&t.dataset.rkq){ ui.rkq={...(ui.rkq||{}),[t.dataset.rkq]:Math.max(0,Math.round(+t.value||0))}; if(+t.value>0&&!(ui.rksel||{})[t.dataset.rkq]){ ui.rksel={...(ui.rksel||{}),[t.dataset.rkq]:true}; const cb=document.querySelector(`[data-rksel="${t.dataset.rkq}"]`); if(cb) cb.checked=true } } });
+document.addEventListener("change",e=>{ const t=e.target; if(t.dataset&&t.dataset.rksel){ ui.rksel={...(ui.rksel||{}),[t.dataset.rksel]:t.checked}; render() } });
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-rkall],[data-rkrep],[data-rkx],[data-rkout]"); if(!b||!owner) return; const ds=b.dataset;
+  if(ds.rkall){ ui.rksel={}; rkList().forEach(p=>ui.rksel[p.id]=true); return render() }
+  if(ds.rkrep){ if(!rkRows().length) return toast(BT("先勾选商品并填数量","Tick items and enter quantities first")); ui.rkrep=1; return render() }
+  if(ds.rkx){ ui.rkrep=0; return render() }
+  const R=rkRows(); if(!R.length) return; const head=["No","SKU","Item","中文名","Set","Qty","Unit cost (RM)","Subtotal (RM)"], rows=R.map((x,i)=>[i+1,x.p.id,x.p.n,x.p.zh?jpN(x.p,x.p.zh):"",x.p.s||"",x.q,x.c?x.c.toFixed(2):"",x.c?x.sub.toFixed(2):""]), tot=r2(R.reduce((a,x)=>a+x.sub,0));
+  rows.push(["","","Total","","",R.reduce((a,x)=>a+x.q,0),"",tot.toFixed(2)]);
+  if(ds.rkout==="copy"){ const t=[head].concat(rows).map(r=>r.join("\t")).join("\n"); return (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(BT("已复制，可以贴到 Excel 或 WhatsApp","Copied"))).catch(()=>toast(BT("复制不了，请用 CSV","Copy failed, use CSV"))) }
+  if(ds.rkout==="csv"){ const cell=v=>{ let t=String(v==null?"":v); if(/^[=+\-@]/.test(t)) t="'"+t; return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t }; const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["﻿"+[head].concat(rows).map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv"})); a.download="Holofen-restock-"+dayStr(Date.now())+".csv"; document.body.appendChild(a); a.click(); a.remove(); return }
+  if(ds.rkout==="print"){ const el=document.querySelector(".rkrep .tw"); const w=window.open("","_blank"); if(!w) return toast(BT("浏览器挡了新视窗，请用 Excel 或 CSV","Popup blocked")); w.document.write(`<!doctype html><meta charset="utf-8"><title>Holofen 进货报表 ${dayStr(Date.now())}</title><style>body{font-family:sans-serif;padding:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px;font-size:13px;text-align:left}.n{text-align:right}</style><h2>Holofen 进货报表 ${dayStr(Date.now())}</h2>${el?el.innerHTML:""}`); w.document.close(); w.focus(); w.print(); return }
+  if(ds.rkout==="xlsx"){ const abs=p=>{ const u=simg(p); if(!u||/^data:/.test(u)) return ""; try{ return new URL(u,location.origin+"/").href }catch(_){ return "" } }; return poXlsx(R.map(x=>({p:x.p,img:abs(x.p),cols:poRow(x.p,x.p.id),qty:x.q,ssku:"",sup:""})),false,"").then(n=>toast(BT(`已导出 ${n} 项`,`Exported ${n} items`))).catch(()=>toast(BT("Excel 导出失败，请改用 CSV","Excel failed, use CSV"))) } });
 
 /* v144 手机：首页铺满屏幕、右边位置提示、聚光灯慢慢自己滚 */
 (function(){ const mob=()=>innerWidth<=640, RM=matchMedia("(prefers-reduced-motion:reduce)");
@@ -7052,6 +7215,10 @@ readHash(); initStore(); initExtra(); initLucky(); initFaq(); initPay(); setTime
     ['[data-adm="approve"]',["确认已经收到这笔款项，通过审核？","Confirm the payment was received and approve this order?"]],
     ['[data-adm="reject"]',["确认这张订单不通过审核？","Confirm you want to reject this order?"]],
     ['[data-preend]',el=>{ const p=PM[el.dataset.preend]; return [`确认结束「${p?PN(p):""}」的预购？顾客马上不能再预购，已经下的预购单不受影响。`,"Close pre-orders for this item? Existing pre-orders are not affected."] }],
+    ['[data-prm]',el=>{ const p=PM[el.dataset.prm]; return [`确认彻底移除「${p?PN(p):""}」的预购？预购设定会删掉，已经下的预购单不受影响，现货也不受影响。`,"Remove this pre-order completely? Existing pre-orders and in-stock sales are not affected."] }],
+    ['[data-parr]',el=>[`确认货到了？会把 ${el.dataset.n} 张已付订金的预购单改成「待补尾款」，并电邮通知顾客补尾款。`,`Stock arrived? ${el.dataset.n} pre-orders will be asked to pay the balance by email.`]],
+    ['[data-ppub]',el=>{ const p=PM[el.dataset.ppub]; return [`确认发布「${p?PN(p):""}」的预购？前台马上开放预购。`,"Publish this pre-order? Customers can order right away."] }],
+    ['[data-mrej]',el=>el.dataset.mrej==="rv"?["确认取消这条评价？已公开的会马上从前台撤下。","Cancel this review? If public, it is removed right away."]:["确认取消这张晒卡？已公开的会马上从晒卡墙撤下。","Cancel this post? If public, it is removed from the wall right away."]],
     ['[data-padm="depok"]',["确认已经收到这笔预购订金？","Confirm the pre-order deposit was received?"]],
     ['[data-padm="arr"]',["确认这张预购单的货到了？会电邮通知顾客补尾款。","Confirm the stock arrived? The customer will be emailed to pay the balance."]],
     ['[data-padm="remind"]',["确认再寄一次补尾款通知给顾客？","Send the balance reminder to the customer again?"]],
