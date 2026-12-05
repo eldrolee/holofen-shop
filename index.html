@@ -2816,6 +2816,148 @@ html{scrollbar-gutter:stable}
  .mgrp .mi .mid{width:96px!important;height:96px!important}
  .mgrp .mi b{top:0;right:-6px;min-width:24px;height:24px;font-size:13px}
 }
+/* ===== v155 预购：深蓝 + 金黄（logo 色）的「留货票」风格 ===== */
+:root{--pre1:#14254a;--pre2:#ffcb05;--pre3:#fff6d6}
+.plogo{flex:none;display:inline-block;vertical-align:middle}
+.prebadge{display:inline-flex;align-items:center;gap:5px;background:var(--pre1);color:var(--pre2);border-radius:99px;padding:3px 10px 3px 4px;font:800 12px/1.2 var(--body);letter-spacing:.04em;white-space:nowrap}
+.prebadge b{font-weight:800}.prebadge .en{color:var(--pre2)}
+.prebadge.lg{font-size:13px;padding:4px 12px}
+.prebdg{display:inline-flex;align-items:center;gap:4px;background:var(--pre1)!important;color:var(--pre2)!important;padding:2px 8px 2px 3px!important;box-shadow:0 2px 6px rgba(20,37,74,.25)}
+.prebdg .en{color:var(--pre2)}
+.padd[data-pre]{background:var(--pre1)!important;color:var(--pre2)!important;box-shadow:0 3px 0 #0a1530!important}
+.padd[data-pre] .pfx{background:var(--pre2)!important;color:var(--pre1)!important}
+.prechip{display:inline-flex;align-items:center;gap:4px;margin-top:3px;font-size:11.5px;font-weight:700;color:var(--pre1);background:var(--pre3);border:1px solid #f0d57a;border-radius:99px;padding:1px 8px 1px 2px;width:max-content;max-width:100%}
+#cdraw .cdgh{list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 2px 4px;font-weight:800;font-size:13.5px;color:var(--ink,#14254a)}
+#cdraw .cdgh.pre{border-top:1px dashed #e2c45a;margin-top:6px;padding-top:12px}
+#cdraw .cdgh.pre>span:last-child{font-size:12px;font-weight:600;color:var(--muted)}
+#cdraw .cdgo{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+#cdraw .cdgo small{font-weight:700;font-size:12.5px;opacity:.9}
+#cdraw .cdgo+.cdgo{margin-top:8px}
+#cdraw .cdgo.cdpre{background:var(--pre1)!important;color:var(--pre2)!important;box-shadow:0 4px 0 #0a1530!important}
+.cgsw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.cgsw button{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-size:15px;cursor:pointer}
+.cgsw button i{font-style:normal;font-size:12px;background:var(--line);border-radius:99px;padding:1px 7px}
+.cgsw button.on{border-color:var(--teal);background:#e7f5f1}
+.cgsw button.pre.on{border-color:var(--pre1);background:var(--pre1);color:var(--pre2)}.cgsw button.pre.on .en{color:var(--pre2)}.cgsw button.pre.on i{background:var(--pre2);color:var(--pre1)}
+.cgsw>.muted{font-size:12.5px;flex:1 1 200px}
+h1.preh{display:flex;align-items:center;gap:10px}
+.prehow{background:linear-gradient(120deg,var(--pre1),#1f3a70);color:#fff;border-radius:18px;padding:14px 16px;margin:0 0 16px;display:flex;flex-direction:column;gap:10px}
+.prehow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:ps}
+.prehow li{counter-increment:ps;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.prehow li::before{content:counter(ps);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pre2);color:var(--pre1);font-weight:900;font-size:12px;margin-bottom:4px}
+.prehow li b{font-size:13.5px;line-height:1.3}.prehow li b .en,.prehow li span .en{color:#cfd8ee}
+.prehow li span{color:var(--pre2);font-weight:800;font-size:15px;min-height:1em}
+.prehow .prebadge{background:var(--pre2);color:var(--pre1);align-self:flex-start}.prehow .prebadge .en{color:var(--pre1)}
+.predep{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;background:var(--pre3);border:1px solid #f0d57a;border-radius:12px;padding:10px 12px;margin:10px 0}
+.predep b{font-size:20px;color:var(--pre1);text-align:right}.predep b.bal{font-size:15px;color:var(--muted)}
+.prelink{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:linear-gradient(110deg,var(--pre1),#23407a);color:#fff;text-decoration:none;margin:0 0 14px}
+.prelink span{display:flex;flex-direction:column;min-width:0;flex:1}.prelink small{color:var(--pre2);font-weight:700}.prelink .en{color:#cfd8ee}.prelink .go{flex:none;font-size:26px;color:var(--pre2)}
+.prehero{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,var(--pre1),#1f3a70 70%,#2b4f8f);color:#fff;border-radius:22px;padding:20px 22px;margin:0 0 18px;position:relative;overflow:hidden}
+.prehero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:22px solid rgba(255,203,5,.14)}
+.prehero h1{color:#fff;margin:6px 0 4px}.prehero h1 .en,.prehero p .en{color:#cfd8ee}.prehero p{margin:0;max-width:60ch;color:#e8eefc}
+.prehero .prebadge{background:var(--pre2);color:var(--pre1)}.prehero .prebadge .en{color:var(--pre1)}
+.pdet .pdhd{display:flex;align-items:center;gap:12px;margin:6px 0 12px}.pdet .pdhd h1{margin:4px 0 2px}
+.ptrk h2{margin:0 0 12px;font-size:20px}
+.psteps{--c:var(--pre1)}
+.pmoney{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.pmoney>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pmoney>div b{font-size:20px;color:var(--pre1)}.pmoney>div small{font-size:12px;color:var(--muted);font-weight:700}
+.pmoney>div.due{border:2px solid var(--pre2);background:var(--pre3)}.pmoney>div.due small{color:#a26a00}
+.pmoney>div.ok small{color:var(--teal)}
+.preadm{display:flex;flex-direction:column;gap:10px;background:var(--pre3);border:1px solid #f0d57a;border-radius:14px;padding:12px;margin:8px 0}
+.preadm .pamt{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.preadm .prebadge{align-self:flex-start}
+.preadm button.big{min-height:48px;font-size:15.5px;padding:10px 20px}
+.pcard2{border-color:#ecd48a}.pcard2>header{background:var(--pre3)}
+@media(max-width:640px){.prehow ol{grid-template-columns:repeat(2,minmax(0,1fr))}.pmoney{grid-template-columns:repeat(2,minmax(0,1fr))}.pmoney>div:last-child{grid-column:1/-1}.prehero{padding:16px;gap:12px}.prehero .plogo{width:40px;height:40px}.cgsw button{flex:1 1 0;justify-content:center;padding:8px 10px}.cgsw>.muted{flex-basis:100%}.predep b{font-size:18px}}
+/* ===== v155 后台大货架按钮 ===== */
+#bar.adm #tabs{display:none!important}
+.ashelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 18px}
+.ashelf a{position:relative;display:flex;flex-direction:column;gap:2px;min-height:96px;padding:14px 14px 12px;border-radius:18px;background:#fff;border:2px solid #ece4d2;color:#14254a;text-decoration:none;transition:transform .15s var(--hf-ease),border-color .15s;-webkit-tap-highlight-color:transparent}
+.ashelf a:hover{border-color:var(--sc)}.ashelf a:active{transform:scale(.97)}
+.ashelf a.on{background:var(--sc);border-color:var(--sc);color:#fff}.ashelf a.on .en,.ashelf a.on small{color:#fff}
+.ashelf .ai{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--sc) 14%,#fff);color:var(--sc);margin-bottom:6px}
+.ashelf a.on .ai{background:rgba(255,255,255,.2);color:#fff}
+.ashelf b{font-size:17px;line-height:1.2}.ashelf small{font-size:12.5px;color:var(--muted);font-weight:600}
+.ashelf i{position:absolute;top:10px;right:10px;font-style:normal;min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:var(--red,#d4573b);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.ashelf em{position:absolute;bottom:10px;right:10px;font-style:normal;display:inline-flex;align-items:center;gap:3px;background:var(--pre1);color:var(--pre2);border-radius:99px;padding:1px 7px 1px 2px;font-size:12px;font-weight:800}
+html[data-route="admin"] .fbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}html[data-route="admin"] .fbar .fchip{white-space:nowrap}
+html[data-route="admin"] .fbar .fchip{min-height:56px;border-radius:14px;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 14px;border:2px solid #e6dfcd}
+html[data-route="admin"] .fbar .fchip b{font-size:16px;color:#14254a}
+html[data-route="admin"] .fbar .fchip.on{background:#14254a;color:#fff;border-color:#14254a}html[data-route="admin"] .fbar .fchip.on b{color:var(--pre2)}
+.pfbox{display:flex;flex-direction:column;gap:12px;border:2px solid #cfe7df}
+.pfk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pfk>div{background:#f6faf8;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;min-width:0}.pfk span{font-size:12.5px;color:var(--muted);font-weight:700}.pfk b{font-size:19px}
+.pfk .pos{background:#e3f4ec}.pfk .pos b{color:#0f7a4f}.pfk .neg{background:#fde8e3}.pfk .neg b{color:var(--red)}
+.pft td.neg{color:var(--red)}
+@media(max-width:640px){.ashelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ashelf a{min-height:84px;padding:10px 8px;align-items:center;text-align:center}.ashelf .ai{width:36px;height:36px;margin-bottom:4px}.ashelf b{font-size:14.5px}.ashelf small{font-size:11px}.ashelf i{top:6px;right:6px}.ashelf em{bottom:auto;top:6px;left:6px;right:auto}.pfk{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-route="admin"] .fbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== v155 改善方面 26 ===== */
+/* 5 手机点链接不再出现蓝色框；双击不放大，点下去马上有反应 */
+*{-webkit-tap-highlight-color:transparent}
+a,button,summary,label,[data-go],[data-open]{touch-action:manipulation}
+:focus:not(:focus-visible){outline:none}
+/* 1 手机底部栏：每个分页用电脑顶部一样的颜色，选中的有同色小底 */
+nav.btm a[href="#home"]{--tc:#0f5e63}nav.btm a[href="#shop"]{--tc:#16807f}nav.btm a[href="#series"]{--tc:#2f9e5b}nav.btm a[href="#market"]{--tc:#1f6fd1}nav.btm a[href="#decks"]{--tc:#c98a00}nav.btm a[href="#news"]{--tc:#d4573b}nav.btm a[data-msheet]{--tc:#14254a}
+nav.btm>a.on{color:var(--tc,#0f5e63)!important;font-weight:800}
+nav.btm>a svg{transition:transform .2s ease}
+nav.btm>a::after{content:"";position:absolute;top:4px;left:50%;width:40px;height:28px;margin-left:-20px;border-radius:99px;background:var(--tc,#0f5e63);opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .25s cubic-bezier(.34,1.56,.64,1);z-index:-1}
+nav.btm>a{isolation:isolate}
+nav.btm>a.on::after{opacity:.13;transform:scale(1)}
+nav.btm>a:active svg{transform:scale(.88)}
+/* 2 / 18 / 19 单卡页和行情：返回按钮、「看价格走势和相似卡」用行情入口一样的天蓝折线底，点的时候有光扫过 */
+:root{--mkbg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 17 L11 11 L20 14 L32 5 L44 9' fill='none' stroke='%231f6fd1' stroke-opacity='.2' stroke-width='1.6'/%3E%3C/svg%3E"),linear-gradient(115deg,#eef7fd 0%,#cfe8f8 100%)}
+html[data-route="card"] .morebtn,html[data-route="card"] .backbtn,html[data-route="market"] .backbtn,.cmtrend{position:relative;overflow:hidden;isolation:isolate;background:var(--mkbg)!important;background-size:44px 22px,auto!important;color:#123a6b!important;border:1.5px solid rgba(31,111,209,.32)!important;box-shadow:0 3px 0 rgba(18,58,107,.55),0 10px 20px -14px #1f6fd1!important;transition:transform .2s ease,box-shadow .2s ease,background-position 1s ease!important}
+html[data-route="card"] .backbtn::after,html[data-route="market"] .backbtn::after,.cmtrend::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 66%);transform:translateX(-110%);transition:transform .7s ease;pointer-events:none}
+html[data-route="card"] .backbtn:hover,html[data-route="market"] .backbtn:hover,.cmtrend:hover{transform:translateY(-2px)!important;background-position:30px 0,0 0!important;filter:none!important}
+html[data-route="card"] .backbtn:hover::after,html[data-route="market"] .backbtn:hover::after,.cmtrend:hover::after,html[data-route="card"] .backbtn:active::after,.cmtrend:active::after{transform:translateX(110%)}
+html[data-route="card"] .backbtn:active,html[data-route="market"] .backbtn:active,.cmtrend:active{transform:translateY(2px) scale(.98)!important;box-shadow:0 1px 0 rgba(18,58,107,.55)!important;transition-duration:.08s!important}
+.cmtrend svg{color:#1f6fd1}
+/* 6 系列价值最高的卡：价钱跟电脑一样用黑色 */
+.topv small,.topv a small{color:#111!important}
+/* 8 手机顶部语言按钮：跟旁边的图标一样大小、正圆、字在正中 */
+@media (max-width:640px){
+ button.lang{width:34px;height:34px;min-height:34px!important;padding:0!important;border-radius:50%!important;display:inline-grid!important;place-items:center;flex:none;border:1.5px solid var(--line)!important;background:var(--surface)!important}
+ button.lang span{display:none!important}
+ button.lang span:not(.on){display:block!important;padding:0!important;background:none!important;color:var(--ink)!important;font:800 13.5px/1 var(--display)}
+}
+/* 11 手机首页：拿掉三个小标签，logo、标题、商店按钮重新排得更紧凑；雾的范围小一点、淡一点 */
+.hchips{display:none!important}
+@media (max-width:640px){
+ .hero .hero-in{gap:12px!important}
+ .hero .hlogo{height:200px!important}
+ .hcols::after{background:radial-gradient(ellipse 46% 40% at 50% 50%,rgba(255,255,255,.84) 0%,rgba(255,255,255,.7) 48%,rgba(255,255,255,.3) 74%,rgba(255,255,255,.06) 92%,rgba(255,255,255,0) 100%)!important}
+}
+/* 20 电脑首页：雾再淡一点点 */
+@media (min-width:641px){
+ .hcols::after{background:radial-gradient(ellipse 44% 58% at 50% 50%,rgba(255,255,255,.78) 0%,rgba(255,255,255,.66) 46%,rgba(255,255,255,.34) 70%,rgba(255,255,255,.06) 92%,rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(250,248,238,.28) 0,rgba(250,248,238,0) 14%,rgba(250,248,238,0) 86%,rgba(250,248,238,.32) 100%)!important}
+}
+/* 12 按钮不能超出格子：太长的字自动换行 */
+.morebtn,a.btnl,.cmtrend{max-width:100%;box-sizing:border-box}
+.morebtn.sm{white-space:normal!important;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+/* 13 手机购物车：整体小一点，但小计金额和结账按钮还是最醒目 */
+@media (max-width:640px){
+ #cdraw .cdh{padding:11px 14px!important}#cdraw .cdh h2{font-size:17px!important}#cdraw .cdx{width:34px!important;height:34px!important}
+ #cdraw .cdi{grid-template-columns:52px minmax(0,1fr) auto!important;gap:10px!important;padding:10px 0!important}
+ #cdraw .cdt{width:52px!important;height:52px!important;border-radius:10px!important}
+ #cdraw .cdb b{font-size:13.5px!important}#cdraw .cdb small{font-size:11.5px!important}
+ #cdraw .cdq button{width:28px!important;height:28px!important;min-height:28px!important}#cdraw .cdp{font-size:14px!important}
+ #cdraw .cdtrust{padding:8px 14px!important}#cdraw .cdtrust h3{font-size:12px!important;margin-bottom:4px!important}#cdraw .cdtrust li{font-size:11px!important}#cdraw .cdtrust .fpay span{font-size:10.5px!important;padding:3px 8px!important}
+ #cdraw .cdf{padding:10px 14px 14px!important;gap:6px!important}
+ #cdraw .cdsum{font-size:13.5px!important}#cdraw .cdsum b{font-size:21px!important;font-weight:900}
+ #cdraw .cdf p{font-size:11px!important}
+ #cdraw .cdgo{min-height:48px!important;font-size:16.5px!important}
+}
+/* 17 属性能量球：跟旁边的字对齐，不再偏低 */
+.ec{vertical-align:middle;position:relative;top:-.1em;line-height:1}
+/* 14 手机换页：只做淡入（不移动、不错开），点了马上退回也不会卡 */
+@media (max-width:640px){
+ html.pgin #view>*{animation:pgfade .22s ease-out both!important;animation-delay:0s!important}
+ body>footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+}
+@keyframes pgfade{from{opacity:.001}to{opacity:1}}
+/* 行情 TOP 10：卡图还没载入时先留好位置，名字不会跳上去压到排名 */
+.kti{aspect-ratio:63/88}.kti img{height:100%;object-fit:cover}
+@media (max-width:900px){html[data-route="market"] .brow .nm{white-space:normal;overflow-wrap:anywhere;line-height:1.25}}
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
@@ -3277,6 +3419,7 @@ const cleanId=x=>safeStr(x).replace(/[^A-Za-z0-9-]/g,"").slice(0,24);
 const cleanTxt=(x,n)=>(typeof x==="string"||typeof x==="number"?String(x):"").slice(0,n||500);
 const clampN=(x,a,b)=>{const n=Math.round(num(x));return isFinite(n)?Math.min(b,Math.max(a,n)):a};
 function rawStatus(u,o){ const a=((admS[u]||{}).o||{})[cleanId(o.id)]||{}; let st=["approved","rejected","shipped","delivered"].includes(a.status)?a.status:(o.ref?"review":"unpaid");
+  if(o.pre&&!["approved","rejected","shipped","delivered"].includes(a.status)) st=a.status==="arrived"?(o.ref2?"pbrev":"pbal"):a.status==="depok"?"pwait":(o.ref?"pdrev":"pdep");
   if(st==="shipped"&&o.receivedAt) st="delivered"; if(st==="delivered"&&o.rated) st="done"; return [st,a] }
 /* 2026-11-30 店主要：后台「设置 › 优惠券」。回购券的条件按时间记下每次改动，已经送出的券照送出时的条件；店铺优惠码顾客结账时输入 */
 const cpNorm=s=>String(s==null?"":s).toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,20);
@@ -3347,7 +3490,7 @@ const ATABS=[["orders","订单","Orders"],["products","商品管理","Products"]
 let route="home", ui={mser:"",mq:"",mrar:"",msort:"hot",mid:null,sc:0,q:"",series:"",cat:"",sort:"rec",pq:"",stars:{},shown:24,ncat:"all",tdir:"all",gtab:"us",mtab:"move",atab:"orders",open:{},pid:null,files:[]};
 function toast(t){ const el=$("#toast"); t=String(t); if(lang==="en"&&window.trT) t=trT(t); else { const m=t.match(/^(.*?[\u3400-\u9fff）」。！？])\s+[A-Z][\x20-\x7e\u2019\u2014\u2013\u00e9：:]*$/); if(m) t=m[1] } el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,2800) }
 function go(r){ if(location.hash!=="#"+r) location.hash=r; else {route=r;render()} }
-function readHash(){ ui.msheet=false; if(location.hash!=="#orders") ui.hl=[]; let h=location.hash.replace("#",""); try{ h=decodeURIComponent(h) }catch(e){ h="" } ui.pid=null; ui.mid=null; if(h.startsWith("p/")&&own(PM,h.slice(2))){ const it=PM[h.slice(2)]; if(it.c==="single"&&it.ck&&!listed(it)){ location.replace("#card/"+it.ck); return } try{ history.replaceState(null,"",location.pathname+location.search+"#shop") }catch(e){} route="shop"; ui.pid=it.id; render(); return window.scrollTo(0,0) } if(h.startsWith("order/")){ ui.oid=h.slice(6).slice(0,40); route="order"; render(); return window.scrollTo(0,0) } if(h.startsWith("card/")){ let k=h.slice(5); if(own(PM,k)&&PM[k].ck) k=PM[k].ck; if(own(CARDS,k)){ ui.card=k; ui.cid=null; route="card"; render(); window.scrollTo(0,0); if(ui.toPrice){ ui.toPrice=false; const el=document.getElementById("pricearea"); if(el) el.scrollIntoView({block:"start"}) } return } }
+function readHash(){ ui.msheet=false; if(location.hash!=="#orders") ui.hl=[]; let h=location.hash.replace("#",""); try{ h=decodeURIComponent(h) }catch(e){ h="" } ui.pid=null; ui.mid=null; if(h.startsWith("p/")&&own(PM,h.slice(2))){ const it=PM[h.slice(2)]; if(it.c==="single"&&it.ck&&!listed(it)){ location.replace("#card/"+it.ck); return } try{ history.replaceState(null,"",location.pathname+location.search+"#shop") }catch(e){} route="shop"; ui.pid=it.id; render(); return window.scrollTo(0,0) } if(h==="pre") ui.prid=null; if(h.startsWith("pre/")){ ui.prid=h.slice(4).slice(0,40); route="pre"; render(); return window.scrollTo(0,0) } if(h.startsWith("order/")){ ui.oid=h.slice(6).slice(0,40); route="order"; render(); return window.scrollTo(0,0) } if(h.startsWith("card/")){ let k=h.slice(5); if(own(PM,k)&&PM[k].ck) k=PM[k].ck; if(own(CARDS,k)){ ui.card=k; ui.cid=null; route="card"; render(); window.scrollTo(0,0); if(ui.toPrice){ ui.toPrice=false; const el=document.getElementById("pricearea"); if(el) el.scrollIntoView({block:"start"}) } return } }
   if(h.startsWith("p/")&&own(PM,h.slice(2))&&PM[h.slice(2)].c==="single"&&PM[h.slice(2)].ck){ location.replace("#card/"+PM[h.slice(2)].ck); return }
   if(h.startsWith("set/")&&own(SI,h.slice(4))){ if(ui.set!==h.slice(4)){ ui.crar=""; ui.ckind="" } ui.set=h.slice(4); route="set"; render(); return window.scrollTo(0,0) } route=ROUTES.has(h)?h:({prices:"market",trends:"market",gallery:"market"}[h]||"home"); if(h==="prices") ui.mtab="price"; if(h==="gallery") ui.mtab="gal"; if(route==="admin"&&!owner) route="home"; render(); window.scrollTo(0,0) }
 
@@ -3407,9 +3550,9 @@ function padd(attr,l,name){ return `<button type="button" class="padd" ${attr} a
 const LNGEN={"英文版":"English","日文版":"Japanese","中文版":"Chinese"}, lngT=l=>isEN()?(LNGEN[l]||l):l;
 function prodCard(p){
   const c=CI[p.id], tc=c&&TYPEC[c.type];
-  return `<div class="prod" data-goitem="${p.id}"${tc?` style="--glow:${tc[0]}99"`:""}><div class="pic"><a href="#p/${p.id}" aria-label="${esc(pname(p))} ${BT("快速查看","Quick view")}"><img loading="lazy" src="${simg(p)}" alt=""></a><button class="qv" data-open="${p.id}">快速查看 <span class="en">Quick view</span></button>${wishBtn(p)}${isPre(p)?`<span class="prebdg">${B("预购","Pre-order")} · ${preTxt(p)}</span>`:""}</div>
+  return `<div class="prod" data-goitem="${p.id}"${tc?` style="--glow:${tc[0]}99"`:""}><div class="pic"><a href="#p/${p.id}" aria-label="${esc(pname(p))} ${BT("快速查看","Quick view")}"><img loading="lazy" src="${simg(p)}" alt=""></a><button class="qv" data-open="${p.id}">快速查看 <span class="en">Quick view</span></button>${wishBtn(p)}${isPre(p)?`<span class="prebdg">${preLogo(14)}${B("预购","Pre-order")} · ${isEN()?isPre(p):preTxt(p)}</span>`:""}</div>
   <div class="info">${p.no?`<div class="cno">${esc(numTxt(p))}</div>`:""}${p.lng?`<span class="lgc lg-${{"日文版":"ja","中文版":"zh"}[p.lng]||"en"}">${esc(lngT(p.lng))}</span>`:""}<a class="nm" href="#p/${p.id}">${PZH(p)}</a><div class="muted set">${slogo(p.s)}<span>${esc(p.s)}</span></div>
-  ${pfoot(p.price>0?rm(p.price):`<span class="np">${B("价格待定","Price TBD")}</span>`,tbdShow(p)?"":p.c==="single"&&!listed(p)?(p.ck?`<a class="pmore" href="#card/${esc(p.ck)}">${B("看卡价","Card prices")} ›</a>`:""):p.stock===0&&!isPre(p)?`<span class="pso">${B("缺货","Sold out")}</span>`:padd(`data-add="${p.id}"`,isPre(p)?["预购","Pre-order"]:["加入购物车","Add to cart"],pname(p)))}</div></div>`;
+  ${pfoot(p.price>0?rm(p.price):`<span class="np">${B("价格待定","Price TBD")}</span>`,tbdShow(p)?"":p.c==="single"&&!listed(p)?(p.ck?`<a class="pmore" href="#card/${esc(p.ck)}">${B("看卡价","Card prices")} ›</a>`:""):p.stock===0&&!isPre(p)?`<span class="pso">${B("缺货","Sold out")}</span>`:padd(`data-add="${p.id}"${isPre(p)?' data-pre="1"':""}`,isPre(p)?["预购","Pre-order"]:["加入购物车","Add to cart"],pname(p)))}</div></div>`;
 }
 /* v94 没有独立商品页：点商品就开这个快速查看面板，关掉后留在原来的列表、筛选和位置 */
 function buyRow(p){ return `<div class="row">${tbdShow(p)?`<button disabled>${B("价格待定，店主定价后就能买","Price TBD, available once priced")}</button>`:!listed(p)?(p.c==="single"&&p.ck?`<a class="btnl" href="#card/${esc(p.ck)}" data-close="1">${B("看这张卡的价格","See card prices")} ›</a>`:`<button disabled>已下架 <span class="en">Not for sale</span></button>`):isPre(p)?`<button class="pri" data-add="${p.id}">预购 <span class="en">Pre-order</span></button>`:p.stock===0?`<button disabled>缺货 <span class="en">Out of stock</span></button>`:p.loose?(()=>{ const k=p.id, cap=p.stock>0?Math.min(99,p.stock):99; return `<div class="lq lcus"><span class="row" style="gap:4px;flex-wrap:nowrap"><button type="button" data-lstep="${k}" data-d="-1" aria-label="${BT("少一包","One less")}">−</button><input id="lq-${k}" type="number" min="1" max="${cap}" step="1" inputmode="numeric" value="1" aria-label="${BT("要几包","Number of packs")}" data-lprice="${p.price||0}"><button type="button" data-lstep="${k}" data-d="1" aria-label="${BT("多一包","One more")}">+</button></span><button class="pri" data-addq="${k}">${B("加入购物车","Add to cart")}<small id="lqt-${k}">${p.price>0?`1 ${BT("包","pack")} · ${rm(p.price)}`:B("价格待定","Price TBD")}</small></button></div>` })():`<button class="pri" data-add="${p.id}">加入购物车 <span class="en">Add to cart</span></button>`}${listed(p)?wishBtn(p,1):""}<span class="muted">${isPre(p)||!listed(p)?"":p.stock>0?`${B("现货","In stock")} ${p.stock}`:p.stock===0?"":B("库存待店主录入","Stock TBD")}</span></div>` }
@@ -3423,7 +3566,7 @@ function detail(p){
       <div class="muted">${p.no?esc(numTxt(p))+" · ":""}${c&&c.rarity?esc(RAR[c.rarity]||c.rarity)+" · ":""}${CATS[p.c][0]} <span class="en">${CATS[p.c][1]}</span></div></div>
     ${listed(p)?`<div><div class="bigp" style="font-size:30px">${rm(p.price)}</div><span class="muted">马来西亚发货，运费在结账时列出 <span class="en">Ships from Malaysia; shipping shown at checkout</span></span></div>${payNote(1)}`:""}
     ${buyRow(p)}
-    ${isPre(p)&&listed(p)?`<div class="note">${B(`预购：预计 ${preTxt(p)}到货。到货时间以官方和代理商为准。付款时间和寄出顺序待店主确认。`,`Pre-order: expected ${isPre(p)}. Arrival depends on the official release. Payment timing and shipping order are to be confirmed by the shop.`)}</div>`:""}
+    ${isPre(p)&&listed(p)?`<div class="note">${B(`预购：预计 ${preTxt(p)}到货。现在只付 1/3 订金，货到了我们电邮通知你补尾款，付清后马上寄出。到货时间以官方和代理商为准。`,`Pre-order: expected ${isPre(p)}. Pay a 1/3 deposit now; when stock arrives we email you to pay the rest, then we ship right away. Arrival depends on the official release.`)}</div>`:""}
     ${p.lng||p.cond?`<div class="row" style="gap:6px">${p.lng?`<span class="chip">${esc(lngT(p.lng))}</span>`:""}${p.cond?`<span class="chip">${B("卡况","Condition")} ${esc(p.cond)}</span>`:""}</div>`:""}
     ${p.desc?`<div class="note" style="white-space:pre-line">${esc(p.desc)}</div>`:""}
     ${p.c==="single"&&c?cardInfo(p,1):p.desc?"":`<div><h3>${B("内容","What's inside")}</h3><p>${esc(cc[0])}</p><p class="en">${esc(cc[1])}</p>${cc[2]?`<span class="chip tbd">待核对 <span class="en">Unverified</span></span>`:""}</div>`}
@@ -4259,7 +4402,6 @@ V.home=()=>{
   ${heroCols()}${(el=>`<div class="stack hero-in${el!=null?" first":""}" style="gap:14px${el!=null?";--el:"+el+"ms":""}">`)(heroFirst())}
     <img class="hlogo" src="intro/holofen-logo.webp" width="756" height="900" alt="Holofen">
     <h1 class="tag"><span class="htl">${B("下一张闪卡，从这盒开始","Your next big pull starts here")}</span><small class="sub">${B("英文、日文、中文版原盒和补充包，马来西亚发货，也寄新加坡和中国。不用注册，直接下单。","English, Japanese and Chinese booster boxes and packs, shipped from Malaysia to MY, SG and China. No sign-up needed.")}</small></h1>
-    <ul class="hchips" aria-label="${BT("本店特色","What we offer")}"><li aria-label="${BT("英文、日文、中文版","English, Japanese and Chinese editions")}"><b>EN</b><b>JP</b><b>中</b></li><li><span>${BT("马来西亚发货","Ships from Malaysia")}</span></li><li><span>${BT("免注册下单","No sign-up")}</span></li></ul>
     <div class="hero-cta4">${HERO_GO.map((g,k)=>`<a class="hgo hg-${g[0]}${k?"":" main"}" href="#${g[0]}" style="--hc:${g[5]}"><span class="hi" aria-hidden="true">${g[6]}</span><span class="ht"><b>${B(g[1],g[2])}</b></span><span class="hga" aria-hidden="true">→</span></a>`).join("")}</div></div></section></div>
   ${serCarousel()}
   ${pubRev.length?`<section class="stack sec">${H2("顾客评价","Customer reviews")}${reviewList()}</section>`:""}
@@ -4540,7 +4682,7 @@ function tracker(o){ if(o.status==="rejected") return `<div class="buddy">${budd
   <div class="trk-bar" role="img" aria-label="${esc((isEN()?"Step ":"第 ")+(idx+1)+" / "+FLOW.length+(isEN()?": ":"步：")+(isEN()?FL[idx][2]:FL[idx][1]))}">${parts.join("")}</div>
   <div class="trk-lab">${FL.map((f,i)=>`<span class="${i===idx?"on":""}">${isEN()?f[2]:f[1]}</span>`).join("")}</div>
   <h3 class="trk-h">${isEN()?h[1]:h[0]}</h3><p class="trk-s">${isEN()?m[2]:m[1]}</p></div>` }
-function stepBar(o){
+function stepBar(o){ if(/^p/.test(o.status)) return preBar(o)+(o._u?preAdm(o._u,o):"");
   if(o.status==="rejected") return `<span class="chip bad">审核未通过 <span class="en">Not approved</span>${o.reason?"："+esc(o.reason):""}</span>`;
   const idx=FLOW.findIndex(f=>f[0]===o.status);
   return `<div class="steps sx" style="--p:${FLOW.length>1?Math.max(0,idx)/(FLOW.length-1):0}">${FLOW.map((f,i)=>`<span class="${i<idx?"done":i===idx?"now":""}" style="--i:${i}">${i<idx?'<b class="ck" aria-hidden="true">✓</b>':""}${f[1]}<i>${f[2]}</i></span>`).join("")}</div>`;
@@ -4551,7 +4693,7 @@ function orderLines(o){ return `<div class="olist">${o.items.map(c=>{const p=PM[
 const OFL={unpaid:["待付款","To pay"],review:["待审核","In review"],approved:["备货中","Packing"],shipped:["已寄出","Shipped"],delivered:["待评价","To review"]};
 const OTAB=[["all","全部","All",()=>true],["quote","待报价","To quote",o=>o._nq],["pay","待付款","To pay",o=>o.status==="unpaid"&&!o._nq],["ship","待出货","To ship",o=>o.status==="review"||o.status==="approved"],["recv","待收货","To receive",o=>o.status==="shipped"],["done","已完成","Completed",o=>o.status==="delivered"||o.status==="done"],["cancel","已取消","Cancelled",o=>o.status==="rejected"]];
 const OFL2TAB={unpaid:"pay",review:"ship",approved:"ship",shipped:"recv",delivered:"done"};
-function myOrders(){ return liveO(uid,mine.orders).map(o=>{ const x=eff(uid,o); x._nq=x.status==="unpaid"&&needQuote(uid,x); x._q=quoted(uid,x)||0; return x }).sort((a,b)=>b.at-a.at) }
+function myOrders(){ return liveO(uid,mine.orders).map(o=>{ const x=eff(uid,o); x._nq=x.status==="unpaid"&&needQuote(uid,x); x._q=quoted(uid,x)||0; return x }).filter(x=>!/^p/.test(x.status)).sort((a,b)=>b.at-a.at) }
 const oSt=o=>o._nq?["待报价","Awaiting quote","q"]:o.status==="unpaid"?(o._q?(o.qAcc?["待付款","To pay","p"]:["已报价 · 待你确认","Quoted · awaiting you","p"]):["待付款","To pay","p"]):o.status==="review"?["付款核对中","Checking payment","s"]:o.status==="approved"?["待出货","To ship","s"]:o.status==="shipped"?["待收货","To receive","r"]:o.status==="delivered"?["已送达 · 待评价","Delivered · review","d"]:o.status==="done"?["已完成","Completed","d"]:["已取消","Cancelled","x"];
 function oSpec(c){ const p=item(c.id); if(!p) return ""; if(p.svc) return c.brief&&typeof c.brief==="object"?Object.values(c.brief).filter(v=>v&&typeof v!=="object").map(v=>esc(String(v).slice(0,40))).slice(0,3).join(" · "):""; return [p.lng?B(p.lng,LNGEN[p.lng]||p.lng):"",esc(p.s)].filter(Boolean).join(" · ") }
 function oLine(o,c){ const p=item(c.id), q=o._nq&&p&&p.svc; return `<div class="oline">${p?`<img src="${simg(p)}" alt="" loading="lazy" width="64" height="64">`:buddy(40)}<div class="ol-m"><b>${esc(p&&!p.svc?PN(p):c.name)}</b>${oSpec(c)?`<small>${oSpec(c)}</small>`:""}<span class="ol-q">×${c.qty}</span></div><span class="ol-p">${q?B("待报价","To be quoted"):rm(c.price)}</span></div>` }
@@ -4818,7 +4960,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
   if(b.dataset.lstep){ el.value=clampN(n+(+b.dataset.d),1,mx); return lqUpd(k) }
   if(!(+el.value>=1)) return toast(BT("请填要几包","Enter how many packs")); add(k,null,n); el.value=1; lqUpd(k) },true);
 document.addEventListener("input",e=>{ const id=e.target.id||""; if(id.startsWith("lq-")) lqUpd(id.slice(3)); const k={"c-name":"cname","c-phone":"cphone","c-addr":"caddr","c-post":"cpost","c-note":"cnote","c-email":"cemail"}[id]; if(k) ui[k]=e.target.value; if(id==="c-state"&&e.target.tagName==="INPUT"&&!e.target.readOnly) ui.cstate=e.target.value },true);
-function isPre(p){ const x=p&&own(CAT.items,p.id)?CAT.items[p.id]:null, v=x&&typeof x.pre==="string"?x.pre:p&&p.pre0||""; return /^\d{4}-\d{2}$/.test(v)?v:"" }
+function isPre(p){ if(p&&p.stock>0) return ""; const x=p&&own(CAT.items,p.id)?CAT.items[p.id]:null, v=x&&typeof x.pre==="string"?x.pre:p&&p.pre0||""; return /^\d{4}-\d{2}$/.test(v)?v:"" }
 const preTxt=p=>{ const v=isPre(p); if(!v) return ""; const [y,m]=v.split("-"); return `${y} 年 ${+m} 月` };
 const stK=p=>p&&listed(p)&&(p.stock!==0||isPre(p))?"on":"off";
 const wished=id=>ME.wish.includes(id);
@@ -5086,6 +5228,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v155","2026-12-05",["预购：没现货的商品开预购，购物车分「现货 / 预购」分开结账；预购先付商品价 1/3 订金，货到后店主按「货到了」，系统电邮顾客用预购链接补尾款（含运费），付清后转入一般备货、寄出流程","预购专页 #pre 和每张预购单的链接 #pre/单号，有自己的预购标志、进度条和订金 / 尾款卡；我的订单上面有预购入口","有现货的商品不会显示成预购","后台订单加「预购单」分页，订金确认、货到了、再寄通知、取消、退回上一步都有二次确认","后台顶部改成大货架按钮（订单、商品、进货、用户、审核、设置，带待处理数量）；商品状态筛选改成大按钮","后台商品勾选后自动出现利润计算：售价 − 成本 − 每件费用，可改数量，合计营业额、成本、利润和利润率","改善方面26：手机底部栏每个分页用电脑一样的颜色；单卡页返回按钮、全部卡价、看价格走势按钮改成行情天蓝折线底，点的时候有光扫过；手机点链接不再闪蓝框，换页只淡入、点了马上退回不卡；系列价值最高的卡价钱改黑色；手机语言按钮改正圆；手机首页拿掉三个小标签，雾小一点淡一点，电脑首页雾也淡一点；按钮太长自动换行不超出；手机购物车整体缩小，小计金额和结账按钮保持醒目；属性能量球和字对齐","进货单 / 询价单 Excel 日文版、英文版分开两张表，每张先按系列分段（新的在前），同系列里按整盒、ETB、6 包小盒、散包、其他排；日文版写上系列代号（M1L / M1S、M2a 等）"]],
  ["v154","2026-12-04",["电脑首页标题改「下一张闪卡，从这盒开始」，中间雾面范围再小一点","手机首页只留「商店」按钮，logo 放中间，标题下面用三个小标签（EN/JP/中、马来西亚发货、免注册下单）；背后的卡改四排、更大","手机购物车：购物保障字小一点，DuitNow 和银行转账放右边，小计和结账放最下面","卡牌资料「看价格走势和相似卡」改行情天蓝；商品详情选中的语言版本和「加入散包」改成跟「加入购物车」一样的青绿星星底；爱心放大","殿堂精品弹窗：图片解码好才淡入、X 放正中、链接改成行情天蓝按钮「看这张卡的行情」；弹窗锁背景只在 iPhone/iPad 固定整页，其它设备不再整页重排，打开不掉帧","会员中心「查看全部订单」改成按钮；电脑版订单状态小鹿图标和字放大","行情 TOP 10：上排往左、下排往右，两排都从第 1 名开始","手机图鉴的系列 logo 格子和商店一样大小"]],
  ["v153","2026-12-04",["手机首页只留一行大标题，标题格子变小，logo 往下；行情、图鉴、代组三个链接和商店一样宽，一行一个","手机页脚：店铺、客户服务、信息三栏按内容平均分开，公司资料下面多留一点底色","商店页去掉「图鉴」按钮","行情 TOP 10 恢复一直滚动、首尾相接（手机开了减少动态效果也照样滚），手指碰到就停、放开 2.5 秒后接着滚","英文模式：卡牌详情、殿堂精品、购物车抽屉这类弹出内容一出来就是英文，不再先闪中文；底部导航和「更多」里的会员中心、晒卡墙、我的订单、图鉴改成英文","手机购物保障从结账页移到购物车抽屉的结账按钮下面","电脑系列展示：Pitch Black 背景光改灰色；Prismatic Evolutions 背景按 Umbreon ex 卡面的紫蓝色","电脑首页中间雾面浓度减一点"]],
  ["v152","2026-12-03",["改善方面23：电脑首页背后只留三排卡、卡更大，标题改成「下一张闪卡，从这一盒开始」，白色柔光扩大到 logo 和四个链接后面；四个链接的字放中间；商店图标改成购物袋","系列展示除了 Pitch Black，背景改成按展示卡颜色的亮色底，卡后面的光也跟卡色","有数量和价格的加购按钮（加入购物车、加入散包）改成两行字、用商店青绿色，大小跟加减格一样；英文版补回「1 pack」","图鉴系列页去掉标题区，版本和系列选择放最上面；没选中的版本字看得清；商店去掉「共 N 件，点图片看详情」那行","手机：首页标题变小、logo 往下、链接矮一点；情报格子的图标和日期放正中间；页脚的购物保障移到购物车商品下面变成一小条，页脚改三栏；图鉴商品条的卡变小","行情两排 TOP 10 都从 1 排到 10，自动从左往右看到第 10 张就停，下排晚 3 秒开始，可以用手指滑"]],
@@ -5756,11 +5899,14 @@ function poRow(p,id){ if(!p) return [String(id),"",""];
   let n=String(p.n||"");
   if(/[^\x00-\x7f]/.test(n)){ const setEn=String(p.s||"").replace(/\s*\([^)]*\)\s*$/,""); n=(setEn+" "+n.replace(/[^\x00-\x7f]+/g," ")).replace(/\s*\((Japanese|Chinese)\)\s*/ig," ").replace(/\s+/g," ").trim() }
   n=n.replace(/\s*\[International\]/i," (International)").replace(/Elite Trainer Box(?!\s*\(ETB\))/,"Elite Trainer Box (ETB)").replace(/Ultra[- ]Premium Collection(?!\s*\(UPC\))/,"$& (UPC)");
+  { const jc=poJpCode(p); if(jc&&!n.startsWith(jc+" ")) n=jc+" "+n }
   const pk=String(p.zh||"").match(/(\d+)\s*包/), ty=poType(p,n);
   return [n+(ty?" — "+ty:"")+(pk&&p.c!=="pack"?` (${pk[1]} packs)`:""),PO_LANG(p),String(p.s||"")] }
 /* 询价单栏位（跟店主的样本一样）：前面是我们填的，后面是供应商填的 */
 const RFQ_COLS=[["Store SKU",12],["Product",44],["Language",12],["Set",22],["Image",22],["Unit",10],["Requested qty",12],["Available qty",12],["MOQ",9],["Quoted qty",11],["Unit price (MYR, excl. tax)",14],["Line amount (MYR)",14],["Lead time (days)",11],["Units per case",11],["Supplier SKU / barcode",20],["Notes / seal condition",30]];
 const rfqAmt=r=>`"=IF(AND(J${r}<>"""",K${r}<>""""),J${r}*K${r},"""")"`;
+/* 日文版系列代号（M2a、SV8a、M1L…）：同一个英文系列里的日文特别版会写在同一段，例如 Mega Evolution · M1L / M1S */
+function poJpCode(p){ if(!p||!/^jp-/.test(p.id)) return ""; const m=p.id.match(/^jp-([a-z0-9]+)-/); if(!m) return ""; return m[1].toUpperCase().replace(/(\d)A$/,"$1a") }
 function poUnit(p,n){ const t=String(n||"").toLowerCase(); if(/display|sealed case/.test(t)) return "case"; if(/blister/.test(t)) return "blister"; if(/\btin\b/.test(t)) return "tin"; if(p&&p.c==="pack") return "pack"; return "box" }
 const rfqNo=()=>"HF-RFQ-"+dayStr(Date.now()).replace(/-/g,"")+"-"+String(new Date().getHours()).padStart(2,"0")+String(new Date().getMinutes()).padStart(2,"0");
 /* Excel 版：图片真的放进格子里，格子放大，打开就能直接发给供应商。ExcelJS 先用网站自己的副本，失败再用 cdnjs */
@@ -5779,16 +5925,25 @@ async function poXlsx(rows,rfq,sel){ toast(BT("正在做 Excel…","Preparing Ex
     [11,12,13].forEach(r=>{ const row=cv.getRow(r); row.height=22; [1,3].forEach(c=>{ if(row.getCell(c).value){ row.getCell(c).font={bold:true}; row.getCell(c).fill=hdFill } }); [2,4].forEach(c=>{ row.getCell(c).numFmt="#,##0.00" }) }); cv.getCell("B12").fill=sup; cv.getCell("D12").fill=sup;
     put(15,["HOW TO QUOTE"]).font={bold:true,size:13};
     ["Yellow cells are for the supplier. We have filled in the products and the quantities we need.","Quote a unit price in MYR before tax for each line, and fill in available stock, MOQ, lead time and units per case. If an item is out of stock, say so in Notes.","Line amount = Quoted qty × Unit price. The total shows after you fill in freight and tax (enter 0 if there are none).","Please state the seal condition, where loose packs come from, and any substitute versions.","This is a request for quotation only. We will confirm a purchase order separately."].forEach((t,i)=>{ const r=put(16+i,[(i+1)+". "+t]); cv.mergeCells(`A${16+i}:D${16+i}`); r.alignment={wrapText:true,vertical:"top"}; r.height=32 }) }
-  const ws=wb.addWorksheet(rfq?"Quotation":"Purchase list",{pageSetup:{paperSize:9,orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:"1:1"}}), C=rfq?RFQ_COLS:[["Product",46],["Language",13],["Set",24],["Image",22],["Quantity",11]], ic=rfq?4:3;
-  ws.columns=C.map(c=>({header:c[0],width:c[1]}));
-  const hr=ws.getRow(1); hr.height=34; hr.font={bold:true}; hr.alignment={vertical:"middle",wrapText:true}; hr.eachCell((c,i)=>{ c.fill=rfq&&i>=8&&i!==12?sup:hdFill; c.border={bottom:thin} });
-  ws.views=[{state:"frozen",ySplit:1}];
-  for(let i=0;i<rows.length;i++){ const r=rows[i], q=r.qty===""?null:Number(r.qty), R=i+2;
-    const vals=rfq?[r.p?r.p.id:"",r.cols[0],r.cols[1],r.cols[2],"",poUnit(r.p,r.cols[0]),q,null,null,null,null,{formula:`IF(AND(J${R}<>"",K${R}<>""),J${R}*K${R},"")`},null,null,r.ssku||"",""]:[r.cols[0],r.cols[1],r.cols[2],"",q];
-    const row=ws.addRow(vals); row.height=RH*0.75; row.alignment={vertical:"middle",wrapText:true};
-    row.eachCell({includeEmpty:true},(c,ci)=>{ c.border={bottom:thin}; if(rfq&&ci>=8&&ci!==12) c.fill=sup; if(typeof vals[ci-1]==="number"||ci===C.length&&!rfq) c.alignment={vertical:"middle",horizontal:"center"} });
-    if(rfq){ row.getCell(11).numFmt="#,##0.00"; row.getCell(12).numFmt="#,##0.00" }
-    if(r.img){ try{ await poPic(wb,ws,r.img,ic,i+1,C[ic][1]*7+5,RH) }catch(_){ row.getCell(ic+1).value="(no image)" } } }
+  /* v155 店主要：日文版、英文版各一张表；每张表先按系列（新的在前）分段，同一系列里按 整盒 → ETB → 6 包小盒 → 散包 → 其他 排 */
+  const LG=[["Japanese","日文版"],["English","英文版"],["Chinese","中文版"]], grp=LG.map(l=>[l,rows.filter(r=>r.cols[1]===l[0])]).filter(g=>g[1].length), oth=rows.filter(r=>!LG.some(l=>l[0]===r.cols[1])); if(oth.length) grp.push([["Other",""],oth]);
+  const CO={box:0,etb:1,bundle:2,pack:3,coll:4}, C=rfq?RFQ_COLS:[["Product",46],["Language",13],["Set",24],["Image",22],["Quantity",11]], ic=rfq?4:3, refs=[];
+  for(const [l,rs0] of grp){ const sets=serSort([...new Set(rs0.map(r=>r.p&&r.p.s||""))],l[1]), so=Object.fromEntries(sets.map((x,i)=>[x,i]));
+    const rs=rs0.slice().sort((x,y)=>(so[x.p&&x.p.s||""]-so[y.p&&y.p.s||""])||((CO[x.p&&x.p.c]??9)-(CO[y.p&&y.p.c]??9))||String(x.cols[0]).localeCompare(String(y.cols[0])));
+    const nm=((rfq?"Quotation ":"")+l[0]).slice(0,31), ws=wb.addWorksheet(nm,{pageSetup:{paperSize:9,orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:"1:1"}});
+    ws.columns=C.map(c=>({header:c[0],width:c[1]}));
+    const hr=ws.getRow(1); hr.height=34; hr.font={bold:true}; hr.alignment={vertical:"middle",wrapText:true}; hr.eachCell((c,i)=>{ c.fill=rfq&&i>=8&&i!==12?sup:hdFill; c.border={bottom:thin} });
+    ws.views=[{state:"frozen",ySplit:1}]; let cur=null;
+    for(const r of rs){ const set=r.p&&r.p.s||"";
+      if(set!==cur){ cur=set; const codes=[...new Set(rs.filter(x=>(x.p&&x.p.s||"")===set).map(x=>{ const c=poJpCode(x.p); return c?c+" "+String(x.p.n||"").replace(/\s*(Booster Box|ブースターボックス).*$/i,"").trim():"" }).filter(Boolean))], hrow=ws.addRow([(set||"—")+(codes.length?"  ·  "+codes.join(" / "):"")]); hrow.height=24; hrow.font={bold:true,size:12,color:{argb:"FFFFFFFF"}}; ws.mergeCells(hrow.number,1,hrow.number,C.length); hrow.getCell(1).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF14254A"}}; hrow.getCell(1).alignment={vertical:"middle",indent:1} }
+      const q=r.qty===""?null:Number(r.qty), R=ws.rowCount+1;
+      const vals=rfq?[r.p?r.p.id:"",r.cols[0],r.cols[1],r.cols[2],"",poUnit(r.p,r.cols[0]),q,null,null,null,null,{formula:`IF(AND(J${R}<>"",K${R}<>""),J${R}*K${R},"")`},null,null,r.ssku||"",""]:[r.cols[0],r.cols[1],r.cols[2],"",q];
+      const row=ws.addRow(vals); row.height=RH*0.75; row.alignment={vertical:"middle",wrapText:true};
+      row.eachCell({includeEmpty:true},(c,ci)=>{ c.border={bottom:thin}; if(rfq&&ci>=8&&ci!==12) c.fill=sup; if(typeof vals[ci-1]==="number"||ci===C.length&&!rfq) c.alignment={vertical:"middle",horizontal:"center"} });
+      if(rfq){ row.getCell(11).numFmt="#,##0.00"; row.getCell(12).numFmt="#,##0.00" }
+      if(r.img){ try{ await poPic(wb,ws,r.img,ic,R-1,C[ic][1]*7+5,RH) }catch(_){ row.getCell(ic+1).value="(no image)" } } }
+    refs.push([nm,ws.rowCount]) }
+  if(rfq&&refs.length){ const cv=wb.getWorksheet("Cover"); if(cv){ cv.getCell("B11").value={formula:refs.map(([n,k])=>`SUM('${n}'!L2:L${k})`).join("+")}; cv.getCell("D11").value={formula:refs.map(([n,k])=>`COUNT('${n}'!K2:K${k})`).join("+")} } }
   const buf=await wb.xlsx.writeBuffer(), a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})); a.download=(rfq?"holofen-rfq-":"holofen-purchase-list-")+(sel?sel.replace(/[^\w\u4e00-\u9fff-]+/g,"_")+"-":"")+today+".xlsx"; a.click(); return rows.length }
 
 /* ---------- 2026-11-30 供应商价格：每个供应商 × 每个商品一行目前价格（旧价格留在 history），只有有进货权限的人看得到 ---------- */
@@ -5873,7 +6028,7 @@ function nmId(id){ const p=PM[id]; return p?PN(p):id }
 { const _old=V.admin, part=(tab,keepP)=>{ const t=ui.atab; ui.atab=tab; let h=""; try{ h=_old() }finally{ ui.atab=t } h=h.replace(/^\s*<h1>[\s\S]*?<\/h1>/,""); return keepP?h:h.replace(/^\s*<p class="muted">[\s\S]*?<\/p>/,"") };
   ATABS.splice(0,ATABS.length,["orders","订单","Orders"],["products","商品","Products"],["stock","进货","Restock"],["users","用户","Users"],["review","审核","Approve"],["settings","设置","Settings"]);
   adminTabs=()=>ATABS.filter(t=>admAllowed(t[0]));
-  const OF=[["all","全部","All",()=>true],["quote","待报价","To quote",o=>o.status==="unpaid"&&o.items.some(c=>(item(c.id)||{}).quote)&&!o.quoteAmt],["unpaid","待付款","To pay",o=>o.status==="unpaid"&&!(o.items.some(c=>(item(c.id)||{}).quote)&&!o.quoteAmt)],["review","待审核","To review",o=>o.status==="review"],["toship","待寄出","To ship",o=>o.status==="approved"&&!o.svcOnly],["shipped","运送中","In transit",o=>o.status==="shipped"],["done","已完成","Done",o=>o.status==="delivered"||o.status==="done"||(o.status==="approved"&&o.svcOnly)],["rejected","未通过","Rejected",o=>o.status==="rejected"]];
+  const OF=[["all","全部","All",()=>true],["pre","预购单","Pre-orders",o=>/^p/.test(o.status)],["quote","待报价","To quote",o=>o.status==="unpaid"&&o.items.some(c=>(item(c.id)||{}).quote)&&!o.quoteAmt],["unpaid","待付款","To pay",o=>o.status==="unpaid"&&!(o.items.some(c=>(item(c.id)||{}).quote)&&!o.quoteAmt)],["review","待审核","To review",o=>o.status==="review"],["toship","待寄出","To ship",o=>o.status==="approved"&&!o.svcOnly],["shipped","运送中","In transit",o=>o.status==="shipped"],["done","已完成","Done",o=>o.status==="delivered"||o.status==="done"||(o.status==="approved"&&o.svcOnly)],["rejected","未通过","Rejected",o=>o.status==="rejected"]];
   OF.forEach(f=>{ const fn=f[3]; f[3]=o=>!o.test&&fn(o) }); OF.push(["test","测试订单","Test",o=>o.test]);
   const seg=(attr,cur,list)=>`<div class="aseg" role="group">${list.map(x=>`<button ${attr}="${x[0]}" class="${cur===x[0]?"on":""}" aria-pressed="${cur===x[0]}">${B(x[1],x[2])}${x[3]!=null?` <b>${x[3]}</b>`:""}</button>`).join("")}</div>`;
   V.admin=()=>{ if(!owner) return V.home();
@@ -6120,12 +6275,12 @@ let cdLast=null, cdHi=null;
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("#brand"); if(!b) return; e.preventDefault(); if(route==="admin") return; ui.pid=null; ui.mid=null; ui.cid=null; if(route==="home"){ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); render() } else go("home") });
 document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.id==="brand"){ e.preventDefault(); e.target.click() } });
 function cdHTML(){ const n=cart.reduce((a,c)=>a+c.qty,0), sub=cart.reduce((a,c)=>{ const p=item(c.id); return a+(p.quote?0:p.price*c.qty) },0), q=cart.some(c=>item(c.id).quote);
-  const rows=cart.map((c,i)=>{ const p=item(c.id), cap=p.stock>0&&!isPre(p)?p.stock:99;
-    return `<li class="cdi${cdHi===c.id?" hi":""}"><span class="cdt">${p.svc?buddy(40):`<img src="${simg(p)}" alt="">`}</span><span class="cdb"><b>${esc(p.svc?(isEN()?p.en:p.n):PN(p))}</b><small class="muted">${esc(p.svc?(c.brief?c.brief.format+" · "+c.brief.budget:""):p.s||"")}</small>
+  const rowsA=cart.map((c,i)=>{ const p=item(c.id), cap=p.stock>0&&!isPre(p)?p.stock:99;
+    return `<li class="cdi${cdHi===c.id?" hi":""}"><span class="cdt">${p.svc?buddy(40):`<img src="${simg(p)}" alt="">`}</span><span class="cdb"><b>${esc(p.svc?(isEN()?p.en:p.n):PN(p))}</b><small class="muted">${esc(p.svc?(c.brief?c.brief.format+" · "+c.brief.budget:""):p.s||"")}</small>${!p.svc&&isPre(p)?`<small class="prechip">${preLogo(14)}${B("预购 · "+preTxt(p)+"到货","Pre-order · "+isPre(p))}</small>`:""}
       <span class="cdr">${p.svc?`<span class="muted">${B("1 份","1 request")}</span>`:`<span class="cdq"><button type="button" data-cdq="${i}" data-d="-1" aria-label="${BT("少一件","One less")}">−</button><span aria-live="polite">${c.qty}</span><button type="button" data-cdq="${i}" data-d="1" aria-label="${BT("多一件","One more")}"${c.qty>=cap?" disabled":""}>+</button></span>`}<button type="button" class="cdrm" data-cdrm="${i}">${B("移除","Remove")}</button></span></span>
-      <span class="cdp">${p.quote?`<small class="muted">${B("待报价","To be quoted")}</small>`:rm(p.price*c.qty)}${!p.quote&&c.qty>1?`<small class="muted">${rm(p.price)} × ${c.qty}</small>`:""}</span></li>` }).join("");
+      <span class="cdp">${p.quote?`<small class="muted">${B("待报价","To be quoted")}</small>`:rm(p.price*c.qty)}${!p.quote&&c.qty>1?`<small class="muted">${rm(p.price)} × ${c.qty}</small>`:""}</span></li>` }), rows=cdRows(rowsA);
   return `<div class="cdh"><h2 id="cdttl">${B("购物车","Your cart")} <span class="cdn">(${n})</span></h2><button type="button" class="cdx" data-cdclose="1" aria-label="${BT("关闭购物车","Close cart")}">×</button></div>
-  ${cart.length?`<ul class="cdl">${rows}</ul>${trustCol(1)}<div class="cdf"><div class="cdsum"><span>${B("小计","Subtotal")}</span><b>${rm(sub)}${q?` <small class="muted">+ ${B("代组报价","deck quote")}</small>`:""}</b></div><p class="muted">${B("运费在结账时按重量和寄送地区计算。","Shipping is worked out at checkout by weight and destination.")}</p><button type="button" class="cdgo" data-cdgo="checkout">${B("立即结账","Checkout")}</button></div>`
+  ${cart.length?`<ul class="cdl">${rows}</ul>${trustCol(1)}<div class="cdf"><div class="cdsum"><span>${B("小计","Subtotal")}</span><b>${rm(sub)}${q?` <small class="muted">+ ${B("代组报价","deck quote")}</small>`:""}</b></div><p class="muted">${B("运费在结账时按重量和寄送地区计算。","Shipping is worked out at checkout by weight and destination.")}</p>${cdBtns()}</div>`
   :`<div class="cdempty">${buddy(64,"zzz")}<p>${B("购物车还是空的。","Your cart is empty.")}</p><button type="button" class="cdgo" data-cdgo="shop">${B("去逛商店","Go to shop")}</button></div>${trustCol(1)}`}` }
 function cdEl(){ let d=document.getElementById("cdraw"); if(!d){ const ov=document.createElement("div"); ov.id="cdov"; ov.setAttribute("data-cdclose","1"); document.body.appendChild(ov); d=document.createElement("aside"); d.id="cdraw"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true"); d.setAttribute("aria-labelledby","cdttl"); d.tabIndex=-1; document.body.appendChild(d) } return d }
 function cdPaint(){ const d=document.getElementById("cdraw"); if(d&&d.classList.contains("open")) d.innerHTML=cdHTML() }
@@ -6141,7 +6296,7 @@ document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closes
   if(ds.cdclose) return cdClose();
   if(ds.cdq!=null){ const c=cart[+ds.cdq]; if(!c) return; const p=item(c.id), cap=p.stock>0&&!isPre(p)?p.stock:99; c.qty=Math.min(cap,c.qty+(+ds.d)); if(c.qty<1) cart.splice(+ds.cdq,1); saveCart(); render(); return cdPaint() }
   if(ds.cdrm!=null){ cart.splice(+ds.cdrm,1); saveCart(); render(); return cdPaint() }
-  if(ds.cdgo){ cdClose(); ui.pid=null; go(ds.cdgo==="checkout"?"cart":ds.cdgo); if(ds.cdgo==="checkout") setTimeout(()=>{ const f=document.getElementById("checkout"); if(f) f.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"}) },120) } },true);
+  if(ds.cdgo){ cdClose(); ui.pid=null; if(ds.cdgo==="precheckout"){ ui.cgrp="pre"; ds.cdgo="checkout" } else if(ds.cdgo==="checkout") ui.cgrp="now"; go(ds.cdgo==="checkout"?"cart":ds.cdgo); if(ds.cdgo==="checkout") setTimeout(()=>{ const f=document.getElementById("checkout"); if(f) f.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"}) },120) } },true);
 document.addEventListener("keydown",e=>{ const d=document.getElementById("cdraw"); if(!d||!(d.classList.contains("open")||d.classList.contains("prep"))) return; if(e.key==="Escape"){ e.stopPropagation(); return cdClose() }
   if(e.key==="Tab"){ const f=[...d.querySelectorAll("button:not([disabled]),a[href]")]; if(!f.length) return; const a=f[0], z=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus() } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus() } } },true);
 function findOrder(u,oid){ const d=all[u]||{orders:[]}; return [d,arr(d.orders).find(o=>cleanId(o.id)===oid)] }
@@ -6211,7 +6366,7 @@ document.addEventListener("click",async e=>{
   if(ds.rm){ cart.splice(+ds.rm,1); return render() }
   if(ds.copy) return copy(ds.copy,"运单号已复制 Copied");
   if(ds.paid){ const via=val("pv-"+ds.paid), shot=(ui.pshot||{})[ds.paid]||""; if(!PAYVIA.some(g=>g[2].includes(via))) return toast(isEN()?"Choose how you paid":"请选你用的付款平台"); if(!shot) return toast(isEN()?"Upload a payment screenshot":"请上传付款截图"); if(stOf(ds.paid)!=="unpaid") return; { const oo=liveO(uid,mine.orders).map(x=>eff(uid,x)).find(x=>cleanId(x.id)===ds.paid); if(!oo||needQuote(uid,oo)||!(num(oo.total)>0)||(quoted(uid,oo)&&!num(oo.qAcc))) return toast(isEN()?"Please wait for our quote before paying":"店主还没报价，报价后才能付款") } return patch(uid,ds.paid,{ref:cleanTxt(via,60),payShot:shot,paidAt:Date.now()}).then(()=>toast("已提交，等待店主审核 Submitted")) }
-  if(ds.cancel){ if(stOf(ds.cancel)!=="unpaid") return toast("已付款的订单请联系店主取消"); const cid=ds.cancel, rest=()=>mine.orders.filter(o=>cleanId(o.id)!==cid), done=()=>toast("订单已取消 Cancelled");
+  if(ds.cancel){ if(!["unpaid","pdep"].includes(stOf(ds.cancel))) return toast("已付款的订单请联系店主取消"); const cid=ds.cancel, rest=()=>mine.orders.filter(o=>cleanId(o.id)!==cid), done=()=>toast("订单已取消 Cancelled");
     /* v140：上线后由服务器删订单（确认是本人、还没付款）并电邮提醒店主；连不上服务器时照旧在这里删 */
     if(mode==="db"&&window.HOLO_SB&&HOLO_AUTH.mail){ const raw=mine.orders.find(o=>cleanId(o.id)===cid), x=raw?eff(uid,raw):null;
       return HOLO_AUTH.mail({kind:"cancel",orderId:raw?raw.id:cid,lines:x?x.items.map(c=>({n:c.name,q:c.qty,p:c.price})):[]}).then(r=>{ if(r&&r.ok){ mine={orders:rest()}; all[uid]=mine; render(); return done() } if(r&&r.error==="paid") return toast("已付款的订单请联系店主取消"); if(r&&r.error==="no_order") return toast("找不到这张订单，可能已经取消了"); return saveDoc(uid,{orders:rest()}).then(done) }) }
@@ -6254,7 +6409,7 @@ document.addEventListener("click",async e=>{
     if(ds.adm==="del"){ const key="del:"+u+"/"+oid; if(undoArm!==key){ undoArm=key; setTimeout(()=>{ if(undoArm===key) undoArm="" },4000); return toast(isEN()?"Tap Delete again to remove this test order":"再按一次「删除」，这张测试订单就会从前后台消失") } undoArm=""; const a=((admS[u]||{}).o||{})[oid]||{}; if(!a.test) return toast("只能删除测试订单"); return saveAdm(u,oid,{del:Date.now()}).then(()=>toast(isEN()?"Test order deleted":"已删除测试订单")) }
     if(ds.adm==="undo"){ const key=u+"/"+oid; if(undoArm!==key){ undoArm=key; setTimeout(()=>{ if(undoArm===key) undoArm="" },4000); return toast(isEN()?"Tap again to undo":"再按一次确认退回") } undoArm="";
       const a=((admS[u]||{}).o||{})[oid]||{}, st=o.status;
-      if(st==="approved"||st==="rejected"){ await saveAdm(u,oid,{status:null,approvedAt:null,reason:"",stockOut:0});
+      if(st==="approved"||st==="rejected"){ await saveAdm(u,oid,{status:raw.pre&&st==="approved"?"arrived":null,approvedAt:null,reason:"",stockOut:0});
         if(st==="approved"&&a.stockOut){ const it={...CAT.items}; let ch=0; o.items.forEach(c=>{ const p=item(c.id); if(!p||p.svc||isPre(p)||typeof p.stock!=="number") return; it[c.id]={...(own(it,c.id)?it[c.id]:{}),stock:p.stock+c.qty}; ch=1 }); if(ch){ CAT.items=it; await saveCat() } return toast("已退回等待审核"+(ch?"，库存已加回":"")) }
         return toast("已退回等待审核") }
       if(st==="shipped") return saveAdm(u,oid,{status:"approved",shippedAt:null,courier:"",tracking:""}).then(()=>toast("已退回备货中，可以重新填快递和运单号"));
@@ -6309,7 +6464,7 @@ document.addEventListener("submit",e=>{
     const plan="svc-deck";
     add(plan,{format:rad("b-format"),use:rad("b-use"),level:rad("b-level"),budget:rad("b-budget"),style:rad("b-style"),want:val("b-want"),must:val("b-must"),note:val("b-note"),list:val("b-list").slice(0,3000),contact:val("b-contact"),handle:val("b-handle"),files:ui.files.slice()});
     ui.files=[]; ui.bstep=1; return go("cart") }
-  if(e.target.id==="checkout"){
+  if(e.target.id==="checkout"){ const _g=cgrp(), _rest=cart.filter(c=>cgOf(c)!==_g); cart=cart.filter(c=>cgOf(c)===_g); try{
     if(!(document.getElementById("c-agree")||{}).checked) return toast(isEN()?"Please tick that you agree to the terms and privacy notice":"请先勾选同意条款与细则和隐私声明");
     if(window.HOLO_SB&&uid==="guest"){ const keep={}; e.target.querySelectorAll("input,select,textarea").forEach(x=>{ if(x.id) keep[x.id]=(x.type==="checkbox"||x.type==="radio")?{c:x.checked}:x.value }); try{ sessionStorage.setItem("resumeCo",JSON.stringify(keep)) }catch(_){}
       toast(isEN()?"Placing your order as a guest…":"正在用访客身份下单…"); HOLO_AUTH.anon().then(ok=>{ if(!ok){ try{ sessionStorage.removeItem("resumeCo") }catch(_){} HOLO_AUTH.open(); toast(isEN()?"Guest checkout isn't available yet. Please sign in.":"访客下单暂时不能用，请先登录") } }); return }
@@ -6320,11 +6475,12 @@ document.addEventListener("submit",e=>{
     const o={id,at:Date.now(),agree:TERMS_V,name:val("c-name"),phone:val("c-phone"),addr:val("c-addr"),post:val("c-post"),state:t.onlySvc?"":val("c-state"),note:val("c-note"),pay:val("c-pay"),
       email:cleanTxt(val("c-email"),120)||myEmail(),shipKey:t.onlySvc?"none":t.sh.k,couponCode:t.cp?t.cp.code:null,pointsUsed:t.pts||0,total:t.total,
       items:cart.map(c=>{const r={id:c.id,qty:c.qty}; if(c.brief) r.brief=c.brief; return r})};
+    if(_g==="pre"){ o.pre=1; o.eta=cart.map(c=>isPre(item(c.id))).filter(Boolean).sort().pop()||"" }
     if(signedIn()){ const pf=normProf({name:o.name,phone:o.phone,ship:t.onlySvc?ME.prof.ship:(t.sh.k==="pickup"?ME.prof.ship:t.sh.k),addr:o.addr||ME.prof.addr,post:o.post||ME.prof.post,state:t.onlySvc?ME.prof.state:(o.state||ME.prof.state),at:Date.now()}); ME.prof=pf; saveMe() }
     { const mk=!!(document.getElementById("c-mkt")||{}).checked; if(mk!==ME.mkt||(o.email&&o.email!==ME.email)){ ME.mkt=mk; ME.mktAt=Date.now(); if(o.email) ME.email=o.email } }
     cart=[]; ui.coupon=null; ui.pts=0; saveCart();
-    saveDoc(uid,{orders:arr(mine.orders).concat(o)}).then(()=>{ toast(isEN()?"Order "+id+" placed":"订单 "+id+" 已提交"); go("orders"); if(window.HOLO_SB&&HOLO_AUTH.mail){ const x=eff(uid,o); HOLO_AUTH.mail({kind:"placed",orderId:id,lines:x.items.map(c=>({n:c.name,q:c.qty,p:c.price})),sub:x.sub,fee:x.fee,off:x.off}) } });
-  }
+    saveDoc(uid,{orders:arr(mine.orders).concat(o)}).then(()=>{ toast(o.pre?(isEN()?"Pre-order "+id+" placed":"预购单 "+id+" 已提交"):(isEN()?"Order "+id+" placed":"订单 "+id+" 已提交")); go(o.pre?"pre/"+id:"orders"); if(window.HOLO_SB&&HOLO_AUTH.mail){ const x=eff(uid,o); HOLO_AUTH.mail({kind:"placed",orderId:id,lines:x.items.map(c=>({n:c.name,q:c.qty,p:c.price})),sub:x.sub,fee:x.fee,off:x.off}) } });
+  } finally { if(_rest.length){ cart=cart.concat(_rest); saveCart(); cdPaint() } } }
 });
 document.addEventListener("pointermove",e=>{
   const g=e.target.closest&&e.target.closest(".gcard .in"); if(!g) return;
@@ -6338,6 +6494,119 @@ const goPay=()=>!cartQ()?"":`<div class="gopay"><a href="#cart">${ic("bag",15)}$
 const goPay2=()=>{ const n=cartQ(); return `<a class="gopay2" href="${n?"#cart":"#shop"}">${buddy(40,n?"wow":"")}<span><b>${n?B(`购物车还有 ${n} 件在等你`,`${n} item${n>1?"s":""} waiting in your cart`):B("想再添点什么？","Fancy something new?")}</b><small>${n?B("趁还有货，去结账吧","Check out while it's in stock"):B("逛逛新到的卡盒和补充包","Browse the latest boxes and packs")}</small></span><span class="go">${n?B("去结账","Checkout"):B("去商店","Shop")} ›</span></a>` };
 
 { const f=V.orders; V.orders=(...a)=>{ const h=f(...a), g=goPay(); if(!g) return h; const b=h.indexOf("<h1"), e=h.indexOf("</h1>"); return b>=0&&e>b?h.slice(0,b)+`<div class="ohd">`+h.slice(b,e+5)+g+`</div>`+h.slice(e+5):g+h } }
+
+
+/* ===== v155 2026-12-05 店主要：预购。没现货的商品开预购：顾客先付 1/3 订金，货到了用预购链接补尾款，付清后才进正常的备货、寄出流程。
+   预购单有自己的结账页（购物车分「现货 / 预购」两组分开结账）、自己的页面 #pre 和 #pre/<单号>、自己的标志。
+   状态：pdep 待付订金 → pdrev 订金核对 → pwait 等到货（店主确认订金）→ pbal 待补尾款（店主按「货到了」，电邮顾客）→ pbrev 尾款核对 → approved 之后跟一般订单一样 ===== */
+const PFLOW=[["pdep","付订金","Deposit"],["pdrev","核对订金","Deposit check"],["pwait","等待到货","Awaiting stock"],["pbal","补尾款","Pay balance"],["pbrev","核对尾款","Balance check"],["ship","转入发货","To shipping"]];
+const PSTN={pdep:["待付订金","Deposit due","p"],pdrev:["订金核对中","Checking deposit","s"],pwait:["等待到货","Awaiting stock","s"],pbal:["货到了 · 待补尾款","Arrived · balance due","p"],pbrev:["尾款核对中","Checking balance","s"]};
+function preLogo(n){ n=n||18; return `<svg class="plogo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffcb05"/><circle cx="12" cy="12" r="8.2" fill="#14254a"/><path d="M12 7.2v5l3.2 2" stroke="#ffcb05" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 3.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="#fff"/></svg>` }
+const preBadge=()=>`<span class="prebadge">${preLogo(16)}<b>${B("预购","PRE-ORDER")}</b></span>`;
+const cgOf=c=>{ const p=item(c.id); return p&&!p.svc&&isPre(p)?"pre":"now" };
+function cgrp(){ const hasP=cart.some(c=>cgOf(c)==="pre"), hasN=cart.some(c=>cgOf(c)==="now"); return hasP&&(!hasN||ui.cgrp==="pre")?"pre":"now" }
+const preDep=t=>Math.ceil(t*100/3)/100;
+const cgSum=g=>cart.filter(c=>cgOf(c)===g).reduce((a,c)=>{ const p=item(c.id); return a+(p.quote?0:p.price*c.qty) },0);
+function cdRows(A){ const pre=A.filter((h,i)=>cgOf(cart[i])==="pre"), now=A.filter((h,i)=>cgOf(cart[i])!=="pre"); if(!pre.length) return now.join(""); if(!now.length) return `<li class="cdgh pre">${preBadge()}<span>${B("先付 1/3 订金，货到再补尾款","Pay 1/3 now, the rest on arrival")}</span></li>`+pre.join("");
+  return `<li class="cdgh">${B("现货","In stock")} <small class="muted">${B("马上可以寄","Ships now")}</small></li>${now.join("")}<li class="cdgh pre">${preBadge()}<span>${B("另外结账 · 先付 1/3","Separate checkout · 1/3 now")}</span></li>${pre.join("")}` }
+function cdBtns(){ const hp=cart.some(c=>cgOf(c)==="pre"), hn=cart.some(c=>cgOf(c)==="now"), ps=cgSum("pre");
+  const pb=`<button type="button" class="cdgo cdpre" data-cdgo="precheckout">${preLogo(18)}${B("预购结账","Pre-order checkout")}<small>${B("订金","Deposit")} ${rm(preDep(ps))}</small></button>`;
+  if(hp&&!hn) return pb; if(hp&&hn) return `<button type="button" class="cdgo" data-cdgo="checkout">${B("现货结账","Checkout in-stock")}<small>${rm(cgSum("now"))}</small></button>${pb}`;
+  return `<button type="button" class="cdgo" data-cdgo="checkout">${B("立即结账","Checkout")}</button>` }
+/* 结账页：只放这一组的商品；两组都有时上面可以切换 */
+{ const f=V.cart; V.cart=()=>{ if(!cart.length) return f(); const g=cgrp(), full=cart, part=full.filter(c=>cgOf(c)===g), two=part.length<full.length; let h, t; cart=part; try{ h=f(); t=cartTotals() } finally{ cart=full }
+  const sw=two?`<div class="cgsw" role="tablist" aria-label="${BT("结账分组","Checkout group")}">${[["now",B("现货","In stock"),full.filter(c=>cgOf(c)==="now").length],["pre",preLogo(16)+B("预购","Pre-order"),full.filter(c=>cgOf(c)==="pre").length]].map(x=>`<button type="button" role="tab" data-cgrp="${x[0]}" class="${g===x[0]?"on":""}${x[0]==="pre"?" pre":""}" aria-selected="${g===x[0]}">${x[1]} <i>${x[2]}</i></button>`).join("")}<span class="muted">${B("现货和预购分开下单、分开寄","In-stock and pre-order items are ordered and shipped separately")}</span></div>`:"";
+  const e=h.indexOf("</h1>"); if(e<0) return h; h=h.slice(0,e+5)+sw+h.slice(e+5);
+  if(g!=="pre") return h;
+  h=h.replace(/<h1>结账<small>Checkout<\/small><\/h1>/,`<h1 class="preh">${preLogo(30)}预购结账<small>Pre-order checkout</small></h1>`);
+  const d=preDep(Math.max(0,t.total-t.fee)), eta=part.map(c=>isPre(item(c.id))).filter(Boolean).sort().pop()||"";
+  const how=`<div class="prehow">${preBadge()}<ol><li><b>${B("现在付商品价 1/3 订金","Pay 1/3 of the item price now")}</b><span>${rm(d)}</span></li><li><b>${B("货到了电邮通知你","We email you on arrival")}</b><span>${eta?B(`预计 ${etaTxt(eta)}`,`Expected ${eta}`):""}</span></li><li><b>${B("用预购链接补尾款 + 运费","Pay the balance + shipping via your link")}</b><span>${rm(r2(t.total-d))}</span></li><li><b>${B("付清后马上寄出","Ships once paid in full")}</b><span></span></li></ol></div>`;
+  h=h.replace(`<div class="two">`,how+`<div class="two">`);
+  const i=h.indexOf("店主确认收到款、确认有货后才会寄出。"), j=i<0?-1:h.lastIndexOf(`<p class="muted">`,i);
+  if(j>0) h=h.slice(0,j)+`<div class="predep"><span>${B("现在先付订金（1/3）","Deposit now (1/3)")}</span><b>${rm(d)}</b><span>${B("货到后补尾款（含运费）","Balance on arrival (incl. shipping)")}</span><b class="bal">${rm(r2(t.total-d))}</b></div>`+h.slice(j);
+  return h.replace(/提交订单（不会扣款） <span class="en">Place order \(no charge\)<\/span>/,`提交预购单 <span class="en">Place pre-order</span>`) } }
+/* 我的预购 */
+function myPre(){ return typeof mine==="undefined"||!mine?[]:liveO(uid,mine.orders).filter(o=>o&&o.pre).map(o=>eff(uid,o)).map(x=>{ const raw=arr(mine.orders).find(o=>cleanId(o.id)===x.id)||{}; x.pre=1; x.eta=/^\d{4}-\d{2}$/.test(raw.eta||"")?raw.eta:""; return x }).sort((a,b)=>b.at-a.at) }
+{ const f0=eff; eff=function(u,o){ const x=f0(u,o); if(o&&o.pre){ const a=((admS[u]||{}).o||{})[x.id]||{}; x.pre=1; x.dep=preDep(Math.max(0,x.total-x.fee)); x.bal=r2(x.total-x.dep); x.ref2=cleanTxt(o.ref2,60); x.payShot2=aid(o.payShot2); x.paid2At=num(o.paid2At)||0; x.depOkAt=num(a.depOkAt)||0; x.arrivedAt=num(a.arrivedAt)||0; x.eta=/^\d{4}-\d{2}$/.test(o.eta||"")?o.eta:"" } return x } }
+const etaTxt=v=>{ if(!v) return ""; const [y,m]=v.split("-"); return isEN()?new Date(+y,+m-1,1).toLocaleDateString("en-MY",{month:"short",year:"numeric"}):`${y} 年 ${+m} 月` };
+function preBar(o){ const i0=PFLOW.findIndex(f=>f[0]===o.status), idx=i0<0?(["approved","shipped","delivered","done"].includes(o.status)?PFLOW.length-1:0):i0;
+  return `<div class="steps sx psteps" style="--p:${idx/(PFLOW.length-1)}">${PFLOW.map((f,i)=>`<span class="${i<idx?"done":i===idx?"now":""}" style="--i:${i}">${i<idx?'<b class="ck" aria-hidden="true">✓</b>':""}${f[1]}<i>${f[2]}</i></span>`).join("")}</div>` }
+function preAdm(u,o){ const b=(k,t,cls)=>`<button type="button" class="${cls||""}" data-padm="${k}" data-u="${esc(u)}" data-o="${esc(o.id)}">${t}</button>`, st=o.status;
+  const money=`<div class="pamt"><span>${BL("总价","Total")} <b>${rm(o.total)}</b></span><span>${BL("订金 1/3","Deposit 1/3")} <b>${rm(o.dep)}</b>${o.depOkAt?" ✓":""}</span><span>${BL("尾款","Balance")} <b>${rm(o.bal)}</b></span>${o.eta?`<span>${BL("预计到货","ETA")} <b>${etaTxt(o.eta)}</b></span>`:""}</div>`;
+  const shot2=o.ref2?`<div>${BL("尾款付款平台","Balance paid via")} <span class="price">${esc(o.ref2)}</span>${o.payShot2?` <a class="shotlink" href="${esc(BLOB(o.payShot2))}" target="_blank" rel="noopener"><img src="${esc(BLOB(o.payShot2))}" alt="">${BL("尾款截图","Balance screenshot")} ↗</a>`:""}</div>`:"";
+  const rej=`<input id="prj-${esc(o.id)}" aria-label="${BT("取消原因","Reason")}" placeholder="${BT("取消原因（会告诉顾客）","Reason (shown to customer)")}" style="flex:1 1 160px">${b("reject",BL("取消预购单","Cancel pre-order"))}`;
+  const act=st==="pdep"?`<p class="muted" style="margin:0">${BL(`等顾客付订金 ${rm(o.dep)}。`,`Waiting for the ${rm(o.dep)} deposit.`)}</p><div class="row">${rej}</div>`
+    :st==="pdrev"?`<div class="row">${b("depok",BL(`订金 ${rm(o.dep)} 已到账`,`Deposit ${rm(o.dep)} received`),"pri big")}${rej}</div>`
+    :st==="pwait"?`<div class="row">${b("arr",BL("货到了，通知顾客补尾款","Stock arrived, ask for balance"),"pri big")}${b("undo","↩ "+BL("退回：核对订金","Undo to: deposit check"),"linkbtn")}</div>`
+    :st==="pbal"?`<p class="muted" style="margin:0">${BL(`已通知顾客补尾款 ${rm(o.bal)}`,`Customer asked to pay ${rm(o.bal)}`)}${o.arrivedAt?` · ${new Date(o.arrivedAt).toLocaleDateString(isEN()?"en-MY":"zh-CN")}`:""}</p><div class="row">${b("remind",BL("再寄一次通知","Send reminder again"))}${b("undo","↩ "+BL("退回：等待到货","Undo to: awaiting stock"),"linkbtn")}</div>`
+    :st==="pbrev"?`${shot2}<div class="row"><button class="pri big" data-adm="approve" data-u="${esc(u)}" data-o="${esc(o.id)}">${BL(`尾款 ${rm(o.bal)} 已到账，开始备货`,`Balance ${rm(o.bal)} received, start packing`)}</button>${b("undo","↩ "+BL("退回：待补尾款","Undo to: balance due"),"linkbtn")}</div>`:"";
+  return `<div class="preadm">${preBadge()}${money}${act}</div>` }
+{ const f=admOrder; admOrder=(u,o)=>f(u,Object.assign({},o,{_u:u})) }
+function preMail(u,oid,k){ const raw=arr((all[u]||{}).orders).find(x=>cleanId(x.id)===oid); if(!raw||!window.HOLO_AUTH||!HOLO_AUTH.mail) return; const o=eff(u,raw); if(!o.email||o.test) return;
+  const link=location.origin+location.pathname+"#pre/"+o.id, L=o.items.map(c=>c.name+" ×"+c.qty).join("\n");
+  const M={depok:[`预购订金已确认 ${rmMY(o.dep)}`,`Deposit received ${rmMY(o.dep)}`,`我们收到你的预购订金 ${rmMY(o.dep)} 了，帮你留好货。货一到就电邮通知你补尾款 ${rmMY(o.bal)}。`,`We've received your ${rmMY(o.dep)} deposit and reserved your items. We'll email you to pay the ${rmMY(o.bal)} balance as soon as stock arrives.`],
+    arr:[`你的预购到货了，请补尾款 ${rmMY(o.bal)}`,`Your pre-order has arrived: balance ${rmMY(o.bal)}`,`好消息！你预购的商品到货了。请打开下面的预购链接补尾款 ${rmMY(o.bal)}，付清后我们马上寄出。`,`Good news! Your pre-order has arrived. Open your pre-order link below to pay the ${rmMY(o.bal)} balance and we'll ship right away.`],
+    reject:["预购单已取消","Pre-order cancelled",`你的预购单已取消。${o.reason?"原因："+o.reason:""}`,`Your pre-order was cancelled.${o.reason?" Reason: "+o.reason:""}`]}[k]; if(!M) return;
+  return HOLO_AUTH.mail({kind:"order",to:[o.email],subject:`Holofen 预购 ${o.id}：${M[0]}`,text:`${o.name||""} 你好，\n\n${M[2]}\n${M[3]}\n\n${L}\n总价 Total：${rmMY(o.total)}\n订金 Deposit：${rmMY(o.dep)}\n尾款 Balance：${rmMY(o.bal)}\n\n预购链接 Your pre-order link：${link}`}).then(r=>{ if(r&&r.ok) toast("已寄电邮通知顾客"); else if(r&&r.error!=="not_configured") toast("电邮通知没寄出去") }) }
+document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-padm],[data-ppaid],[data-cgrp]"); if(!t) return; const ds=t.dataset;
+  if(ds.cgrp){ ui.cgrp=ds.cgrp; render(); return }
+  if(ds.ppaid){ const oid=ds.ppaid, o=myPre().find(x=>x.id===oid); if(!o) return; const via=val("pv-"+oid), shot=(ui.pshot||{})[oid]||"";
+    if(!PAYVIA.some(g=>g[2].includes(via))) return toast(isEN()?"Choose how you paid":"请选你用的付款平台"); if(!shot) return toast(isEN()?"Upload a payment screenshot":"请上传付款截图");
+    const ch=o.status==="pdep"?{ref:cleanTxt(via,60),payShot:shot,paidAt:Date.now()}:o.status==="pbal"?{ref2:cleanTxt(via,60),payShot2:shot,paid2At:Date.now()}:null; if(!ch) return;
+    ui.pshot={...ui.pshot}; delete ui.pshot[oid]; return patch(uid,oid,ch).then(()=>toast(isEN()?"Submitted. We'll check it soon.":"已提交，店主核对后会通知你")) }
+  if(ds.padm){ if(!owner) return; const u=ds.u, oid=ds.o, [,raw]=findOrder(u,oid); if(!raw) return; const o=eff(u,raw), k=ds.padm;
+    if(k==="depok") return saveAdm(u,oid,{status:"depok",depOkAt:Date.now(),snap:Object.fromEntries(o.items.map(c=>[c.id,c.price])),fee:o.fee}).then(()=>{ toast("订金已确认"); preMail(u,oid,"depok") });
+    if(k==="arr") return saveAdm(u,oid,{status:"arrived",arrivedAt:Date.now()}).then(()=>{ toast("已改成待补尾款"); preMail(u,oid,"arr") });
+    if(k==="remind") return preMail(u,oid,"arr");
+    if(k==="reject") return saveAdm(u,oid,{status:"rejected",reason:val("prj-"+oid)}).then(()=>{ toast("预购单已取消"); preMail(u,oid,"reject") });
+    if(k==="undo"){ const st=o.status; return saveAdm(u,oid,st==="pwait"?{status:null,depOkAt:null}:st==="pbal"?{status:"depok",arrivedAt:null}:st==="pbrev"?{status:"arrived"}:{}).then(()=>toast("已退回上一步")) } } });
+function preCard(o){ const st=PSTN[o.status]||(o.status==="rejected"?["已取消","Cancelled","x"]:["已转入发货","In shipping","d"]), n=o.items.reduce((a,c)=>a+c.qty,0), due=o.status==="pdep"?o.dep:o.status==="pbal"?o.bal:0;
+  return `<article class="ocard pcard2"><header><span class="oid"><b class="price">${o.id}</b><span class="muted">${new Date(o.at).toLocaleDateString(isEN()?"en-MY":"zh-CN")}</span></span><span class="ost s-${st[2]}">${B(st[0],st[1])}</span></header>
+  <a class="olines" href="#pre/${o.id}">${o.items.slice(0,2).map(c=>oLine(o,c)).join("")}</a>
+  <footer><span class="osum">${B(`共 ${n} 件 · 总价 `,`${n} item${n>1?"s":""} · total `)}<b>${rm(o.total)}</b>${o.eta?` <span class="muted">· ${B("预计","ETA")} ${etaTxt(o.eta)}</span>`:""}</span><span class="oacts"><a class="btnl pri" href="#pre/${o.id}">${due?B(`付 ${rm(due)}`,`Pay ${rm(due)}`):B("查看进度","View")} ›</a></span></footer></article>` }
+V.pre=()=>{ const L=myPre(), hd=`<div class="prehero">${preLogo(56)}<div><span class="prebadge lg">${B("预购","PRE-ORDER")}</span><h1>${B("我的预购","My pre-orders")}</h1><p>${B("先付 1/3 订金帮你留货，货到了我们电邮通知你，用这里的链接补尾款，付清后马上寄出。","Pay a 1/3 deposit to reserve. When stock lands we email you; pay the balance here and we ship right away.")}</p></div></div>`;
+  if(ui.prid){ const o=L.find(x=>x.id===ui.prid); if(!o) return `<a class="oback" href="#pre">‹ ${B("我的预购","My pre-orders")}</a>${hd}<p class="muted">${B("找不到这张预购单。请先用下单时的账号登录，或者联系客服。","Pre-order not found. Sign in with the account you ordered with, or contact us.")}</p><div class="row"><button data-contact="1">${B("联系客服","Contact us")}</button></div>`;
+    const st=PSTN[o.status], moved=!st&&o.status!=="rejected", due=o.status==="pdep"?o.dep:o.status==="pbal"?o.bal:0;
+    const H={pdep:["付订金就帮你留货","Pay the deposit to reserve"],pdrev:["店主正在核对订金","Checking your deposit"],pwait:["订金收到了，货在路上","Deposit received, stock on its way"],pbal:["货到了！补尾款就寄出","It's here! Pay the balance to ship"],pbrev:["店主正在核对尾款","Checking your balance"]}[o.status]||(o.status==="rejected"?["这张预购单已取消","This pre-order was cancelled"]:["已付清，转入发货流程","Paid in full, now in shipping"]);
+    const pay=due?`${payReady()?payBox({id:o.id,total:due}):`<p class="note">${B("线上付款还在接通中，店主会用你留的手机号码联系你付款。","Online payment is being set up; we'll contact you on your phone number.")}</p>`}<div class="row">${payViaSel(o.id)}<label class="upshot">${(ui.pshot||{})[o.id]?`<img src="${esc(BLOB(ui.pshot[o.id]))}" alt="">${BL("换一张截图","Change")}`:`📎 ${BL("上传付款截图","Upload receipt")}`}<input type="file" accept="image/*" data-payshot="${o.id}" hidden></label><button class="pri" data-ppaid="${o.id}">${o.status==="pdep"?B("我已付订金","I've paid the deposit"):B("我已付尾款","I've paid the balance")}</button>${o.status==="pdep"?`<button data-cancel="${o.id}">${B("取消预购","Cancel")}</button>`:""}</div>`:"";
+    const money=`<div class="pmoney"><div class="${o.depOkAt||["pwait","pbal","pbrev"].includes(o.status)||moved?"ok":o.status==="pdep"?"due":""}"><span>${B("订金 1/3","Deposit 1/3")}</span><b>${rm(o.dep)}</b><small>${o.status==="pdep"?B("现在付","Pay now"):o.status==="pdrev"?B("核对中","Checking"):B("已付 ✓","Paid ✓")}</small></div><div class="${o.status==="pbal"?"due":moved||o.status==="pbrev"?"ok":""}"><span>${B("尾款","Balance")}</span><b>${rm(o.bal)}</b><small>${o.status==="pbal"?B("现在付","Pay now"):o.status==="pbrev"?B("核对中","Checking"):moved?B("已付 ✓","Paid ✓"):B("货到再付","On arrival")}</small></div><div><span>${B("总价","Total")}</span><b>${rm(o.total)}</b><small>${B("运费","Shipping")} ${rm(o.fee)} ${B("跟尾款一起付","paid with balance")}</small></div></div>`;
+    return `<div class="odet pdet"><a class="oback" href="#pre">‹ ${B("我的预购","My pre-orders")}</a>
+    <div class="pdhd">${preLogo(44)}<div><span class="prebadge">${B("预购单","PRE-ORDER")}</span><h1 class="price">${o.id}</h1><span class="muted">${B("下单","Ordered")} ${new Date(o.at).toLocaleString(isEN()?"en-MY":"zh-CN")}${o.eta?` · ${B("预计到货","Expected")} ${etaTxt(o.eta)}`:""}</span></div></div>
+    <section class="panel osec ptrk"><h2>${B(H[0],H[1])}</h2>${o.status==="rejected"?(o.reason?`<p>${esc(o.reason)}</p>`:""):preBar(o)}${moved?`<a class="btnl pri" href="#order/${o.id}">${B("看发货进度","Track shipping")} ›</a>`:""}</section>
+    ${o.status==="rejected"?"":money}${pay?`<section class="panel osec stack">${pay}</section>`:""}
+    <section class="panel osec"><h3>${B("预购商品","Items")}</h3>${o.items.map(c=>oLine(o,c)).join("")}</section>
+    <section class="panel osec"><h3>${B("收件信息","Delivery details")}</h3><p style="margin:0"><b>${esc(o.name)}</b> · ${esc(o.phone)}<br>${esc(o.addr)}${isEN()?", ":"，"}${esc(o.post)} ${esc(o.state)} · ${esc(o.shipName)}</p></section>
+    <p class="muted">${B("到货时间以官方和代理商为准。如果到货延误或取消，我们会联系你，订金全数退回。","Arrival depends on the official release. If it's delayed or cancelled we'll contact you and refund the deposit in full.")} ${OWNER_TBD()}</p>
+    <div class="obar"><button data-contact="1">${B("联系客服","Contact us")}</button></div></div>` }
+  return `${hd}${L.length?`<div class="olist2">${L.map(preCard).join("")}</div>`:`<div class="buddy">${buddy(48,"zzz")}<div>${B("你还没有预购单。商品页上写「预购」的，就能先付 1/3 订金帮你留货。","No pre-orders yet. Items marked Pre-order can be reserved with a 1/3 deposit.")}</div></div><div><button class="pri" data-go="shop">${B("去逛商店","Go to shop")}</button></div>`}` };
+ROUTES.add("pre");
+/* 我的订单上面放预购入口；预购阶段的单号打开 #order/ 时转去预购页 */
+{ const f=V.orders; V.orders=(...a)=>{ const h=f(...a), L=myPre().filter(o=>/^p/.test(o.status)); if(!L.length) return h; const due=L.filter(o=>o.status==="pdep"||o.status==="pbal").length;
+  const bar=`<a class="prelink" href="#pre">${preLogo(30)}<span><b>${B(`我的预购（${L.length}）`,`My pre-orders (${L.length})`)}</b><small>${due?B(`${due} 张要付款`,`${due} need payment`):B("订金已付，等到货","Deposit paid, awaiting stock")}</small></span><span class="go">›</span></a>`;
+  const i=h.indexOf("</h1>"); return i<0?bar+h:h.slice(0,i+5)+bar+h.slice(i+5) } }
+{ const f=V.order; V.order=()=>{ const o=myPre().find(x=>x.id===ui.oid&&/^p/.test(x.status)); if(o){ ui.prid=o.id; return V.pre() } return f() } }
+
+
+/* ===== v155 2026-12-05 店主要：后台每个货架都是大按钮，一点就到；商品页勾选商品看合计利润 ===== */
+const ASHELF={orders:["M3 7h18v12H3zM3 11h18M7 15h3","#0f5e63"],products:["M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8","#1c8fc4"],stock:["M3 4h18v4H3zM5 8v12h14V8M9 12h6","#c58a00"],users:["M16 19c0-2.8-1.8-4.5-4-4.5S8 16.2 8 19M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6","#7a5bd1"],review:["M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z","#d4573b"],settings:["M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z","#55606f"],staff:["M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z","#55606f"]};
+function ashelf(){ let need=0, pre=0; Object.entries(all).forEach(([u,d])=>liveO(u,d.orders).forEach(o=>{ const [st,a]=rawStatus(u,o); if(a.test) return; if(st==="review"||st==="pbrev"||st==="pdrev"||st==="approved") need++; if(/^p/.test(st)) pre++ }));
+  const pq=pendQty(), low=ALLP.filter(p=>listed(p)&&!p.svc&&!isPre(p)&&["short","out","low"].includes(skLevel(p,pq))).length, live=ALLP.filter(p=>p.c!=="single"&&listed(p)).length;
+  const sub={orders:[need?`${need} 张要处理`:"都处理好了",need?`${need} to handle`:"All clear",need],products:[`${live} 件在售`,`${live} live`,0],stock:[low?`${low} 件快没货`:"库存充足",low?`${low} running low`:"Stock OK",low],users:["会员和积分","Members & points",0],review:["评价和晒卡","Reviews & pulls",0],settings:["运费、优惠、规则","Shipping, promos, rules",0],staff:["员工权限","Staff access",0]};
+  return `<nav class="ashelf" aria-label="${BT("后台货架","Admin shelves")}">${adminTabs().filter(t=>admAllowed(t[0])).map(t=>{ const ic=ASHELF[t[0]]||ASHELF.settings, s=sub[t[0]]||["","",0];
+    return `<a href="#admin" data-atab="${t[0]}" class="${ui.atab===t[0]?"on":""}" style="--sc:${ic[1]}"${ui.atab===t[0]?' aria-current="page"':""}><span class="ai"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ic[0]}"/></svg></span><b>${B(t[1],t[2])}</b><small>${B(s[0],s[1])}</small>${s[2]?`<i>${s[2]}</i>`:""}${t[0]==="orders"&&pre?`<em>${preLogo(13)}${pre}</em>`:""}</a>` }).join("")}</nav>` }
+{ const f=V.admin; V.admin=()=>{ const h=f(); return owner&&route==="admin"?ashelf()+h:h } }
+/* 利润：售价 − 成本 − 每件费用。成本先用后台记的成本，没有就用最近一次进货单价、再没有就用供应商最低报价（马币） */
+function pfCost(id){ const c=PCOST[id]; if(c&&c.cost_cents>0) return [c.cost_cents/100,"成本"]; const r=RST.filter(x=>x.product_id===id&&!x.is_test&&x.unit_cost_cents>0)[0]; if(r) return [r.unit_cost_cents/100,"进货价"]; const s=(typeof spOf==="function"?spOf(id):[]).find(x=>x.currency==="MYR"); if(s) return [s.unit_price_cents/100,"供应商价"]; return [null,""] }
+function profitBox(){ const ids=Object.keys(ui.asel||{}).filter(id=>ui.asel[id]&&PM[id]); if(!ids.length) return ""; if(!ui.pcAt){ ui.pcAt=1; loadRestock().then(()=>render()) }
+  const fee=ui.pfFee==null?0:ui.pfFee, Q=ui.pfq||{}; let rev=0, cost=0, fees=0, miss=0;
+  const rows=ids.map(id=>{ const p=PM[id], q=clampN(Q[id]||1,1,999), [c,src]=pfCost(id), pr=p.price||0; if(c==null){ miss++; return {p,q,c,src,pr} } rev+=pr*q; cost+=c*q; fees+=fee*q; return {p,q,c,src,pr,u:r2(pr-c-fee)} });
+  const prof=r2(rev-cost-fees), pct=rev>0?(prof/rev*100).toFixed(1)+"%":"—";
+  return `<section class="panel pfbox"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">${B(`利润计算（${ids.length} 件）`,`Profit (${ids.length} items)`)}</h3><label class="row" style="gap:6px;font-size:14px">${B("每件其他费用 RM","Other cost per unit RM")}<input id="pf-fee" type="number" min="0" step="0.5" inputmode="decimal" value="${fee}" style="width:90px"></label></div>
+  <div class="pfk"><div><span>${B("营业额","Revenue")}</span><b>${rm(rev)}</b></div><div><span>${B("成本","Cost")}</span><b>${rm(cost)}</b></div><div><span>${B("费用","Fees")}</span><b>${rm(fees)}</b></div><div class="${prof<0?"neg":"pos"}"><span>${B("利润","Profit")}</span><b>${prof<0?"−":""}${rm(Math.abs(prof))}</b><small>${B("利润率","Margin")} ${pct}</small></div></div>
+  <div class="tw"><table class="pft"><thead><tr><th>${B("商品","Item")}</th><th class="n">${B("售价","Price")}</th><th class="n">${B("成本","Cost")}</th><th class="n">${B("每件利润","Per unit")}</th><th class="n">${B("数量","Qty")}</th><th class="n">${B("小计利润","Profit")}</th></tr></thead><tbody>${rows.map(x=>`<tr><td><div class="skp"><img loading="lazy" src="${simg(x.p)}" alt=""><div><b>${esc(PN(x.p))}</b><div class="muted" style="font-size:12px">${esc(x.p.s||"")}${x.p.lng?" · "+esc(lngT(x.p.lng)):""}</div></div></div></td><td class="n">${x.pr?rm(x.pr):"—"}</td><td class="n">${x.c==null?`<button type="button" class="sm linkbtn" data-aedit="${x.p.id}">${B("未填成本","No cost")}</button>`:`${rm(x.c)}<div class="muted" style="font-size:11px">${x.src}</div>`}</td><td class="n${x.u<0?" neg":""}">${x.c==null?"—":rm(x.u)}</td><td class="n"><input type="number" min="1" max="999" step="1" inputmode="numeric" data-pfq="${x.p.id}" value="${x.q}" style="width:64px"></td><td class="n${x.u<0?" neg":""}"><b>${x.c==null?"—":rm(r2(x.u*x.q))}</b></td></tr>`).join("")}</tbody></table></div>
+  ${miss?`<p class="note" style="margin:0">${B(`${miss} 件还没有成本，没算进合计。到「进货」填成本，或点「未填成本」编辑。`,`${miss} item(s) have no cost and are left out. Add costs under Restock.`)}</p>`:""}</section>` }
+{ const f=admProducts; admProducts=()=>{ const h=f(), i=h.indexOf(`<div class="abulk">`); if(i<0) return h; const j=h.indexOf("</div>",i); const pb=profitBox(); return pb?h.slice(0,j+6)+pb+h.slice(j+6):h } }
+document.addEventListener("change",e=>{ const t=e.target; if(!t) return; if(t.id==="pf-fee"){ ui.pfFee=Math.max(0,num(t.value)||0); render() } else if(t.dataset&&t.dataset.pfq){ ui.pfq={...(ui.pfq||{}),[t.dataset.pfq]:clampN(t.value,1,999)}; render() } });
 
 /* v144 手机：首页铺满屏幕、右边位置提示、聚光灯慢慢自己滚 */
 (function(){ const mob=()=>innerWidth<=640, RM=matchMedia("(prefers-reduced-motion:reduce)");
@@ -6613,6 +6882,11 @@ readHash(); initStore(); initExtra(); initLucky(); initFaq(); initPay(); setTime
   const R=[
     ['[data-adm="approve"]',["确认已经收到这笔款项，通过审核？","Confirm the payment was received and approve this order?"]],
     ['[data-adm="reject"]',["确认这张订单不通过审核？","Confirm you want to reject this order?"]],
+    ['[data-padm="depok"]',["确认已经收到这笔预购订金？","Confirm the pre-order deposit was received?"]],
+    ['[data-padm="arr"]',["确认这张预购单的货到了？会电邮通知顾客补尾款。","Confirm the stock arrived? The customer will be emailed to pay the balance."]],
+    ['[data-padm="remind"]',["确认再寄一次补尾款通知给顾客？","Send the balance reminder to the customer again?"]],
+    ['[data-padm="reject"]',["确认取消这张预购单？","Cancel this pre-order?"]],
+    ['[data-padm="undo"]',["确认把这张预购单退回上一步？","Move this pre-order back one step?"]],
     ['[data-adm="ship"]',["确认这张订单已经寄出？","Confirm this order has been shipped?"]],
     ['[data-adm="delivered"]',["确认这张订单已经送达？","Confirm this order was delivered?"]],
     ['[data-adm="deliver"]',["确认交付这份牌表给顾客？","Confirm you want to deliver this decklist to the customer?"]],
