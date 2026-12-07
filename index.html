@@ -3059,6 +3059,11 @@ fieldset.apre legend{display:inline-flex;align-items:center;gap:6px;font-weight:
 .pcl{grid-column:1/-1;margin:6px 0;overflow:hidden}.pcl table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12.5px}.pcl th,.pcl td{padding:5px 4px;border-bottom:1px solid #eee;text-align:left;overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere}.pcl th{white-space:nowrap}.pcl .n{text-align:right;width:3em}.pcl code{font-size:11px}.pcl td:last-child{width:auto}.pcl .sm{white-space:normal;line-height:1.2}
 .pgar{display:grid;gap:2px;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#eaf7f1;border:1px solid #9fd8bd}.pgar b{color:#0f5e63}.pgar small{color:#456}
 .prod.acard .foot.afoot{display:grid!important}.prod.acard.zc .foot.afoot{display:flex!important}
+.todo{margin:14px 0 18px;padding:14px 16px;border:1px solid #f1d36b;border-radius:16px;background:#fffdf5;display:grid;gap:10px}.todo h3{margin:0;font-size:15px}
+.todoi{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 16px;border:1px solid #f1d36b;border-radius:12px;background:#fff6cf;color:inherit;text-decoration:none}.todoi:hover{background:#ffefb0}
+.todon{min-width:38px;height:38px;padding:0 8px;border-radius:10px;background:#f6d65a;display:grid;place-items:center;font-weight:800;font-size:16px}
+.todot{min-width:0;display:grid;gap:2px}.todot b{font-size:15px}.todot small{color:#6b6250;font-size:13px;overflow-wrap:anywhere}.todog{color:#0f5e63;font-weight:700;white-space:nowrap;font-size:14px}
+@media (max-width:520px){.todoi{gap:10px;padding:10px 12px}.todog{font-size:13px}}
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
@@ -5362,6 +5367,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v159.2","2026-12-07",["后台订单页最上面加「今天要办」：付款待核对、预购订金 / 尾款待核对、待寄出、代组待报价、评价和晒卡待审核、库存快没了，按「去处理」直接跳过去（Admin \"To do today\" panel)"]],
  ["v159.1","2026-12-07",["每周更新：斯图加特区域赛结果和前八、接下来的大赛日程、TCG Pocket 新系列消息，数据日期改为 12 月 7 日；卡价沿用 11 月 22 日的 TCGdex 数据（这次读不到）（Weekly update: Stuttgart results, upcoming events, news; prices unchanged from 22 Nov)"]],
  ["v159","2026-12-06",["改善方面 27 v2：没定价的商品一律留在后台货架，前台看不到；后台货架直接填成本和售价（No-price items stay on the back shelf and never show in the shop)","修好后台商品卡的按钮被藏起来（下架区看不到「推入预购」就是这个原因）；下架区可以单选或批量：退回后台货架、推入上架区、推入预购下架区、列为进货（Fixed hidden buttons on admin product cards; batch actions in Unlisted)","预购下架区：没有订单的可以取消删除，已有订单的锁进「已有订单 · 预购保留区」，可以看顾客名单并逐个通知补尾款（Pre-orders with orders are locked and keep a customer list)","前台预购写明「预计到货（不保证）」和「未到货 100% 全额退款」（Estimated arrival and full refund guarantee shown)","现货下架不会再把预购也藏起来，两条轨分开（Unlisting stock no longer hides the pre-order)","后台点选、勾选、填库存后画面停在原来位置，不再跳走（Admin no longer jumps when you tick or edit)"]],
  ["v158","2026-12-06",["改善方面 27：后台商品管理改成现货三步「后台货架 → 下架区 → 上架区」和预购两区「预购下架区 → 预购上架区」，拿掉旧的 9 个筛选卡；同一件可以同时卖现货和预购（Products now flow Back shelf → Unlisted → Listed, plus Pre-order setup → Pre-order live）","上架区卖到库存 0 自动回到下架区标「已售完」；下架区可以直接调库存、上架、设为预购、列为进货、退回后台货架","预购设定多了开放时间、订金（默认 1/3 可改）、尾款、非预购原价；预购下架区可「发布预购」或「彻底移除预购」；预购上架区按「货到了 · 通知补尾款」一次通知所有已付订金的顾客","顾客的预购单显示「已付 RM100 / RM300（待付尾款 RM200）」进度条，到货前不开放付尾款","进货区只放「列为进货」的商品，填数量勾选后生成进货报表（复制、打印、Excel、CSV）；上面有库存 ≤ 3 的纯文字提醒","用户表改成 6 栏一屏看完，日期单行，详情放右边抽屉","评价审核加 1–5 星和状态筛选、显示顾客名字、绿色「公开」和红色「取消」；晒卡墙审核同样做法"]],
@@ -6207,7 +6213,7 @@ function nmId(id){ const p=PM[id]; return p?PN(p):id }
     const prof=mo.reduce((t,o)=>t+bookOf(o).profit,0);
     return `<div class="kpis">${kpi(rm(rev),"本月营业额（已收款）","Revenue this month (paid)")}${kpi((prof<0?"−":"")+rm(Math.abs(prof)),"本月利润（已收款）","Profit this month (paid)")}${kpi(mo.length,"本月已收款订单","Paid orders this month")}${kpi(rows.filter(r=>r[1].status==="review").length,"等你审核","Waiting for you")}</div>
     ${top.length?`<p class="muted" style="margin:6px 0 0">${B("本月热卖","Top sellers this month")}：${top.map(t=>esc(t[0])+" ×"+t[1]).join("，")}</p>`:""}
-    ${low?`<p class="note" style="margin:6px 0 0"><button type="button" class="linkbtn" data-skgo="1">${B("库存有 "+low+" 件要注意，去库存检测 →",low+" items need a stock check →")}</button></p>`:""}` };
+    ` /* 库存提醒改放在最上面的「今天要办」 */ };
   document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-plabel]"); if(!b||!owner) return;
     const rows=[]; Object.entries(all).forEach(([u,d])=>liveO(u,d.orders).forEach(o=>{ const x=eff(u,o); if(x.status==="approved"&&!x.svcOnly&&!x.test) rows.push(x) })); rows.sort((a,b)=>a.at-b.at);
     const w=window.open("","_blank"); if(!w) return toast("浏览器挡住了新窗口，请允许弹出窗口 Please allow pop-ups");
@@ -6980,6 +6986,24 @@ function ancSel(el){ const a=[...el.attributes].find(x=>x.name.startsWith("data-
     const t0=Date.now(), loop=()=>{ if(Date.now()-t0>1500||ZUSR>t0) return; fix(); requestAnimationFrame(loop) }; requestAnimationFrame(loop) }
   return out } }
 let ZUSR=0; ["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,()=>{ ZUSR=Date.now() },{passive:true,capture:true}));
+
+/* ===== 2026-12-07 店主要：后台最上面「今天要办」，每一件写明数量、是什么、按「去处理」直接跳到那一页 ===== */
+function todoList(){ const c={rev:0,pre:0,ship:0,quote:0}; Object.entries(all||{}).forEach(([u,d])=>liveO(u,d&&d.orders).forEach(o=>{ if(!o) return; const x=eff(u,o); if(x.test) return; const s=x.status, q=arr(x.items).some(i=>(item(i.id)||{}).quote);
+    if(s==="review") c.rev++; else if(s==="pdrev"||s==="pbrev") c.pre++; else if(s==="approved"&&!x.svcOnly) c.ship++; else if(s==="unpaid"&&q&&!x.quoteAmt) c.quote++ }));
+  let rv=0, wl=0; try{ Object.entries(myReviews||{}).forEach(([u,l])=>arr(l).forEach(r=>{ const k=u+":"+cleanId(r.orderId); if(!pubRev.some(p=>p.key===k)&&!MODX.rv.includes(k)) rv++ })) }catch(_){}
+  try{ const pub=new Set(WALL.map(w=>w.key)); Object.entries(PULLALL||{}).forEach(([u,l])=>arr(l).forEach(w=>{ const k=u+":"+cleanId(w.id); if(!pub.has(k)&&!MODX.wl.includes(k)) wl++ })) }catch(_){}
+  const low=ALLP.filter(p=>!p.svc&&p.c!=="single"&&typeof p.stock==="number"&&p.stock<=3&&(listed0(p)||own(CAT.items,p.id)&&CAT.items[p.id].rk)).length;
+  return [[c.rev,"付款待核对","Payments to check","顾客已经上传付款截图，等你核对。","Customers uploaded payment proof.","orders","review"],
+    [c.pre,"预购订金 / 尾款待核对","Pre-order payments to check","预购顾客上传了订金或尾款截图。","Pre-order deposit or balance proof uploaded.","orders","pre"],
+    [c.ship,"待寄出的订单","Orders to ship","已确认收款，还没寄出。","Paid and confirmed, not shipped yet.","orders","toship"],
+    [c.quote,"代组待报价","Deck requests to quote","顾客提交了代组需求，等你报价。","Customers are waiting for your quote.","orders","quote"],
+    [rv,"评价待审核","Reviews to approve","还没公开也没取消的评价。","Reviews not yet published or cancelled.","review",""],
+    [wl,"晒卡待审核","Pull posts to approve","顾客上传的晒卡还没处理。","Customer pull posts waiting for you.","review",""],
+    [low,"库存快没了","Low stock","在卖的商品库存剩 3 件或更少。","Items on sale with 3 or fewer left.","stock",""]].filter(x=>x[0]>0) }
+function todoBox(){ if(!(owner&&admAllowed("orders"))) return ""; const L=todoList();
+  return `<section class="todo" aria-label="${BT("今天要办","To do today")}"><h3>${B("今天要办","To do today")}</h3>${L.length?L.map(x=>`<a href="#admin" class="todoi" data-todo="${x[5]}" data-tf="${x[6]}"><span class="todon">${x[0]}</span><span class="todot"><b>${B(x[1],x[2])}</b><small>${B(x[3],x[4])}</small></span><span class="todog">${B("去处理","Go")} →</span></a>`).join(""):`<p class="muted" style="margin:0">${B("都处理好了，今天没有要办的事。","All clear, nothing to do today.")}</p>`}</section>` }
+{ const f=V.admin; V.admin=()=>{ const h=f(); if(!(owner&&route==="admin"&&ui.atab==="orders")) return h; const i=h.indexOf(`<nav class="ashelf"`), j=i<0?-1:h.indexOf("</nav>",i); return j<0?todoBox()+h:h.slice(0,j+6)+todoBox()+h.slice(j+6) } }
+document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("[data-todo]"); if(!a||!owner) return; e.preventDefault(); ui.atab=a.dataset.todo; if(a.dataset.tf) ui.ofil=a.dataset.tf; if(a.dataset.todo==="stock") ui.stv2=""; ZANC=null; render(); scrollTo({top:0}) });
 
 /* v144 手机：首页铺满屏幕、右边位置提示、聚光灯慢慢自己滚 */
 (function(){ const mob=()=>innerWidth<=640, RM=matchMedia("(prefers-reduced-motion:reduce)");
