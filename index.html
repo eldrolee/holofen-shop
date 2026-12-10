@@ -2824,8 +2824,6 @@ html{scrollbar-gutter:stable}
 .prebadge.lg{font-size:13px;padding:4px 12px}
 .prebdg{display:inline-flex;align-items:center;gap:4px;background:var(--pre1)!important;color:var(--pre2)!important;padding:2px 8px 2px 3px!important;box-shadow:0 2px 6px rgba(20,37,74,.25)}
 .prebdg .en{color:var(--pre2)}
-.padd[data-pre]{background:var(--pre1)!important;color:var(--pre2)!important;box-shadow:0 3px 0 #0a1530!important}
-.padd[data-pre] .pfx{background:var(--pre2)!important;color:var(--pre1)!important}
 .prechip{display:inline-flex;align-items:center;gap:4px;margin-top:3px;font-size:11.5px;font-weight:700;color:var(--pre1);background:var(--pre3);border:1px solid #f0d57a;border-radius:99px;padding:1px 8px 1px 2px;width:max-content;max-width:100%}
 #cdraw .cdgh{list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 2px 4px;font-weight:800;font-size:13.5px;color:var(--ink,#14254a)}
 #cdraw .cdgh.pre{border-top:1px dashed #e2c45a;margin-top:6px;padding-top:12px}
@@ -3064,6 +3062,73 @@ fieldset.apre legend{display:inline-flex;align-items:center;gap:6px;font-weight:
 .todon{min-width:38px;height:38px;padding:0 8px;border-radius:10px;background:#f6d65a;display:grid;place-items:center;font-weight:800;font-size:16px}
 .todot{min-width:0;display:grid;gap:2px}.todot b{font-size:15px}.todot small{color:#6b6250;font-size:13px;overflow-wrap:anywhere}.todog{color:#0f5e63;font-weight:700;white-space:nowrap;font-size:14px}
 @media (max-width:520px){.todoi{gap:10px;padding:10px 12px}.todog{font-size:13px}}
+/* ===== 2026-12-10 v3 终版第一部分 ===== */
+/* 1.1 登录框：暖纸色 + 小鹿 + 深青星芒按钮 */
+.lgm{padding-top:64px}
+.lgm .box{background:linear-gradient(180deg,#fffaf0,#fbf1dc)!important;border:2px solid #0f5e63!important;box-shadow:0 6px 0 #0f5e63,0 22px 40px -20px rgba(15,94,99,.55)!important;overflow:visible}
+.lgm .box::before{content:"";position:absolute;left:18px;top:-50px;width:62px;height:62px;background:url(av/fawn.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(15,94,99,.25));pointer-events:none}
+.lgm h2{color:#0f5e63}.lgm .x{background:#f3e6c8}
+.lgm .gbtn{background:#fffdf7;border-color:#e3d3ad}.lgm .gbtn:hover{border-color:#0f5e63}
+.lgm input{background:#fffdf7;border-color:#e3d3ad}.lgm input:focus{border-color:#0f5e63;outline:2px solid rgba(56,173,156,.35);outline-offset:1px}
+.lgm .go{background:var(--shopg)!important;background-size:26px 26px,auto!important;color:#fff!important;border:2px solid #0b4a4e!important;box-shadow:0 3px 0 #0b4a4e!important;transition:transform .12s ease,box-shadow .12s ease}
+.lgm .go:hover{transform:translateY(-1px)}.lgm .go:active{transform:translateY(2px);box-shadow:0 1px 0 #0b4a4e!important}
+/* 1.2 签到卡：深青星芒底 + 暖金边 + 小鹿徽章 + 点按特效 */
+.hci{position:relative;background:var(--shopg)!important;background-size:26px 26px,auto!important;border:2px solid #e9c46a!important;box-shadow:0 0 0 3px rgba(233,196,106,.25),0 10px 22px -12px rgba(15,94,99,.7)!important;padding-left:84px!important}
+.hci::before{content:"";position:absolute;left:16px;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;background:#fff8e6 url(av/fawn.webp) center/86% no-repeat;border:2px solid #e9c46a;box-shadow:0 2px 0 #b98d2c}
+.hci .hci-t b{color:#fff!important}.hci .hci-t small{color:#d7f2ec!important}
+.hci .hci-b{background:linear-gradient(180deg,#ffe39a,#e9c46a)!important;color:#0b4a4e!important;border:0!important;box-shadow:0 3px 0 #b98d2c;animation:none!important;transition:transform .12s ease,box-shadow .12s ease}
+.hci .hci-b:hover{transform:translateY(-1px)}.hci .hci-b:active{transform:translateY(2px);box-shadow:0 1px 0 #b98d2c}
+.hci .hci-b.cipop{animation:ciPop .5s cubic-bezier(.34,1.56,.64,1)!important}
+@keyframes ciPop{0%{transform:scale(1)}30%{transform:scale(.9)}65%{transform:scale(1.08)}100%{transform:scale(1)}}
+.hci.ok{animation:ciIn .45s ease both}
+@keyframes ciIn{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hci.ok .hci-b{background:#fff8e6!important;color:#0f5e63!important}
+@media (max-width:640px){.hci{padding:16px 16px 16px 16px!important;padding-top:76px!important}.hci::before{left:50%;top:12px;margin:0 0 0 -27px}}
+.cifx{position:fixed;z-index:80;width:0;height:0;pointer-events:none}
+.cifx i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:#9be3c9;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:ciStar .9s cubic-bezier(.2,.7,.3,1) var(--d) both}
+.cifx i.g{background:#ffd166}
+@keyframes ciStar{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg);opacity:0}}
+.cifx b{position:absolute;left:0;top:-14px;transform:translateX(-50%);white-space:nowrap;font:900 18px/1 var(--display);color:#0f5e63;background:#fff8e6;border:2px solid #e9c46a;border-radius:99px;padding:5px 12px;box-shadow:0 4px 10px rgba(15,94,99,.25);animation:ciUp 1.3s ease-out both}
+@keyframes ciUp{0%{opacity:0;transform:translate(-50%,6px)}20%{opacity:1;transform:translate(-50%,-14px)}100%{opacity:0;transform:translate(-50%,-58px)}}
+/* 1.3 「…的全部卡价」按钮不超出卡框 */
+.morebtn.sm{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+/* 1.4 行情页、单卡页按钮不要反光 */
+html[data-route="card"] .backbtn::after,html[data-route="market"] .backbtn::after,.cmtrend::after,.ktmq .kti::after,.gcard .gim::after{display:none!important;animation:none!important}
+/* 1.5 画师区 */
+.artsec .topv{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.artsec .topv a{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);min-width:0}
+.artsec .topv .tvi{display:block;aspect-ratio:63/88;border-radius:8px;overflow:hidden;background:var(--tile)}.artsec .topv .tvi img{width:100%;height:100%;object-fit:cover;display:block}
+.artsec .topv b{font-size:12.5px;line-height:1.25;overflow-wrap:anywhere}.artsec .topv small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+/* 1.6 「查看全部卡表」轻浮起 */
+.ctr .morebtn{transition:transform .16s ease,box-shadow .16s ease!important;box-shadow:0 2px 0 rgba(20,37,74,.25)}
+.ctr .morebtn:hover{transform:translateY(-2px)!important;box-shadow:0 6px 14px -6px rgba(20,37,74,.45)!important}
+.ctr .morebtn:active{transform:translateY(1px)!important;box-shadow:0 1px 0 rgba(20,37,74,.3)!important;transition-duration:.06s!important}
+/* 1.7 预购横幅：深青森林 + 暖奶油金 */
+:root{--pre1:#0f5e63;--pre2:#f3d27a;--pre3:#fbf3dd}
+.preshop,.prelink,.prehero,.prehow{background:radial-gradient(120% 160% at 100% 0,rgba(243,210,122,.22),transparent 55%),linear-gradient(120deg,#0b4a4e,#0f5e63 55%,#1d7a62)!important;color:#fff!important;transition:transform .18s ease,box-shadow .18s ease}
+.preshop,.prelink{box-shadow:0 10px 24px -16px rgba(15,94,99,.9),inset 0 0 0 1.5px rgba(243,210,122,.45)!important}
+.preshop:hover,.prelink:hover,.preshop:focus-visible,.prelink:focus-visible{transform:translateY(-2px);box-shadow:0 16px 28px -16px rgba(15,94,99,.95),inset 0 0 0 1.5px rgba(243,210,122,.8)!important}
+.preshop:active,.prelink:active{transform:translateY(1px)}
+.preshop b,.preshop .go,.prelink small,.prelink .go{color:#f3d27a!important}.prelink .go,.preshop .go{transition:transform .18s ease}.preshop:hover .go,.prelink:hover .go{transform:translateX(3px)}
+.prehero::after{border-color:rgba(243,210,122,.18)!important}
+.prehow li{background:rgba(255,255,255,.1)!important}.prehow li b .en,.prehow li span .en,.prelink .en,.prehero h1 .en,.prehero p .en{color:#cdebe4!important}
+.pbox{background:radial-gradient(120% 140% at 100% 0,#1d7a62 0,#0f5e63 55%,#0b4a4e 100%)!important;box-shadow:0 14px 30px -18px rgba(15,94,99,.8)!important}
+.pbox .prebadge{background:#f3d27a!important;color:#0b4a4e!important}.pbox .pbg b{color:#f3d27a!important}
+#cdraw .cdgo.cdpre{box-shadow:0 4px 0 #0b4a4e!important}
+/* 1.8 预购商品「+」跟商店一模一样 */
+/* 1.9 首页主 logo 不再浮动 */
+.hero .hlogo{animation:none!important}.hero-in.first .hlogo{animation:hfIn .9s var(--hf-ease) both!important}
+@media (prefers-reduced-motion:reduce){.hero-in.first .hlogo{animation:none!important}}
+/* 第二部分：后台五区卡 */
+.zc .z3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+.zc .z3 button{min-height:44px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.2;padding:6px;border:0;color:#fff;display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;min-width:0;overflow-wrap:anywhere}
+.zc .z3 .z3on{background:#1e8a5a}.zc .z3 .z3pre{background:#0f5e63}.zc .z3 .z3back{background:#8a6a2a}
+.zc .z3 button[disabled]{opacity:.55}
+.zc .zrk{margin-top:6px}.zc .zph{cursor:pointer}
+.prod.acard.zc .foot.afoot{flex-wrap:wrap}
+@media (max-width:640px){.zc .z3{grid-template-columns:1fr}}
+.aedit.am-basic .apre,.aedit.am-basic label:has(input[id^="a-price-"]),.aedit.am-basic label:has(input[id^="a-stock-"]){display:none!important}
+.aedit.am-pre .arow>.aph,.aedit.am-pre .arow>.stack>.agrid,.aedit.am-pre .arow>.stack>.note,.aedit.am-pre .ainfo,.aedit.am-pre .asup,.aedit.am-pre .arow>.stack>label.f{display:none!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
@@ -3874,20 +3939,20 @@ function ktMq(l,dir){ if(!l.length) return ""; const h=l.map(KTC); if(dir==="r")
   function run(box){ if(box.dataset.kp) return; box.dataset.kp="1"; const row=box.firstElementChild; if(!row) return;
     const items=[...row.children]; if(items.length<2) return;
     items.forEach(c=>{ const k=c.cloneNode(true); k.setAttribute("aria-hidden","true"); k.inert=true; k.querySelectorAll("a,button").forEach(x=>x.tabIndex=-1); row.appendChild(k) });
-    const rev=box.classList.contains("r"), sp=(window.innerWidth<641?34:42)*(rev?-1:1); let x=0, last=0, hold=Date.now()+900+(+box.dataset.kpd||0), seen=true, raf=0;
+    const rev=box.classList.contains("r"), sp=(window.innerWidth<641?20:24)*(rev?-1:1); let x=0, v=0, soft=false, last=0, hold=Date.now()+900+(+box.dataset.kpd||0), seen=true, raf=0;
     const loopW=()=>row.children[items.length].offsetLeft-row.children[0].offsetLeft;
-    const pause=()=>{ hold=Infinity }, resume=()=>{ hold=Date.now()+2500; x=box.scrollLeft };
+    const pause=()=>{ hold=Infinity; v=0 }, resume=()=>{ hold=Date.now()+1500; x=box.scrollLeft; soft=false };
     box.addEventListener("pointerdown",pause,{passive:true}); box.addEventListener("touchstart",pause,{passive:true});
     ["pointerup","pointercancel","touchend","touchcancel"].forEach(ev=>box.addEventListener(ev,resume,{passive:true}));
     box.addEventListener("wheel",()=>{ hold=Date.now()+2500; x=box.scrollLeft },{passive:true});
-    box.addEventListener("mouseenter",pause); box.addEventListener("mouseleave",resume);
-    box.addEventListener("focusin",pause); box.addEventListener("focusout",resume);
+    box.addEventListener("mouseenter",()=>{ soft=true }); box.addEventListener("mouseleave",()=>{ soft=false; x=box.scrollLeft });
+    box.addEventListener("focusin",()=>{ soft=true }); box.addEventListener("focusout",()=>{ soft=false; x=box.scrollLeft });
     if("IntersectionObserver" in window) new IntersectionObserver(es=>{ seen=es[0].isIntersecting; if(seen&&!raf) raf=requestAnimationFrame(step) }).observe(box);
     if(rev){ const L0=loopW(); x=Math.max(0,L0-box.clientWidth); box.scrollLeft=x }
     function step(t){ raf=0; if(!box.isConnected) return; if(!seen||document.hidden){ last=0; return }
       const dt=last?Math.min(64,t-last):0; last=t;
-      if(Date.now()>=hold){ const L=loopW(); x+=dt/1000*sp; if(L>0&&x>=L) x-=L; if(L>0&&x<0) x+=L; box.scrollLeft=x }
-      else { const L=loopW(); if(L>0&&box.scrollLeft>=L){ box.scrollLeft-=L; x=box.scrollLeft } else if(L>0&&rev&&box.scrollLeft<=0){ box.scrollLeft+=L; x=box.scrollLeft } }
+      if(Date.now()>=hold){ const L=loopW(), tg=soft?0:sp; v+=(tg-v)*Math.min(1,dt/1000*(soft?3:1.6)); x+=dt/1000*v; if(L>0&&x>=L) x-=L; if(L>0&&x<0) x+=L; box.scrollLeft=x }
+      else { v=0; const L=loopW(); if(L>0&&box.scrollLeft>=L){ box.scrollLeft-=L; x=box.scrollLeft } else if(L>0&&rev&&box.scrollLeft<=0){ box.scrollLeft+=L; x=box.scrollLeft } }
       raf=requestAnimationFrame(step) }
     document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&!raf) raf=requestAnimationFrame(step) });
     raf=requestAnimationFrame(step) }
@@ -5367,6 +5432,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v160","2026-12-10",["登录框和首页签到卡改成深青星芒配色加小鹿，签到有回弹、星星和加分飘字（New login box and check-in card with a check-in burst）","单卡页「全部卡价」按钮手机不再超出卡框；行情和单卡页按钮去掉反光（Price-button fix on phones; no more glare on market buttons）","行情单卡加画师资料和同画师作品；「查看全部卡表」按钮轻浮起（Illustrator info on market card pages）","预购横幅改深青森林配暖金，预购「+」跟商店一样；首页 logo 不再浮动；TOP 10 滚得更慢更顺，鼠标移上去慢慢停（New pre-order colours, still logo, smoother TOP 10）","后台五区权限：后台货架只改资料，下架区定价成本库存和三个去向，上架区只下架、改价、换照片，预购上架区只监看（Admin zone permissions）"]],
  ["v159.2","2026-12-07",["后台订单页最上面加「今天要办」：付款待核对、预购订金 / 尾款待核对、待寄出、代组待报价、评价和晒卡待审核、库存快没了，按「去处理」直接跳过去（Admin \"To do today\" panel)"]],
  ["v159.1","2026-12-07",["每周更新：斯图加特区域赛结果和前八、接下来的大赛日程、TCG Pocket 新系列消息，数据日期改为 12 月 7 日；卡价沿用 11 月 22 日的 TCGdex 数据（这次读不到）（Weekly update: Stuttgart results, upcoming events, news; prices unchanged from 22 Nov)"]],
  ["v159","2026-12-06",["改善方面 27 v2：没定价的商品一律留在后台货架，前台看不到；后台货架直接填成本和售价（No-price items stay on the back shelf and never show in the shop)","修好后台商品卡的按钮被藏起来（下架区看不到「推入预购」就是这个原因）；下架区可以单选或批量：退回后台货架、推入上架区、推入预购下架区、列为进货（Fixed hidden buttons on admin product cards; batch actions in Unlisted)","预购下架区：没有订单的可以取消删除，已有订单的锁进「已有订单 · 预购保留区」，可以看顾客名单并逐个通知补尾款（Pre-orders with orders are locked and keep a customer list)","前台预购写明「预计到货（不保证）」和「未到货 100% 全额退款」（Estimated arrival and full refund guarantee shown)","现货下架不会再把预购也藏起来，两条轨分开（Unlisting stock no longer hides the pre-order)","后台点选、勾选、填库存后画面停在原来位置，不再跳走（Admin no longer jumps when you tick or edit)"]],
@@ -6857,7 +6923,7 @@ function cartPreFix(){ let ch=0; cart.forEach(c=>{ const p=PM[c.id]; if(p&&!p.sv
 /* ===== 2026-12-06 改善方面 27：商品管理 = 现货三步（后台货架 → 下架区 → 上架区）+ 预购两区（预购下架区 → 预购上架区） =====
    一件商品在现货轨只会在一个区；预购是另一条轨（CAT.items[id].pre），同一件可以同时在上架区和预购上架区。 */
 const ZONES=[["draft","后台货架","Back shelf","现货 1","Stock 1"],["off","下架区","Unlisted","现货 2","Stock 2"],["on","上架区","Listed","现货 3","Stock 3"],["poff","预购下架区","Pre-order setup","预购 1","Pre 1"],["pon","预购上架区","Pre-order live","预购 2","Pre 2"]];
-function zoneOf(p){ const x=own(CAT.items,p.id)?CAT.items[p.id]:null; if((x&&x.stage==="draft")||!(p.svc||p.price>0)||(p.added&&!(p.n&&p.price>0))) return "draft"; return nowSell(p)?"on":"off" }
+function zoneOf(p){ const x=own(CAT.items,p.id)?CAT.items[p.id]:null; if(x&&x.stage==="draft") return "draft"; if(!(p.svc||p.price>0)||(p.added&&!(p.n&&p.price>0))) return x&&x.stage==="off"&&(p.n||p.zh)?"off":"draft"; return nowSell(p)?"on":"off" }
 function pzoneOf(p){ const c=preCfg(p); if(!c) return ""; return c.on&&preSt(p)!=="end"?"pon":"poff" }
 const inZ=(p,z)=>z==="pon"||z==="poff"?pzoneOf(p)===z:zoneOf(p)===z;
 const soldOut=p=>{ const x=own(CAT.items,p.id)?CAT.items[p.id]:null; return p.stock===0&&!(x&&x.off===true)&&p.price>0 };
@@ -6882,7 +6948,7 @@ function zCard(p){ const z=ui.aps, x=own(CAT.items,p.id)?CAT.items[p.id]:{}, sel
   return `<div class="prod acard zc z-${z}${sel?" sel":""}">${head}<div class="info">${nm}${body}<div class="foot afoot">${act}</div></div></div>` }
 /* 动作 */
 document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-zgo],[data-zpre],[data-zrk],[data-ppub],[data-prm],[data-parr]"); if(!t||!owner) return; const ds=t.dataset;
-  if(ds.zgo){ const id=ds.id, p=PM[id]; if(!p) return; if(ds.zgo==="off"&&!(p.n&&p.price>0)) return toast("先填好英文名和售价，才能推入下架区"); if(ds.zgo==="off"&&pfCost(id)[0]==null) return toast("先填进货成本，才能推入下架区"); return Promise.resolve(stSet([id],x=>{ x.off=true; if(ds.zgo==="draft") x.stage="draft"; else delete x.stage })).then(()=>toast(ds.zgo==="off"?"已推入下架区":"已退回后台货架")) }
+  if(ds.zgo){ const id=ds.id, p=PM[id]; if(!p) return; if(ds.zgo==="off"&&!(p.n||p.zh)) return toast(BT("先填好商品名字，才能推入下架区","Add a name first")); return Promise.resolve(stSet([id],x=>{ x.off=true; x.stage=ds.zgo==="draft"?"draft":"off" })).then(()=>toast(ds.zgo==="off"?"已推入下架区":"已退回后台货架")) }
   if(ds.zpre){ const id=ds.zpre, p=PM[id]; return Promise.resolve(stSet([id],x=>{ x.pre={on:0,eta:"",price:p.price||0,at:0,stop:0} })).then(()=>{ ui.aps="poff"; ui.aedit=id; ui.apreF=id; render(); setTimeout(()=>{ const f=document.getElementById("apre-"+id); if(f) f.scrollIntoView({block:"center"}); const cb=document.getElementById("a-pon-"+id); if(cb) cb.checked=false },80); toast("已放进预购下架区，填好设定再发布") }) }
   if(ds.zrk){ const id=ds.zrk; let on; return Promise.resolve(stSet([id],x=>{ on=!x.rk; if(on) x.rk=1; else delete x.rk })).then(()=>toast(on?"已列为进货，在「进货」货架看得到":"已从进货区拿掉")) }
   if(ds.ppub){ const p=PM[ds.ppub], c=preCfg(p)||{}; if(!c.eta) return toast("先按「编辑预购」填预计到货月份"); if(!(prePrice(p)>0)) return toast("先填预购价"); if(c.end&&preEndAt(c)<=Date.now()) return toast("截止时间已经过了，先在「编辑预购」改截止时间");
@@ -6971,9 +7037,9 @@ document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closes
   if(ds.pcl){ ui.pcl={...(ui.pcl||{}),[ds.pcl]:!(ui.pcl&&ui.pcl[ds.pcl])}; return render() }
   if(ds.parr1){ const [u,oid]=ds.parr1.split("|"); return Promise.resolve(saveAdm(u,oid,{status:"arrived",arrivedAt:Date.now()})).then(()=>{ preMail(u,oid,"arr"); toast("已通知这位顾客补尾款"); render() }).catch(()=>toast("保存失败，请再试")) }
   if(ds.zb){ let ids=Object.keys(ui.asel||{}).filter(id=>ui.asel[id]&&PM[id]); if(!ids.length) return; let skip=0;
-    if(ds.zb==="off"){ const ok=ids.filter(id=>{ const p=PM[id]; return p.n&&p.price>0&&pfCost(id)[0]!=null }); skip=ids.length-ok.length; ids=ok }
+    if(ds.zb==="off"){ const ok=ids.filter(id=>{ const p=PM[id]; return p.n||p.zh }); skip=ids.length-ok.length; ids=ok }
     if(!ids.length) return toast("选中的商品都还没填好名字、成本和售价");
-    const fn={off:x=>{ x.off=true; delete x.stage },draft:x=>{ x.off=true; x.stage="draft" },pre:(x,p)=>{ if(!pzoneOf(p)) x.pre={on:0,eta:"",price:p.price||0,at:0,stop:0} },rk:x=>{ x.rk=1 }}[ds.zb];
+    const fn={off:x=>{ x.off=true; x.stage="off" },draft:x=>{ x.off=true; x.stage="draft" },pre:(x,p)=>{ if(!pzoneOf(p)) x.pre={on:0,eta:"",price:p.price||0,at:0,stop:0} },rk:x=>{ x.rk=1 }}[ds.zb];
     ui.asel={}; return Promise.resolve(stSet(ids,fn)).then(()=>{ toast({off:`已推入下架区 ${ids.length} 件`,draft:`已退回后台货架 ${ids.length} 件`,pre:`已推入预购下架区 ${ids.length} 件，去那里填设定再发布`,rk:`已列为进货 ${ids.length} 件`}[ds.zb]+(skip?`；${skip} 件缺名字、成本或售价，留在原处`:"")); render() }) } });
 /* 后台点选、勾选、填库存后，画面停在你点的那个位置，不会因为上面多了一块而跳走 */
 let ZANC=null;
@@ -7004,6 +7070,45 @@ function todoBox(){ if(!(owner&&admAllowed("orders"))) return ""; const L=todoLi
   return `<section class="todo" aria-label="${BT("今天要办","To do today")}"><h3>${B("今天要办","To do today")}</h3>${L.length?L.map(x=>`<a href="#admin" class="todoi" data-todo="${x[5]}" data-tf="${x[6]}"><span class="todon">${x[0]}</span><span class="todot"><b>${B(x[1],x[2])}</b><small>${B(x[3],x[4])}</small></span><span class="todog">${B("去处理","Go")} →</span></a>`).join(""):`<p class="muted" style="margin:0">${B("都处理好了，今天没有要办的事。","All clear, nothing to do today.")}</p>`}</section>` }
 { const f=V.admin; V.admin=()=>{ const h=f(); if(!(owner&&route==="admin"&&ui.atab==="orders")) return h; const i=h.indexOf(`<nav class="ashelf"`), j=i<0?-1:h.indexOf("</nav>",i); return j<0?todoBox()+h:h.slice(0,j+6)+todoBox()+h.slice(j+6) } }
 document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("[data-todo]"); if(!a||!owner) return; e.preventDefault(); ui.atab=a.dataset.todo; if(a.dataset.tf) ui.ofil=a.dataset.tf; if(a.dataset.todo==="stock") ui.stv2=""; ZANC=null; render(); scrollTo({top:0}) });
+
+/* ===== 2026-12-10 v3 终版第一、二部分 ===== */
+/* 1.2 签到：按下回弹 + 星芒粒子 + 加分飘字 */
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".hci-b[data-ci]"); if(!b||isGuest()||ciDone()) return; const r=b.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, R0=rules();
+  b.classList.remove("cipop"); void b.offsetWidth; b.classList.add("cipop");
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const fx=document.createElement("div"); fx.className="cifx"; fx.style.left=cx+"px"; fx.style.top=cy+"px"; fx.setAttribute("aria-hidden","true");
+  for(let i=0;i<14;i++){ const s=document.createElement("i"), a=i/14*Math.PI*2+Math.random()*.4, d=48+Math.random()*58; s.style.setProperty("--dx",Math.cos(a)*d+"px"); s.style.setProperty("--dy",Math.sin(a)*d-18+"px"); s.style.setProperty("--d",(Math.random()*.12)+"s"); if(i%3===0) s.className="g"; fx.appendChild(s) }
+  const t=document.createElement("b"); t.textContent="+"+R0.ciPts+" "+BT("分","pts"); fx.appendChild(t); document.body.appendChild(fx); setTimeout(()=>fx.remove(),1400) },true);
+/* 1.5 行情单卡：补画师资料（名字、我们卡表里这位画师的卡数和其他作品） */
+function artSec(c){ if(!c||!c.art) return ""; const L=Object.values(CARDS).filter(x=>x.art===c.art), sets=[...new Set(L.map(x=>x.s))], oth=L.filter(x=>x.k!==c.k).sort((a,z)=>(cRM(z)||0)-(cRM(a)||0)).slice(0,8);
+  return `<section class="stack sec artsec" style="gap:10px">${H2("画师","Illustrator")}<dl class="cfacts">${RARX[c.r]?`<div><dt>${B("稀有度","Rarity")}</dt><dd>${rarB(c.r)} ${B(RARX[c.r][0],RARX[c.r][1])}</dd></div>`:""}<div><dt>${B("种类","Type")}</dt><dd>${kindTxt(c,1)}</dd></div>${c.hp?`<div><dt>HP</dt><dd>${esc(c.hp)}</dd></div>`:""}<div><dt>${B("插画师","Illustrator")}</dt><dd><b>${esc(c.art)}</b></dd></div></dl>
+  <p class="muted" style="margin:0">${B(`本站卡表里有 ${L.length} 张 ${esc(c.art)} 画的卡，分布在 ${sets.length} 个系列。`,`Our card lists have ${L.length} cards by ${esc(c.art)} across ${sets.length} sets.`)}</p>
+  ${oth.length?`<div class="topv">${oth.map(x=>`<a href="#card/${x.k}"><span class="tvi">${cImg(x)}</span><b>${esc(cN(x))}</b><small>${esc(x.s)}</small></a>`).join("")}</div>`:""}</section>` }
+{ const f=V.card; V.card=()=>{ const h=f(), c=CARDS[ui.card]; if(!c) return h; const i=h.indexOf('<section class="stack sec cpanel"'); return i<0?h+artSec(c):h.slice(0,i)+artSec(c)+h.slice(i) } }
+/* 第二部分：后台商品五区权限收口 */
+const zMoney=(p,ed)=>{ const [cst]=pfCost(p.id), pr=p.price||0, prof=cst!=null&&pr>0?r2(pr-cst):null;
+  return `<dl class="zkv"><div><dt>${B("售价","Price")}</dt><dd>${ed.pr?`<input data-rprice="${esc(p.id)}" inputmode="decimal" value="${pr?pr.toFixed(2):""}" placeholder="${BT("未定价","Not priced")}" aria-label="${BT("售价","Price")}">`:pr?rm(pr):B("未定价","Not priced")}</dd></div><div><dt>${B("成本","Cost")}</dt><dd>${ed.cs?`<input data-rcost="${esc(p.id)}" inputmode="decimal" value="${cst!=null?cst.toFixed(2):""}" placeholder="RM" aria-label="${BT("进货成本","Cost")}">`:cst!=null?rm(cst):"—"}</dd></div><div><dt>${B("毛利","Profit")}</dt><dd>${prof==null?"—":`${rm(prof)} <small class="${prof<0?"neg":""}">${Math.round(prof/pr*100)}%</small>`}</dd></div><div><dt>${B("现货库存","Stock")}</dt><dd>${ed.st?`<input data-astk="${p.id}" type="number" min="0" step="1" inputmode="numeric" value="${p.stock==null?"":p.stock}" placeholder="${BT("未填","Not set")}" aria-label="${BT("库存","Stock")}">`:p.stock==null?B("未填","Not set"):p.stock}</dd></div></dl>` };
+zCard=function(p){ const z=ui.aps, x=own(CAT.items,p.id)?CAT.items[p.id]:{}, sel=!!(ui.asel&&ui.asel[p.id]), pz=z==="pon"||z==="poff", [cst]=pfCost(p.id);
+  const tags=[]; if(!pz){ if(z==="off"&&soldOut(p)) tags.push([BT("已售完","Sold out"),"bad"]); if(z!=="draft"&&cst==null) tags.push([BT("成本未填","No cost"),"bad"]); if(z==="off"&&!(p.price>0)) tags.push([BT("未定价","No price"),"bad"]); if(pzoneOf(p)==="pon") tags.push([BT("也在预购","Also pre-order"),"pre"]); if(x.rk) tags.push([BT("在进货区","Restock"),"ok"]) } else { const st=preSt(p), sx=PRESTX[st]||PRESTX[""]; tags.push([sx[0],sx[1]==="ok"?"pre":sx[1]]); if(zoneOf(p)==="on") tags.push([BT("现货也在卖","In stock too"),"ok"]) }
+  const head=`${!pz?`<label class="asel" title="选择"><input type="checkbox" data-asel="${p.id}" ${sel?"checked":""} aria-label="选择 ${esc(p.n||"新商品")}"><span>${B("选择","Select")}</span></label>`:""}<div class="pic"><img loading="lazy" src="${simg(p)}" alt=""><span class="atags">${tags.map(t=>`<i class="${t[1]}">${t[0]}</i>`).join("")}</span></div>`;
+  const nm0=esc(PZ(p)||BT("（未命名新商品）","(Unnamed item)")), nm=`${p.lng?`<span class="lgc lg-${{"日文版":"ja","中文版":"zh"}[p.lng]||"en"}">${esc(lngT(p.lng))}</span>`:""}${z==="draft"?`<button type="button" class="linkbtn nm" data-aedit="${p.id}">${nm0}</button>`:`<b class="nm">${nm0}</b>`}<div class="muted set">${p.s?slogo(p.s):""}<span>${esc(p.s||"")}</span></div>`;
+  let body="", act="";
+  if(z==="draft"){ body=`<dl class="zkv"><div><dt>${B("类别","Type")}</dt><dd>${CATS[p.c]?B(CATS[p.c][0],CATS[p.c][1]):"—"}</dd></div><div><dt>${B("编号","Code")}</dt><dd>${esc(p.code||poJpCode(p)||"—")}</dd></div><div class="zw"><dt>${B("售价、成本、库存","Price, cost, stock")}</dt><dd class="muted">${B("推入下架区后再设定","Set them in Unlisted")}</dd></div></dl>`;
+    act=`<button class="sun" data-aedit="${p.id}">${B("编辑资料","Edit details")}</button><button class="pri" data-zgo="off" data-id="${p.id}">${B("推入下架区","To Unlisted")} ›</button>` }
+  else if(z==="off"){ body=zMoney(p,{pr:1,cs:1,st:1});
+    act=`<div class="z3"><button class="z3on" data-alist="${p.id}" data-on="1">${B("进入上架区","List now")}</button><button class="z3pre" ${pzoneOf(p)?"disabled":`data-zpre="${p.id}"`}>${preLogo(14)}${pzoneOf(p)?B("已在预购","On pre-order"):B("进入预购下架区","To pre-order")}</button><button class="z3back" data-zgo="draft" data-id="${p.id}">‹ ${B("退回后台货架","Back shelf")}</button></div><button class="linkbtn zrk" data-zrk="${p.id}">${x.rk?B("✓ 已在进货区（再按移出）","✓ In restock (tap to remove)"):B("＋ 列为进货","＋ Add to restock")}</button>` }
+  else if(z==="on"){ body=zMoney(p,{pr:1});
+    act=`<button data-alist="${p.id}" data-on="0">${B("下架","Unlist")}</button><label class="btn zph">${p.photo?B("换照片","Change photo"):B("上传照片","Upload photo")}<input type="file" accept="image/*" data-aphoto="${p.id}" hidden></label>` }
+  else { const c=preCfg(p)||{}, e=preEndAt(c), L=preOrders(p.id), LL=L.filter(r=>r.st!=="rejected"), lock=LL.length>0, q=LL.reduce((a,r)=>a+arr(r.o.items).filter(i=>i.id===p.id+"-pre"||i.id===p.id).reduce((s,i)=>s+clampN(i.qty,1,99),0),0), wait=L.filter(r=>r.st==="pwait").length, pp=prePrice(p), d=depOf(p), left=e?Math.ceil((e-Date.now())/864e5):null;
+    body=`<dl class="zkv"><div><dt>${B("预购价","Pre-order price")}</dt><dd>${rm(pp)}</dd></div><div><dt>${B("订金 / 尾款","Deposit / balance")}</dt><dd>${rm(d)} / ${rm(r2(pp-d))}</dd></div><div><dt>${B("非预购原价","Regular price")}</dt><dd>${c.retail?rm(c.retail):"—"}</dd></div><div><dt>${B("预计到货","Est. arrival")}</dt><dd>${c.eta?etaTxt(c.eta):"—"}</dd></div><div><dt>${z==="pon"?B("距离结束","Ends in"):B("截止","Closes")}</dt><dd>${e?(z==="pon"&&left>0?B(`剩 ${left} 天`,`${left} days left`):new Date(e).toLocaleString(isEN()?"en-MY":"zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})):B("不限","No end")}</dd></div><div><dt>${B("限量","Limit")}</dt><dd>${c.cap?c.cap:B("不限","None")}</dd></div><div class="zw"><dt>${B("累计预购","Pre-ordered")}</dt><dd>${B(`${q} 件 · ${LL.length} 单`,`${q} pcs · ${LL.length} orders`)}${wait?` · <b>${B(`${wait} 单等到货`,`${wait} waiting`)}</b>`:""}${LL.length?` <button type="button" class="linkbtn" data-pcl="${p.id}">${ui.pcl&&ui.pcl[p.id]?B("收起名单","Hide list"):B("看顾客名单","Customer list")}</button>`:""}</dd></div></dl>${LL.length&&ui.pcl&&ui.pcl[p.id]?pcList(p,LL):""}${z==="pon"?zMoney(p,{}):""}`;
+    act=z==="pon"?`${wait?`<button class="pri parr" data-parr="${p.id}" data-n="${wait}">${B(`货到了 · 通知 ${wait} 位补尾款`,`Arrived · notify ${wait}`)}</button>`:""}<button data-preend="${p.id}">${B("下架预购","Close pre-order")}</button>`
+      :`<button class="sun" data-apre="${p.id}">${B("编辑预购设定","Edit pre-order")}</button>${wait?`<button class="pri parr" data-parr="${p.id}" data-n="${wait}">${B(`货到了 · 通知 ${wait} 位补尾款`,`Arrived · notify ${wait}`)}</button>`:""}<button class="pri" data-ppub="${p.id}">${B("发布预购","Publish")} ›</button>${lock?`<span class="zlock">🔒 ${B(`已有 ${LL.length} 张订单，不能删除`,`${LL.length} orders, can't delete`)}</span>`:`<button class="linkbtn tdel" data-prm="${p.id}">${B("取消删除预购","Delete pre-order")}</button>`}` }
+  return `<div class="prod acard zc z-${z}${sel?" sel":""}">${head}<div class="info">${nm}${body}<div class="foot afoot">${act}</div></div></div>` };
+/* 编辑窗：后台货架只改基本资料（不显示售价、库存、预购）；预购下架区只改预购设定 */
+document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-aedit],[data-apre],[data-zpre]"); if(!t) return; ui.aem=t.dataset.aedit?"basic":"pre" },true);
+{ const f=aeditPop; aeditPop=function(){ const h=f.apply(this,arguments); return h?h.replace('<div class="aedit" role="dialog"',`<div class="aedit am-${ui.aem||"basic"}" role="dialog"`):h } }
+/* 没售价的不能上架 */
+{ const f=setListed; setListed=function(ids,on){ if(on){ const bad=ids.filter(id=>PM[id]&&!PM[id].svc&&!(PM[id].price>0)); if(bad.length){ ids=ids.filter(id=>!bad.includes(id)); toast(BT(`${bad.length} 件还没填售价，先在下架区填好再上架`,`${bad.length} items have no price yet`)); if(!ids.length) return } } return f.call(this,ids,on) } }
 
 /* v144 手机：首页铺满屏幕、右边位置提示、聚光灯慢慢自己滚 */
 (function(){ const mob=()=>innerWidth<=640, RM=matchMedia("(prefers-reduced-motion:reduce)");
@@ -7117,7 +7222,7 @@ let pgT=0; window.addEventListener("hashchange",()=>{ const v=document.getElemen
   if(0) setInterval(()=>{ if(RM.matches||document.hidden) return; const h=document.querySelector(".hcols"); if(!h||!vis(h)) return;
     const no=[...document.querySelectorAll(".hero .hlogo,.hero h1.tag,.hero-cta4")].map(e=>e.getBoundingClientRect()), hit=r=>no.some(q=>r.left<q.right+16&&r.right>q.left-16&&r.top<q.bottom+16&&r.bottom>q.top-16);
     const ims=[...h.querySelectorAll(".hct img:not(.clr)")].filter(im=>vis(im)&&!hit(im.getBoundingClientRect())); for(let k=0;k<2&&ims.length;k++){ const im=ims.splice(Math.floor(Math.random()*ims.length),1)[0]; im.classList.add("clr"); setTimeout(()=>im.classList.remove("clr"),3200+Math.random()*2200) } },1900);
-  (function shine(){ setTimeout(()=>{ if(!RM.matches&&!document.hidden){ const l=[...document.querySelectorAll(".ktmq .kti:not(.shn)")].filter(vis); if(l.length){ const k=l[Math.floor(Math.random()*l.length)]; k.classList.add("shn"); setTimeout(()=>k.classList.remove("shn"),2600) } } shine() },2600+Math.random()*4200) })();
+  (function shine(){ return; setTimeout(()=>{ if(!RM.matches&&!document.hidden){ const l=[...document.querySelectorAll(".ktmq .kti:not(.shn)")].filter(vis); if(l.length){ const k=l[Math.floor(Math.random()*l.length)]; k.classList.add("shn"); setTimeout(()=>k.classList.remove("shn"),2600) } } shine() },2600+Math.random()*4200) })();
 })();
 
 /* hero spotlight follows the pointer (fine pointers only, off for reduced motion) */
@@ -7310,6 +7415,9 @@ readHash(); initStore(); initExtra(); initLucky(); initFaq(); initPay(); setTime
     ['[data-spdel]',["确认删除这个供应商价格？删除后不能恢复。","Delete this supplier price? This can't be undone."]],
     ['[data-rwsent="1"]',["确认这份会员奖励已经安排好？","Mark this reward as arranged?"]],
     ['[data-rwsave]',["确认保存会员奖励？保存后顾客马上看得到。","Save member rewards? Customers will see them right away."]],
+    ['[data-alist]',el=>{ const p=PM[el.dataset.alist], n=p?PN(p):""; return el.dataset.on==="1"?[`确认把「${n}」放进上架区？顾客马上看得到、买得到。`,"List this item in the shop now?"]:[`确认把「${n}」下架？顾客马上看不到。`,"Unlist this item now?"] }],
+    ['[data-zgo]',el=>{ const p=PM[el.dataset.id], n=p?PN(p):""; return el.dataset.zgo==="off"?[`确认把「${n}」推入下架区？之后在下架区定售价、成本和库存。`,"Move this item to Unlisted?"]:[`确认把「${n}」退回后台货架？`,"Move this item back to the back shelf?"] }],
+    ['[data-zpre]',el=>{ const p=PM[el.dataset.zpre], n=p?PN(p):""; return [`确认把「${n}」推入预购下架区？现货不受影响，发布前顾客看不到预购。`,"Move this item to pre-order (unpublished)?"] }],
     ['[data-abulk="1"]',["确认把选中的商品全部上架？","List all selected products?"]],
     ['[data-abulk="0"]',["确认把选中的商品全部下架？","Unlist all selected products?"]],
     ['[data-lkdel]',["确认删除这台娃娃机？","Delete this claw machine?"]],
