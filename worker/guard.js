@@ -56,7 +56,7 @@ function liveProducts(D, cat) {
     if (typeof x.pre === "string" && /^\d{4}-\d{2}$/.test(x.pre)) q.pre = x.pre;
     if (typeof x.packs === "number" && x.packs >= 0) q.k = x.packs;
     if (typeof x.rd === "string" && /^\d{4}-\d{2}(-\d{2})?$/.test(x.rd)) q.d = x.rd;
-    q.on = !x.hidden && q.p > 0 && (typeof x.off === "boolean" ? !x.off : (p.c !== "single" && !p.z));
+    q.on = !x.hidden && x.stage !== "draft" && q.p > 0 && (typeof x.off === "boolean" ? !x.off : (p.c !== "single" && !p.z));
     return q;
   });
 }
