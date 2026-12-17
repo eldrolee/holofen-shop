@@ -4199,13 +4199,19 @@ function shopCp(code,u,sub,at,skip,phone){ const T=(z,e)=>isEN()?e:z; code=cpNor
 function lines(o,a){ const snap=a&&a.snap&&typeof a.snap==="object"?a.snap:null;
   const items=arr(o.items).filter(c=>c&&(item(c.id)||(typeof c.n==="string"&&num(c.p)>0))).slice(0,100).map(c=>{const p=item(c.id); if(!p){ const sp=snap&&own(snap,c.id)?num(snap[c.id]):NaN; return {id:c.id,name:cleanTxt(c.n,160),price:isFinite(sp)?sp:num(c.p),qty:clampN(c.qty,1,99),gone:1} }const sp=snap&&own(snap,c.id)?num(snap[c.id]):NaN;const r={id:c.id,name:p.svc?(lang==="en"?p.en:p.n):PN(p)+(lang==="en"?" ("+p.s+")":"（"+p.s+"）"),price:isFinite(sp)?sp:p.price,qty:p.svc?1:clampN(c.qty,1,99)}; if(p.svc&&c.brief&&typeof c.brief==="object") r.brief=c.brief; { const op=num(c.op); if(op>r.price) r.op=op } return r});
   return [items,items.reduce((t,c)=>t+c.price*c.qty,0)] }
+/* v163.1 店主 12-10 选的「商店积分 + 盲盒幻鹿币合成一个余额」：店主在后台按「合并」后（hb_cfg.uni_at），余额只看服务器 hb_wallet.free；
+   以前的记录照旧算，只用来核对合并前的旧抵扣，合并那一刻的余额已一次过转进服务器。合并后：送达订单和集章由后台自动入账，签到、结账抵扣、夹娃娃、兑换都在服务器扣。 */
+var UNI={at:0,me:null,ci:false,bal:{},refs:null,adm:null};
+const uniOn=()=>UNI.at>0;
+const uniRef=(u,k)=>{ const S=u===XU?UNI.refs:UNI.adm; return S?S.has("sp:"+u+":"+k):(u===XU) };
 /* 会员幻鹿币：只从店主确认过的已送达订单算出来，不存在顾客能改的地方。抵扣按下单先后核对，超出余额的一律不算。 */
 function member(u){ const R=rules(), os=arr((all[u]||{}).orders), me=(typeof MEALL!=="undefined"&&MEALL[u])||{}, bm=clampN(me.bm,0,12), bmAt=num(me.bmAt)||0;
-  const del=[]; os.forEach(o=>{ const [st,a]=rawStatus(u,o); if((st==="delivered"||st==="done")&&!a.test) del.push({at:num(o.at)||0,sub:lines(o,a)[1]}) }); del.sort((x,y)=>x.at-y.at);
+  const del=[]; os.forEach(o=>{ const [st,a]=rawStatus(u,o); if((st==="delivered"||st==="done")&&!a.test) del.push({at:num(o.at)||0,sub:lines(o,a)[1],id:cleanId(o.id)}) }); del.sort((x,y)=>x.at-y.at);
+  const cut=UNI.at||0, pre=t=>!cut||t<cut;
   /* 2026-11-20 加紫晶小鹿、耀金小鹿：门槛填 0 = 还没开放（待店主确认） */
   const tierOf=s=>R.royal>0&&s>=R.royal?["耀金小鹿","Solar Gold Deer",R.royalX||R.blackX||R.goldX]:R.black>0&&s>=R.black?["紫晶小鹿","Amethyst Deer",R.blackX||R.goldX]:s>=R.gold?["翡翠小鹿","Emerald Deer",R.goldX]:s>=R.silver?["银白小鹿","Silver Deer",R.silverX]:["初芽小鹿","Sprout Deer",1];
   const win=(t,before)=>del.filter(d=>d.at>=winStart(t)&&(before?d.at<t:true)).reduce((a,d)=>a+d.sub,0);
-  let earned=0; del.forEach(d=>{ const bd=bm&&d.at>=bmAt&&new Date(d.at).getMonth()+1===bm?R.bdayX:1; earned+=Math.floor(d.sub*R.earn*tierOf(win(d.at,1))[2]*bd) });
+  let earned=0; const per={}; del.forEach(d=>{ const bd=bm&&d.at>=bmAt&&new Date(d.at).getMonth()+1===bm?R.bdayX:1, e=Math.floor(d.sub*R.earn*tierOf(win(d.at,1))[2]*bd); per[d.id]=e; earned+=e });
   if(typeof ciPoints==="function"&&typeof LUCKY!=="undefined") earned+=ciPoints(u,R);
   if(typeof stampGot==="function"&&typeof LUCKY!=="undefined") earned+=stampGot(u).filter(g=>g.k==="pts").reduce((a,g)=>a+g.n,0);
   const spend=win(Date.now()), life=del.reduce((a,d)=>a+d.sub,0), tier=tierOf(spend);
@@ -4216,9 +4222,11 @@ function member(u){ const R=rules(), os=arr((all[u]||{}).orders), me=(typeof MEA
   const RW=(typeof LUCKY!=="undefined"&&LUCKY.rewards)||[];
   arr(me.rdm).forEach(r=>{ if(!r||typeof r!=="object") return; const rw=RW.find(x=>x.id===r.r), pts=clampN(r.pts,0,1e7); if(rw&&pts>=rw.pts) ev.push({at:num(r.at)||0,rd:{...r,pts}}) }); ev.sort((x,y)=>x.at-y.at);
   const rdOk={};
-  ev.forEach(e=>{ if(e.rd){ if(e.rd.pts<=left){ left-=e.rd.pts; rdOk[e.rd.n]=1 } return } if(e.d){ if(e.d.cost<=left){ left-=e.d.cost; e.d.paid=true } return } const o=e.o; const pts=clampN(o.pointsUsed,0,1e7); if(!pts) return; const st=rawStatus(u,o)[0]; if(st==="rejected") return; if(pts%R.redeemPts===0&&pts<=left){ ok[cleanId(o.id)]=pts; left-=pts } });
+  ev.forEach(e=>{ if(!pre(e.at)){ if(e.rd){ if(uniRef(u,"rd:"+e.rd.n)) rdOk[e.rd.n]=1; return } if(e.d){ if(!e.d.cost||uniRef(u,"ld:"+e.d.n)) e.d.paid=true; return } const o=e.o, pts=clampN(o.pointsUsed,0,1e7); if(pts&&rawStatus(u,o)[0]!=="rejected"&&uniRef(u,"co:"+cleanId(o.id))) ok[cleanId(o.id)]=pts; return }
+    if(e.rd){ if(e.rd.pts<=left){ left-=e.rd.pts; rdOk[e.rd.n]=1 } return } if(e.d){ if(e.d.cost<=left){ left-=e.d.cost; e.d.paid=true } return } const o=e.o; const pts=clampN(o.pointsUsed,0,1e7); if(!pts) return; const st=rawStatus(u,o)[0]; if(st==="rejected") return; if(pts%R.redeemPts===0&&pts<=left){ ok[cleanId(o.id)]=pts; left-=pts } });
+  const legacy=left; if(cut) left=u===XU?(UNI.me==null?0:UNI.me):(UNI.bal[u]==null?0:UNI.bal[u]);
   const next=spend<R.silver?["银白小鹿",R.silver-spend]:spend<R.gold?["翡翠小鹿",R.gold-spend]:R.black>R.gold&&spend<R.black?["紫晶小鹿",R.black-spend]:R.royal>Math.max(R.gold,R.black)&&spend<R.royal?["耀金小鹿",R.royal-spend]:null;
-  return {spend,life,earned,left,ok,tier,next,R,bm,rdOk} }
+  return {spend,life,earned,left,ok,tier,next,R,bm,rdOk,per,legacy} }
 function eff(u,o){
   const id=cleanId(o.id), [st,a]=rawStatus(u,o);
   const [items,sub]=lines(o,a), svcOnly=items.length>0&&items.every(c=>(item(c.id)||{}).svc);
@@ -5633,7 +5641,10 @@ function aeditPop(){ const ed=ui.aedit&&own(PM,ui.aedit)?PM[ui.aedit]:null; retu
 function admMembers(){
   const R=rules(), us=Object.keys(all).map(u=>[u,member(u),arr(all[u].orders).length]).sort((a,b)=>b[1].spend-a[1].spend);
   const fld=(k,t,st)=>`<label class="f">${t}<input id="r-${k}" type="number" min="0" step="${st||1}" value="${R[k]}"></label>`;
-  return `${H2("会员幻鹿币规则","Holo Coins rules")}<p class="muted">幻鹿币只按店主标记「已送达」的订单算，顾客自己改不了。下面的数字是建议的起步值，还没定案，你可以随时改。</p>
+  const isO=window.HOLO_AUTH&&HOLO_AUTH.role&&HOLO_AUTH.role()==="owner", legT=us.reduce((a,x)=>a+Math.max(0,x[1].legacy),0);
+  const uniBox=uniOn()?`<div class="panel stack"><h3 style="margin:0">一个余额：已合并 ✓</h3><p class="muted" style="margin:0">${fdt(UNI.at)} 起，商店幻鹿币和盲盒幻鹿币是同一个余额，记在服务器。送达订单和集章会自动入账；签到、结账抵扣、夹娃娃、兑换都从这个余额扣；订单被拒会自动退回。</p></div>`
+   :`<div class="panel stack"><h3 style="margin:0">把商店幻鹿币和盲盒幻鹿币合成一个余额</h3><p class="muted" style="margin:0">按下去会把 ${us.length} 位有订单的会员现在的商店幻鹿币（共 ${legT} 个）一次过转进服务器余额，加在盲盒幻鹿币上面。之后全站只看这一个余额，签到也只剩一个。</p>${isO?`<div><button class="pri" data-unimig="1">合并成一个余额</button></div>`:`<p class="muted" style="margin:0">只有店主能按。</p>`}</div>`;
+  return `${uniBox}${H2("会员幻鹿币规则","Holo Coins rules")}<p class="muted">幻鹿币只按店主标记「已送达」的订单算，顾客自己改不了。下面的数字是建议的起步值，还没定案，你可以随时改。</p>
   <div class="panel stack rsecs"><fieldset class="rsec"><legend>${B("买东西得幻鹿币","Holo Coins from purchases")}</legend><div class="agrid">${fld("earn","每消费 RM1 得几个幻鹿币",0.1)}</div></fieldset><fieldset class="rsec"><legend>${B("幻鹿币换折扣","Redeeming Holo Coins")}</legend><div class="agrid">${fld("redeemPts","多少幻鹿币起换")}${fld("redeemRM","换多少令吉 RM",0.5)}</div></fieldset><fieldset class="rsec"><legend>${B("会员等级（按近 12 个月消费，每月 1 日重算）","Tiers (last 12 months of spend, recalculated monthly)")}</legend><div class="tw"><table class="rtier"><thead><tr><th>${B("等级","Tier")}</th><th>${B("消费满 RM","Spend RM")}</th><th>${B("幻鹿币倍数","Holo Coins ×")}</th></tr></thead><tbody><tr><td>${B("初芽小鹿","Sprout Deer")}</td><td class="muted">${B("注册就是","On sign-up")}</td><td class="muted">×1</td></tr>${[["silver","银白小鹿","Silver Deer"],["gold","翡翠小鹿","Emerald Deer"],["black","紫晶小鹿","Amethyst Deer"],["royal","耀金小鹿","Solar Gold Deer"]].map(t=>`<tr><td>${B(t[1],t[2])}</td><td><input id="r-${t[0]}" type="number" min="0" step="1" value="${R[t[0]]}" aria-label="${BT(t[1]+" 门槛",t[2]+" spend")}"></td><td><input id="r-${t[0]}X" type="number" min="0" step="0.1" value="${R[t[0]+"X"]}" aria-label="${BT(t[1]+" 倍数",t[2]+" Holo Coins ×")}"></td></tr>`).join("")}</tbody></table></div><p class="muted" style="margin:0;font-size:12.5px">${B("紫晶小鹿、耀金小鹿的门槛填 0 = 还没开放。","0 for Black / Solar Gold Deer = not open yet.")}</p></fieldset><fieldset class="rsec"><legend>${B("生日","Birthday")}</legend><div class="agrid">${fld("bdayX","生日月下单幻鹿币倍数",0.1)}</div></fieldset><fieldset class="rsec"><legend>${B("每日签到","Daily check-in")}</legend><div class="agrid">${fld("ciPts","每天签到得几个幻鹿币")}${fld("ci3",B("连续第 3 天另外送几个幻鹿币","Bonus on day 3 in a row"))}${fld("ci7",B("连续第 7 天另外送几个幻鹿币","Bonus on day 7 in a row"))}</div><div class="agrid">${fld("ciMonD",B("一个月签满几天有月度奖励","Check-in days for the monthly reward"))}${fld("ciMon",B("月度奖励送几个幻鹿币","Monthly reward Holo Coins"))}${fld("ciYrD",B("一年签满几天有年度奖励","Check-in days for the yearly reward"))}${fld("ciYr",B("年度奖励送几个幻鹿币","Yearly reward Holo Coins"))}</div></fieldset>
   <p class="muted"><span class="en">Current rules: ${R.earn} Holo Coin per RM1; ${R.redeemPts} Holo Coins = ${rm(R.redeemRM)} off (about ${(R.redeemRM/R.redeemPts*R.earn*100).toFixed(1)}% back). Spend ${rm(R.silver)} in 12 months for Silver Deer (×${R.silverX} Holo Coins), ${rm(R.gold)} for Emerald Deer (×${R.goldX}); tiers are recalculated on the 1st of each month. Birthday-month orders earn ×${R.bdayX}. Check-in gives ${R.ciPts} Holo Coins a day, +${R.ci3} on day 3 and +${R.ci7} on day 7 of each run, +${R.ciMon} for ${R.ciMonD} days in a month and +${R.ciYr} for ${R.ciYrD} days in a year (0 turns a bonus off).</span><span class="zh">现在的规则：每 RM1 得 ${R.earn} 幻鹿币，每 ${R.redeemPts} 幻鹿币抵 ${rm(R.redeemRM)}（约回馈 ${(R.redeemRM/R.redeemPts*R.earn*100).toFixed(1)}%）；近 12 个月消费满 ${rm(R.silver)} 是银白小鹿（幻鹿币 ×${R.silverX}），满 ${rm(R.gold)} 是翡翠小鹿（×${R.goldX}），每月 1 日按最新的 12 个月重新算等级；顾客生日月下的单幻鹿币 ×${R.bdayX}；每天签到 ${R.ciPts} 幻鹿币，连续第 3 天加 ${R.ci3} 幻鹿币、第 7 天加 ${R.ci7} 幻鹿币，一个月签满 ${R.ciMonD} 天加 ${R.ciMon} 幻鹿币，一年签满 ${R.ciYrD} 天加 ${R.ciYr} 幻鹿币（填 0 就是不送；每月最多约 ${(R.ciPts*30+(R.ci3+R.ci7)*4+R.ciMon)} 幻鹿币，约 ${rm((R.ciPts*30+(R.ci3+R.ci7)*4+R.ciMon)/R.redeemPts*R.redeemRM)}）。</span></p>
   <div><button class="pri" data-rsave="1">保存规则</button></div></div>
@@ -6014,6 +6025,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v163.1","2026-12-17",["商店幻鹿币和盲盒幻鹿币可以合成一个余额，记在服务器：店主在 后台 › 用户 › 会员幻鹿币 按「合并成一个余额」后，全站只看这一个余额，签到也只剩一个 (Shop and Blind Box Holo Coins can be merged into one server-side balance from the admin page)","合并后送达订单和集章自动入账；结账抵扣、夹娃娃、兑换奖励都从服务器余额扣，不够就不让用；订单被拒会自动退回 (After merging, earnings post automatically and every spend is checked on the server)"]],
  ["v163","2026-12-17",["商店：没定价的商品不再出现在前台；后台货架可以永久删除（二次确认）；上架商品可设折扣价，订单会存下下单时的价格和折扣 (Shop: unpriced items stay off the storefront; permanent delete on the back shelf; sale prices with an order snapshot)","全站显示原价划线和折扣价，购物车显示省了多少和离优惠码门槛还差多少；30 款单包图片去掉白底 (Sale prices shown everywhere, cart savings and coupon progress; 30 single-pack images without white boxes)","首页、会员福利、签到、页脚和信任文案整理：去掉重复链接和待定字样，加入产地直采、不重封、不滤包的说明和 6 步防伪指南 (Home, perks, check-in, footer and trust copy cleaned up, plus a 6-step anti-fake guide)","登录改成 2×3 选项（电邮、Google，其余即将开放），加推荐码和 18 岁确认 (2×3 sign-in grid with referral code and 18+ confirmation)","后台：员工权限加「盲盒/夹娃娃」；评价和晒卡审核过一次就进已处理，365 天后自动清掉；爱心收藏不再跳页 (Admin: box permission, one-time reviews with 365-day cleanup; wish heart no longer jumps the page)","幻鹿森盲盒换成森林绿和奶油白：4 个通道、4 个筛选、迎新播报、通知和静音键、大厅卡片和详情页（1–4 等奖品墙、尾箱金框、吸底购买栏）、手机 3D 轮播、已开出的奖品、我的页面改成右侧抽屉 (Blind Box restyled in forest green and cream with new lobby cards, detail pages, prize wall, sticky buy bar and a side drawer for My Page)"]],
  ["v162.1","2026-12-11",["云霄宇宙主题的「反转突破到 1 等」开盒换成正式影片：伪装平静、定格、玻璃碎裂、冲刺、金色超新星，剪成 19 秒对齐原创音乐的节拍；其他档位照旧 (Sky theme reversal-to-top-tier opening now uses the real breakthrough video, synced to its music)","修正：v161.1 三支 4 等开盒影片其实被网页动画盖住，没有显示出来；现在影片会正常出现 (Fix: the v161.1 opening videos were hidden behind the CSS animation)"]],
  ["v162","2026-12-10",["盲盒独立成「幻鹿森盲盒 / Holofen Blind Box」：暗林黑金专属主题，有自己的顶栏（幻鹿币、幻鹿森币 + RM、中/EN、头像、返回商店）、幻鹿盲盒 / 会员盲盒 / 夹娃娃三通道和合规筛选、底部 4 项导航、「我的页面」（五阶等级、收藏家阶梯、拆盒记录 Draw ID、理性消费上限、动画音效、客服、条款、公司资料）(Holofen Blind Box gets its own dark-gold theme, channels, filters, bottom nav and My Page)","首页加「盲盒」大胶囊，和「商店」并列两大主入口；行情、图鉴、代组变小；卡牌墙中间和四边的白雾缩小；顶栏图标和导航放大，头像右边加黑金「幻鹿森盲盒」按钮；会员中心的入口改名「会员盲盒」(Home: Shop + Blind Box as the two main entries, less fog, bigger header with a Holofen Blind Box button)","会员五阶全站统一：初芽、银白、翡翠、紫晶、耀金小鹿；免费币统一叫「幻鹿币」（原积分、浅绿币），付费币叫「幻鹿森币」，1 币 = RM 1 并旁注 RM (Five deer tiers and coin names unified)","预购小计按 1/3 订金 × 数量（进位到分）显示，并写明到货补的尾款；数量改成 Shopee 式加减；预购四步卡不再出现价钱 (Pre-order subtotal shows the 1/3 deposit and balance; stepper; 4-step card)","后台：「盲盒/夹娃娃」独立成一区；现货/预购切换看得清楚；下架区三个按钮直排；商品详情没写内容时前台显示「待核对」；全站关闭键统一成图形 × (Admin Blind Box / Claw area, clearer pills, stacked buttons, SVG close buttons)","合规补齐：新增「退款政策」和「Cookie 政策」页、Cookie 提示条（只用必要储存）、优惠电邮一键退订页（#unsub），隐私声明补上 Google Fonts 和 jsDelivr，页脚加条款、退款、Cookie 链接 (Refund and cookie policy pages, cookie notice, one-tap unsubscribe, third-party list)"]],
@@ -6328,7 +6340,9 @@ function doDraw(mid){ if(needLogin("要先登录或注册才能玩夹娃娃机",
   const mc=machOf(r,mid==null?(ui.clawM||(r.machines[0]||{}).id||""):mid); if(!mc) return toast("请先选一台机"); const m=member(uid);
   const fr=freeLeft(XU)>0; if(!fr&&m.left<mc.cost) return toast(`幻鹿币不够，这台机要 ${mc.cost} 幻鹿币`);
   const n=Math.max(0,...arr(ME.draws).map(d=>d.n),...arr(LUCKY.log[XU]).map(d=>d.n))+1;
-  ME.draws=arr(ME.draws).concat(fr?{n,r:r.id,m:mc.id,cost:0,free:1,at:Date.now()}:{n,r:r.id,m:mc.id,cost:mc.cost,at:Date.now()}).slice(-300); ui.lastDraw=0; ui.clawBusy=n; saveMe(); setTimeout(()=>clawPlay(n),30) }
+  const go1=()=>{ ME.draws=arr(ME.draws).concat(fr?{n,r:r.id,m:mc.id,cost:0,free:1,at:Date.now()}:{n,r:r.id,m:mc.id,cost:mc.cost,at:Date.now()}).slice(-300); ui.lastDraw=0; ui.clawBusy=n; saveMe(); setTimeout(()=>clawPlay(n),30) };
+  if(uniOn()&&!fr){ ui.clawBusy=-1; return uniSpend(mc.cost,"lucky","ld:"+n).then(ok=>{ ui.clawBusy=0; if(!ok) return toast(BT("幻鹿币不够","Not enough Holo Coins")); go1() }) }
+  go1() }
 V.lucky=()=>`${H1("签到和夹娃娃机","Check-in & claw machine")}${ciPanel()}<p style="margin:0"><a href="#perks">${B("幻鹿币规则和全部会员福利","Holo Coins rules and all member perks")} ›</a></p>${luckyBody()}`;
 /* 2026-11-19 用户要：会员福利说明。一页讲完，内容全部按后台现在的设定生成；没定的写「待店主确认」；幻鹿币规则只放这里，不在别处重复 */
 V.perks=()=>{ const PSOON=()=>`<span class="psoon">${B("即将开放","Coming soon")}</span>`, R=rules(), S=STM(), F=LUCKY.free||{}, r=LUCKY.on?curRound():null, g=isGuest()||!signedIn();
@@ -6956,7 +6970,7 @@ function ciCount(ds,pre){ return ds.filter(d=>d.startsWith(pre)).length }
 function ciRun(u){ const ds=ciValid(u), today=dayStr(Date.now()); let d=ds.includes(today)?today:dayAdd(today,-1), n=0; while(ds.includes(d)){ n++; d=dayAdd(d,-1) } return n }
 function ciCycle(u){ const today=dayStr(Date.now()), done=ciValid(u).includes(today), n=ciRun(u), p=done?((n-1)%7)+1:n%7; return {p,start:dayAdd(today,-(done?p-1:p))} }
 function ciStreak(u){ return ciCycle(u).p }
-const ciDone=()=>arr(ME.ci).includes(dayStr(Date.now()));
+const ciDone=()=>arr(ME.ci).includes(dayStr(Date.now()))||(uniOn()&&UNI.ci);
 const isGuest=()=>!!window.HOLO_SB&&XU==="guest";
 /* v77 会员中心：和订单分开。等级、幻鹿币、抽奖、签到、活动计划 */
 ROUTES.add("member");
@@ -7017,8 +7031,9 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
   if(ds.rwall){ ui.rwAll=!ui.rwAll; return render() }
   if(ds.profedit){ ui.profOpen=true; location.hash="cart"; setTimeout(()=>{ const p=document.querySelector("details.prof"); if(p){ p.open=true; p.scrollIntoView({block:"start"}) } },250); return }
   if(ds.rdm){ if(needLogin("要先登录才能兑换","Please sign in to redeem")) return; const r=(LUCKY.rewards||[]).find(x=>x.id===ds.rdm&&x.on); if(!r) return; const m=member(uid); if(m.left<r.pts) return toast(isEN()?"Not enough Holo Coins":"幻鹿币不够");
-    const n=Math.max(0,...arr(ME.rdm).map(x=>x.n||0))+1; ME.rdm=arr(ME.rdm).concat({n,r:r.id,pts:r.pts,nm:r.name,at:Date.now()}).slice(-200);
-    saveMe().then(()=>{ render(); toast(isEN()?"Redeemed! We'll contact you to arrange it.":"兑换成功！店主会联系你安排。") }) } });
+    const n=Math.max(0,...arr(ME.rdm).map(x=>x.n||0))+1;
+    (uniOn()?uniSpend(r.pts,"reward","rd:"+n):Promise.resolve(true)).then(ok=>{ if(!ok) return toast(isEN()?"Not enough Holo Coins":"幻鹿币不够"); ME.rdm=arr(ME.rdm).concat({n,r:r.id,pts:r.pts,nm:r.name,at:Date.now()}).slice(-200);
+    saveMe().then(()=>{ render(); toast(isEN()?"Redeemed! We'll contact you to arrange it.":"兑换成功！店主会联系你安排。") }) }) } });
 /* v83 访客下单：不用登录也能买。按提交时自动建一个访客身份（Supabase 匿名登录），页面重载后自动填回表单再提交 */
 (function(){ let k=null; try{ k=sessionStorage.getItem("resumeCo") }catch(_){} if(!k) return; let n=0;
   const t=setInterval(()=>{ n++; if(n>40){ clearInterval(t); return } const f=document.getElementById("checkout"); if(location.hash.replace("#","")!=="cart"){ if(cart.length) location.hash="cart"; return } if(!f||!signedIn()||!MELOADED) return;
@@ -7027,6 +7042,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
     setTimeout(()=>{ if(f.reportValidity&&!f.reportValidity()) return; f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true})) },200) },250) })();
 function needLogin(zh,en){ if(!isGuest()) return false; if(window.HOLO_AUTH) HOLO_AUTH.open(); toast(isEN()?en:zh); return true }
 function doCheckin(){ if(needLogin("要先登录或注册才能签到","Please sign in or register to check in")) return; if(ciDone()) return toast("今天已经签到了"); const R=rules(), streak=ciRun(XU)+1;
+  if(uniOn()){ const b0=UNI.me||0; ui.ciBusy=1; return hbRpc("hb_earn",{p_kind:"ci"}).then(r=>{ ui.ciBusy=0; if(r.error||!r.data) return toast(BT("签到没成功，请再试一次","Check-in failed, please try again")); uniMe(r.data); ME.ci=arr(ME.ci).concat(dayStr(Date.now())).slice(-400); ui.ciNow=1; saveMe(); const g=(UNI.me||0)-b0; toast(isEN()?`Checked in +${g} Holo Coins`:`签到成功 +${g} 幻鹿币`); render() }) }
   ME.ci=arr(ME.ci).concat(dayStr(Date.now())).slice(-400); ui.ciNow=1;
   const ds=[...new Set(ciValid(XU).concat(dayStr(Date.now())))].sort(); let x=null; ciWalk(ds,R,(d,v)=>{ if(d===dayStr(Date.now())) x=v });
   const NB={"3":"第 3 天奖励","7":"第 7 天奖励",m:"月度奖励",y:"年度奖励"};
@@ -7284,8 +7300,10 @@ document.addEventListener("submit",e=>{
     if(_g==="pre"){ o.pre=1; o.eta=cart.map(c=>isPre(item(c.id))).filter(Boolean).sort().pop()||""; o.depA=r2(cart.reduce((a,c)=>{ const p=item(c.id); return a+(p&&p.preOf?depOf(p)*c.qty:0) },0)) }
     if(signedIn()){ const pf=normProf({name:o.name,phone:o.phone,ship:t.onlySvc?ME.prof.ship:(t.sh.k==="pickup"?ME.prof.ship:t.sh.k),addr:o.addr||ME.prof.addr,post:o.post||ME.prof.post,state:t.onlySvc?ME.prof.state:(o.state||ME.prof.state),at:Date.now()}); ME.prof=pf; saveMe() }
     { const mk=!!(document.getElementById("c-mkt")||{}).checked; if(mk!==ME.mkt||(o.email&&o.email!==ME.email)){ ME.mkt=mk; ME.mktAt=Date.now(); if(o.email) ME.email=o.email } }
-    cart=[]; ui.coupon=null; ui.pts=0; saveCart();
-    saveDoc(uid,{orders:arr(mine.orders).concat(o)}).then(()=>{ toast(o.pre?(isEN()?"Pre-order "+id+" placed":"预购单 "+id+" 已提交"):(isEN()?"Order "+id+" placed":"订单 "+id+" 已提交")); go(o.pre?"pre/"+id:"orders"); if(window.HOLO_SB&&HOLO_AUTH.mail){ const x=eff(uid,o); HOLO_AUTH.mail({kind:"placed",orderId:id,lines:x.items.map(c=>({n:c.name,q:c.qty,p:c.price})),sub:x.sub,fee:x.fee,off:x.off}) } });
+    const grp=cart.slice(), fin=()=>{ cart=cart.filter(c=>!grp.includes(c)); ui.coupon=null; ui.pts=0; saveCart();
+    saveDoc(uid,{orders:arr(mine.orders).concat(o)}).then(()=>{ toast(o.pre?(isEN()?"Pre-order "+id+" placed":"预购单 "+id+" 已提交"):(isEN()?"Order "+id+" placed":"订单 "+id+" 已提交")); go(o.pre?"pre/"+id:"orders"); if(window.HOLO_SB&&HOLO_AUTH.mail){ const x=eff(uid,o); HOLO_AUTH.mail({kind:"placed",orderId:id,lines:x.items.map(c=>({n:c.name,q:c.qty,p:c.price})),sub:x.sub,fee:x.fee,off:x.off}) } }) };
+    if(uniOn()&&o.pointsUsed>0){ toast(BT("正在扣幻鹿币…","Applying Holo Coins…")); uniSpend(o.pointsUsed,"checkout","co:"+id).then(ok=>{ if(!ok){ ui.pts=0; render(); return toast(BT("幻鹿币不够，已取消抵扣，请再提交一次","Not enough Holo Coins; the discount was removed, please submit again")) } fin() }); return }
+    fin();
   } finally { if(_rest.length){ cart=cart.concat(_rest); saveCart(); cdPaint() } } }
 });
 document.addEventListener("pointermove",e=>{
@@ -7740,7 +7758,45 @@ async function hbLoad(force){ if(HB.loading||(!force&&HB.pools&&Date.now()-HB.t<
     HB.pools=(p.data||[]).filter(x=>x.status!=="draft"); HB.cfg=c&&c.data||HB.cfg||{};
     const ids=HB.pools.map(x=>x.id); if(ids.length){ const z=await hbSel("hb_prizes",{in:{pool_id:ids},eq:{off:false},order:"sort"}); HB.prizes={}; (z.data||[]).forEach(x=>(HB.prizes[x.pool_id]=HB.prizes[x.pool_id]||[]).push(x)) }
     if(signedIn()){ const m=await hbRpc("hb_me"); if(m&&m.data) HB.me=m.data; const v=await hbSel("hb_vault",{eq:{uid:XU},in:{status:["in_vault","ship_req","shipped"]},order:"at",desc:1,limit:300}); HB.vault=v.data||[]; const s=await hbSel("hb_ship",{eq:{uid:XU},order:"at",desc:1,limit:50}); HB.ships=s.data||[] } else { HB.me=null; HB.vault=null }
-    HB.t=Date.now() }catch(e){ HB.err=String(e) } HB.loading=false; if(/^box/.test(route)) render() }
+    HB.t=Date.now() }catch(e){ HB.err=String(e) } HB.loading=false; const u0=UNI.at, m0=UNI.me; await uniPull(); if(/^box/.test(route)||u0!==UNI.at||m0!==UNI.me) render() }
+/* 合并后全站都要知道服务器余额：开站和登录后各读一次，之后每 60 秒（有人在看才读） */
+setTimeout(()=>hbLoad(),1200); setInterval(()=>{ if(!document.hidden&&signedIn()) hbLoad(true) },60000);
+/* v163.1 一个余额：读服务器余额、扣币、后台自动入账、店主一次过合并 */
+function uniMe(d){ if(!d) return; UNI.me=+d.free||0; UNI.ci=!!d.ci; if(typeof HB!=="undefined") HB.me=d }
+async function uniSpend(n,why,ref){ const r=await hbRpc("hb_spend",{p_amt:n,p_reason:why,p_ref:ref}); if(r.error||!r.data) return false; uniMe(r.data); if(UNI.refs) UNI.refs.add("sp:"+XU+":"+ref); return true }
+async function uniPull(){ const c=HB.cfg||{}; UNI.at=c.uni_at?Date.parse(c.uni_at)||0:0; if(HB.me) uniMe(HB.me);
+  if(uniOn()&&signedIn()){ const r=await hbRpc("hb_my_refs"); if(r&&Array.isArray(r.data)) UNI.refs=new Set(r.data) }
+  if(uniOn()&&XOWN&&typeof admAllowed==="function"&&(admAllowed("orders")||admAllowed("users"))) uniSync() }
+function uniWant(){ const out=[], Rr=rules(); Object.keys(all).forEach(u=>{ if(!/^[0-9a-f-]{36}$/.test(u)) return; const m=member(u); Object.entries(m.per).forEach(([id,e])=>{ if(e>0) out.push({u,amt:e,why:"order",ref:id}) });
+    if(typeof stampGot==="function"&&typeof LUCKY!=="undefined") stampGot(u).filter(g=>g.k==="pts"&&g.n>0).forEach(g=>out.push({u,amt:g.n,why:"stamp",ref:g.key}));
+    arr(all[u].orders).forEach(o=>{ const pts=clampN(o.pointsUsed,0,1e7), id=cleanId(o.id); if(pts&&rawStatus(u,o)[0]==="rejected"&&(num(o.at)||0)>=UNI.at) out.push({u,amt:pts,why:"refund",ref:"co:"+id,need:"sp:"+u+":co:"+id}) }) }); return out }
+let uniBusy=false, uniLast=0;
+async function uniSync(force){ if(uniBusy||(!force&&Date.now()-uniLast<60000)) return; uniBusy=true; uniLast=Date.now();
+  try{ const us=Object.keys(all).filter(u=>/^[0-9a-f-]{36}$/.test(u));
+    const ids=[]; us.forEach(u=>{ arr(all[u].orders).forEach(o=>{ const id=cleanId(o.id); if(clampN(o.pointsUsed,0,1e7)) ids.push("sp:"+u+":co:"+id) }); const me=MEALL[u]||{}; arr(me.draws).forEach(d=>{ if(d.cost) ids.push("sp:"+u+":ld:"+d.n) }); arr(me.rdm).forEach(x=>ids.push("sp:"+u+":rd:"+x.n)) });
+    const W=uniWant(); W.forEach(w=>ids.push(w.why+":"+w.ref));
+    const [rr,bb]=await Promise.all([hbRpc("hb_adm_refs",{p_idems:ids}),hbRpc("hb_adm_bal",{p_uids:us})]);
+    const have=new Set((rr&&rr.data)||[]); UNI.adm=have; if(bb&&bb.data) UNI.bal=bb.data;
+    let n=0; for(const w of W){ if(have.has(w.why+":"+w.ref)||(w.need&&!have.has(w.need))) continue; const r=await hbRpc("hb_adm_credit",{p_uid:w.u,p_amt:w.amt,p_reason:w.why,p_ref:w.ref}); if(!r.error) n++ }
+    if(n){ const b2=await hbRpc("hb_adm_bal",{p_uids:us}); if(b2&&b2.data) UNI.bal=b2.data }
+    /* 签到规则跟着「会员幻鹿币规则」走，服务器签到用同一套数字 */
+    const Rr=rules(), c=HB.cfg||{}, want={ci:Rr.ciPts,ci3:Rr.ci3,ci7:Rr.ci7,ciMon:Rr.ciMon,ciMonD:Rr.ciMonD,ciYr:Rr.ciYr,ciYrD:Rr.ciYrD};
+    if(window.boxPerm&&boxPerm()&&Object.keys(want).some(k=>+c[k]!==+want[k])){ const r=await hbRpc("hb_adm_cfg",{p:want}); if(r&&r.data) HB.cfg=r.data }
+    render() }catch(e){} uniBusy=false }
+/* 店主按「合并」：把每位会员现在的商店幻鹿币一次过转进服务器余额（订单、集章各记一笔，余下的记「合并」），然后打开合并开关 */
+async function uniMigrate(){ if(!(HOLO_AUTH&&HOLO_AUTH.role&&HOLO_AUTH.role()==="owner")) return toast("只有店主能合并");
+  const us=[...new Set(Object.keys(all).concat(Object.keys(MEALL)))].filter(u=>/^[0-9a-f-]{36}$/.test(u)); let n=0, bad=0, tot=0;
+  toast("正在合并，请不要关掉页面…");
+  for(const u of us){ const m=member(u), parts=[]; let sum=0;
+    if(all[u]) Object.entries(m.per).forEach(([id,e])=>{ if(e>0){ parts.push(["order",id,e]); sum+=e } });
+    if(all[u]&&typeof stampGot==="function") stampGot(u).filter(g=>g.k==="pts"&&g.n>0).forEach(g=>{ parts.push(["stamp",g.key,g.n]); sum+=g.n });
+    const rest=m.legacy-sum; if(rest) parts.push(["migrate",u,rest]);
+    for(const [why,ref,amt] of parts.sort((a,b)=>b[2]-a[2])){ const r=await hbRpc("hb_adm_credit",{p_uid:u,p_amt:amt,p_reason:why,p_ref:ref}); if(r.error) bad++ }
+    n++; tot+=m.legacy }
+  if(bad) return toast(`有 ${bad} 笔没转成功，合并开关先不打开。请再按一次（已转的不会重复）`);
+  const r=await hbRpc("hb_adm_cfg",{p:{uni_at:new Date().toISOString()}}); if(r.error) return toast("开关没打开："+r.error.message);
+  HB.cfg=r.data||HB.cfg; HB.loading=false; await hbLoad(true); uniSync(true); toast(`合并完成：${n} 位会员，共 ${tot} 个幻鹿币已转进统一余额`); render() }
+document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-unimig]"); if(t) uniMigrate() });
 const hbDev=()=>{ let d=""; try{ d=localStorage.getItem("hbdev")||""; if(!d){ d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)); localStorage.setItem("hbdev",d) } }catch(e){} return (d+"|"+screen.width+"x"+screen.height+"|"+(Intl.DateTimeFormat().resolvedOptions().timeZone||"")).slice(0,80) };
 const hbCoin=(n,paid)=>`<span class="hbcoin ${paid?"pd":"fr"}"><i aria-hidden="true"></i>${n==null?"—":Number(n).toLocaleString()}${paid&&n!=null?`<small class="hbrm"> (RM ${(+n).toFixed(2)})</small>`:""}</span>`;
 function hbTop(){ const m=HB.me, vn=(HB.vault||[]).filter(v=>v.status==="in_vault").length;
@@ -8455,6 +8511,7 @@ readHash(); initStore(); initExtra(); initLucky(); initFaq(); initPay(); setTime
     ['[data-sfsave]',["确认保存运费设置？顾客结账时马上按新的运费算。","Save shipping settings? Checkout uses the new fees right away."]],
     ['[data-sfdel]',["确认删掉这一行重量区间？（按「保存运费设置」后才生效）","Remove this weight row? (Takes effect when you save.)"]],
     ['[data-sfrm]',["确认删除这个寄送方式？（按「保存运费设置」后才生效）","Delete this delivery method? (Takes effect when you save.)"]],
+    ['[data-unimig]',()=>[`确认把所有会员的商店幻鹿币合并进统一余额？合并后不能分开回去：全站只剩一个幻鹿币余额，签到也合成一个。`,`Merge every member's shop Holo Coins into the single server balance? This can't be split back.`]],
     ['[data-zdel]',el=>{ const n=el.dataset.zdel==="sel"?+el.dataset.n||0:1; return [`确认彻底删除这 ${n} 件商品？删除后不能恢复，前台和后台都不会再出现；旧订单照常保留商品名和价格。`,`Permanently delete ${n} item(s)? This can't be undone. Past orders keep their item name and price.`] }],
     ['[data-rsalex]',["确认清空折扣价、恢复原价？","Clear the sale price and go back to the normal price?"]],
     ['[data-rsdel][data-rsstk]',el=>[`确认删除这笔进货记录？已加进库存的 ${el.dataset.rsstk} 件会扣回，删除后不能恢复。`,`Delete this restock? The ${el.dataset.rsstk} added to stock will be taken back out. This can't be undone.`]],
