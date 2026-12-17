@@ -5521,7 +5521,7 @@ V.about=()=>`${H1("关于我们","About us")}
     <p class="big">成为东南亚最值得信赖的宝可梦集换式卡牌平台。</p>
     <p class="en">To become Southeast Asia's most trusted destination for the Pokémon Trading Card Game.</p>
     <p>让每一位收藏家和玩家，都能以合理的价格放心买到真卡，并找到一起玩的社群。</p><p class="en">Every collector and player should be able to buy genuine cards at a fair price, with confidence, and find people to play with.</p></div>
-    <div class="fan" aria-hidden="true">${["p087","p001","p064"].map(id=>PM[id]).filter(Boolean).map(p=>`<img src="${ABW.has(p.img)&&!p.photo?"about/"+p.img+".webp":bigF(p)}" width="360" height="502" decoding="async" alt="">`).join("")}</div></section>
+    <div class="fan" aria-hidden="true">${["p087","p001","p064"].map(id=>PM[id]).filter(Boolean).map(p=>`<img src="${ABW.has(p.img)&&!p.photo?"about/"+p.img+".webp":bigF(p)}" onerror="this.onerror=null;this.src='${bigF(p)}'" width="360" height="502" decoding="async" alt="">`).join("")}</div></section>
   <section class="vis mis"><span class="lbl">宗旨 <span class="en">Mission</span></span>
     <p class="big">价格、库存和运费都写在网站上，不用私讯问价。</p>
     <p class="en">Prices, stock and shipping are all on the site, so you never have to DM us to ask.</p>
