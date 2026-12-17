@@ -38,7 +38,7 @@ async function liveCat() {
     const r = await fetch(SB_URL + "/rest/v1/docs?col=eq.site&id=eq.catalog&select=data", { headers: { apikey: SB_KEY, authorization: "Bearer " + SB_KEY } });
     if (r.ok) { const j = await r.json(); if (j && j[0] && j[0].data) cat = j[0].data; }
   } catch (_) {}
-  await cache.put(key, new Response(JSON.stringify(cat), { headers: { "content-type": "application/json", "cache-control": "max-age=600" } }));
+  await cache.put(key, new Response(JSON.stringify(cat), { headers: { "content-type": "application/json", "cache-control": "max-age=60" } }));
   return cat;
 }
 // 跟网站 listed() 一样：后台有设上下架就照设；没设过的，盒装默认上架、单卡默认下架；没有售价的不算在卖
@@ -125,7 +125,7 @@ async function seoRoute(request, env, url) {
   const body = `<section class="seo-pre"><h1>${esc(key)}</h1><p>${esc(desc)}</p><ul>${list.map(q => `<li><a href="/p/${q.id}">${esc(pZh(q))}</a> · ${esc(pTitle(q))} · ${esc(rmTxt(q.p))}</li>`).join("")}</ul><p><a href="/#set/${esc(encodeURIComponent(key))}">在 ${SITE} 查看这个系列</a></p></section>`;
   return htmlOut(seoPage(index, { title, desc, img, type: "website", extra }, body));
 }
-function htmlOut(res) { const h = new Headers(res.headers); h.set("content-type", "text/html; charset=utf-8"); h.set("cache-control", "public, max-age=600"); return new Response(res.body, { status: 200, headers: h }); }
+function htmlOut(res) { const h = new Headers(res.headers); h.set("content-type", "text/html; charset=utf-8"); h.set("cache-control", "no-cache"); return new Response(res.body, { status: 200, headers: h }); }
 function cookieTok(req) { const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)hfai=([0-9a-f]{32,64})/); return m ? m[1] : ""; }
 export default {
   async fetch(request, env) {
@@ -146,6 +146,8 @@ export default {
     if (pass && qTok) h.append("Set-Cookie", "hfai=" + qTok + "; Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax");
     if (tok && !pass && cookieTok(request)) h.append("Set-Cookie", "hfai=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax");
     // 2026-11-25 店主要求「不要给骇客有入侵的机会」：加上常见的安全标头。
+    // 2026-12-17 第34期：手机和电脑要看到同一份商品。网页和没加版本号的 .js（data.js、prices2.js 等）每次都向服务器确认有没有新版（no-cache 会用 ETag，没变就不重下）
+    { const ct = h.get("content-type") || ""; if (ct.includes("text/html") || (/\.js$/.test(url.pathname) && !url.pathname.startsWith("/vendor/"))) h.set("Cache-Control", "no-cache"); }
     h.set("X-Content-Type-Options", "nosniff");
     h.set("X-Frame-Options", "DENY");
     h.set("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests");

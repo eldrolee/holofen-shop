@@ -1302,7 +1302,7 @@ html[data-lang="zh"] nav.tabs .lgp>:not(.lpz),html[data-lang="en"] nav.tabs .lgp
 /* 3.3① 右上角：统一细线条图标（客服、个人中心、收藏、购物车），数字用小角标 */
 .bar:not(.adm) .hicon{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;min-height:42px;padding:0!important;border-radius:50%!important;border:0!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;flex:none;transform:none}
 .hicon[hidden]{display:none!important}
-.bar:not(.adm) .hicon:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)!important}
+@media (hover:hover) and (pointer:fine){.bar:not(.adm) .hicon:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)!important}}
 .bar:not(.adm) .hicon svg{width:23px;height:23px;stroke-width:1.7}
 .bar:not(.adm) .hicon>span:not(.av):not(.hb),.bar:not(.adm) .hicon .lt,.bar:not(.adm) .hicon .ct{display:none!important}
 .bar:not(.adm) .hicon .hb,.bar:not(.adm) .cartbtn .cn{position:absolute;top:3px;right:1px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#e0583a;color:#fff!important;font:800 10.5px/17px var(--body);text-align:center;box-shadow:0 0 0 2px var(--surface)}
@@ -3127,7 +3127,7 @@ html[data-route="card"] .backbtn::after,html[data-route="market"] .backbtn::afte
 .zc .zrk{margin-top:6px}.zc .zph{cursor:pointer}
 .prod.acard.zc .foot.afoot{flex-wrap:wrap}
 @media (max-width:640px){.zc .z3{grid-template-columns:1fr}}
-.aedit.am-basic .apre,.aedit.am-basic label:has(input[id^="a-price-"]),.aedit.am-basic label:has(input[id^="a-stock-"]){display:none!important}
+.aedit.am-basic .apre,.aedit.am-basic label:has(input[id^="a-price-"]),.aedit.am-basic label:has(input[id^="a-stock-"]),.aedit.am-basic .afsale{display:none!important}
 .aedit.am-pre .arow>.aph,.aedit.am-pre .arow>.stack>.agrid,.aedit.am-pre .arow>.stack>.note,.aedit.am-pre .ainfo,.aedit.am-pre .asup,.aedit.am-pre .arow>.stack>label.f{display:none!important}
 /* ===== HoloBox 线上盲盒 ===== */
 html[data-route="box"] body,html[data-route="boxvault"] body{background:#0c2a26}
@@ -3730,6 +3730,58 @@ html.frombox .orback{background:rgba(232,201,135,.16);color:#E8C987;border:1px s
 .bxbtm a.on{color:#E8C987!important;background:rgba(232,201,135,.18)}
 .bxbtm a.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:2px;border-radius:2px;background:#E8C987;box-shadow:0 0 8px rgba(232,201,135,.75)}
 @media (prefers-reduced-motion:reduce){.bxbtm a,.trust .go,.orback,.ctc .ic,.bxfsoc a{transition:none!important}}
+
+
+/* v163.5 第34期 11：手机全站舒适统一（盲盒 /box 和后台除外） */
+@media (max-width:640px){
+ nav.btm .msheet a[href="#admin"]{grid-column:1 / -1}
+ html:not([data-route^="box"]):not([data-route="admin"]),html:not([data-route^="box"]):not([data-route="admin"]) body{background:#FAFBF6!important;background-image:none!important}
+ html:not([data-route^="box"]):not([data-route="admin"]) #view{padding-left:16px!important;padding-right:16px!important;padding-bottom:84px!important}
+ html:not([data-route^="box"]):not([data-route="admin"]) #view h1{font-size:22px!important;line-height:1.3!important;font-weight:800}
+ html:not([data-route^="box"]):not([data-route="admin"]) #view h2{font-size:17px!important;line-height:1.35!important}
+ html:not([data-route^="box"]):not([data-route="admin"]) #view h3{font-size:15px!important;line-height:1.4!important}
+ html:not([data-route^="box"]):not([data-route="admin"]) #view p:not([class]),html:not([data-route^="box"]):not([data-route="admin"]) #view .prose p,html:not([data-route^="box"]):not([data-route="admin"]) #view .prose li{font-size:14px!important;line-height:1.65!important;color:#2B4244}
+ html:not([data-route^="box"]):not([data-route="admin"]) #view p.muted,html:not([data-route^="box"]):not([data-route="admin"]) #view .muted:not(.price){color:#5E7476}
+ html:not([data-route^="box"]):not([data-route="admin"]) #view :is(.vis,.sec,.trust,.val,.fkpromise,.fkp2,.fkfig,.svcstrip,.ixbar,.mhero,.kboard,.ktop,.note,.panel,.tw,.buddy,.misval,.vals li,.road li){background:#FFFFFF!important;background-image:none!important;border:1px solid #E3EAE8!important;border-radius:16px!important;box-shadow:0 2px 10px -6px rgba(31,58,60,.18)!important}
+ html:not([data-route^="box"]):not([data-route="admin"]) #view :is(.vis,.sec,.trust,.fkpromise,.fkp2,.mhero,.kboard,.ktop,.note,.panel,.buddy){padding:16px!important}
+ html:not([data-route^="box"]):not([data-route="admin"]) #view :is(.val,.vals li,.road li,.fkfig,.panel .panel){background:#FFFDF8!important}
+ html:not([data-route^="box"]):not([data-route="admin"]) #view>section+section,html:not([data-route^="box"]):not([data-route="admin"]) #view>.sec{margin-top:28px!important}
+}
+/* v163.5 第34期 */
+.zkv .zsale dd{display:flex;align-items:center;gap:6px}.zkv .zsale dd input{flex:1;min-width:0}.zkv .zsale .zsx{flex:none;width:32px;height:32px;min-height:32px;padding:0;display:grid;place-items:center;border-radius:99px}
+.hero .hlogo,.hero-in .hlogo{filter:drop-shadow(0 0 10px rgba(250,251,246,.85)) drop-shadow(0 0 22px rgba(250,251,246,.55))!important}
+.bxgo::after,.hci .hci-b[href="#box"]::after,.hci-b[href="#box"]::after,.hci-b[href="#boxfree"]::after{inset:0 auto 0 0!important;width:60%!important;background:linear-gradient(90deg,transparent,rgba(232,201,135,.42),transparent)!important;transform:translateX(-140%) skewX(-22deg)!important;transition:none!important;animation:none!important;opacity:1!important}
+.bxgo:hover::after,.bxgo:focus-visible::after,.bxgo.swp::after,.hci-b[href="#box"]:hover::after,.hci-b[href="#box"].swp::after,.hci-b[href="#boxfree"]:hover::after,.hci-b[href="#boxfree"].swp::after{transform:translateX(240%) skewX(-22deg)!important;transition:transform .75s cubic-bezier(.22,1,.36,1)!important}
+@media (hover:none){.bxgo:hover::after,.hci-b[href="#box"]:hover::after,.hci-b[href="#boxfree"]:hover::after{transform:translateX(-140%) skewX(-22deg)!important;transition:none!important}.bxgo.swp::after,.hci-b[href="#box"].swp::after,.hci-b[href="#boxfree"].swp::after{transform:translateX(240%) skewX(-22deg)!important;transition:transform .75s cubic-bezier(.22,1,.36,1)!important}}
+@media (prefers-reduced-motion:reduce){.bxgo::after,.hci-b::after{display:none!important}}
+input[type=checkbox],input[type=radio]{min-height:0!important;padding:0!important}
+.lg18 input[type=checkbox]{width:18px!important;height:18px!important;margin:2px 0 0!important;box-shadow:none!important;border-radius:4px}
+.lgm .box::before{display:none!important}
+.lgm .box>h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lgm .box>h2+p.msg{display:none}
+.lgtop{display:flex!important;justify-content:center;margin:4px 0 14px!important}
+.lg6{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.lgtip{margin:10px 0 0;text-align:center;font-size:12px;line-height:1.45;color:#5E7476}
+.bar .hicon,.bar .ownbtn,.bar #loginbtn,.bar #mebtn,.bar .langbtn,nav.btm a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bar .hicon:focus,.bar #loginbtn:focus,.bar #mebtn:focus{outline:none}
+.bar .hicon:focus-visible,.bar #loginbtn:focus-visible,.bar #mebtn:focus-visible{outline:2px solid #0F5E63;outline-offset:2px}
+@media (max-width:640px){
+ .bar .ownbtn{display:none!important}
+ .bar:not(.adm) .hicon{width:44px!important;height:44px!important;min-width:44px!important}
+ .bar #loginbtn,.bar #mebtn{min-height:44px;min-width:44px}
+ .bar:not(.adm) .hicon:hover,.bar #loginbtn:hover,.bar #mebtn:hover{background:transparent!important;box-shadow:none!important}
+ .bar:not(.adm) .hicon:active,.bar #loginbtn:active{background:color-mix(in srgb,var(--ink) 8%,transparent)!important}
+ nav.btm .msheet{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:12px!important;width:min(340px,calc(100vw - 16px))!important;border-radius:16px!important}
+ nav.btm .msheet a{height:52px;min-height:52px!important;border-radius:14px!important;background:#FFFFFF!important;border:1px solid #E5ECEA!important;display:flex!important;align-items:center!important;gap:10px!important;padding:0 14px!important;font-size:14px!important;font-weight:600!important;color:#2B4244!important}
+ nav.btm .msheet a.on{background:#FFFDF8!important;border-color:#BFD9D3!important}
+ nav.btm .msheet a svg{width:24px!important;height:24px!important;flex:none}
+ nav.btm .msheet a span{white-space:nowrap;font-size:14px!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .rv,.ri,.rv.in,.ri.in{opacity:1!important;transform:none!important;transition:none!important}
+ .vis.hasfan,.vis.mis{background:#FFFFFF!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .vis .fan img{animation:none!important;height:auto}
+ .bgleaf{display:none!important}
+ #view *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
@@ -3786,16 +3838,13 @@ html.frombox .orback{background:rgba(232,201,135,.16);color:#E8C987;border:1px s
   <button class="x" type="button" data-lgclose aria-label="关闭 Close"><svg class="xi" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <h2 id="lgmh">登录 / 注册 <small>Login / Sign up</small></h2>
   <p class="msg">登录后可以看订单、收集幻鹿币和每日签到。</p>
-  <div class="lgw lgtop"><img class="lglogo" src="intro/holofen-mark.webp" alt="Holofen" width="64" height="64"><p class="lgwel">欢迎来到 Holofen · 首次登录并确认满 18 岁，送 30 个幻鹿币 <span class="en">Welcome to Holofen · Sign up, confirm you are 18+ and get 30 Holo Coins</span></p></div>
+  <div class="lgw lgtop"><img class="lglogo" src="intro/holofen-mark.webp" alt="Holofen" width="64" height="64"></div>
   <!-- v163 第32期 2.2：2×3 快捷登录。Email 和 Google 现在能用；Facebook、TikTok、Telegram、Discord 还没接通，灰色显示「即将开放」，按不了 -->
   <div class="lgw">
   <div class="lg6" role="group" aria-label="登录方式 Sign-in options">
    <button class="lgo" type="button" data-lgp="email" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Email</span></button>
    <button class="lgo gbtn" type="button" data-lggoogle><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Google</span></button>
    <button class="lgo soon" type="button" disabled data-lgsoon="fb"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5h2V5.2h-2.4C11 5.2 10 7 10 9.2v1.6H8v3.3h2V20h3.4v-5.9h2.4l.4-3.3h-2.8V9.5c0-.6.2-1 .6-1z"/></svg><span>Facebook</span><small>即将开放 <span class="en">Soon</span></small></button>
-   <button class="lgo soon" type="button" disabled data-lgsoon="tt"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 3c.3 2.2 1.6 3.6 3.8 3.8v3a7 7 0 0 1-3.8-1.2v6.1A5.3 5.3 0 1 1 10.2 9.4v3.1a2.3 2.3 0 1 0 2.3 2.3V3z"/></svg><span>TikTok</span><small>即将开放 <span class="en">Soon</span></small></button>
-   <button class="lgo soon" type="button" disabled data-lgsoon="tg"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 4.5 3.5 11.3c-1 .4-1 1.4 0 1.7l4.3 1.4 1.7 5.2c.2.7 1 .8 1.5.3l2.4-2.3 4.5 3.3c.8.5 1.6.2 1.8-.8L22.3 5.8c.3-1.2-.4-1.8-1.3-1.3zM9.7 14.2l8-6.3-6.4 7.3-.3 3z"/></svg><span>Telegram</span><small>即将开放 <span class="en">Soon</span></small></button>
-   <button class="lgo soon" type="button" disabled data-lgsoon="dc"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.8 16.8a16.6 16.6 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 10.8 0l.4.3-1.7.8 1.1 1.7a16.5 16.5 0 0 0 5-2.5c.5-4.4-.8-8.2-2.9-11.5zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg><span>Discord</span><small>即将开放 <span class="en">Soon</span></small></button>
   </div>
   <div class="lgembox" id="lgembox" hidden><form data-lgemail novalidate><label>电子邮件 <span class="en">Email</span><input type="email" name="em" autocomplete="email" inputmode="email" placeholder="you@example.com" required></label></form>
   <button class="go lgsend4" type="button" data-lgsend>寄登录链接到邮箱 <span class="en">Email me a sign-in link</span></button></div>
@@ -3804,16 +3853,17 @@ html.frombox .orback{background:rgba(232,201,135,.16);color:#E8C987;border:1px s
   </div>
   <div class="lgin" id="lgin" hidden><p class="msg" id="lgwho"></p><div class="row" style="gap:8px;margin:4px 0 14px"><a class="go" href="#member" data-lgclose style="flex:1;margin:0;text-decoration:none">会员中心 <span class="en">Membership</span></a><a class="go" href="#orders" data-lgclose style="flex:1;margin:0;text-decoration:none">我的订单 <span class="en">My orders</span></a></div><div id="lgprof"></div><button class="lgoutb" type="button" data-lgout>登出 <span class="en">Sign out</span></button><p style="text-align:center;margin:10px 0 0;font-size:13px"><a href="#privacy" data-lgclose>隐私声明 <span class="en">Privacy</span></a> · <button type="button" class="linkbtn" data-delme>删除我的资料 <span class="en">Delete my data</span></button></p></div>
   <p class="msg" id="lgmsg" aria-live="polite">不用设密码：我们会寄一封邮件给你，按里面的链接就登录了。</p>
+  <p class="lgtip">确认 18+ 领 30 幻鹿币 <span class="en">Confirm 18+ to get 30 Holo Coins</span></p>
 </div></div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="vendor/supabase.js"></script><script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
 <script>
 /* 顾客登录：Supabase Auth（电子邮件免密码链接，或 Google）。
    店主后台没有任何前台入口；只有登录的是店主邮箱（只存它的 SHA-256，不把邮箱写进网页）才能打开 #admin。
    SB_URL / SB_KEY 是 Supabase 项目的网址和可公开的 publishable key，还没填时登录按钮会说明正在准备。 */
 window.HOLO_AUTH=(function(){
-  var SB_URL="https://hojqzzkhjsqceoepgeub.supabase.co", SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhvanF6emtoanNxY2VvZXBnZXViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NDQyMzAsImV4cCI6MjExMDQyMDIzMH0.XCpIGiZ387C-UOcBUpteFOwrlOUt55PigoSPerOJrck", OWNER_HASH=["5ceb205ce3a7ae17348bfca94330f94f5c80ad80a84bab637d3d613f84ba2507"];
+  var SB_URL="https://hojqzzkhjsqceoepgeub.supabase.co", SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhvanF6emtoanNxY2VvZXBnZXViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NDQyMzAsImV4cCI6MjExMDQyMDIzMH0.XCpIGiZ387C-UOcBUpteFOwrlOUt55PigoSPerOJrck", OWNER_HASH=["5ceb205ce3a7ae17348bfca94330f94f5c80ad80a84bab637d3d613f84ba2507"]; window.HOLO_REST={u:SB_URL,k:SB_KEY};
   var sb=null, user=null, isOwn=false, myRole=null, myPerms=null, staff=null, el=function(id){ return document.getElementById(id) };
   async function loadStaff(){ if(!sb) return; try{ var r=await sb.from("staff").select("email,role,perms,added_at").order("added_at"); if(r.error) r=await sb.from("staff").select("email,role,added_at").order("added_at"); staff=r.data||[] }catch(e){ staff=[] } if(typeof render==="function") render() }
   async function saveStaff(em){ em=(em||"").trim().toLowerCase(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return toast("请填一个正确的邮箱"); var r=await sb.from("staff").upsert({email:em,role:"admin"}); if(r.error) return toast("没保存成功："+r.error.message); toast("已加入管理员"); loadStaff() }
@@ -4202,14 +4252,19 @@ async function initStore(){
         db.doc("reviews/"+uid).onSnapshot(s=>{ myReviews={[uid]:s.exists?arr(s.data().list):[]}; render() },()=>{});
       }
       db.doc("site/reviews").onSnapshot(s=>{ pubRev=s.exists?arr(s.data().list):[]; render() },()=>{});
-      db.doc("site/catalog").onSnapshot(s=>{ const d=s.exists?(s.data()||{}):{}; CAT={items:d.items||{},added:arr(d.added),rules:d.rules||{}}; applyCatalog(); render() },()=>{});
+      db.doc("site/catalog").onSnapshot(s=>{ const d=s.exists?(s.data()||{}):{}; catSig=JSON.stringify(d); CAT={items:d.items||{},added:arr(d.added),rules:d.rules||{}}; applyCatalog(); render() },()=>{});
       if(route==="admin"&&!owner) route="home";
-      render(); return;
+      render(); if(!owner) pullCat(); return;
     }catch(e){ mode="local"; uid="local"; owner=false }
   }
   owner=!!(window.HOLO_AUTH&&HOLO_AUTH.isOwner()); if(route==="admin"&&!owner) route="home";
-  mine={orders:arr(lsGet("mine",{}).orders)}; all={local:mine}; admS={local:lsGet("adm",{})}; myReviews={local:lsGet("myrev",[])}; pubRev=lsGet("pubrev",[]); CAT=lsGet("catalog",{items:{},added:[],rules:{}}); applyCatalog(); render();
+  mine={orders:arr(lsGet("mine",{}).orders)}; all={local:mine}; admS={local:lsGet("adm",{})}; myReviews={local:lsGet("myrev",[])}; pubRev=lsGet("pubrev",[]); CAT=window.HOLO_REST?{items:{},added:[],rules:{}}:lsGet("catalog",{items:{},added:[],rules:{}}); applyCatalog(); render(); pullCat();
 }
+/* v163.5 第34期：手机和电脑要看到同一份商品。每次打开、切回这个分页、每 75 秒都直接向数据库要最新目录（no-store，不用旧缓存）；有变才重画 */
+let catSig="";
+async function pullCat(){ const R=window.HOLO_REST; if(!R||route==="admin") return; try{ const r=await fetch(R.u+"/rest/v1/docs?col=eq.site&id=eq.catalog&select=data",{cache:"no-store",headers:{apikey:R.k,Authorization:"Bearer "+R.k}}); if(!r.ok) return; const j=await r.json(), d=(j&&j[0]&&j[0].data)||null; if(!d||typeof d!=="object") return; const sg=JSON.stringify(d); if(sg===catSig) return; catSig=sg; CAT={items:d.items||{},added:arr(d.added),rules:d.rules||{}}; applyCatalog(); render() }catch(e){} }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") pullCat() }); window.addEventListener("focus",()=>pullCat()); setInterval(()=>{ if(document.visibilityState==="visible") pullCat() },75000);
+try{ localStorage.removeItem("catalog") }catch(e){}
 const arr=x=>Array.isArray(x)?x:[];
 /* v96 店主删除的测试订单：在 status/ 里记 del，前后台都不再显示 */
 const liveO=(u,l)=>arr(l).filter(o=>!(o&&((((typeof admS!=="undefined"&&admS[u])||{}).o||{})[cleanId(o.id)]||{}).del));
@@ -4244,7 +4299,7 @@ async function addReview(r){
 async function saveCat(){
   if(!owner) return; applyCatalog();
   if(mode==="db"){ try{ await db.doc("site/catalog").set({items:CAT.items,added:CAT.added,rules:CAT.rules}) }catch(e){ toast("保存失败，请再试一次 Could not save"); return } }
-  else lsSet("catalog",CAT);
+  else if(!window.HOLO_REST) lsSet("catalog",CAT);
   toast("已保存 Saved"); render();
 }
 async function setPub(list){ if(typeof modStamp==="function") modStamp(arr(list).map(p=>p&&p.key));
@@ -4368,7 +4423,7 @@ function renderCore(){
   $("#cartbtn").classList.toggle("here",route==="cart");
   const cq=cart.reduce((a,c)=>a+c.qty,0);
   $("#btm").hidden=adm; { const cur=PARENT[route]||route, inMore=BTM_MORE.some(t=>t[0]===cur||t[0]===route);
-  setHTML("#btm",adm?"":BTM.map(t=>t[0]==="more"?`<a href="#" data-msheet="1" class="${inMore||ui.msheet?"on":""}" aria-expanded="${!!ui.msheet}">${t[2]}<span>${btl(t)}</span></a>`:`<a href="#${t[0]}" class="${cur===t[0]?"on":""}">${t[2]}<span>${btl(t)}</span>${t[0]==="cart"&&cq?`<b>${cq}</b>`:""}</a>`).join("")+(ui.msheet?`<div class="msheet" role="menu">${BTM_MORE.map(t=>`<a href="#${t[0]}" role="menuitem" class="${cur===t[0]||route===t[0]?"on":""}">${t[2]}<span>${btl(t)}</span></a>`).join("")}</div>`:"")); }
+  setHTML("#btm",adm?"":BTM.map(t=>t[0]==="more"?`<a href="#" data-msheet="1" class="${inMore||ui.msheet?"on":""}" aria-expanded="${!!ui.msheet}">${t[2]}<span>${btl(t)}</span></a>`:`<a href="#${t[0]}" class="${cur===t[0]?"on":""}">${t[2]}<span>${btl(t)}</span>${t[0]==="cart"&&cq?`<b>${cq}</b>`:""}</a>`).join("")+(ui.msheet?`<div class="msheet" role="menu">${(owner?BTM_MORE.concat([["admin","店主后台",'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7"/></svg>']]):BTM_MORE).map(t=>`<a href="#${t[0]}" role="menuitem" class="${cur===t[0]||route===t[0]?"on":""}">${t[2]}<span>${btl(t)}</span></a>`).join("")}</div>`:"")); }
   applyLang();
   $("#cartbtn").hidden=adm; { const bb=$("#backbtn"); if(bb) bb.hidden=!adm } { const ob=$("#ownbtn"); if(ob) ob.hidden=adm||!owner } { const lb=$("#loginbtn"); if(lb){ lb.hidden=adm; if(window.HOLO_AUTH) HOLO_AUTH.paint() } } { const kf=document.querySelector(".kfbtn"); if(kf) kf.hidden=adm||!CONTACT.some(c=>c[3]) } { const wb=$("#wishbtn"); if(wb){ wb.hidden=adm; const wn=arr(ME.wish).length, al=alerts().length; wb.classList.toggle("has",wn>0); wb.innerHTML=wb.innerHTML.replace(/<b class="hb"[^>]*>.*?<\/b>/,"")+(al||wn?`<b class="hb" aria-hidden="true">${al||wn}</b>`:""); wb.setAttribute("aria-label",isEN()?`Wishlist${wn?" ("+wn+")":""}`:`收藏${wn?"（"+wn+" 件）":""}`); if(route==="wish") wb.setAttribute("aria-current","page"); else wb.removeAttribute("aria-current") } } { const mb=$("#mebtn"); if(mb){ mb.hidden=true; if(!adm){ const al=alerts().length; const nci=!ciDone(); mb.innerHTML=meBtn(); mb.href=al?"#wish":nci?"#lucky":"#orders"; mb.title=al?"有新提醒，去看收藏":nci?"今天还没签到":"我的会员和订单"; mb.setAttribute("aria-label",(al?al+" 条新提醒，":"")+"我的会员 My membership"); mb.classList.toggle("here",route==="orders"||route==="wish") } } } saveCart();
   setHTML("#band",adm?"":band());
@@ -4376,7 +4431,7 @@ function renderCore(){
   setHTML("#foot",adm?`<a href="#home">${BL("回到顾客前台","Back to storefront")}</a>`:"");
   const keep=document.activeElement&&document.activeElement.id, pos=keep&&document.activeElement.selectionStart;
   /* v86 内容没变就不重画：刷新后资料一份份载入时，首页不会一直闪 */
-  const vch=setView(subnav()+(ORB.has(route)?orBack(0):"")+(V[route]||V.home)()+(ORB.has(route)?orBack(1):""));
+  const vch=setView(subnav()+(ORB.has(route)?orBack(0):"")+(V[route]||V.home)());
   $("#view").classList.toggle("hassub",!!GROUPS[PARENT[route]]);
   setHTML("#modal",ui.avPick&&ME?avPicker():ui.kf?kfModal():ui.pid&&PM[ui.pid]?detail(PM[ui.pid]):ui.mid&&PM[ui.mid]?mdetail(PM[ui.mid]):ui.cid?cardModal(ui.cid):"");
   langPass(); titlePass(); if(window.lpFlush) lpFlush();
@@ -4438,7 +4493,7 @@ const BTM=[["home","首页",`<svg width="22" height="22" viewBox="0 0 24 24" fil
   window.BTM_MORE=[["box","幻鹿森盲盒",sv('<path d="M4 10h16v10H4zM3 6.5h18V10H3zM12 6.5V20"/>')],M.news,M.about,["member","会员中心",sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')],["orders","我的订单",sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>')]];
   BTM.splice(0,BTM.length,M.home,M.shop,M.series,M.market,M.decks,["more","更多",sv('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>')]) })();
 /* v153 改善方面24 第 8 项：底部导航和「更多」里的字直接按语言输出（英文模式不再出现「图鉴、会员中心、晒卡墙、我的订单」） */
-const BTEN={home:"Home",shop:"Shop",series:"Card Index",market:"Market",decks:"Decks",more:"More",news:"News",about:"About",member:"Membership",orders:"My orders",wall:"Pull wall",cart:"Cart",lucky:"Check-in"};
+const BTEN={admin:"Admin",box:"Blind Box",home:"Home",shop:"Shop",series:"Card Index",market:"Market",decks:"Decks",more:"More",news:"News",about:"About",member:"Membership",orders:"My orders",wall:"Pull wall",cart:"Cart",lucky:"Check-in"};
 const btl=t=>isEN()&&BTEN[t[0]]?BTEN[t[0]]:t[1];
 const CARTICON=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h15l-1.3 11.3a1.5 1.5 0 0 1-1.5 1.2H7.3a1.5 1.5 0 0 1-1.5-1.2z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>`;
 const DECKIMG=(()=>{ const d=n=>"deck/"+n+".jpg", m={"Dragapult ex":d("dragapult"),"Basic Box":d("kangaskhan"),"Basic Box (Ogerpon)":d("kangaskhan"),"Slowking Seek Inspiration":d("slowking"),"Slowking":d("slowking"),"N's Zoroark ex":d("zoroark"),"Alakazam Powerful Hand":d("alakazam"),"Festival Lead":d("dipplin"),"Hydrapple ex":d("hydrapple"),"Dhelmise Hide n' Sneak":d("dhelmise"),"Mega Lopunny ex":d("lopunny"),"Crustle Mysterious Rock Inn":d("crustle"),"Crustle":d("crustle"),"Mega Excadrill ex":d("excadrill"),"Rocket's Honchkrow":d("honchkrow"),"Mega Sharpedo ex":d("sharpedo")}; if(PM.p113) m["Mega Lucario ex"]="big/"+PM.p113.img+".jpg"; return m })();
@@ -5204,7 +5259,8 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
 const backBtn=fb=>`<button type="button" class="backbtn" data-back="${esc(fb)}" aria-label="${BT("返回","Back")}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>${B("返回","Back")}</button>`;
 let navN=0; window.addEventListener("hashchange",()=>{ navN++ });
 /* v163.3 第33期 9：页脚点进来的信息页，上下都有「← 返回原页」；有站内上一页就 history.back()，没有就回首页或盲盒 */
-const ORB=new Set(["about","fake","help","shipping","refund","terms","privacy","cookies","wall","lucky","news","orders"]);
+/* v163.5 第34期：只有页脚的说明页（帮助/运送/退款/条款/隐私/Cookie）上方留一个返回；关于我们、防伪、情报、订单和主导航页都不放 */
+const ORB=new Set(["help","howto","shipping","returns","refund","terms","privacy","cookies"]);
 const orFromBox=()=>/[?&]from=box/.test(location.search);
 function orBack(b){ const bx=orFromBox(); return `<a class="orback${b?" bot":""}" href="${bx?"/#box":"#home"}" data-orback="1">← ${bx?B("返回幻鹿森盲盒","Back to Blind Box"):B("返回原页","Back")}</a>` }
 document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("[data-orback]"); if(!a) return; e.preventDefault();
@@ -5459,12 +5515,13 @@ function cartTotals(){
   const off=cpOff+ptsOff, saved=r2(cart.reduce((a,c)=>{ const p=item(c.id); return a+(p&&p.was>p.price&&!p.preOf?(p.was-p.price)*c.qty:0) },0));
   return {sub,fee,off,total:Math.max(0,sub+fee-off),cp,cpOff,cpErr,onlySvc,sh,q,mb,maxU,pts,ptsOff,saved};
 }
+const ABW=new Set(["o7oe255flanpc7fa","bqzqcukdxh5uyipy","24r2uwboeoy2uexv"]);
 V.about=()=>`${H1("关于我们","About us")}
   <section class="vis hasfan"><div class="stack" style="gap:10px"><span class="lbl">愿景 <span class="en">Vision</span></span>
     <p class="big">成为东南亚最值得信赖的宝可梦集换式卡牌平台。</p>
     <p class="en">To become Southeast Asia's most trusted destination for the Pokémon Trading Card Game.</p>
     <p>让每一位收藏家和玩家，都能以合理的价格放心买到真卡，并找到一起玩的社群。</p><p class="en">Every collector and player should be able to buy genuine cards at a fair price, with confidence, and find people to play with.</p></div>
-    <div class="fan" aria-hidden="true">${["p087","p001","p064"].map(id=>PM[id]).filter(Boolean).map(p=>`<img src="${bigF(p)}" alt="">`).join("")}</div></section>
+    <div class="fan" aria-hidden="true">${["p087","p001","p064"].map(id=>PM[id]).filter(Boolean).map(p=>`<img src="${ABW.has(p.img)&&!p.photo?"about/"+p.img+".webp":bigF(p)}" width="360" height="502" decoding="async" alt="">`).join("")}</div></section>
   <section class="vis mis"><span class="lbl">宗旨 <span class="en">Mission</span></span>
     <p class="big">价格、库存和运费都写在网站上，不用私讯问价。</p>
     <p class="en">Prices, stock and shipping are all on the site, so you never have to DM us to ask.</p>
@@ -5678,6 +5735,7 @@ function admRow(p){ const x=own(CAT.items,p.id)?CAT.items[p.id]:{}, ch=Object.ke
    <div class="agrid">
     <label class="f">英文名<input id="a-n-${k}" value="${esc(p.n)}" maxlength="120"></label>
     <label class="f">中文名<input id="a-zh-${k}" value="${esc(p.zh)}" maxlength="120"></label>
+    <label class="f afsale">折扣价 RM <small class="muted">选填 Sale</small><input id="a-sale-${k}" type="number" min="0" step="0.1" inputmode="decimal" placeholder="不打折" value="${p.was?p.price:""}"></label>
     <label class="f">售价 RM<input id="a-price-${k}" type="number" min="0" step="0.1" inputmode="decimal" value="${p.was||p.price||""}">${p.myr||p.usd?`<small class="muted">市价参考 ${rm(mp(p))}</small>`:""}</label>
     <label class="f">库存<input id="a-stock-${k}" type="number" min="0" step="1" inputmode="numeric" placeholder="不填＝未录入" value="${p.stock==null?"":p.stock}"></label>
     <label class="f">语言<select id="a-lng-${k}">${opt(LNGS,p.lng||"")}</select></label>
@@ -5772,7 +5830,7 @@ function admCollect(k,p){ const g=f=>val("a-"+f+"-"+k), x={};
   
   { const S=new Set([...document.querySelectorAll('[data-asup="'+k+'"]:checked')].map(i=>i.value)); val("a-supnew-"+k).split(/[,，、\n]/).map(v=>cleanTxt(v,60).trim()).filter(Boolean).forEach(v=>S.add(v)); x.sup=[...S].slice(0,12) }
   const old=own(CAT.items,k)?CAT.items[k]:{}; if(old.photo) x.photo=old.photo; if(typeof old.off==="boolean") x.off=old.off;
-  ["stage","rk","pre"].forEach(f=>{ if(old[f]!==undefined&&x[f]===undefined) x[f]=old[f] }); if(old.sale>0){ if(old.sale<x.price) x.sale=old.sale; else toast(BT("新售价不高于折扣价，折扣价已清空","Price is not above the sale price, so the sale price was cleared")) }
+  ["stage","rk","pre"].forEach(f=>{ if(old[f]!==undefined&&x[f]===undefined) x[f]=old[f] }); { const se=document.getElementById("a-sale-"+k); if(se){ const sv=String(se.value||"").trim(); if(sv!==""){ const sn=num(sv); if(!isFinite(sn)||sn<=0||sn>=x.price) return toast(BT("折扣价要大于 0 并低于售价","Sale price must be above 0 and below the price")),null; x.sale=Math.round(sn*100)/100 } } else if(old.sale>0){ if(old.sale<x.price) x.sale=old.sale; else toast(BT("新售价不高于折扣价，折扣价已清空","Price is not above the sale price, so the sale price was cleared")) } }
   if(p.added&&(!x.n||!(x.price>0))) toast("新商品要有英文名和售价，才会在前台出现");
   return x }
 async function admPhoto(k,f){
@@ -6133,6 +6191,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v163.5","2026-12-17",["第34期：手机和电脑显示同一份商品（每次打开、切回、每 75 秒直接读数据库最新目录，网页和资料档不再被缓存，登录脚本改成本站自带），后台下架/上架区和编辑窗的折扣价放在售价左边，毛利按实际卖价算","返回原页只留在页脚说明页（帮助、运送、退款、条款、隐私、Cookie）上方一个；关于我们、防伪、情报、订单和主导航页拿掉","首页 Logo 后面加柔和白雾；幻鹿森盲盒按钮平时不显示光带，滑过或点一下才扫光一次","登录弹窗只留 Logo、Email/Google/Facebook 三个选项，18+ 提示改成底部小字，勾选框去掉多余的高框（全站一起修）","手机：关于我们图片改成小 WebP、去掉滚动淡入和毛玻璃；店主后台按钮移进「更多」；顶栏图标 44px 触控、点完不留灰圈；「更多」改 2 列大按钮；全站统一米白底、白卡片、字号（最小 12px）和间距"]],
  ["v163.4","2026-12-17",["每周更新：TCGdex 卡价重新读取（16 个系列 2,729 张卡，12 月 17 日）；行情加入拉斯维加斯区域赛前八，比赛卡组使用率按 Limitless 12 月 17 日数字更新，前 3 套牌换上拉斯维加斯和斯图加特冠军牌表；情报加拉斯维加斯结果和新赛程；数据日期改 12 月 17 日。PriceCharting 不再抓取，沿用 11 月 11 日旧数据"]],
  ["v163.3","2026-12-17",["第 31 期补漏：商品价钱旁加「省 RMx」标签；结账、订单页和订单详情的总价旁显示划线原价和「本单共省」；优惠码有门槛时写「满 RMx」；后台毛利多一行「原价毛利」","第 32 期补漏：永久删除的确认按钮改红色；登录弹窗改名「登录 / 注册」，加小鹿 logo 和「首次登录并确认满 18 岁送 30 个幻鹿币」，没勾 18 岁会轻轻抖一下；后台散包商品提示上传透明底贴边图；盲盒手机轮播加圆点，有尾箱奖品的盒子标「尾箱待触发」；复查商店、行情、盲盒和后台按钮点了不会跳页","第 33 期：首页 4 个入口改成上面商店一条、下面行情/图鉴/代组三格，小鹿 logo 和入口后面加淡淡的雾化；电邮/IG/FB 图标悬停变品牌色，盲盒页脚圆标悬停变香槟金；顶栏盲盒按钮和会员区「去幻鹿森盲盒」同一款森绿底，悬停慢慢变亮再滑过；关于我们把「我们的价值」并进「宗旨」，核心价值卡去掉 01–04 大数字；「教你怎么分辨盗版卡」按钮往下挪并加暖金悬停效果；防伪指南删掉「第二篇」，6 步改成跟上面 7 步一样的暖米白卡、金色序号、线稿和「看哪里」；两个页脚的站内链接改在同一页打开，信息页上下都有「← 返回原页」（从盲盒进来写「← 返回幻鹿森盲盒」）；盲盒底栏悬停和当前页有香槟金底色和指示条"]],
  ["v163.2","2026-12-17",["图鉴加入日文 M7 ハドウシーカー（Aura Seeker）全部 114 张卡：卡号、稀有度、日文/中文/英文卡名；78 张主卡可以点「看官方卡图」开宝可梦官网 (Card Index adds all 114 cards of Japanese M7 Aura Seeker with names and rarity; main cards link to the official image)"]],
@@ -7656,7 +7715,7 @@ function zCard(p){ const z=ui.aps, x=own(CAT.items,p.id)?CAT.items[p.id]:{}, sel
   const nm=`${p.lng?`<span class="lgc lg-${{"日文版":"ja","中文版":"zh"}[p.lng]||"en"}">${esc(lngT(p.lng))}</span>`:""}<button type="button" class="linkbtn nm" data-aedit="${p.id}">${esc(PZ(p)||"（未命名新商品）")}</button><div class="muted set">${p.s?slogo(p.s):""}<span>${esc(p.s||"")}</span></div>`;
   let body, act;
   if(!pz){ const prof=cst!=null&&pr>0?r2(pr-cst):null;
-    body=`<dl class="zkv"><div><dt>${B("售价","Price")}</dt><dd>${z==="draft"?`<input data-rprice="${esc(p.id)}" inputmode="decimal" value="${reg?reg.toFixed(2):""}" placeholder="${BT("未定价","Not priced")}" aria-label="${BT("正式售价","Price")}">`:reg?rm(reg):"未定价"}</dd></div>${z==="off"||z==="on"?`<div class="zsale"><dt>${B("折扣价","Sale price")} <small>${B("选填","optional")}</small></dt><dd><input data-rsale="${esc(p.id)}" inputmode="decimal" value="${p.was?pr.toFixed(2):""}" placeholder="${BT("不打折","No sale")}" aria-label="${BT("折扣价","Sale price")}" ${reg>0?"":"disabled"}>${p.was?`<button type="button" class="zsx" data-rsalex="${esc(p.id)}" aria-label="${BT("清空折扣价","Clear sale price")}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>`:""}</dd></div>`:""}<div><dt>${B("成本","Cost")}</dt><dd>${z==="draft"?`<input data-rcost="${esc(p.id)}" inputmode="decimal" value="${cst!=null?cst.toFixed(2):""}" placeholder="RM" aria-label="进货成本">`:cst!=null?rm(cst):"—"}</dd></div><div><dt>${B("毛利","Profit")}</dt><dd>${prof==null?"—":`${rm(prof)} <small class="${prof<0?"neg":""}">${Math.round(prof/pr*100)}%</small>${p.was&&cst!=null?`<br><small class="muted">${B("原价毛利","At regular price")} ${rm(r2(p.was-cst))}</small>`:""}`}</dd></div>${z==="draft"?"":`<div><dt>${B("现货库存","Stock")}</dt><dd><input data-astk="${p.id}" type="number" min="0" step="1" inputmode="numeric" value="${p.stock==null?"":p.stock}" placeholder="${BT("未填","Not set")}" aria-label="${BT("库存","Stock")}"></dd></div>`}</dl>`;
+    body=`<dl class="zkv">${z==="off"||z==="on"?`<div class="zsale"><dt>${B("折扣价","Sale price")} <small>${B("选填","optional")}</small></dt><dd><input data-rsale="${esc(p.id)}" inputmode="decimal" value="${p.was?pr.toFixed(2):""}" placeholder="${BT("不打折","No sale")}" aria-label="${BT("折扣价","Sale price")}" ${reg>0?"":"disabled"}>${p.was?`<button type="button" class="zsx" data-rsalex="${esc(p.id)}" aria-label="${BT("清空折扣价","Clear sale price")}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>`:""}</dd></div>`:""}<div><dt>${B("售价","Price")}</dt><dd>${z==="draft"?`<input data-rprice="${esc(p.id)}" inputmode="decimal" value="${reg?reg.toFixed(2):""}" placeholder="${BT("未定价","Not priced")}" aria-label="${BT("正式售价","Price")}">`:reg?rm(reg):"未定价"}</dd></div><div><dt>${B("成本","Cost")}</dt><dd>${z==="draft"?`<input data-rcost="${esc(p.id)}" inputmode="decimal" value="${cst!=null?cst.toFixed(2):""}" placeholder="RM" aria-label="进货成本">`:cst!=null?rm(cst):"—"}</dd></div><div><dt>${B("毛利","Profit")}</dt><dd>${prof==null?"—":`${rm(prof)} <small class="${prof<0?"neg":""}">${Math.round(prof/pr*100)}%</small>${p.was&&cst!=null?`<br><small class="muted">${B("原价毛利","At regular price")} ${rm(r2(p.was-cst))}</small>`:""}`}</dd></div>${z==="draft"?"":`<div><dt>${B("现货库存","Stock")}</dt><dd><input data-astk="${p.id}" type="number" min="0" step="1" inputmode="numeric" value="${p.stock==null?"":p.stock}" placeholder="${BT("未填","Not set")}" aria-label="${BT("库存","Stock")}"></dd></div>`}</dl>`;
     act=z==="draft"?`<button class="sun" data-aedit="${p.id}">编辑资料</button><button class="pri" data-zgo="off" data-id="${p.id}">推入下架区 ›</button><button class="tdel zdel" data-zdel="${p.id}">${B("彻底删除","Delete")}</button>`
       :z==="off"?`<button class="pri" data-alist="${p.id}" data-on="1">上架</button>${pzoneOf(p)?"":`<button class="apreb" data-zpre="${p.id}">${preLogo(14)}设为预购</button>`}<button data-zrk="${p.id}">${x.rk?"已在进货区":"列为进货"}</button><button class="linkbtn" data-zgo="draft" data-id="${p.id}">‹ 退回后台货架</button>`
       :`<button data-alist="${p.id}" data-on="0">下架</button><button class="sun" data-aedit="${p.id}">编辑</button>`; }
@@ -7817,8 +7876,10 @@ function artSec(c){ if(!c||!c.art) return ""; const L=Object.values(CARDS).filte
   ${oth.length?`<div class="topv">${oth.map(x=>`<a href="#card/${x.k}"><span class="tvi">${cImg(x)}</span><b>${esc(cN(x))}</b><small>${esc(x.s)}</small></a>`).join("")}</div>`:""}</section>` }
 { const f=V.card; V.card=()=>{ const h=f(), c=CARDS[ui.card]; if(!c) return h; const i=h.indexOf('<section class="stack sec cpanel"'); return i<0?h+artSec(c):h.slice(0,i)+artSec(c)+h.slice(i) } }
 /* 第二部分：后台商品五区权限收口 */
-const zMoney=(p,ed)=>{ const [cst]=pfCost(p.id), pr=p.price||0, prof=cst!=null&&pr>0?r2(pr-cst):null;
-  return `<dl class="zkv"><div><dt>${B("售价","Price")}</dt><dd>${ed.pr?`<input data-rprice="${esc(p.id)}" inputmode="decimal" value="${pr?pr.toFixed(2):""}" placeholder="${BT("未定价","Not priced")}" aria-label="${BT("售价","Price")}">`:pr?rm(pr):B("未定价","Not priced")}</dd></div><div><dt>${B("成本","Cost")}</dt><dd>${ed.cs?`<input data-rcost="${esc(p.id)}" inputmode="decimal" value="${cst!=null?cst.toFixed(2):""}" placeholder="RM" aria-label="${BT("进货成本","Cost")}">`:cst!=null?rm(cst):"—"}</dd></div><div><dt>${B("毛利","Profit")}</dt><dd>${prof==null?"—":`${rm(prof)} <small class="${prof<0?"neg":""}">${Math.round(prof/pr*100)}%</small>${p.was&&cst!=null?`<br><small class="muted">${B("原价毛利","At regular price")} ${rm(r2(p.was-cst))}</small>`:""}`}</dd></div><div><dt>${B("现货库存","Stock")}</dt><dd>${ed.st?`<input data-astk="${p.id}" type="number" min="0" step="1" inputmode="numeric" value="${p.stock==null?"":p.stock}" placeholder="${BT("未填","Not set")}" aria-label="${BT("库存","Stock")}">`:p.stock==null?B("未填","Not set"):p.stock}</dd></div></dl>` };
+const zMoney=(p,ed)=>{ const [cst]=pfCost(p.id), pr=p.price||0, reg=p.was||pr, prof=cst!=null&&pr>0?r2(pr-cst):null;
+  /* v163.5 第34期 0：折扣价放在售价左边（下架区、上架区都能填）。有折扣价时前台按折扣价卖、原价划线；毛利 = 折扣价 − 成本 */
+  const sale=`<div class="zsale"><dt>${B("折扣价","Sale price")} <small>${B("选填","optional")}</small></dt><dd><input data-rsale="${esc(p.id)}" inputmode="decimal" value="${p.was?pr.toFixed(2):""}" placeholder="${BT("不打折","No sale")}" aria-label="${BT("折扣价","Sale price")}" ${reg>0?"":"disabled"}>${p.was?`<button type="button" class="zsx" data-rsalex="${esc(p.id)}" aria-label="${BT("清空折扣价","Clear sale price")}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>`:""}</dd></div>`;
+  return `<dl class="zkv">${sale}<div><dt>${B("售价","Price")}</dt><dd>${ed.pr?`<input data-rprice="${esc(p.id)}" inputmode="decimal" value="${reg?reg.toFixed(2):""}" placeholder="${BT("未定价","Not priced")}" aria-label="${BT("售价","Price")}">`:reg?(p.was?`<s class="muted">${rm(reg)}</s> ${rm(pr)}`:rm(pr)):B("未定价","Not priced")}</dd></div><div><dt>${B("成本","Cost")}</dt><dd>${ed.cs?`<input data-rcost="${esc(p.id)}" inputmode="decimal" value="${cst!=null?cst.toFixed(2):""}" placeholder="RM" aria-label="${BT("进货成本","Cost")}">`:cst!=null?rm(cst):"—"}</dd></div><div><dt>${B("毛利","Profit")}</dt><dd>${prof==null?"—":`${rm(prof)} <small class="${prof<0?"neg":""}">${Math.round(prof/pr*100)}%</small>${p.was&&cst!=null?`<br><small class="muted">${B("原价毛利","At regular price")} ${rm(r2(p.was-cst))}</small>`:""}`}</dd></div><div><dt>${B("现货库存","Stock")}</dt><dd>${ed.st?`<input data-astk="${p.id}" type="number" min="0" step="1" inputmode="numeric" value="${p.stock==null?"":p.stock}" placeholder="${BT("未填","Not set")}" aria-label="${BT("库存","Stock")}">`:p.stock==null?B("未填","Not set"):p.stock}</dd></div></dl>` };
 zCard=function(p){ const z=ui.aps, x=own(CAT.items,p.id)?CAT.items[p.id]:{}, sel=!!(ui.asel&&ui.asel[p.id]), pz=z==="pon"||z==="poff", [cst]=pfCost(p.id);
   const tags=[]; if(!pz){ if(z==="off"&&soldOut(p)) tags.push([BT("已售完","Sold out"),"bad"]); if(z!=="draft"&&cst==null) tags.push([BT("成本未填","No cost"),"bad"]); if(z==="off"&&!(p.price>0)) tags.push([BT("未定价","No price"),"bad"]); if(pzoneOf(p)==="pon") tags.push([BT("也在预购","Also pre-order"),"pre"]); if(x.rk) tags.push([BT("在进货区","Restock"),"ok"]) } else { const st=preSt(p), sx=PRESTX[st]||PRESTX[""]; tags.push([sx[0],sx[1]==="ok"?"pre":sx[1]]); if(zoneOf(p)==="on") tags.push([BT("现货也在卖","In stock too"),"ok"]) }
   const head=`${!pz?`<label class="asel" title="选择"><input type="checkbox" data-asel="${p.id}" ${sel?"checked":""} aria-label="选择 ${esc(p.n||"新商品")}"><span>${B("选择","Select")}</span></label>`:""}<div class="pic"><img loading="lazy" src="${simg(p)}" alt=""><span class="atags">${tags.map(t=>`<i class="${t[1]}">${t[0]}</i>`).join("")}</span></div>`;
@@ -8708,4 +8769,17 @@ readHash(); initStore(); initExtra(); initLucky(); initFaq(); initPay(); setTime
   addEventListener("hashchange",()=>{ if(!isAdm()) document.body.classList.remove("veil") });
   addEventListener("hashchange",()=>setTimeout(upd,30)); const mo=new MutationObserver(()=>{ clearTimeout(mo.t); mo.t=setTimeout(upd,80) }); document.addEventListener("toggle",()=>{ if(isAdm()) secPass() },true);
   addEventListener("load",()=>{ upd(); const v=document.getElementById("view"); if(v) mo.observe(v,{childList:true}) }); setTimeout(upd,600); setInterval(upd,15000) })();
+</script>
+<script>
+/* v163.5 第34期：手机点完顶栏图标就放掉焦点（头像不会留灰黑圈）；盲盒按钮点一下扫光一次 */
+document.addEventListener("click",function(e){ var t=e.target&&e.target.closest&&e.target.closest(".bar .hicon,.bar #loginbtn,.bar #mebtn,.bar .langbtn,nav.btm a"); if(t&&e.detail>0&&t.blur) setTimeout(function(){ t.blur() },0) },true);
+document.addEventListener("pointerdown",function(e){ var b=e.target&&e.target.closest&&e.target.closest('.bxgo,.hci-b[href="#box"],.hci-b[href="#boxfree"]'); if(!b||e.pointerType==="mouse") return; b.classList.remove("swp"); void b.offsetWidth; b.classList.add("swp"); setTimeout(function(){ b.classList.remove("swp") },800) },{passive:true});
+</script>
+<script>
+/* v163.5 第34期 11：手机上正文最小 12px。只放大实际小于 12px 的字（盲盒和后台不动） */
+(function(){ var Q="nav.btm a>span,#view span.en,#view small,#view span.f7,#view span.fpct,#view button>span,#view span.lgc,#view .set>span,#view span.cn,#view span.rb,#view .pill,#view span.kti>i,#view span.gp,#view figcaption,#view span.ec,#view span.rtag,#view .sec2,#view .sd>span,#view .fu small,#view a>span,#view span.rb>i,main span.en,.hero span.en";
+  var t=0; function run(){ t=0; if(innerWidth>640) return; var r=document.documentElement.dataset.route||""; if(/^box/.test(r)||r==="admin") return;
+    var L=document.querySelectorAll(Q); for(var i=0;i<L.length;i++){ var e=L[i]; if(e.dataset.f12) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95){ e.style.fontSize="12px"; e.dataset.f12="1" } } }
+  function q(){ if(!t) t=setTimeout(run,120) }
+  addEventListener("load",function(){ run(); var v=document.getElementById("view"); if(v) new MutationObserver(q).observe(v,{childList:true,subtree:true}); var b=document.getElementById("btm"); if(b) new MutationObserver(q).observe(b,{childList:true}) }); addEventListener("resize",q) })();
 </script>
