@@ -3736,7 +3736,9 @@ html.frombox .orback{background:rgba(232,201,135,.16);color:#E8C987;border:1px s
 @media (max-width:640px){
  nav.btm .msheet a[href="#admin"]{grid-column:1 / -1}
  html:not([data-route^="box"]):not([data-route="admin"]),html:not([data-route^="box"]):not([data-route="admin"]) body{background:#FAFBF6!important;background-image:none!important}
- html:not([data-route^="box"]):not([data-route="admin"]) #view{padding-left:16px!important;padding-right:16px!important;padding-bottom:84px!important}
+ html:not([data-route^="box"]):not([data-route="admin"]) #view{padding-left:16px!important;padding-right:16px!important;padding-bottom:0!important}
+ html:not([data-route^="box"]):not([data-route="admin"]) main{padding-bottom:24px!important}
+ footer .totopw{margin-top:0!important}
  html:not([data-route^="box"]):not([data-route="admin"]) #view h1{font-size:22px!important;line-height:1.3!important;font-weight:800}
  html:not([data-route^="box"]):not([data-route="admin"]) #view h2{font-size:17px!important;line-height:1.35!important}
  html:not([data-route^="box"]):not([data-route="admin"]) #view h3{font-size:15px!important;line-height:1.4!important}
@@ -3760,7 +3762,9 @@ input[type=checkbox],input[type=radio]{min-height:0!important;padding:0!importan
 .lgm .box>h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lgm .box>h2+p.msg{display:none}
 .lgtop{display:flex!important;justify-content:center;margin:4px 0 14px!important}
-.lg6{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.ixm .psv,.ixm .savep{display:none!important}.ixm b .pwr{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+/* 2026-12-19 店主：登录只留 Google */
+.lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
 .lgtip{margin:10px 0 0;text-align:center;font-size:12px;line-height:1.45;color:#5E7476}
 .bar .hicon,.bar .ownbtn,.bar #loginbtn,.bar #mebtn,.bar .langbtn,nav.btm a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .bar .hicon:focus,.bar #loginbtn:focus,.bar #mebtn:focus{outline:none}
@@ -3842,17 +3846,13 @@ input[type=checkbox],input[type=radio]{min-height:0!important;padding:0!importan
   <!-- v163 第32期 2.2：2×3 快捷登录。Email 和 Google 现在能用；Facebook、TikTok、Telegram、Discord 还没接通，灰色显示「即将开放」，按不了 -->
   <div class="lgw">
   <div class="lg6" role="group" aria-label="登录方式 Sign-in options">
-   <button class="lgo" type="button" data-lgp="email" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Email</span></button>
    <button class="lgo gbtn" type="button" data-lggoogle><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Google</span></button>
-   <button class="lgo soon" type="button" disabled data-lgsoon="fb"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5h2V5.2h-2.4C11 5.2 10 7 10 9.2v1.6H8v3.3h2V20h3.4v-5.9h2.4l.4-3.3h-2.8V9.5c0-.6.2-1 .6-1z"/></svg><span>Facebook</span><small>即将开放 <span class="en">Soon</span></small></button>
   </div>
-  <div class="lgembox" id="lgembox" hidden><form data-lgemail novalidate><label>电子邮件 <span class="en">Email</span><input type="email" name="em" autocomplete="email" inputmode="email" placeholder="you@example.com" required></label></form>
-  <button class="go lgsend4" type="button" data-lgsend>寄登录链接到邮箱 <span class="en">Email me a sign-in link</span></button></div>
   <label class="lgref"><span class="lgrh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>有推荐码吗？ <span class="en">Have a referral code?</span></span><input name="lgref" id="lgref" maxlength="20" autocomplete="off" placeholder="输入朋友或活动推荐码（选填） Enter referral code"><small id="lgrefok" hidden>✓ 推荐码已带入 <span class="en">Referral code added</span></small></label>
   <label class="lg18"><input type="checkbox" id="lg18"> <span><span class="zh">我确认我已年满 18 岁，并同意<a href="#terms" target="_blank" rel="noopener noreferrer">《条款与细则》</a>和<a href="#privacy" target="_blank" rel="noopener noreferrer">《隐私声明》</a>。</span><span class="en">I confirm I am 18 or over and agree to the <a href="#terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="#privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a>.</span></span></label>
   </div>
   <div class="lgin" id="lgin" hidden><p class="msg" id="lgwho"></p><div class="row" style="gap:8px;margin:4px 0 14px"><a class="go" href="#member" data-lgclose style="flex:1;margin:0;text-decoration:none">会员中心 <span class="en">Membership</span></a><a class="go" href="#orders" data-lgclose style="flex:1;margin:0;text-decoration:none">我的订单 <span class="en">My orders</span></a></div><div id="lgprof"></div><button class="lgoutb" type="button" data-lgout>登出 <span class="en">Sign out</span></button><p style="text-align:center;margin:10px 0 0;font-size:13px"><a href="#privacy" data-lgclose>隐私声明 <span class="en">Privacy</span></a> · <button type="button" class="linkbtn" data-delme>删除我的资料 <span class="en">Delete my data</span></button></p></div>
-  <p class="msg" id="lgmsg" aria-live="polite">不用设密码：我们会寄一封邮件给你，按里面的链接就登录了。</p>
+  <p class="msg" id="lgmsg" aria-live="polite">用 Google 账号一键登录，不用另设密码。 <span class="en">Sign in with your Google account, no extra password.</span></p>
   <p class="lgtip">确认 18+ 领 30 幻鹿币 <span class="en">Confirm 18+ to get 30 Holo Coins</span></p>
 </div></div>
 
@@ -5229,7 +5229,8 @@ V.set=()=>{
   const list0=all.filter(c=>(!fr||c.r===fr)&&(!fk||kindKey(c)===fk)&&(!qw.length||qw.every(w=>(c.n+" "+(c.zh||"")+" "+c.num+" "+String(c.num).replace(/^0+/,"")).toLowerCase().includes(w))));
   const pv=c=>cRM(c)==null?-1:cRM(c), rk=c=>RORD.indexOf(c.r), nn=c=>parseInt(c.num,10)||0, list=so==="rh"?list0.slice().sort((a,b)=>rk(b)-rk(a)||pv(b)-pv(a)||nn(a)-nn(b)):so==="rl"?list0.slice().sort((a,b)=>rk(a)-rk(b)||nn(a)-nn(b)):so==="hi"?list0.slice().sort((a,b)=>pv(b)-pv(a)):so==="lo"?list0.slice().sort((a,b)=>(cRM(a)==null?1e9:cRM(a))-(cRM(b)==null?1e9:cRM(b))):list0;
   const ccl=list.filter(c=>c.r==="CC"), main=list.filter(c=>c.r!=="CC"&&(!/^\d+$/.test(c.num)||+c.num<=d.printed)), sec=list.filter(c=>c.r!=="CC"&&/^\d+$/.test(c.num)&&+c.num>d.printed);
-  const prods=P.filter(p=>listed(p)&&p.s===s).sort((a,b)=>b.price-a.price);
+  /* 2026-12-19 店主：英文系列页只放英文/中文版商品，日文版商品不混进来 */
+  const prods=P.filter(p=>(listed(p)&&p.s===s&&(st.ja?p.lng==="日文版":p.lng!=="日文版"))||(st.ja&&p.lng==="日文版"&&st.code&&listed(p)&&String(p.code||"").toUpperCase()===String(st.code).toUpperCase())).sort((a,b)=>b.price-a.price);
   const promo=PROMOS[s]||[];
   /* 2026-12-03 改善方面23：图鉴系列页去掉标题区，版本和系列选择放最上面（标题只留给读屏和搜索引擎） */
   return `<h1 class="vh">${esc(s)} ${B("卡牌列表","card list")}</h1>
@@ -6191,6 +6192,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v163.6","2026-12-19",["店主要求：登录弹窗只留 Google 登录，拿掉电邮和 Facebook","手机商店最后一排商品下面的大片空白拿掉","图鉴英文系列页的「本系列商品」不再混进日文版商品，日文版商品改放在对应的日文系列页；商品条的「省 RM」角标拿掉，只留划线原价和折扣价"]],
  ["v163.5","2026-12-17",["第34期：手机和电脑显示同一份商品（每次打开、切回、每 75 秒直接读数据库最新目录，网页和资料档不再被缓存，登录脚本改成本站自带），后台下架/上架区和编辑窗的折扣价放在售价左边，毛利按实际卖价算","返回原页只留在页脚说明页（帮助、运送、退款、条款、隐私、Cookie）上方一个；关于我们、防伪、情报、订单和主导航页拿掉","首页 Logo 后面加柔和白雾；幻鹿森盲盒按钮平时不显示光带，滑过或点一下才扫光一次","登录弹窗只留 Logo、Email/Google/Facebook 三个选项，18+ 提示改成底部小字，勾选框去掉多余的高框（全站一起修）","手机：关于我们图片改成小 WebP、去掉滚动淡入和毛玻璃；店主后台按钮移进「更多」；顶栏图标 44px 触控、点完不留灰圈；「更多」改 2 列大按钮；全站统一米白底、白卡片、字号（最小 12px）和间距"]],
  ["v163.4","2026-12-17",["每周更新：TCGdex 卡价重新读取（16 个系列 2,729 张卡，12 月 17 日）；行情加入拉斯维加斯区域赛前八，比赛卡组使用率按 Limitless 12 月 17 日数字更新，前 3 套牌换上拉斯维加斯和斯图加特冠军牌表；情报加拉斯维加斯结果和新赛程；数据日期改 12 月 17 日。PriceCharting 不再抓取，沿用 11 月 11 日旧数据"]],
  ["v163.3","2026-12-17",["第 31 期补漏：商品价钱旁加「省 RMx」标签；结账、订单页和订单详情的总价旁显示划线原价和「本单共省」；优惠码有门槛时写「满 RMx」；后台毛利多一行「原价毛利」","第 32 期补漏：永久删除的确认按钮改红色；登录弹窗改名「登录 / 注册」，加小鹿 logo 和「首次登录并确认满 18 岁送 30 个幻鹿币」，没勾 18 岁会轻轻抖一下；后台散包商品提示上传透明底贴边图；盲盒手机轮播加圆点，有尾箱奖品的盒子标「尾箱待触发」；复查商店、行情、盲盒和后台按钮点了不会跳页","第 33 期：首页 4 个入口改成上面商店一条、下面行情/图鉴/代组三格，小鹿 logo 和入口后面加淡淡的雾化；电邮/IG/FB 图标悬停变品牌色，盲盒页脚圆标悬停变香槟金；顶栏盲盒按钮和会员区「去幻鹿森盲盒」同一款森绿底，悬停慢慢变亮再滑过；关于我们把「我们的价值」并进「宗旨」，核心价值卡去掉 01–04 大数字；「教你怎么分辨盗版卡」按钮往下挪并加暖金悬停效果；防伪指南删掉「第二篇」，6 步改成跟上面 7 步一样的暖米白卡、金色序号、线稿和「看哪里」；两个页脚的站内链接改在同一页打开，信息页上下都有「← 返回原页」（从盲盒进来写「← 返回幻鹿森盲盒」）；盲盒底栏悬停和当前页有香槟金底色和指示条"]],
