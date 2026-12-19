@@ -3763,6 +3763,10 @@ input[type=checkbox],input[type=radio]{min-height:0!important;padding:0!importan
 .lgm .box>h2+p.msg{display:none}
 .lgtop{display:flex!important;justify-content:center;margin:4px 0 14px!important}
 .ixm .psv,.ixm .savep{display:none!important}.ixm b .pwr{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+/* 2026-12-19 店主：手机电脑字体清晰（对比度不足的小灰字、涨跌色、导航选中色加深） */
+.fbd small,.spc small,.nmeta time,.nsrc2,.nsrc2 .en,.kt,.vis .en,.trustx .en{color:#566B6D!important}
+b.up,.fpct.up{color:#16643A!important}b.down,.fpct.dn,.chg.down{color:#A61B1B!important}.pill.up{background:#13723F!important;color:#fff!important}.pill.down{background:#B42318!important;color:#fff!important}
+nav.tabs a[href="#series"],nav.btm a[href="#series"]{--tc:#1F7A45}nav.tabs a[href="#decks"],nav.btm a[href="#decks"]{--tc:#8A5E00}
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
 .lgtip{margin:10px 0 0;text-align:center;font-size:12px;line-height:1.45;color:#5E7476}
@@ -6192,7 +6196,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
- ["v163.6","2026-12-19",["店主要求：登录弹窗只留 Google 登录，拿掉电邮和 Facebook","手机商店最后一排商品下面的大片空白拿掉","图鉴英文系列页的「本系列商品」不再混进日文版商品，日文版商品改放在对应的日文系列页；商品条的「省 RM」角标拿掉，只留划线原价和折扣价"]],
+ ["v163.6","2026-12-19",["店主要求：登录弹窗只留 Google 登录，拿掉电邮和 Facebook","手机商店最后一排商品下面的大片空白拿掉","手机和电脑：全站正文最小 12px，小灰字、涨跌数字和导航选中颜色加深，更清楚","图鉴英文系列页的「本系列商品」不再混进日文版商品，日文版商品改放在对应的日文系列页；商品条的「省 RM」角标拿掉，只留划线原价和折扣价"]],
  ["v163.5","2026-12-17",["第34期：手机和电脑显示同一份商品（每次打开、切回、每 75 秒直接读数据库最新目录，网页和资料档不再被缓存，登录脚本改成本站自带），后台下架/上架区和编辑窗的折扣价放在售价左边，毛利按实际卖价算","返回原页只留在页脚说明页（帮助、运送、退款、条款、隐私、Cookie）上方一个；关于我们、防伪、情报、订单和主导航页拿掉","首页 Logo 后面加柔和白雾；幻鹿森盲盒按钮平时不显示光带，滑过或点一下才扫光一次","登录弹窗只留 Logo、Email/Google/Facebook 三个选项，18+ 提示改成底部小字，勾选框去掉多余的高框（全站一起修）","手机：关于我们图片改成小 WebP、去掉滚动淡入和毛玻璃；店主后台按钮移进「更多」；顶栏图标 44px 触控、点完不留灰圈；「更多」改 2 列大按钮；全站统一米白底、白卡片、字号（最小 12px）和间距"]],
  ["v163.4","2026-12-17",["每周更新：TCGdex 卡价重新读取（16 个系列 2,729 张卡，12 月 17 日）；行情加入拉斯维加斯区域赛前八，比赛卡组使用率按 Limitless 12 月 17 日数字更新，前 3 套牌换上拉斯维加斯和斯图加特冠军牌表；情报加拉斯维加斯结果和新赛程；数据日期改 12 月 17 日。PriceCharting 不再抓取，沿用 11 月 11 日旧数据"]],
  ["v163.3","2026-12-17",["第 31 期补漏：商品价钱旁加「省 RMx」标签；结账、订单页和订单详情的总价旁显示划线原价和「本单共省」；优惠码有门槛时写「满 RMx」；后台毛利多一行「原价毛利」","第 32 期补漏：永久删除的确认按钮改红色；登录弹窗改名「登录 / 注册」，加小鹿 logo 和「首次登录并确认满 18 岁送 30 个幻鹿币」，没勾 18 岁会轻轻抖一下；后台散包商品提示上传透明底贴边图；盲盒手机轮播加圆点，有尾箱奖品的盒子标「尾箱待触发」；复查商店、行情、盲盒和后台按钮点了不会跳页","第 33 期：首页 4 个入口改成上面商店一条、下面行情/图鉴/代组三格，小鹿 logo 和入口后面加淡淡的雾化；电邮/IG/FB 图标悬停变品牌色，盲盒页脚圆标悬停变香槟金；顶栏盲盒按钮和会员区「去幻鹿森盲盒」同一款森绿底，悬停慢慢变亮再滑过；关于我们把「我们的价值」并进「宗旨」，核心价值卡去掉 01–04 大数字；「教你怎么分辨盗版卡」按钮往下挪并加暖金悬停效果；防伪指南删掉「第二篇」，6 步改成跟上面 7 步一样的暖米白卡、金色序号、线稿和「看哪里」；两个页脚的站内链接改在同一页打开，信息页上下都有「← 返回原页」（从盲盒进来写「← 返回幻鹿森盲盒」）；盲盒底栏悬停和当前页有香槟金底色和指示条"]],
@@ -8779,9 +8783,9 @@ document.addEventListener("pointerdown",function(e){ var b=e.target&&e.target.cl
 </script>
 <script>
 /* v163.5 第34期 11：手机上正文最小 12px。只放大实际小于 12px 的字（盲盒和后台不动） */
-(function(){ var Q="nav.btm a>span,#view span.en,#view small,#view span.f7,#view span.fpct,#view button>span,#view span.lgc,#view .set>span,#view span.cn,#view span.rb,#view .pill,#view span.kti>i,#view span.gp,#view figcaption,#view span.ec,#view span.rtag,#view .sec2,#view .sd>span,#view .fu small,#view a>span,#view span.rb>i,main span.en,.hero span.en";
-  var t=0; function run(){ t=0; if(innerWidth>640) return; var r=document.documentElement.dataset.route||""; if(/^box/.test(r)||r==="admin") return;
-    var L=document.querySelectorAll(Q); for(var i=0;i<L.length;i++){ var e=L[i]; if(e.dataset.f12) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95){ e.style.fontSize="12px"; e.dataset.f12="1" } } }
-  function q(){ if(!t) t=setTimeout(run,120) }
+(function(){ /* 2026-12-19 店主：手机和电脑都要清楚，正文最小 12px（盲盒和后台不动；svg 图表不动） */
+  var t=0; function run(){ t=0; var r=document.documentElement.dataset.route||""; if(/^box/.test(r)||r==="admin") return;
+    var L=document.querySelectorAll("main *,footer *,nav.btm a>span"); for(var i=0;i<L.length;i++){ var e=L[i]; if(e.dataset.f12||e.closest("svg")) continue; var hasT=false; for(var n=e.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.textContent.trim()){ hasT=true; break } } if(!hasT) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95){ e.style.fontSize="12px"; e.dataset.f12="1" } } }
+  function q(){ if(!t) t=setTimeout(run,150) }
   addEventListener("load",function(){ run(); var v=document.getElementById("view"); if(v) new MutationObserver(q).observe(v,{childList:true,subtree:true}); var b=document.getElementById("btm"); if(b) new MutationObserver(q).observe(b,{childList:true}) }); addEventListener("resize",q) })();
 </script>
