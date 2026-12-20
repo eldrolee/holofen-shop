@@ -2398,13 +2398,13 @@ html.sl.ios body{position:fixed;left:0;right:0;top:var(--sly,0px);width:auto}
  html[data-route="cart"] #view .tw{overflow:visible!important;border:0!important;background:none!important;padding:0!important}
  html[data-route="cart"] #view .tw table,html[data-route="cart"] #view .tw tbody{display:block;width:100%;border:0}
  html[data-route="cart"] #view .tw thead{display:none}
- html[data-route="cart"] #view .tw tr{display:grid;grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:"im nm rm" "im pr qt";gap:4px 10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 8px}
+ html[data-route="cart"] #view .tw tr{display:grid;grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:"im nm rm" "im pr qt";gap:4px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 8px}
  html[data-route="cart"] #view .tw td{display:block;padding:0!important;border:0!important;min-width:0;background:none!important}
  html[data-route="cart"] #view .tw td:nth-child(1){grid-area:im}
  html[data-route="cart"] #view .tw td:nth-child(1) img{width:72px!important;height:72px!important;max-width:none!important;object-fit:contain;border-radius:8px;background:#f7f4ec}
  html[data-route="cart"] #view .tw td:nth-child(2){grid-area:nm;font-size:13.5px;font-weight:700;line-height:1.35;align-self:start}
  html[data-route="cart"] #view .tw td:nth-child(2) .muted{font-size:11.5px;font-weight:400;margin-top:2px}
- html[data-route="cart"] #view .tw td:nth-child(3){grid-area:pr;text-align:left!important;font:700 15px var(--num);color:#0f5e63;align-self:end}
+ html[data-route="cart"] #view .tw td:nth-child(3){grid-area:pr;text-align:left!important;font:700 15px var(--num);align-self:end}
  html[data-route="cart"] #view .tw td:nth-child(4){grid-area:qt;align-self:end}
  html[data-route="cart"] #view .tw td:nth-child(4) button{min-height:28px!important;width:28px;padding:0!important;border-radius:8px;font-size:15px}
  html[data-route="cart"] #view .tw td:nth-child(4) .price{min-width:24px;text-align:center;font-size:13.5px}
@@ -3732,18 +3732,13 @@ html.frombox .orback{background:rgba(232,201,135,.16);color:#E8C987;border:1px s
 /* v163.5 第34期 11：手机全站舒适统一（盲盒 /box 和后台除外） */
 @media (max-width:640px){
  nav.btm .msheet a[href="#admin"]{grid-column:1 / -1}
- html:not([data-route^="box"]):not([data-route="admin"]),html:not([data-route^="box"]):not([data-route="admin"]) body{background:#FAFBF6!important;background-image:none!important}
  html:not([data-route^="box"]):not([data-route="admin"]) #view{padding-left:16px!important;padding-right:16px!important;padding-bottom:0!important}
  html:not([data-route^="box"]):not([data-route="admin"]) main{padding-bottom:24px!important}
  footer .totopw{margin-top:0!important}
  html:not([data-route^="box"]):not([data-route="admin"]) #view h1{font-size:22px!important;line-height:1.3!important;font-weight:800}
  html:not([data-route^="box"]):not([data-route="admin"]) #view h2{font-size:17px!important;line-height:1.35!important}
  html:not([data-route^="box"]):not([data-route="admin"]) #view h3{font-size:15px!important;line-height:1.4!important}
- html:not([data-route^="box"]):not([data-route="admin"]) #view p:not([class]),html:not([data-route^="box"]):not([data-route="admin"]) #view .prose p,html:not([data-route^="box"]):not([data-route="admin"]) #view .prose li{font-size:14px!important;line-height:1.65!important;color:#2B4244}
- html:not([data-route^="box"]):not([data-route="admin"]) #view p.muted,html:not([data-route^="box"]):not([data-route="admin"]) #view .muted:not(.price){color:#5E7476}
- html:not([data-route^="box"]):not([data-route="admin"]) #view :is(.vis,.sec,.trust,.val,.fkpromise,.fkp2,.fkfig,.svcstrip,.ixbar,.mhero,.kboard,.ktop,.note,.panel,.tw,.buddy,.misval,.vals li,.road li){background:#FFFFFF!important;background-image:none!important;border:1px solid #E3EAE8!important;border-radius:16px!important;box-shadow:0 2px 10px -6px rgba(31,58,60,.18)!important}
  html:not([data-route^="box"]):not([data-route="admin"]) #view :is(.vis,.sec,.trust,.fkpromise,.fkp2,.mhero,.kboard,.ktop,.note,.panel,.buddy){padding:16px!important}
- html:not([data-route^="box"]):not([data-route="admin"]) #view :is(.val,.vals li,.road li,.fkfig,.panel .panel){background:#FFFDF8!important}
  html:not([data-route^="box"]):not([data-route="admin"]) #view>section+section,html:not([data-route^="box"]):not([data-route="admin"]) #view>.sec{margin-top:28px!important}
 }
 /* v163.5 第34期 */
@@ -3846,7 +3841,7 @@ td.n .psale,.n .psale,.r .psale{align-items:flex-end}td.n .psale>.psv,.n .psale>
 .tka a{text-decoration:none!important}
 /* 11 手机版以电脑版为准：电脑看得到的内容，手机都要看得到（只改排版，不再藏内容） */
 @media (max-width:640px){
- html body .hero h1.tag small.sub{display:block!important;font-size:13px;line-height:1.5;margin-top:6px;font-weight:600;color:#2b3a4a}
+ html body .hero h1.tag small.sub{display:block!important;font-size:13px;line-height:1.5;margin-top:6px}
  .nbd .nlead{display:flow-root!important;font-size:13px;line-height:1.55;margin:4px 0 0;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
  .nbd .nsrc2{display:block!important;font-size:12px;margin-top:4px}
  html body>footer .fcols>.ftrust{display:block!important;grid-column:1/-1!important;width:auto!important;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
@@ -3891,7 +3886,6 @@ td.n .psale,.n .psale,.r .psale{align-items:flex-end}td.n .psale>.psv,.n .psale>
  nav.btm .msheet a svg{width:24px!important;height:24px!important;flex:none}
  nav.btm .msheet a span{white-space:nowrap;font-size:14px!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
  .rv,.ri,.rv.in,.ri.in{opacity:1!important;transform:none!important;transition:none!important}
- .vis.hasfan,.vis.mis{background:#FFFFFF!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
  .vis .fan img{animation:none!important;height:auto}
  .bgleaf{display:none!important}
  #view *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -6314,6 +6308,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v165.1","2026-12-20",["手机版颜色跟电脑版一样：拿掉手机专用的浅色底、白卡片和另一套文字颜色，背景渐变、卡片、表格和文字都用电脑版的配色"]],
  ["v165","2026-12-20",["手机版以电脑版为准：电脑看得到的内容手机都看得到，只改成手机排版——首页大标题下的说明、情报每条的摘要和来源、页脚「购物保障」、商店卡片上的系列 logo、图鉴卡片的稀有度代号/种类/价格和涨跌（手机一排 2 张）、行情「这周涨最多」和「这周跌最多」两榜都直接显示（不用再切换）、TOP 10 卡下的系列名"]],
  ["v164","2026-12-20",["图鉴系列页：本店有卖的这个系列商品（包括日文版）放在系列切换和代组服务中间，卡片完整显示","行情两排 TOP 10：每张卡触碰时都一样浮起放大、亮光扫过","殿堂精品增加到 60 张，新加的 30 张是 TCGplayer 最新市场价（2026-12-20），每张卡写明价格来源","关于我们愿景卡图恢复原比例，不再拉长和盖到下面","会员卡：换头像放在等级下面靠左；点「优惠券」「可用幻鹿币」各进自己的页面（优惠券可复制、分可用/已使用；幻鹿币页写余额、怎么赚、会员奖励和记录）","优惠券改成实心券头 + 白色券身，去掉虚线格子（会员中心和结账页）","我的订单：「去结账」放在「已取消」旁边","购物车「立即结账」和结账页「提交订单」同一个按钮效果","折扣价改三行直排：原价（划线）、折后价在正下方、「省 RMx」自己一行，不会再被盖住；结账表的「移除」不再被裁掉"]],
  ["v163.8","2026-12-19",["后台进货区和供货商价格表的商品名被挤成两个字（跟数量加减按钮用了同一个样式名），修好；购物车数量加减按钮不受影响"]],
