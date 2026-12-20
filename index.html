@@ -2615,7 +2615,6 @@ body>footer .ftrust .fpay>span{white-space:nowrap;max-width:100%;box-sizing:bord
  .hnews .panel.news.mag>.nmag,.hnews .panel.news.mag>.nmag:nth-child(n){display:grid!important;flex-direction:initial!important;grid-template-columns:78px minmax(0,1fr);align-items:stretch;min-height:78px}
  .hnews .nmag .ncov{grid-column:1!important;grid-row:1!important;width:78px!important;height:auto!important;min-height:78px;padding-top:0!important}
  .hnews .nmag .nbd{grid-column:2!important;grid-row:1!important;padding:8px 12px!important;display:flex;flex-direction:column;justify-content:center;min-width:0}
- .hnews .nmag .nlead,.hnews .nmag .nsrc2{display:none!important}
  .hnews .nmag h3{font-size:14px!important;line-height:1.35!important;margin:3px 0 0!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
  .hnews .nmag h3 a{display:inline!important}
  .hnews .nmag .nmeta{gap:6px!important;font-size:11px!important;flex-wrap:nowrap;min-width:0}
@@ -2671,7 +2670,6 @@ button.pri>small,button.sun>small{display:block;font-size:11.5px;font-weight:700
 /* 11 购物车下面的小保障条（只在手机显示；电脑版页脚照旧） */
 .ctrust{display:none}
 @media (max-width:640px){
- body>footer .ftrust{display:none!important}
  body>footer .fcols{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  .ctrust{display:flex;flex-wrap:wrap;gap:6px 12px;list-style:none;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.7);font-size:12px;color:var(--muted)}
  .ctrust li{display:flex;align-items:center;gap:4px;white-space:nowrap}.ctrust svg{color:var(--hf-teal,#0e7c86);flex:none}
@@ -2718,7 +2716,6 @@ button.pri>small,button.sun>small{display:block;font-size:11.5px;font-weight:700
 }
 @media (max-width:640px){
  /* 1 手机首页：只留一行英文/中文大标题，格子小一点，logo 往下 */
- .hero h1.tag .sub{display:none!important}
  .hero h1.tag{padding:7px 16px 8px!important;border-radius:14px!important;font-size:18px!important}
  .hero .hlogo{margin-top:34px!important}
  /* 2 四个链接：行情、图鉴、代组和商店一样宽，一行一个，图标在左、字在中间、箭头在右 */
@@ -3847,6 +3844,34 @@ td.n .psale,.n .psale,.r .psale{align-items:flex-end}td.n .psale>.psv,.n .psale>
 #checkout button.pri[type=submit]:not(:disabled):hover{box-shadow:0 4px 0 #0b4a4e,0 10px 20px -12px #16807f!important;filter:brightness(1.07)}
 .mpgh{margin:2px 0 0;font-size:24px}
 .tka a{text-decoration:none!important}
+/* 11 手机版以电脑版为准：电脑看得到的内容，手机都要看得到（只改排版，不再藏内容） */
+@media (max-width:640px){
+ html body .hero h1.tag small.sub{display:block!important;font-size:13px;line-height:1.5;margin-top:6px;font-weight:600;color:#2b3a4a}
+ .nbd .nlead{display:flow-root!important;font-size:13px;line-height:1.55;margin:4px 0 0;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .nbd .nsrc2{display:block!important;font-size:12px;margin-top:4px}
+ html body>footer .fcols>.ftrust{display:block!important;grid-column:1/-1!important;width:auto!important;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
+ html body>footer .fcols>.ftrust ul{flex-direction:row!important;flex-wrap:wrap;gap:8px 14px!important}
+ .muted.set img.slogo{display:block!important;height:18px;width:auto;max-width:90px;object-fit:contain}
+ .ctl .rb i{display:block!important}
+ .ctl .kt{display:block!important;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mhero .tag.live{display:inline-flex!important}
+ .kbtab{display:none!important}
+ .kbcols{grid-template-columns:1fr!important;gap:12px!important}
+ .kbc,.kbc.dn,.kbc.up{display:block!important}.kbc .ch{display:flex!important}
+ .kt10 small{display:block!important}
+}
+@media (max-width:640px){
+ /* 图鉴卡片：手机一排 2 张，跟电脑一样显示稀有度代号、种类、价格和涨跌 */
+ .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .crow .ctl{flex:0 0 calc((100% - 8px)/2)!important}
+ .cgrid .ctl .rb i,.crow .ctl .rb i{display:inline!important}
+ .cgrid .ctl .kt,.crow .ctl .kt{display:block!important}
+ .cgrid .ctl .cpr>*,.crow .ctl .cpr>*{display:inline-flex!important}
+ .cgrid .ctl .cpr,.crow .ctl .cpr{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 6px!important;overflow:visible}
+ .cgrid .ctl .cpr .trend,.crow .ctl .cpr .trend{display:none!important}
+ .pqprice .chg{display:inline-flex!important}
+}
+@media (max-width:640px){.cgrid .ctl .cpr>*,.crow .ctl .cpr>*{flex:none!important;width:auto!important;max-width:100%}}
 /* 第35期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
@@ -6289,6 +6314,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v165","2026-12-20",["手机版以电脑版为准：电脑看得到的内容手机都看得到，只改成手机排版——首页大标题下的说明、情报每条的摘要和来源、页脚「购物保障」、商店卡片上的系列 logo、图鉴卡片的稀有度代号/种类/价格和涨跌（手机一排 2 张）、行情「这周涨最多」和「这周跌最多」两榜都直接显示（不用再切换）、TOP 10 卡下的系列名"]],
  ["v164","2026-12-20",["图鉴系列页：本店有卖的这个系列商品（包括日文版）放在系列切换和代组服务中间，卡片完整显示","行情两排 TOP 10：每张卡触碰时都一样浮起放大、亮光扫过","殿堂精品增加到 60 张，新加的 30 张是 TCGplayer 最新市场价（2026-12-20），每张卡写明价格来源","关于我们愿景卡图恢复原比例，不再拉长和盖到下面","会员卡：换头像放在等级下面靠左；点「优惠券」「可用幻鹿币」各进自己的页面（优惠券可复制、分可用/已使用；幻鹿币页写余额、怎么赚、会员奖励和记录）","优惠券改成实心券头 + 白色券身，去掉虚线格子（会员中心和结账页）","我的订单：「去结账」放在「已取消」旁边","购物车「立即结账」和结账页「提交订单」同一个按钮效果","折扣价改三行直排：原价（划线）、折后价在正下方、「省 RMx」自己一行，不会再被盖住；结账表的「移除」不再被裁掉"]],
  ["v163.8","2026-12-19",["后台进货区和供货商价格表的商品名被挤成两个字（跟数量加减按钮用了同一个样式名），修好；购物车数量加减按钮不受影响"]],
  ["v163.7","2026-12-19",["结账页拿掉两条「待店主确认」：写明店主确认前可自己取消、7 天内没确认自动取消并全额退款，加「想问订单进度」联系按钮（现在是 Instagram，有 WhatsApp 号码后自动加上）","订单状态「未通过」改叫「已取消」","盲盒顶栏放不下时自动换行（标题、币、图标不再重叠），手机小屏的充值按钮不再超出画面","勾选框和文字排版修好（同意条款、电邮通知不再断行）"]],
