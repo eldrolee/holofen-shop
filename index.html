@@ -2042,7 +2042,7 @@ body>footer hr,body>footer .fin .disc{border-color:rgba(90,61,0,.18)!important}
 .ixm{flex:none;width:118px;display:flex;flex-direction:column;gap:3px;padding:6px;border-radius:12px;background:#fff;border:1px solid #ece6d8;text-decoration:none;color:#14254a;transition:transform .25s ease,box-shadow .25s ease}
 .ixm:hover,.ixm:focus-visible{transform:translateY(-2px);box-shadow:0 10px 18px -12px rgba(15,60,80,.45)}
 .ixm img{width:100%;height:92px;object-fit:contain;border-radius:8px;background:#f7f4ec}
-.ixm span{font-size:11.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.ixm>span{font-size:11.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .ixm b{font-size:12.5px;color:#111}
 @media (prefers-reduced-motion:reduce){.ixmq.run .ixtr{animation:none}.ixmq{overflow-x:auto}}
 /* 9 图鉴的卡牌下方不放价钱和走势符号（点开的卡片资料照常） */
@@ -2696,7 +2696,7 @@ button.pri>small,button.sun>small{display:block;font-size:11.5px;font-weight:700
  .hnews .nmag .ncv .ndate{font-size:22px!important}
  .hnews .nmag .ncv .ndate small,.hnews .nmag .ncv .ndate span{font-size:11px!important}
  /* 12 手机图鉴：本系列商品条的卡小一点，一屏看到三张多；版本切换小一点 */
- .ixm{width:96px!important;padding:5px!important}.ixm img{height:72px!important}.ixm span{font-size:11px!important}.ixm b{font-size:12px!important}
+ .ixm{width:96px!important;padding:5px!important}.ixm img{height:72px!important}.ixm>span{font-size:11px!important}.ixm b{font-size:12px!important}
  .seg2.slang a{padding:5px 12px!important;font-size:13px!important}
 }
 /* ===== v153 改善方面 24 ===== */
@@ -3657,7 +3657,7 @@ html.frombox main{background:#FCF8F0!important;border-radius:20px;max-width:1040
 /* v163.3 补 31/32 期漏项 */
 .psale .pwr{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
 .psv{font-style:normal;font-size:10.5px;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;background:#FBF1D8;color:#8A6420;white-space:nowrap}
-@media (max-width:640px){.grid .psv,.prod .psv{display:none}}
+
 .savep{display:inline-block;margin:8px 0 0;padding:4px 12px;border-radius:999px;background:#FBF1D8;color:#7A5418;font-size:13px;font-weight:700}
 .sum .price s.was{color:#7A8E90;font-weight:600;font-size:.82em;margin-right:4px}
 .cfm.danger [data-cfok]{background:#DC2626!important;border-color:#DC2626!important;color:#fff!important}
@@ -3762,7 +3762,7 @@ input[type=checkbox],input[type=radio]{min-height:0!important;padding:0!importan
 .lgm .box>h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lgm .box>h2+p.msg{display:none}
 .lgtop{display:flex!important;justify-content:center;margin:4px 0 14px!important}
-.ixm .psv,.ixm .savep{display:none!important}.ixm b .pwr{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.ixm .savep{display:none!important}
 /* 2026-12-19 店主：手机电脑字体清晰（对比度不足的小灰字、涨跌色、导航选中色加深） */
 .fbd small,.spc small,.nmeta time,.nsrc2,.nsrc2 .en,.kt,.vis .en,.trustx .en{color:#566B6D!important}
 b.up,.fpct.up{color:#16643A!important}b.down,.fpct.dn,.chg.down{color:#A61B1B!important}.pill.up{background:#13723F!important;color:#fff!important}.pill.down{background:#B42318!important;color:#fff!important}
@@ -3774,6 +3774,80 @@ nav.tabs a[href="#series"],nav.btm a[href="#series"]{--tc:#1F7A45}nav.tabs a[hre
 .paynote .asklk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.paynote .asklk a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid #E3EAE8;font-weight:700;text-decoration:none;color:#0F5E63}
 label.row:has(>input[type=checkbox]){flex-wrap:nowrap!important;align-items:flex-start!important}label.row:has(>input[type=checkbox])>input{flex:none!important;margin-top:3px!important}label.row:has(>input[type=checkbox])>:not(input){flex:1 1 auto!important;min-width:0}
 label.ck{display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:10px!important}label.ck>input{flex:none!important;width:18px!important;height:18px!important;margin:3px 0 0!important}label.ck>span{flex:1 1 auto!important;min-width:0;display:block!important}label.ck .lgp{display:inline!important}html[data-lang="zh"] label.ck .lgp>:is(.en,small,i,.tr){display:none!important}html[data-lang="en"] label.ck .lgp>.lpz{display:none!important}
+/* 2026-12-20 第35期 */
+/* 1 图鉴系列页商品：少于 4 件不滚动、不淡边，卡片完整显示 */
+.ixmq:not(.run){-webkit-mask-image:none!important;mask-image:none!important;overflow:visible}
+.ixmq:not(.run) .ixtr{width:auto;flex-wrap:wrap;gap:12px}
+.ixprod .ixm{width:150px!important;padding:8px!important;gap:4px}
+.ixprod .ixm img{height:120px!important}
+.ixprod .ixm>span{font-size:12.5px!important}
+.ixprod .ixm b{font-size:14px!important;color:#0f5d57}
+.ixm b .psale{font-size:14px}
+/* 9 折扣价三行直排：原价 / 折后价 / 省多少；数字栏右对齐时整组右对齐 */
+.psale{display:inline-flex!important;flex-direction:column!important;align-items:flex-start;gap:2px!important;max-width:100%;white-space:normal}
+.psale>s.was,.psale>b{white-space:nowrap}
+.psale>.psv{align-self:flex-start;margin-top:1px;font-size:11.5px;padding:3px 7px}
+td.n .psale,.n .psale,.r .psale{align-items:flex-end}td.n .psale>.psv,.n .psale>.psv{align-self:flex-end}
+/* 结账表：移除按钮不再被裁掉或断成直排 */
+.ctab td:last-child{width:1%;padding-left:6px}.ctab [data-rm]{white-space:nowrap;padding:6px 12px;min-height:34px;font-size:13px}
+.ctab td:nth-child(2){min-width:150px}
+/* 2 行情两排 TOP10：每张卡同一个触碰效果（整张卡浮起放大 + 影子 + 亮光扫过），有图没图都一样 */
+.ktmq .ktrow{padding-top:12px!important;padding-bottom:6px!important}
+.kt10 .kti{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;will-change:transform}
+.kt10 .kti img{transform:none!important;transition:none!important}
+.kt10 b{transition:color .2s ease}
+@media (hover:hover){.kt10:hover .kti,.kt10:focus-visible .kti{transform:translateY(-8px) scale(1.04);box-shadow:0 16px 26px -14px rgba(10,40,60,.6)}
+.kt10:hover b,.kt10:focus-visible b{color:#0F5E63}
+.kt10:hover .kti::after,.kt10:focus-visible .kti::after{animation:ktHov .7s ease-out 1!important}}
+.kti::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-100%);pointer-events:none}
+.kti{overflow:hidden;border-radius:8px}
+@keyframes ktHov{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.kt10:hover .kti{transform:none}}
+/* 4 关于我们愿景卡图：保持卡片原比例（之前被 HTML 的高度属性拉长变形，还盖到下面一格） */
+.vis .fan img{height:auto!important;aspect-ratio:360/502;object-fit:cover}
+.vis.hasfan{overflow:hidden}
+/* 5 会员卡：换头像在等级下面靠左 */
+.mtop .mwho{align-items:flex-start}
+.mtop .mavx{align-self:flex-start!important;text-align:left!important;padding:0!important;margin:2px 0 0!important;min-height:0!important;color:#fff!important;opacity:.9;font-size:12.5px!important;text-decoration:underline;text-underline-offset:3px}
+.mtop .mstat a{transition:background .2s ease,transform .2s ease}.mtop .mstat a:hover{transform:translateY(-2px)}
+/* 5 优惠券页、幻鹿币页 */
+.mback{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:#0F5E63;text-decoration:none;font-size:14px;margin-bottom:4px}
+.cptabs{align-self:flex-start;margin:4px 0 6px}.cptabs span{font-family:var(--num);opacity:.8;margin-left:2px}
+.mempty{display:flex;align-items:center;gap:12px}.mempty p{margin:0;color:var(--muted)}
+.mhow h2{margin:0;font-size:18px}.mhow ul{margin:0;padding-left:18px;display:grid;gap:6px;color:#33424a;font-size:14px;line-height:1.55}
+.coinhero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--shopg,linear-gradient(120deg,#0e7c86,#2f8f7c))!important;background-size:26px 26px,auto!important;color:#fff;border:0}
+.coinhero>div:first-child{display:flex;flex-direction:column;gap:2px}.coinhero small{font-size:13px;opacity:.9}.coinhero b{font:800 44px/1.05 var(--num)}.coinhero span{font-size:13.5px;opacity:.95}
+.coina{display:flex;gap:10px;flex-wrap:wrap}.coina a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:800;text-decoration:none;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35)}.coina a.pri{background:#fff!important;color:#0F5E63!important;border-color:#fff}
+.coinh{display:flex;flex-direction:column}.coinh>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.coinh>div:first-child{border-top:0}.coinh time{color:var(--muted);font-size:12.5px}.coinh b{font-family:var(--num);min-width:56px;text-align:right}.coinh b.up{color:#16643A}.coinh b.down{color:#A61B1B}
+/* 6 优惠券新样式：实心券头 + 白色券身，没有虚线格子 */
+.tktl{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.tkt{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:stretch;background:#fff;border-radius:14px;box-shadow:0 1px 0 #f1e2d6,0 8px 20px -14px rgba(160,60,20,.45);overflow:hidden;min-height:92px}
+.tkv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(150deg,#e0583a,#f39a62);color:#fff;padding:10px 6px}
+.tkv b{font:800 20px/1.1 var(--num);white-space:nowrap}.tkv small{font-size:12px;opacity:.95}
+.tkb{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 14px;min-width:0}
+.tkb b{font-size:14.5px;color:#14254a}.tkb code{font-family:var(--mono);font-size:13px;color:#55606f;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tkb small{font-size:12px;color:var(--muted)}
+.tka{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 12px 10px 0}.tka>*{min-height:34px!important;padding:0 14px!important;font-size:13px!important;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.tks{align-self:center;margin-right:14px;font-size:12px;font-weight:800;color:#7d8790;background:#eef0f2;border-radius:999px;padding:4px 10px}
+.tkt.used{box-shadow:0 0 0 1px var(--line)}.tkt.used .tkv{background:#c9c4b8}
+@media (max-width:640px){.tktl{grid-template-columns:1fr}.tkt{grid-template-columns:88px minmax(0,1fr) auto}.tkv b{font-size:17px}.tka{padding-right:10px}}
+/* 6 结账页选优惠券：去掉券头两边的虚线 */
+.cpick label{border:1px solid #f1d9cf!important;box-shadow:0 6px 16px -14px rgba(160,60,20,.5);border-radius:12px!important}
+.cpick .cv{border:0!important;border-radius:0}
+.cpick label:has(input:checked){border-color:#e0583a!important;box-shadow:0 0 0 2px rgba(224,88,58,.18)!important}
+.cpick label.no{box-shadow:none}
+/* 7 我的订单：分页一排 + 去结账 */
+.otabw{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);margin:4px 0 14px;min-width:0}
+.otabw .otabs{border-bottom:0;margin:0;min-width:0;flex:0 1 auto}
+.otabw .gopay{margin:0!important;flex:none}
+/* 8 购物车「立即结账」跟结账页「提交订单」同一个按钮：同底色图案、悬停星芒流动+光晕、按下往下压 */
+#cdraw .cdgo.pri:not(.cdpre){background:var(--shopg)!important;background-size:26px 26px,auto!important;transition:background-position 1s ease,transform .3s ease,box-shadow .3s ease!important}
+#cdraw .cdgo.pri:not(:disabled):hover{background-position:26px 0,0 0!important;box-shadow:0 4px 0 #0b4a4e,0 10px 20px -12px #16807f!important;filter:brightness(1.07)}
+#cdraw .cdgo.pri:active,#checkout button.pri[type=submit]:active{transform:translateY(2px)!important;box-shadow:0 1px 0 #0b4a4e!important}
+#checkout button.pri[type=submit]{box-shadow:0 4px 0 #0b4a4e!important;border-radius:99px!important;min-height:48px}
+#checkout button.pri[type=submit]:not(:disabled):hover{box-shadow:0 4px 0 #0b4a4e,0 10px 20px -12px #16807f!important;filter:brightness(1.07)}
+.mpgh{margin:2px 0 0;font-size:24px}
+.tka a{text-decoration:none!important}
+/* 第35期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
 .lgtip{margin:10px 0 0;text-align:center;font-size:12px;line-height:1.45;color:#5E7476}
@@ -4198,7 +4272,8 @@ const own=(o,k)=>typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);
 const item = id => own(PM,id)?PM[id]:own(SERVICES,id)?SERVICES[id]:preV(id);
 /* v163 第31期：折扣价显示。上面灰色划线原价，下面粗体折扣价；预购不打折 */
 const wasP=(p,q=1)=>p&&p.was>p.price&&!p.preOf&&!p.svc?`<s class="was" aria-label="${BT("原价","Was")} ${rm(p.was*q)}">${rm(p.was*q)}</s>`:"";
-const prc=(p,q=1)=>{ const w=wasP(p,q); return w?`<span class="psale"><span class="pwr">${w}<i class="psv">${B("省 "+rm((p.was-p.price)*q),"Save "+rm((p.was-p.price)*q))}</i></span><b>${rm(p.price*q)}</b></span>`:rm(p.price*q) };
+/* 2026-12-20 第35期 9：原价（划线）→ 折后价在它正下方 → 「省 RMx」自己一行，三行直排，不会被旁边的东西盖住 */
+const prc=(p,q=1)=>{ const w=wasP(p,q); return w?`<span class="psale">${w}<b>${rm(p.price*q)}</b><i class="psv">${B("省 "+rm((p.was-p.price)*q),"Save "+rm((p.was-p.price)*q))}</i></span>`:rm(p.price*q) };
 /* v163.3 第31期 2.2：结账、下单完成、我的订单的「应付」行：有商品直降或优惠码时划掉原本总额，下面一行「本单共省」 */
 const totSave=(total,sv)=>sv>0.004?`<s class="was">${rm(total+sv)}</s> ${rm(total)}`:rm(total);
 const savePill=sv=>sv>0.004?`<p class="savep">${B("本单共省 "+rm(sv),"Total saved: "+rm(sv))}</p>`:"";
@@ -4610,6 +4685,9 @@ const edTag=c=>`<span class="edtag">${cEd(c)==="jp"?B("日","JP"):B("英","EN")}
 
 /* v143 改善方面 17 第 13 项：殿堂精品。名卡资料和图片来自 PriceCharting（2026-11-28 读取）；没评级价＝PriceCharting「Ungraded」成交价，PSA 10 只在页面有显示时列出。只供欣赏，本店不出售。 */
 const GR_DATE="2026-11-28";
+/* 2026-12-20 第35期 3：殿堂精品加 30 张（共 60）。价格是 TCGplayer 市场价（没评级），经 TCGdex 公开 API 读取 2026-12-19/20；卡图链接 TCGdex，不下载 */
+const GR_TP_DATE="2026-12-20";
+const GR_TP=[["en/ex/ex13/103", "Mewtwo Star #103", "超梦 金星", "Holon Phantoms", 87427, 9200, "金星", "holofoil"], ["en/sm/sm9/170", "Latias & Latios GX #170", "拉帝亚斯&拉帝欧斯 GX", "Team Up", 183899, 4766.24, "TAG TEAM", "holofoil"], ["en/ecard/ecard2/149", "Lugia #149", "洛奇亚", "Aquapolis", 86905, 4500, "隐藏稀有", "holofoil"], ["en/lc/lc/29", "Mewtwo #29", "超梦", "Legendary Collection", 87419, 3300, "反闪", "reverse-holofoil"], ["en/ecard/ecard3/146", "Charizard #146", "喷火龙", "Skyridge", 84186, 2999.99, "反闪", "reverse-holofoil"], ["en/ex/ex7/104", "Rocket's Snorlax ex #104", "火箭队的卡比兽 ex", "Team Rocket Returns", 88796, 2999.99, "隐藏稀有", "holofoil"], ["en/sm/sm9/165", "Gengar & Mimikyu GX #165", "耿鬼&谜拟Q GX", "Team Up", 183830, 2808.5, "TAG TEAM", "holofoil"], ["en/lc/lc/11", "Gengar #11", "耿鬼", "Legendary Collection", 85670, 2537.5, "反闪", "reverse-holofoil"], ["en/ex/ex10/105", "Lugia ex #105", "洛奇亚 ex", "Unseen Forces", 86912, 2500, "ex", "holofoil"], ["en/ex/ex16/101", "Jolteon ☆ #101", "雷伊布 金星", "Power Keepers", 86351, 2374.5, "金星", "holofoil"], ["en/ex/ex12/91", "Regirock ☆ #91", "雷吉洛克 金星", "Legend Maker", 88673, 2200, "金星", "holofoil"], ["en/swsh/swsh7/215", "Umbreon VMAX #215", "月亮伊布 VMAX", "Evolving Skies", 246723, 2069.14, "特别插画", "holofoil"], ["en/neo/neo4/6", "Dark Gengar #6", "暗耿鬼", "Neo Destiny", 84599, 1995, "初版", "1st-edition-holofoil"], ["en/ex/ex8/105", "Latias ☆ #105", "拉帝亚斯 金星", "Deoxys", 86658, 1800, "金星", "holofoil"], ["en/ex/ex16/100", "Flareon ☆ #100", "火伊布 金星", "Power Keepers", 85503, 1700, "金星", "holofoil"], ["en/ecard/ecard1/36", "Blastoise #36", "水箭龟", "Expedition Base Set", 83889, 1649.68, "反闪", "reverse-holofoil"], ["en/ex/ex10/114", "Raikou ☆ #114", "雷公 金星", "Unseen Forces", 88537, 1600, "金星", "holofoil"], ["en/ex/ex3/100", "Charizard #100", "喷火龙", "Dragon", 84187, 1499.99, "隐藏稀有", "holofoil"], ["en/neo/neo4/108", "Shining Kabutops #108", "闪亮镰刀盔", "Neo Destiny", 89165, 1399.95, "闪亮", "1st-edition-holofoil"], ["en/ex/ex16/102", "Vaporeon ☆ #102", "水伊布 金星", "Power Keepers", 90292, 1399.95, "金星", "holofoil"], ["en/ex/ex14/100", "Celebi ☆ #100", "时拉比 金星", "Crystal Guardians", 84149, 1300.02, "金星", "holofoil"], ["en/lc/lc/5", "Dark Dragonite #5", "暗快龙", "Legendary Collection", 84585, 1300, "反闪", "reverse-holofoil"], ["en/gym/gym1/14", "Sabrina's Gengar #14", "娜姿的耿鬼", "Gym Heroes", 88874, 1249.5, "初版", "1st-edition-holofoil"], ["en/ex/ex8/22", "Rayquaza #22", "烈空坐", "Deoxys", 88625, 1196.5, "反闪", "reverse-holofoil"], ["en/ex/ex7/15", "Dark Dragonite #15", "暗快龙", "Team Rocket Returns", 84587, 1150, "反闪", "reverse-holofoil"], ["en/ex/ex10/115", "Suicune ☆ #115", "水君 金星", "Unseen Forces", 89608, 1100, "金星", "holofoil"], ["en/ex/ex7/106", "Rocket's Zapdos ex #106", "火箭队的闪电鸟 ex", "Team Rocket Returns", 88801, 1079.99, "ex", "holofoil"], ["en/ex/ex9/9", "Rayquaza #9", "烈空坐", "Emerald", 88626, 1078.45, "反闪", "reverse-holofoil"], ["en/col/col1/20", "Rayquaza #20", "烈空坐", "Call of Legends", 88628, 1078.28, "闪卡", "holofoil"], ["en/swsh/swsh7/218", "Rayquaza VMAX #218", "烈空坐 VMAX", "Evolving Skies", 246733, 1069.14, "特别插画", "holofoil"]];
 const GRAILS=[
  ["illustrator","Illustrator Pikachu","插画家皮卡丘","Pokemon Japanese Promo","illustrator-pikachu","japanese-promo",null,16492000,"插画比赛奖品"],
  ["rayquaza-gs","Rayquaza [Gold Star] #107","烈空坐 金星","EX Deoxys","rayquaza-gold-star-107","deoxys",14308.54,365750,"金星"],
@@ -4629,16 +4707,18 @@ const GRAILS=[
  ["trophy-pikachu","Trophy Pikachu [Gold] #1","奖杯皮卡丘 金","Japanese Promo","trophy-pikachu-gold-1","japanese-promo",null,null,"赛事奖杯"]
 ].map(x=>({img:"big/gr-"+x[0]+".jpg",n:x[1],zh:x[2],s:x[3],u:"https://www.pricecharting.com/game/pokemon-"+x[5]+"/"+x[4],raw:x[6],psa:x[7],tg:x[8]}))
  .concat(INTL.filter(c=>c.usd>=1000).map(c=>({img:"big/"+c.img+".jpg",n:c.n,zh:"",s:c.s,u:c.u,raw:c.usd,psa:null,tg:c.lang==="cn"?"中文版":"日文版"})))
+ .concat(GR_TP.map(x=>({img:"https://assets.tcgdex.net/"+x[0]+"/high.webp",n:x[1],zh:x[2],s:x[3],u:"https://www.tcgplayer.com/product/"+x[4],raw:x[5],psa:null,tg:x[6],vr:x[7],tp:1})))
  .sort((a,b)=>(b.psa||b.raw||0)-(a.psa||a.raw||0));
 const grRM=u=>{ const r=rm(Math.round(u*FX)); return r.replace(/\.00(?=\D*$)/,"") };
 function grailSec(){ return `<section class="grail" aria-label="${BT("殿堂精品","Hall of fame")}"><div class="kbh"><h2>${B("殿堂精品","Hall of Fame")}</h2><span class="muted">${GRAILS.length} ${B("张","cards")}</span></div>
-  <p class="gsub">${B("从宝可梦卡牌推出以来，玩家最想要的名卡：比赛奖品、金星、初版、闪亮和限定卡。价格来自 PriceCharting（"+GR_DATE+"），只供欣赏，本店不出售。","The cards collectors chase most since the game began: prizes, Gold Stars, 1st Editions, Shinings and promos. Prices from PriceCharting ("+GR_DATE+"). Display only, not for sale.")}</p>
+  <p class="gsub">${B("从宝可梦卡牌推出以来，玩家最想要的名卡：比赛奖品、金星、初版、闪亮和限定卡。价格来自 PriceCharting（"+GR_DATE+"）和 TCGplayer 市场价（"+GR_TP_DATE+"），每张卡点开会写来源；只供欣赏，本店不出售。","The cards collectors chase most since the game began: prizes, Gold Stars, 1st Editions, Shinings and promos. Prices from PriceCharting ("+GR_DATE+") and TCGplayer market price ("+GR_TP_DATE+"); each card shows its source. Display only, not for sale.")}</p>
   <div class="ggrid">${GRAILS.map((g,i)=>`<button type="button" class="gcard" data-grail="${i}"><span class="gim"><img loading="lazy" src="${g.img}" alt=""><span class="gtg">${B(g.tg,GRTG[g.tg]||g.tg)}</span></span><b>${esc(isEN()||!g.zh?g.n:g.zh)}</b><small>${esc(g.s)}</small><span class="gp">${g.psa?"PSA 10 "+grRM(g.psa):g.raw?grRM(g.raw):B("成交太少","Too few sales")}</span></button>`).join("")}</div></section>` }
-const GRTG={"插画比赛奖品":"Contest prize","金星":"Gold Star","初版":"1st Edition","会员限定":"Members only","人气支援者":"Fan favourite","闪亮":"Shining","杂志附录":"Magazine promo","赛事奖杯":"Trophy card","中文版":"Chinese","日文版":"Japanese"};
+const GRVR={"holofoil":["闪卡","holo"],"reverse-holofoil":["反闪","reverse holo"],"1st-edition-holofoil":["初版闪卡","1st Edition holo"]};
+const GRTG={"反闪":"Reverse holo","隐藏稀有":"Secret rare","TAG TEAM":"TAG TEAM","ex":"ex","特别插画":"Alt art","闪卡":"Holo","插画比赛奖品":"Contest prize","金星":"Gold Star","初版":"1st Edition","会员限定":"Members only","人气支援者":"Fan favourite","闪亮":"Shining","杂志附录":"Magazine promo","赛事奖杯":"Trophy card","中文版":"Chinese","日文版":"Japanese"};
 function grOpen(i){ const g=GRAILS[i]; if(!g) return; grClose(); const m=document.createElement("div"); m.className="gmod"; m.innerHTML=`<div class="gbox" role="dialog" aria-modal="true" aria-label="${esc(g.n)}"><button class="gx" data-gx="1" aria-label="${BT("关闭","Close")}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img src="${g.img}" alt="${esc(g.n)}"><div class="stack" style="gap:10px"><div><span class="chip">${B(g.tg,GRTG[g.tg]||g.tg)}</span><h2>${esc(isEN()||!g.zh?g.n:g.zh)}</h2>${g.zh&&!isEN()?`<div class="muted">${esc(g.n)}</div>`:""}<div class="muted">${esc(g.s)}</div></div>
   <div class="gpr"><span class="muted">${B("没评级","Ungraded")}</span><b>${g.raw?grRM(g.raw)+` <small class="muted" style="font:500 12px var(--body)">≈ US$${g.raw.toLocaleString("en-US")}</small>`:B("成交太少，没有参考价","Too few sales to show")}</b>${g.psa?`<span class="muted">PSA 10</span><b>${grRM(g.psa)} <small class="muted" style="font:500 12px var(--body)">≈ US$${g.psa.toLocaleString("en-US")}</small></b>`:""}</div>
-  <p class="muted" style="font-size:12.5px;margin:0">${B(`价格是 PriceCharting 的成交参考价，${GR_DATE} 读取，按 1 USD = RM${FX.toFixed(4)} 换算。名卡成交很少，价格可能差很多。只供欣赏，本店不出售，也不是投资建议。`,`PriceCharting sale reference, read ${GR_DATE}, at 1 USD = RM${FX.toFixed(4)}. Few sales, so prices can swing a lot. Display only, not for sale, not investment advice.`)}</p>
-  <a class="gmk" href="${g.u}" target="_blank" rel="noopener"><span class="gmi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="gmt"><b>${BT("看这张卡的行情","See this card's market")}</b><small>${BT("PriceCharting 历史成交价","Past sale prices on PriceCharting")}</small></span><span class="gma" aria-hidden="true">→</span></a></div></div>`; const im=m.querySelector("img"); im.decoding="async"; const show=()=>{ if(!m.isConnected&&!document.querySelector(".gmod")){ document.body.appendChild(m); requestAnimationFrame(()=>m.classList.add("in")); const x=m.querySelector(".gx"); if(x) x.focus({preventScroll:true}) } }; grOpen.last=document.activeElement; Promise.race([im.decode?im.decode().catch(()=>{}):Promise.resolve(),new Promise(r=>setTimeout(r,220))]).then(show); return; document.body.appendChild(m); grOpen.last=document.activeElement; const x=m.querySelector(".gx"); if(x) x.focus() }
+  <p class="muted" style="font-size:12.5px;margin:0">${g.tp?B(`价格是 TCGplayer 的市场价（${GRVR[g.vr]?GRVR[g.vr][0]:"闪卡"}版本、没评级），经 TCGdex 公开资料 ${GR_TP_DATE} 读取，按 1 USD = RM${FX.toFixed(4)} 换算。名卡成交很少，价格可能差很多。只供欣赏，本店不出售，也不是投资建议。`,`TCGplayer market price (${GRVR[g.vr]?GRVR[g.vr][1]:"holo"}, ungraded), read via TCGdex on ${GR_TP_DATE}, at 1 USD = RM${FX.toFixed(4)}. Few sales, so prices can swing a lot. Display only, not for sale, not investment advice.`):B(`价格是 PriceCharting 的成交参考价，${GR_DATE} 读取，按 1 USD = RM${FX.toFixed(4)} 换算。名卡成交很少，价格可能差很多。只供欣赏，本店不出售，也不是投资建议。`,`PriceCharting sale reference, read ${GR_DATE}, at 1 USD = RM${FX.toFixed(4)}. Few sales, so prices can swing a lot. Display only, not for sale, not investment advice.`)}</p>
+  <a class="gmk" href="${g.u}" target="_blank" rel="noopener"><span class="gmi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="gmt"><b>${BT("看这张卡的行情","See this card's market")}</b><small>${g.tp?BT("TCGplayer 商品页和成交价","TCGplayer listing and sales"):BT("PriceCharting 历史成交价","Past sale prices on PriceCharting")}</small></span><span class="gma" aria-hidden="true">→</span></a></div></div>`; const im=m.querySelector("img"); im.decoding="async"; const show=()=>{ if(!m.isConnected&&!document.querySelector(".gmod")){ document.body.appendChild(m); requestAnimationFrame(()=>m.classList.add("in")); const x=m.querySelector(".gx"); if(x) x.focus({preventScroll:true}) } }; grOpen.last=document.activeElement; Promise.race([im.decode?im.decode().catch(()=>{}):Promise.resolve(),new Promise(r=>setTimeout(r,220))]).then(show); return; document.body.appendChild(m); grOpen.last=document.activeElement; const x=m.querySelector(".gx"); if(x) x.focus() }
 function grClose(){ document.querySelectorAll(".gmod").forEach(m=>m.remove()); if(grOpen.last&&grOpen.last.focus) try{ grOpen.last.focus({preventScroll:true}) }catch(_){} grOpen.last=null }
 document.addEventListener("click",e=>{ const g=e.target.closest&&e.target.closest("[data-grail]"); if(g) return grOpen(+g.dataset.grail); if(e.target.closest&&(e.target.closest("[data-gx]")||e.target.classList.contains("gmod"))) grClose() });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&document.querySelector(".gmod")) grClose() });
@@ -5244,8 +5324,8 @@ V.set=()=>{
   const list0=all.filter(c=>(!fr||c.r===fr)&&(!fk||kindKey(c)===fk)&&(!qw.length||qw.every(w=>(c.n+" "+(c.zh||"")+" "+c.num+" "+String(c.num).replace(/^0+/,"")).toLowerCase().includes(w))));
   const pv=c=>cRM(c)==null?-1:cRM(c), rk=c=>RORD.indexOf(c.r), nn=c=>parseInt(c.num,10)||0, list=so==="rh"?list0.slice().sort((a,b)=>rk(b)-rk(a)||pv(b)-pv(a)||nn(a)-nn(b)):so==="rl"?list0.slice().sort((a,b)=>rk(a)-rk(b)||nn(a)-nn(b)):so==="hi"?list0.slice().sort((a,b)=>pv(b)-pv(a)):so==="lo"?list0.slice().sort((a,b)=>(cRM(a)==null?1e9:cRM(a))-(cRM(b)==null?1e9:cRM(b))):list0;
   const ccl=list.filter(c=>c.r==="CC"), main=list.filter(c=>c.r!=="CC"&&(!/^\d+$/.test(c.num)||+c.num<=d.printed)), sec=list.filter(c=>c.r!=="CC"&&/^\d+$/.test(c.num)&&+c.num>d.printed);
-  /* 2026-12-19 店主：英文系列页只放英文/中文版商品，日文版商品不混进来 */
-  const prods=P.filter(p=>(listed(p)&&p.s===s&&(st.ja?p.lng==="日文版":p.lng!=="日文版"))||(st.ja&&p.lng==="日文版"&&st.code&&listed(p)&&String(p.code||"").toUpperCase()===String(st.code).toUpperCase())).sort((a,b)=>b.price-a.price);
+  /* 2026-12-20 第35期 1：点进系列，本店在卖的这个系列商品（任何语言版本）都放在系列切换和代组之间；日文系列页也按 code 找 */
+  const prods=P.filter(p=>listed(p)&&(p.s===s||(st.ja&&st.code&&String(p.code||"").toUpperCase()===String(st.code).toUpperCase()))).sort((a,b)=>b.price-a.price);
   const promo=PROMOS[s]||[];
   /* 2026-12-03 改善方面23：图鉴系列页去掉标题区，版本和系列选择放最上面（标题只留给读屏和搜索引擎） */
   return `<h1 class="vh">${esc(s)} ${B("卡牌列表","card list")}</h1>
@@ -5582,7 +5662,7 @@ V.cart=()=>{
   if(!cart.length) return `${H1("购物车","Cart")}<div class="buddy">${buddy(44,"zzz")}<div>购物车是空的。<br><span class="en">Your cart is empty.</span></div></div><div class="row" style="gap:10px"><button class="pri" data-go="shop">去逛商店 <span class="en">Go to shop</span></button>${cartLinks()}</div>`;
   const t=cartTotals(), cps=couponsOf(uid).filter(c=>!c.used);
   return `${H1("结账","Checkout")}<div class="row" style="gap:10px;margin-top:-6px">${cartLinks()}</div><div class="two"><div class="stack">
-  <div class="tw"><table><thead><tr><th></th>${TH("商品","Item")}${TH("单价","Price",1)}${TH("数量","Qty")}${TH("小计","Subtotal",1)}<th></th></tr></thead><tbody>${cart.map((c,i)=>{const p=item(c.id);return `<tr><td class="th">${p.svc?buddy(30):`<img src="${simg(p)}" alt="">`}</td><td>${esc(p.svc?(lang==="en"?p.en:p.n):PN(p))}<div class="muted">${esc(p.svc?(c.brief?`${c.brief.format} · ${c.brief.budget} · ${c.brief.want}`:""):(PNs(p)?PNs(p)+" · ":"")+p.s)}${!p.svc&&isPre(p)?`<div class="up">${B(`预购，预计 ${preTxt(p)}到货`,`Pre-order, expected ${isPre(p)}`)}</div>`:""}</div></td><td class="n">${p.quote?`<span class="muted">${B("待报价","To be quoted")}</span>`:prc(p)}</td><td>${p.svc?"1":`<span class="stp"><button type="button" data-qty="${i}" data-d="-1" aria-label="${BT("减少","Decrease")}"${c.qty<=1?" disabled":""}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span aria-live="polite">${c.qty}</span><button type="button" data-qty="${i}" data-d="1" aria-label="${BT("增加","Increase")}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></span>`}</td><td class="n">${p.preOf?(()=>{ const d=r2(depOf(p)*c.qty), bl=r2(p.price*c.qty-d); return `<b class="price">${rm(d)}</b><small class="dsub">${B(`付 1/3 订金 · 到货补尾款 ${rm(bl)}`,`1/3 deposit · balance ${rm(bl)} on arrival`)}</small>` })():prc(p,c.qty)}</td><td><button data-rm="${i}">${B("移除","Remove")}</button></td></tr>`}).join("")}</tbody></table></div>
+  <div class="tw"><table class="ctab"><thead><tr><th></th>${TH("商品","Item")}${TH("单价","Price",1)}${TH("数量","Qty")}${TH("小计","Subtotal",1)}<th></th></tr></thead><tbody>${cart.map((c,i)=>{const p=item(c.id);return `<tr><td class="th">${p.svc?buddy(30):`<img src="${simg(p)}" alt="">`}</td><td>${esc(p.svc?(lang==="en"?p.en:p.n):PN(p))}<div class="muted">${esc(p.svc?(c.brief?`${c.brief.format} · ${c.brief.budget} · ${c.brief.want}`:""):(PNs(p)?PNs(p)+" · ":"")+p.s)}${!p.svc&&isPre(p)?`<div class="up">${B(`预购，预计 ${preTxt(p)}到货`,`Pre-order, expected ${isPre(p)}`)}</div>`:""}</div></td><td class="n">${p.quote?`<span class="muted">${B("待报价","To be quoted")}</span>`:prc(p)}</td><td>${p.svc?"1":`<span class="stp"><button type="button" data-qty="${i}" data-d="-1" aria-label="${BT("减少","Decrease")}"${c.qty<=1?" disabled":""}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span aria-live="polite">${c.qty}</span><button type="button" data-qty="${i}" data-d="1" aria-label="${BT("增加","Increase")}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></span>`}</td><td class="n">${p.preOf?(()=>{ const d=r2(depOf(p)*c.qty), bl=r2(p.price*c.qty-d); return `<b class="price">${rm(d)}</b><small class="dsub">${B(`付 1/3 订金 · 到货补尾款 ${rm(bl)}`,`1/3 deposit · balance ${rm(bl)} on arrival`)}</small>` })():prc(p,c.qty)}</td><td><button data-rm="${i}">${B("移除","Remove")}</button></td></tr>`}).join("")}</tbody></table></div>
   <form class="panel stack" id="checkout">${H2("收件资料","Delivery details")}${signedIn()?`<p class="muted" style="margin:0">${myEmail()?`${B("登录账号","Signed in as")}：${esc(myEmail())}。`:""}${profOK()?B("已带入你保存的资料，可以直接改；这次填的会更新到「我的资料」。","Filled in from your saved details. Changes here update your saved details."):B("这次填的会保存到「我的资料」，下次不用重填。","What you enter here is saved to your details for next time.")}</p>`:""}
    <div class="row"><label class="f">${B("姓名","Name")}<input id="c-name" required value="${esc(ui.cname||"")}"></label><label class="f">${B("手机号码","Phone")}<input id="c-phone" required inputmode="tel" placeholder="${(SHIP.find(x=>x.k===shipK())||{}).cc==="sg"?"+65 xxxx xxxx":(SHIP.find(x=>x.k===shipK())||{}).cc==="cn"?"+86 1xx xxxx xxxx":"01x-xxxxxxx"}" value="${esc(ui.cphone||"")}"></label></div>
    ${`<label class="f">${B("电子邮件","Email")}<input id="c-email" type="email" required autocomplete="email" value="${esc(ui.cemail||ME.email||myEmail()||"")}"><small class="muted">${B("订单进度会寄到这个邮箱。","We'll email your order updates here.")}</small></label>`}
@@ -6209,6 +6289,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v164","2026-12-20",["图鉴系列页：本店有卖的这个系列商品（包括日文版）放在系列切换和代组服务中间，卡片完整显示","行情两排 TOP 10：每张卡触碰时都一样浮起放大、亮光扫过","殿堂精品增加到 60 张，新加的 30 张是 TCGplayer 最新市场价（2026-12-20），每张卡写明价格来源","关于我们愿景卡图恢复原比例，不再拉长和盖到下面","会员卡：换头像放在等级下面靠左；点「优惠券」「可用幻鹿币」各进自己的页面（优惠券可复制、分可用/已使用；幻鹿币页写余额、怎么赚、会员奖励和记录）","优惠券改成实心券头 + 白色券身，去掉虚线格子（会员中心和结账页）","我的订单：「去结账」放在「已取消」旁边","购物车「立即结账」和结账页「提交订单」同一个按钮效果","折扣价改三行直排：原价（划线）、折后价在正下方、「省 RMx」自己一行，不会再被盖住；结账表的「移除」不再被裁掉"]],
  ["v163.8","2026-12-19",["后台进货区和供货商价格表的商品名被挤成两个字（跟数量加减按钮用了同一个样式名），修好；购物车数量加减按钮不受影响"]],
  ["v163.7","2026-12-19",["结账页拿掉两条「待店主确认」：写明店主确认前可自己取消、7 天内没确认自动取消并全额退款，加「想问订单进度」联系按钮（现在是 Instagram，有 WhatsApp 号码后自动加上）","订单状态「未通过」改叫「已取消」","盲盒顶栏放不下时自动换行（标题、币、图标不再重叠），手机小屏的充值按钮不再超出画面","勾选框和文字排版修好（同意条款、电邮通知不再断行）"]],
  ["v163.6","2026-12-19",["店主要求：登录弹窗只留 Google 登录，拿掉电邮和 Facebook","手机商店最后一排商品下面的大片空白拿掉","手机和电脑：全站正文最小 12px，小灰字、涨跌数字和导航选中颜色加深，更清楚","图鉴英文系列页的「本系列商品」不再混进日文版商品，日文版商品改放在对应的日文系列页；商品条的「省 RM」角标拿掉，只留划线原价和折扣价"]],
@@ -7177,12 +7258,32 @@ V.member=()=>{ const E=isEN();
   const nm=(()=>{ const u=window.HOLO_AUTH&&HOLO_AUTH.user&&HOLO_AUTH.user(); const md=(u&&u.user_metadata)||{}; return ME.nick||(ME.prof&&ME.prof.name)||md.name||md.full_name||((u&&u.email)||myEmail()||"").split("@")[0]||(isEN()?"Member":"会员") })();
   const cps=couponsOf(uid);
   const unr=new Set(openOrders().map(x=>x[0])), GR=[["unpaid","待付款","To pay","M3 7h18v12H3zM3 11h18M7 15h3"],["review","待审核","In review","M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM8.5 12l2.5 2.5 4.5-5"],["approved","备货中","Packing","M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"],["shipped","已寄出","Shipped","M2 6h12v10H2zM14 10h4l3 3v3h-7zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"],["delivered","待评价","To review","M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"]];
-  const top=`<section class="panel mtop"><label class="mav" data-avpick="1" title="${isEN()?"Change avatar":"换头像"}">${avUrl(ME.av)?`<img src="${esc(avUrl(ME.av))}" alt="">`:esc(String(nm)[0]||"?").toUpperCase()}</label><div class="mwho"><b>${esc(nm)}</b><span class="mtier">${B(m.tier[0],m.tier[1])}</span><button type="button" class="linkbtn mavx" data-avpick="1">${B("换头像","Change avatar")}</button></div><div class="mstat"><a href="#member" data-mjump="mcp"><b>${cps.filter(c=>!c.used).length}</b><small>${B("优惠券","Coupons")}</small></a><a href="#member" data-mjump="mrw"><b>${m.left}</b><small>${B("可用幻鹿币","Holo Coins")}</small></a></div></section>
+  const top=`<section class="panel mtop"><label class="mav" data-avpick="1" title="${isEN()?"Change avatar":"换头像"}">${avUrl(ME.av)?`<img src="${esc(avUrl(ME.av))}" alt="">`:esc(String(nm)[0]||"?").toUpperCase()}</label><div class="mwho"><b>${esc(nm)}</b><span class="mtier">${B(m.tier[0],m.tier[1])}</span><button type="button" class="linkbtn mavx" data-avpick="1">${B("换头像","Change avatar")}</button></div><div class="mstat"><a href="#mycp"><b>${cps.filter(c=>!c.used).length}</b><small>${B("优惠券","Coupons")}</small></a><a href="#mycoin"><b>${m.left}</b><small>${B("可用幻鹿币","Holo Coins")}</small></a></div></section>
   <section class="panel mords"><div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:17px">${B("我的订单","My orders")}</h2><a class="mall" href="#orders" data-ofl=""><span>${BT("查看全部订单","View all orders")}</span><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></i></a></div><div class="mgrp">${GR.map(g=>{ const n=os.filter(o=>o.status===g[0]).length, u=os.some(o=>o.status===g[0]&&unr.has(o.id)); return `<a href="#orders" data-ofl="${g[0]}"><span class="mi"><img class="mid" src="trk/trk-${g[0]}.webp" alt="" width="44" height="44" loading="lazy">${n?`<b class="${u?"u":""}">${n}</b>`:""}</span>${B(g[1],g[2])}</a>` }).join("")}</div></section>`;
-  return `${H1("会员中心","Membership")}${top}${rewardSec(m)}${couponSec(cps)}${memberCard(1)}${stampCard()}${acctSec(nm)}${histSec}
+  return `${H1("会员中心","Membership")}${top}${memberCard(1)}${stampCard()}${acctSec(nm)}${histSec}
   <section class="panel stack" style="gap:10px">${H2("活动计划","What's on")}<ul class="evl">${ev.map(e=>`<li class="${e[3]?"on":""}"><i aria-hidden="true"></i><div><b>${e[0]}</b><p class="muted">${e[1]}</p></div><span>${e[2]}</span></li>`).join("")}</ul></section>
 ` };
 
+/* 2026-12-20 第35期 5：会员卡上的「优惠券」「可用幻鹿币」各自一页（原本只是跳到会员中心下面的区块；那两块搬过来，会员中心不再重复） */
+ROUTES.add("mycp"); ROUTES.add("mycoin"); PARENT.mycp="member"; PARENT.mycoin="member";
+const mBack=(z,e)=>`<h2 class="mpgh">${B(z,e)}</h2>`;
+const cpTicket=c=>`<div class="tkt${c.used?" used":""}"><div class="tkv"><b>${rm(c.amount)}</b><small>${B("优惠券","Coupon")}</small></div><div class="tkb"><b>${B(`商品满 ${rm(c.min)} 可用`,`On items ${rm(c.min)}+`)}</b><code>${esc(c.code)}</code><small>${c.used?B("已在订单 "+esc(c.usedBy||"")+" 使用","Used on order "+esc(c.usedBy||"")):B("结账时在「优惠券」点它就会扣","Tap it under Coupons at checkout")}</small></div>${c.used?`<span class="tks">${B("已使用","Used")}</span>`:`<div class="tka"><button type="button" class="sm" data-cpcopy="${esc(c.code)}">${B("复制","Copy")}</button><a class="pri sm" href="#shop">${B("去购物","Shop")}</a></div>`}</div>`;
+V.mycp=()=>{ if(isGuest()) return V.member(); const cps=couponsOf(uid), on=cps.filter(c=>!c.used), used=cps.filter(c=>c.used), tab=ui.cptab==="used"?"used":"on", b=backAt(Date.now()), L=tab==="used"?used:on;
+  return `${H1("我的优惠券","My coupons")}${mBack("我的优惠券","My coupons")}
+  <div class="seg2 cptabs" role="group" aria-label="${BT("优惠券分类","Coupon filter")}"><button type="button" data-cptab="on" class="${tab==="on"?"on":""}" aria-pressed="${tab==="on"}">${B("可以用","Available")} <span>${on.length}</span></button><button type="button" data-cptab="used" class="${tab==="used"?"on":""}" aria-pressed="${tab==="used"}">${B("已使用","Used")} <span>${used.length}</span></button></div>
+  ${L.length?`<div class="tktl">${L.map(cpTicket).join("")}</div>`:`<div class="panel mempty">${buddy(48)}<p>${tab==="used"?B("还没有用过优惠券。","You haven't used a coupon yet."):B("现在没有可以用的优惠券。","No coupons to use right now.")}</p></div>`}
+  <section class="panel stack mhow" style="gap:8px"><h2>${B("怎么拿优惠券","How to get coupons")}</h2><ul>${b.on?`<li>${B(`订单收到货、写了评价，就送一张回购券：下次商品满 ${rm(b.min)} 减 ${rm(b.amt)}。`,`Review a delivered order and get a coupon: ${rm(b.amt)} off your next ${rm(b.min)}+ order.`)}</li>`:""}<li>${B("店铺优惠码（活动时公布）在结账页「优惠码」输入。","Shop promo codes (announced during events) go in the Promo code box at checkout.")}</li><li>${B("一张订单只能用一张优惠券或一个优惠码。","One coupon or promo code per order.")}</li></ul></section>` };
+V.mycoin=()=>{ if(isGuest()) return V.member(); const m=member(uid), R=m.R, os=arr((all[uid]||{}).orders), rmv=Math.floor(m.left/R.redeemPts)*R.redeemRM;
+  const hist=UNI.at?[]:os.map(o=>{ const id=cleanId(o.id), at=num(o.at)||0, r=[]; if(m.per[id]) r.push({at,t:B("订单 "+id+" 送达","Order "+id+" delivered"),n:m.per[id]}); if(m.ok[id]) r.push({at,t:B("订单 "+id+" 结账抵扣","Used on order "+id),n:-m.ok[id]}); return r }).flat().sort((a,b)=>b.at-a.at).slice(0,20);
+  return `${H1("我的幻鹿币","My Holo Coins")}${mBack("我的幻鹿币","My Holo Coins")}
+  <section class="panel coinhero"><div><small>${B("可用幻鹿币","Available Holo Coins")}</small><b>${m.left.toLocaleString()}</b><span>${B(`约等于结账抵扣 ${rm(rmv)}（每 ${R.redeemPts} 币抵 ${rm(R.redeemRM)}）`,`Worth ${rm(rmv)} at checkout (${R.redeemPts} coins = ${rm(R.redeemRM)})`)}</span></div><div class="coina"><a class="pri" href="#shop">${B("去购物用掉","Spend at checkout")}</a><a href="#lucky">${B("去签到拿币","Check in for coins")}</a></div></section>
+  <section class="panel stack mhow" style="gap:8px"><h2>${B("怎么赚幻鹿币","How to earn")}</h2><ul>
+   <li>${B(`订单送达后，每 RM1 商品金额得 ${R.earn} 币（${B(m.tier[0],m.tier[1])} 等级再乘 ${m.tier[2]} 倍）。`,`After delivery, ${R.earn} coin per RM1 spent on items (× ${m.tier[2]} at your ${m.tier[1]} tier).`)}</li>
+   <li>${B(`每天签到 ${R.ciPts} 币，连续第 3 天 +${R.ci3}、第 7 天 +${R.ci7}。`,`Daily check-in ${R.ciPts} coins; +${R.ci3} on day 3 and +${R.ci7} on day 7 in a row.`)}</li>
+   ${R.bdayX>1?`<li>${B(`生日月份下单，得币 ×${R.bdayX}。`,`Orders in your birthday month earn ×${R.bdayX}.`)}</li>`:""}</ul></section>
+  ${rewardSec(m)}
+  ${hist.length?`<section class="panel stack" style="gap:8px"><h2 style="margin:0;font-size:18px">${B("最近记录","Recent activity")}</h2><div class="coinh">${hist.map(h=>`<div><span>${h.t}</span><time>${new Date(h.at).toLocaleDateString(isEN()?"en-MY":"zh-CN")}</time><b class="${h.n>0?"up":"down"}">${h.n>0?"+":""}${h.n}</b></div>`).join("")}</div></section>`:""}` };
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-cptab],[data-cpcopy]"); if(!b) return; if(b.dataset.cpcopy){ const t=b.dataset.cpcopy; return (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(BT("优惠码已复制","Code copied")),()=>toast(BT("复制不了，请手动记下","Couldn't copy"))) } ui.cptab=b.dataset.cptab; render() });
 /* ===== v134 会员中心：会员奖励、优惠券、账户管理、账户设置（参考 Pop Mart） ===== */
 const rwImg=r=>!r||!r.img?"":r.img.k==="up"?BLOB(r.img.id):PM[r.img.id]?simg(PM[r.img.id]):"";
 const rwName=r=>B(r.name,r.en||r.name);
@@ -7294,7 +7395,7 @@ function cdHTML(){ const n=cart.reduce((a,c)=>a+c.qty,0), sub=cart.reduce((a,c)=
       <span class="cdp">${p.quote?`<small class="muted">${B("待报价","To be quoted")}</small>`:prc(p,c.qty)}${!p.quote&&c.qty>1?`<small class="muted">${rm(p.price)} × ${c.qty}</small>`:""}</span></li>` }), rows=cdRows(rowsA);
   return `<div class="cdh"><h2 id="cdttl">${B("购物车","Your cart")} <span class="cdn">(${n})</span></h2><button type="button" class="cdx" data-cdclose="1" aria-label="${BT("关闭购物车","Close cart")}"><svg class="xi" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   ${cart.length?`<ul class="cdl">${rows}</ul>${trustCol(1)}<div class="cdf">${(()=>{ const sv=r2(cart.reduce((a,c)=>{ const p=item(c.id); return a+(p&&p.was>p.price&&!p.preOf?(p.was-p.price)*c.qty:0) },0)), g=cpGoal(); return (sv>0?`<div class="cdsave">${B(`商品直降已省 ${rm(sv)}`,`Sale savings ${rm(sv)}`)}</div>`:"")+(g>0&&!cart.every(c=>(item(c.id)||{}).preOf)?(sub<g?`<div class="cdgoal"><span>${B(`再买 ${rm(g-sub)} 就能用满 ${rm(g)} 的优惠码`,`${rm(g-sub)} more to use the ${rm(g)} promo code`)}</span><i style="--w:${Math.min(100,Math.round(sub/g*100))}%"></i></div>`:`<div class="cdgoal ok"><span>${B(`已满 ${rm(g)}，结账时可以输入优惠码`,`Over ${rm(g)}: enter your promo code at checkout`)}</span><i style="--w:100%"></i></div>`):"") })()}<div class="cdsum"><span>${B("小计","Subtotal")}</span><b>${rm(sub)}${q?` <small class="muted">+ ${B("代组报价","deck quote")}</small>`:""}</b></div><p class="muted">${B("运费在结账时按重量和寄送地区计算。","Shipping is worked out at checkout by weight and destination.")}</p>${cdBtns()}${trustLine("pay","t2")}</div>`
-  :`<div class="cdempty">${buddy(64,"zzz")}<p>${B("购物车还是空的。","Your cart is empty.")}</p><button type="button" class="cdgo" data-cdgo="shop">${B("去逛商店","Go to shop")}</button></div>${trustCol(1)}`}` }
+  :`<div class="cdempty">${buddy(64,"zzz")}<p>${B("购物车还是空的。","Your cart is empty.")}</p><button type="button" class="cdgo pri" data-cdgo="shop">${B("去逛商店","Go to shop")}</button></div>${trustCol(1)}`}` }
 function cdEl(){ let d=document.getElementById("cdraw"); if(!d){ const ov=document.createElement("div"); ov.id="cdov"; ov.setAttribute("data-cdclose","1"); document.body.appendChild(ov); d=document.createElement("aside"); d.id="cdraw"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true"); d.setAttribute("aria-labelledby","cdttl"); d.tabIndex=-1; document.body.appendChild(d) } return d }
 function cdPaint(){ const d=document.getElementById("cdraw"); if(d&&d.classList.contains("open")) d.innerHTML=cdHTML() }
 function cdOpen(hi,dl){ const d=cdEl(); cdHi=hi||null; if(!d.classList.contains("open")&&!d.classList.contains("prep")) cdLast=document.activeElement; d.innerHTML=cdHTML(); document.documentElement.classList.add("cdon"); d.classList.add("prep"); clearTimeout(cdOpen.w);
@@ -7508,7 +7609,8 @@ const cartQ=()=>cart.reduce((a,c)=>a+c.qty,0);
 const goPay=()=>!cartQ()?"":`<div class="gopay"><a href="#cart">${ic("bag",15)}${B("去结账","Checkout")}${cartQ()?`<span class="n">${cartQ()}</span>`:""}</a></div>`;
 const goPay2=()=>{ const n=cartQ(); return `<a class="gopay2" href="${n?"#cart":"#shop"}">${buddy(40,n?"wow":"")}<span><b>${n?B(`购物车还有 ${n} 件在等你`,`${n} item${n>1?"s":""} waiting in your cart`):B("想再添点什么？","Fancy something new?")}</b><small>${n?B("趁还有货，去结账吧","Check out while it's in stock"):B("逛逛新到的卡盒和补充包","Browse the latest boxes and packs")}</small></span><span class="go">${n?B("去结账","Checkout"):B("去商店","Shop")} ›</span></a>` };
 
-{ const f=V.orders; V.orders=(...a)=>{ const h=f(...a), g=goPay(); if(!g) return h; const b=h.indexOf("<h1"), e=h.indexOf("</h1>"); return b>=0&&e>b?h.slice(0,b)+`<div class="ohd">`+h.slice(b,e+5)+g+`</div>`+h.slice(e+5):g+h } }
+/* 2026-12-20 第35期 7：「去结账」放在订单分页那一排、紧接「已取消」后面（不再放标题右边） */
+{ const f=V.orders; V.orders=(...a)=>{ const h=f(...a), g=goPay(); if(!g) return h; const t=h.indexOf('<nav class="otabs"'), e=t>=0?h.indexOf("</nav>",t):-1; if(e>t&&t>=0) return h.slice(0,t)+`<div class="otabw">`+h.slice(t,e+6)+g+`</div>`+h.slice(e+6); const b=h.indexOf("<h1"), e2=h.indexOf("</h1>"); return b>=0&&e2>b?h.slice(0,b)+`<div class="ohd">`+h.slice(b,e2+5)+g+`</div>`+h.slice(e2+5):g+h } }
 
 
 /* ===== v155 2026-12-05 店主要：预购。没现货的商品开预购：顾客先付 1/3 订金，货到了用预购链接补尾款，付清后才进正常的备货、寄出流程。
@@ -7529,8 +7631,8 @@ function cdRows(A){ const pre=A.filter((h,i)=>cgOf(cart[i])==="pre"), now=A.filt
   return `<li class="cdgh">${B("现货","In stock")} <small class="muted">${B("马上可以寄","Ships now")}</small></li>${now.join("")}<li class="cdgh pre">${preBadge()}<span>${B("另外结账 · 先付 1/3","Separate checkout · 1/3 now")}</span></li>${pre.join("")}` }
 function cdBtns(){ const hp=cart.some(c=>cgOf(c)==="pre"), hn=cart.some(c=>cgOf(c)==="now"), ps=cgSum("pre");
   const pb=`<button type="button" class="cdgo cdpre" data-cdgo="precheckout">${preLogo(18)}${B("预购结账","Pre-order checkout")}<small>${B("订金","Deposit")} ${rm(cartDep())}</small></button>`;
-  if(hp&&!hn) return pb; if(hp&&hn) return `<button type="button" class="cdgo" data-cdgo="checkout">${B("现货结账","Checkout in-stock")}<small>${rm(cgSum("now"))}</small></button>${pb}`;
-  return `<button type="button" class="cdgo" data-cdgo="checkout">${B("立即结账","Checkout")}</button>` }
+  if(hp&&!hn) return pb; if(hp&&hn) return `<button type="button" class="cdgo pri" data-cdgo="checkout">${B("现货结账","Checkout in-stock")}<small>${rm(cgSum("now"))}</small></button>${pb}`;
+  return `<button type="button" class="cdgo pri" data-cdgo="checkout">${B("立即结账","Checkout")}</button>` }
 /* 结账页：只放这一组的商品；两组都有时上面可以切换 */
 { const f=V.cart; V.cart=()=>{ if(!cart.length) return f(); const g=cgrp(), full=cart, part=full.filter(c=>cgOf(c)===g), two=part.length<full.length; let h, t; cart=part; try{ h=f(); t=cartTotals() } finally{ cart=full }
   const sw=two?`<div class="cgsw" role="tablist" aria-label="${BT("结账分组","Checkout group")}">${[["now",B("现货","In stock"),full.filter(c=>cgOf(c)==="now").length],["pre",preLogo(16)+B("预购","Pre-order"),full.filter(c=>cgOf(c)==="pre").length]].map(x=>`<button type="button" role="tab" data-cgrp="${x[0]}" class="${g===x[0]?"on":""}${x[0]==="pre"?" pre":""}" aria-selected="${g===x[0]}">${x[1]} <i>${x[2]}</i></button>`).join("")}<span class="muted">${B("现货和预购分开下单、分开寄","In-stock and pre-order items are ordered and shipped separately")}</span></div>`:"";
