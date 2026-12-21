@@ -101,7 +101,7 @@ async function seoRoute(request, env, url) {
     if (!q || !q.on) return Response.redirect(origin + "/#shop", 302);
     const img = pImg(q, origin), canon = origin + "/p/" + q.id, a = avail(q);
     const title = `${pZh(q)} | ${pTitle(q)} | ${SITE}`;
-    const desc = `${pZh(q)}${q.cz && !(q.zh || "").includes(q.cz.slice(0, 2)) ? "，" + q.cz : ""}${q.k ? `，每盒 ${q.k} 包` : ""}，${rmTxt(q.p)}。${pTitle(q)} at ${rmTxt(q.p)}. ${SITE} 马来西亚宝可梦卡牌店，寄马来西亚、新加坡和中国。`.slice(0, 300);
+    const desc = `${pZh(q)}${q.cz && !(q.zh || "").includes(q.cz.slice(0, 2)) ? "，" + q.cz : ""}${q.k ? `，每盒 ${q.k} 包` : ""}，${rmTxt(q.p)}。${pTitle(q)} at ${rmTxt(q.p)}. ${SITE} 马来西亚宝可梦卡牌店，寄西马、东马和新加坡。`.slice(0, 300);
     const ld = { "@context": "https://schema.org", "@graph": [
       { "@type": "Product", name: pTitle(q), alternateName: pZh(q), image: [img], sku: q.id, category: q.ce || undefined, brand: { "@type": "Brand", name: "Pokémon TCG" }, description: q.desc || desc, releaseDate: q.d || undefined,
         offers: { "@type": "Offer", url: canon, priceCurrency: "MYR", price: q.p.toFixed(2), availability: a || undefined, itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: SITE } } },

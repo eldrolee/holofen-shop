@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <script>/* 2026-12-03 搜索引擎用的商品页 /p/<编号>、系列页 /set/<系列>：一打开就换回网站平常的 /#p/… 网址，其余照旧 */(function(){var m=/^\/(p|set)\/([^\/]+)\/?$/.exec(location.pathname);if(m){try{history.replaceState(null,"","/#"+m[1]+"/"+m[2])}catch(e){}}})()</script>
 <title>Holofen 宝可梦卡牌店</title>
-<meta name="description" content="Holofen：马来西亚宝可梦卡牌店，卖中文、英文、日文版原盒和补充包，也做代组服务，寄马来西亚、新加坡和中国。Pokémon TCG sealed products shipped from Malaysia.">
+<meta name="description" content="Holofen：马来西亚宝可梦卡牌店，卖中文、英文、日文版原盒和补充包，也做代组服务，寄西马、东马和新加坡。Pokémon TCG sealed products shipped from Malaysia.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://holofen-shop.eldrolee.workers.dev/">
 <meta property="og:url" content="https://holofen-shop.eldrolee.workers.dev/">
@@ -3998,6 +3998,87 @@ nav.btm .msheet .mscur select{min-height:40px;border-radius:12px;border:1px soli
 #intro video.vm{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;-webkit-mask-image:none!important;mask-image:none!important}
 #intro:has(video.vm){background:linear-gradient(#86ccf9 0%,#a9dcf6 30%,#b9e2d8 62%,#9fcf86 100%)}#intro:has(video.vm)::before{display:none}
 /* 第36期 end */
+/* 2026-12-22 第37期 */
+/* 37-1 英文模式：.en 就是主文字，颜色、大小、透明度跟中文一样（以前很多地方把 .en 当副标题写成灰色小字） */
+html[data-lang="en"] .en:not(.entw){color:inherit!important;font-size:inherit!important;opacity:1!important}
+html[data-lang="en"] .backbtn .en{display:inline!important}
+/* 37-2 手机系列格子：格子放大一点，图标完整在框里不碰边，系列名一行 */
+@media (max-width:640px){
+ html body .serstrip>button,html body .serstrip>a{flex:none!important;width:116px!important;min-width:116px!important;height:66px!important;padding:7px 6px 6px!important;gap:4px!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+ html body .serstrip>button img,html body .serstrip>a img{height:28px!important;max-height:28px!important;width:auto!important;max-width:92%!important;object-fit:contain!important;margin:0!important;transform:none!important;flex:none}
+ html body .serstrip>button>span,html body .serstrip>a>span{display:block!important;max-width:100%;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:11px!important;line-height:1.25!important}
+ html body .serstrip>button.all{font-size:12.5px!important}
+ html body .serstrip>button.all .lgp,html body .serstrip>button.all>span{white-space:nowrap}
+}
+/* 37-3 代组页重做 */
+.bdsteps{list-style:none;margin:4px 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:none}
+.bdsteps li{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
+.bdsteps .bdn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--acg);color:#fff;font-weight:800;font-size:16px;line-height:1;font-family:var(--num);box-shadow:0 3px 0 var(--acd)}
+.bdsteps li>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bdsteps li>div>b{font-size:15px;color:var(--ink)}
+.bdsteps small{font-size:12.5px;color:var(--muted,#5b6b6c);line-height:1.4}
+.bdwrap{align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+#buildform.bdq{padding:22px 24px!important;gap:14px;border-top:4px solid var(--ac)}
+.qhead{display:flex;flex-direction:column;gap:12px}
+.qcount{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.qcount>b{font-weight:800;font-size:34px;line-height:1;font-family:var(--num);color:var(--acd)}
+.qcount>span{font-weight:700;color:var(--muted,#5b6b6c);font-size:15px}
+.qcount>em{font-style:normal;margin-left:auto;background:var(--acl);color:var(--acd);font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px}
+.qseg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.qseg li>*{display:block;width:100%;height:8px;border-radius:9px;background:#ece6d6;border:0;padding:0;min-height:0}
+.qseg li.qd>button{background:var(--ac);cursor:pointer}
+.qseg li.qd>button:hover{filter:brightness(1.1)}
+.qseg li.on>i{background:linear-gradient(90deg,var(--ac) 50%,#ece6d6 50%)}
+#buildform legend,#buildform .qs>p:first-child{font-size:19px;font-weight:800;color:var(--ink);margin:4px 0 12px;padding:0}
+#buildform .qs .f{border:0;padding:0;margin:0}
+#buildform .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#buildform .opts label{position:relative;justify-content:flex-start;min-height:54px;padding:12px 40px 12px 16px;border-radius:14px;font-size:15px;font-weight:600;border:1.5px solid var(--line);background:var(--surface);transition:border-color .15s,background .15s,transform .15s}
+#buildform .opts label::after{content:"";position:absolute;right:14px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:2px solid #cfd6d3;box-sizing:border-box}
+#buildform .opts label:has(input:checked){background:var(--acl);border-color:var(--ac);color:var(--acd);font-weight:800}
+#buildform .opts label:has(input:checked)::after{border:5px solid var(--ac);background:#fff}
+@media (hover:hover){#buildform .opts label:hover{border-color:var(--ac);transform:translateY(-1px)}}
+#buildform .qnav{border-top:1px dashed var(--line);padding-top:14px;margin-top:16px}
+#buildform .qnav>button:only-child{margin-left:auto}
+#buildform .qnav .pri{min-width:140px}
+.bdside{position:sticky;top:96px}
+.bdget h3{margin:0}
+.bdlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.bdlist li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.bdlist svg{flex:none;color:var(--ac);margin-top:1px}
+@media (max-width:820px){
+ .bdwrap{grid-template-columns:1fr}
+ .bdside{position:static}
+}
+@media (max-width:640px){
+ .bdsteps{grid-template-columns:1fr;gap:8px;margin-bottom:14px}
+ .bdsteps li{padding:8px 12px}
+ .bdsteps small{font-size:12px}
+ .bdsteps .bdn{width:30px;height:30px;font-size:14px}
+ #buildform.bdq{padding:18px 16px!important}
+ .qcount>b{font-size:30px}
+ #buildform .opts{grid-template-columns:1fr}
+ #buildform legend,#buildform .qs>p:first-child{font-size:17px}
+ #buildform .qnav>button{flex:1}
+}
+.qseg li>button{min-height:0!important;height:8px!important;min-width:0!important}
+#buildform .qs label.f,#buildform .qs .f>label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:14px}
+#buildform .qs label.f :is(input,select,textarea),#buildform .qs .f :is(input,select,textarea){font-weight:400}
+#buildform .qs label.f>.muted{font-weight:400;font-size:13px}
+/* 37-4 运费设置 */
+.shsub{margin:4px 0 0;font-size:14px;color:var(--ink)}
+.shrow{grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+.shrate{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.shcard{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:10px;min-width:0}
+.shct{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.shct>b{font-size:16px}
+.shfree{background:#e3f5e9;color:#1f6b3a;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:99px}
+.shcard dl{margin:0;display:flex;flex-direction:column;gap:6px}
+.shcard dl>div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.shcard dl>div:last-child{border-bottom:0;padding-bottom:0}
+.shcard dt{color:var(--muted,#5b6b6c);font-size:14px;min-width:0}
+.shcard dd{margin:0;font-weight:800;font-family:var(--num);white-space:nowrap;color:var(--ink)}
+.ixph h2 .muted{white-space:nowrap}
+/* 第37期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
 .lgtip{margin:10px 0 0;text-align:center;font-size:12px;line-height:1.45;color:#5E7476}
@@ -4399,8 +4480,9 @@ const SERVICES = {
  /* 旧方案只留给以前的订单显示，不再出现在组牌页 */
  "svc-basic":{id:"svc-basic",n:"组牌服务：基础版",en:"Deck building: Basic",zh:"旧方案",price:29,svc:1,old:1},
  "svc-pro":{id:"svc-pro",n:"组牌服务：进阶版",en:"Deck building: Pro",zh:"旧方案",price:59,svc:1,old:1}};
-const SHIP = [{k:"wm",n:"西马快递",en:"West Malaysia courier",fee:8},{k:"em",n:"东马快递",en:"East Malaysia courier",fee:15},{k:"pickup",n:"自取 / 面交",en:"Self pickup",fee:0},{k:"sg",n:"寄新加坡",en:"To Singapore",fee:35,cc:"sg"},{k:"cn",n:"寄中国",en:"To China",fee:55,cc:"cn"}];
-/* 海外运费（新加坡、中国）是建议值，待店主按快递报价确认。 */
+/* 2026-12-22 第37期 店主：只寄西马、东马和新加坡（不寄中国）。运费按商品算：只买散包/单卡最便宜；1 盒；2 盒；之后每多 1 盒加一点；西马满 RM500 免运，东马和新加坡不免运。
+   ps=[只有散包/单卡, 1 盒, 2 盒, 之后每多 1 盒]；fee = 实际快递大约成本（只给后台算利润用）。全部可在 设置 › 运费 改。 */
+const SHIP = [{k:"wm",n:"西马快递",en:"West Malaysia courier",fee:8,ps:[5,8,10,2],free:500},{k:"em",n:"东马快递",en:"East Malaysia courier",fee:15,ps:[8,15,22,6]},{k:"pickup",n:"自取 / 面交",en:"Self pickup",fee:0},{k:"sg",n:"寄新加坡",en:"To Singapore",fee:28,ps:[15,28,40,10],cc:"sg"}];
 /* 2026-11-25 店主：自己收款，不借用第三方支付平台。顾客转账到店主在「设置 › 收款户口」填的户口或 DuitNow QR，上传截图，店主核对后才备货。 */
 const PAY = ["DuitNow QR","银行转账 Bank transfer"];
 let PAYINFO={bank:"",holder:"",acct:"",qr:"",note:""};
@@ -4722,7 +4804,7 @@ function openItem(id){ const p=PM[id]; if(!p) return; if(p.c==="single"&&p.ck&&!
 const LAUNCH=[
  ["网站","Website",[["网站已上线：holofen-shop.eldrolee.workers.dev（Cloudflare），顾客可以打开。Vercel 版已在 2026-11-19 下线。","The site is live at holofen-shop.eldrolee.workers.dev (Cloudflare). The Vercel copy was taken down on 2026-11-19.",1],["品牌名 Holofen 和小白鹿 logo 已定。","Brand name Holofen and the white deer logo are final.",1],["顾客可以用电邮或 Google 登录。","Customers can sign in with email or Google.",1],["订单、会员、评价存在数据库，顾客只能看自己的。","Orders, members and reviews are in the database; customers only see their own.",1],["后台和前台分开，可以加管理员。","Admin is separate from the storefront, and you can add admins.",1],["中英文切换。","Chinese and English switch.",1],["自己的域名（例如 holofen.com）。现在用的是 Cloudflare 的免费网址。","Your own domain (for example holofen.com). The site uses the free Cloudflare address for now.",0],["网站和代码转到 holofenn 账号。","Move the site and code to the holofenn account.",0],["联系方式链接：IG、小红书、Facebook、WhatsApp。前台现在标「待开通」。","Contact links: IG, Xiaohongshu, Facebook, WhatsApp. They show as pending on the storefront.",0]]],
  ["收款","Payments",[["线上收款还没接通。FPX、Touch 'n Go、DuitNow 一般通过 Billplz、senangPay 这类本地支付网关接入，开户需要 SSM 注册资料和银行户口。哪一家、费率多少还没有核对。","Online payment is not connected. FPX, Touch 'n Go and DuitNow usually go through a local gateway such as Billplz or senangPay, which needs your SSM registration and a bank account. Which one and its fees are not checked yet.",0],["接通前先给顾客看的收款户口或 DuitNow QR。现在结账页没有显示收款资料。","A bank account or DuitNow QR to show customers until then. The checkout shows no payment details yet.",0]]],
- ["物流","Shipping",[["快递账号（例如 EasyParcel，或直接用 J&amp;T、Pos Laju）。","A courier account (for example EasyParcel, or J&amp;T or Pos Laju directly).",0],["西马、东马、新加坡、中国的真实运费。现在的 RM8、RM15、RM35、RM55 是暂定值。","Real shipping rates for West Malaysia, East Malaysia, Singapore and China. RM8, RM15, RM35 and RM55 are provisional.",0],["寄海外要确认快递和报关做法。","For overseas parcels, confirm the courier and customs steps.",0]]],
+ ["物流","Shipping",[["快递账号（例如 EasyParcel，或直接用 J&amp;T、Pos Laju）。","A courier account (for example EasyParcel, or J&amp;T or Pos Laju directly).",0],["西马、东马、新加坡运费已按商品定好（设置 › 运费 可改）；不寄中国。","West Malaysia, East Malaysia and Singapore rates are set by item (edit in Settings › Shipping). No shipping to China.",1],["寄海外要确认快递和报关做法。","For overseas parcels, confirm the courier and customs steps.",0]]],
  ["商品和库存","Products & stock",[["每件商品的真实库存。没填库存的商品顾客照样能下单。","Real stock for every item. Items with no stock entered can still be ordered.",0],["自己的实拍图。现在多数商品用的是参考图。","Your own photos. Most items use reference photos for now.",0],["中文版商品。英文版和日文版已上架（日文版还有 18 件等定价）。","Chinese products. English and Japanese are listed (18 Japanese items still need prices).",0]]],
  ["服务和店规","Services & policies",[["组牌价格 RM130–250，1 天内报价。","Deck building RM130–250, quoted within 1 day.",1],["回购券的金额和门槛（在「设置 › 优惠券」改）。","Review coupon amount and minimum (Settings › Coupons).",0],["退换货和假卡赔付的条款。","Returns and fake-card compensation terms.",0],["幻鹿币抽奖是否需要准证，要问会计师或 SSM 秘书。","Whether the Holo Coins lucky draw needs a permit; ask your accountant or SSM secretary.",0]]]];
 const TILES=[["single","单卡","Singles","#ffe3d1"],["box","补充包盒","Booster boxes","#dcebff"],["etb","ETB 训练家盒","Elite Trainer Boxes","#ddf3da"],["build","帮我组牌","Deck building help","#fff1b8"]];
@@ -5010,19 +5092,25 @@ const TC_SMALL=new Set("a an and as at but by for in of on or the to vs via per 
 function tcase(t){ let i=0; return t.replace(/\p{L}[\p{L}'’]*/gu,w=>{ const first=i++===0; if(/\p{Lu}/u.test(w)||!/^[a-z]/.test(w)||w==="ex"||w==="pts"||w==="pt") return w; if(!first&&TC_SMALL.has(w)) return w; return w[0].toUpperCase()+w.slice(1) }) }
 function titlePass(){ if(lang!=="en") return; const CJK=/[\u3040-\u9fff]/;
   document.querySelectorAll('#view h2, #view h3, nav.tabs a, .morebtn, .fmore, .idxbtn, .kbtab button, .fcols h3, .fcols nav a, #view h1:not(.pqL h1):not(.hero h1)').forEach(e=>{ if(e.closest(".pqL,.cinfo,.nbp,.topv,.ktrow")) return; const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const pa=n.parentElement; if(!pa||pa.closest(".lpz")||CJK.test(n.nodeValue)||pa.closest(".dn,.mm,b.nm")) continue; const v=tcase(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v } }) }
-function langPass(root){ const R=root&&root.nodeType===1?root:null;
+function langPass(root){ const R=root&&root.nodeType===1?root:null; const TW=[];
   const CJK=/[㐀-鿿]/, SEL=".en,h1>small,h2>small,nav.tabs a>i,th>i,.steps>span i";
   (R||document).querySelectorAll(SEL).forEach(el=>{ if(el._lpd||(el.parentElement&&el.parentElement.classList.contains("lgp"))) return; el._lpd=1; let n=el.previousSibling;
     while(n){ const prev=n.previousSibling;
       if(n.nodeType===3){ if(CJK.test(n.nodeValue)){ const sp=document.createElement("span"); sp.className="zh"; n.replaceWith(sp); sp.appendChild(n) } }
       else if(n.nodeType===1){ if(n.matches(SEL)||n.querySelector(SEL)) break;
-        if(CJK.test(n.textContent)){ n.classList.add("zh"); const d=getComputedStyle(n).display; if(d!=="inline"&&d!=="inline-block") break } }
+        if(CJK.test(n.textContent)){ n.classList.add("zh"); const d=getComputedStyle(n).display; if(d!=="inline"&&d!=="inline-block"){ if(n.tagName!=="SPAN"||el.tagName!=="SPAN") TW.push([n,el]); break } } }
       n=prev } });
   const w=document.createTreeWalker(R||document.body,NodeFilter.SHOW_TEXT,{acceptNode:t=>CJK.test(t.nodeValue)&&t.parentElement&&!t.parentElement.closest(".zh,.tr,script,style")?1:3});
   const todo=[]; while(w.nextNode()) todo.push(w.currentNode);
   todo.forEach(t=>{ const v=trT(t.nodeValue); if(v===t.nodeValue) return; if(t.parentElement&&t.parentElement.closest("option")){ t.nodeValue=v; return } const a=document.createElement("span"); a.className="zh"; const b=document.createElement("span"); b.className="tr"; b.textContent=v; t.replaceWith(a,b); a.appendChild(t) });
   if(lang==="en") (R||document).querySelectorAll("[placeholder],[title],[aria-label],img[alt]").forEach(el=>{ for(const at of ["placeholder","title","aria-label","alt"]){ const p=el.getAttribute(at); if(!p||!CJK.test(p)) continue; let v=trT(p); if(v===p){ const m=p.match(/[A-Za-z][^\u3400-\u9fff]*$/); if(m) v=m[0] } if(v!==p) el.setAttribute(at,v) } });
   lpWrap(R);
+  /* 第37期 1：英文版跟中文版同一套设计。旧写法是「中文一段 + 英文一段」两个兄弟元素，样式只写在中文那段（例如关于我们的大标题 .big），
+     英文模式下中文藏起来、英文那段却是普通小灰字。这里让英文那段照抄中文那段的字体、大小、粗细、颜色、行距 */
+  if(lang==="en") TW.forEach(([z,e])=>{ if(!z.isConnected||!e.isConnected) return; const c=getComputedStyle(z); e.classList.add("entw");
+    ["font-family","font-size","font-weight","line-height","letter-spacing","color","text-transform","max-width","text-align","font-style","text-wrap"].forEach(k=>{ const v=c.getPropertyValue(k); if(v) e.style.setProperty(k,v,"important") });
+    if(/^H[1-6]$/.test(z.tagName)&&!/^H[1-6]$/.test(e.tagName)){ e.setAttribute("role","heading"); e.setAttribute("aria-level",z.tagName.slice(1)) }
+    for(const k of ["margin-top","margin-bottom"]){ const v=c.getPropertyValue(k); if(v&&v!=="0px") e.style.setProperty(k,v) } });
 }
 /* v153 改善方面24 第 6 项：弹窗、购物车抽屉这类不经过 render() 加进来的内容，也要在画到屏幕前就换好语言，不再先闪中文 */
 (function(){ let busy=0; const mo=new MutationObserver(ms=>{ if(busy) return; const roots=new Set(); for(const m of ms) for(const n of m.addedNodes){ const e=n.nodeType===1?n:n.parentElement; if(e&&e.isConnected&&e!==document.body&&!e.closest(".zh,.tr,.lpz,script,style")) roots.add(n.nodeType===1&&e.parentElement===document.body?e:(e.parentElement&&e.parentElement!==document.body?e.parentElement:e)) } if(!roots.size) return; busy=1; try{ roots.forEach(r=>{ if(r.isConnected) langPass(r) }) }catch(_){} mo.takeRecords(); busy=0 }); window.lpFlush=()=>mo.takeRecords();
@@ -5078,7 +5166,7 @@ const CONTACT=[
 function band(){
   return `<div class="totopw"><span class="tdeco l" aria-hidden="true"><i class="lf a"><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M10 1C3 9 3 21 10 29C17 21 17 9 10 1Z"/><path d="M10 4V27" stroke="rgba(255,255,255,.55)" stroke-width="1.2" fill="none"/></svg></i><span class="mm b"><img src="intro/holofen-mark.webp" alt="" width="34" height="34"></span><i class="lf c"><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M10 1C3 9 3 21 10 29C17 21 17 9 10 1Z"/><path d="M10 4V27" stroke="rgba(255,255,255,.55)" stroke-width="1.2" fill="none"/></svg></i><span class="mm d"><img src="intro/holofen-mark.webp" alt="" width="34" height="34"></span></span><button class="topbtn" type="button" data-top="1"><span class="pk" aria-hidden="true"><img src="intro/holofen-mark.webp" alt="" width="34" height="34"></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>${B("回到顶部","Back to top")}</button><span class="tdeco r" aria-hidden="true"><i class="lf a"><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M10 1C3 9 3 21 10 29C17 21 17 9 10 1Z"/><path d="M10 4V27" stroke="rgba(255,255,255,.55)" stroke-width="1.2" fill="none"/></svg></i><span class="mm b"><img src="intro/holofen-mark.webp" alt="" width="34" height="34"></span><i class="lf c"><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M10 1C3 9 3 21 10 29C17 21 17 9 10 1Z"/><path d="M10 4V27" stroke="rgba(255,255,255,.55)" stroke-width="1.2" fill="none"/></svg></i><span class="mm d"><img src="intro/holofen-mark.webp" alt="" width="34" height="34"></span></span></div>
   <div class="fcols fin">
-   <div class="fbr"><span class="fbn">${buddy(30)}Holofen</span><p>${B("中文、英文和日文版宝可梦卡牌，马来西亚发货，也寄新加坡和中国。","Chinese, English &amp; Japanese Pokémon cards, shipped from Malaysia to MY, SG &amp; China.")}</p>${CONTACT.some(c=>c[3])?`<div class="ctc" id="contact">${CONTACT.filter(c=>c[3]).map(c=>`<a href="${c[3]||"#"}" ${c[3]?'target="_blank" rel="noopener noreferrer"':`data-tbd="${c[1]}"`}><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c[4].replace(/fill="#fff"/g,'fill="currentColor"')}</svg></span>${c[1]}</a>`).join("")}</div>`:""}</div>
+   <div class="fbr"><span class="fbn">${buddy(30)}Holofen</span><p>${B("中文、英文和日文版宝可梦卡牌，马来西亚发货，寄西马、东马和新加坡。","Chinese, English &amp; Japanese Pokémon cards, shipped from Malaysia to West &amp; East Malaysia and Singapore.")}</p>${CONTACT.some(c=>c[3])?`<div class="ctc" id="contact">${CONTACT.filter(c=>c[3]).map(c=>`<a href="${c[3]||"#"}" ${c[3]?'target="_blank" rel="noopener noreferrer"':`data-tbd="${c[1]}"`}><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c[4].replace(/fill="#fff"/g,'fill="currentColor"')}</svg></span>${c[1]}</a>`).join("")}</div>`:""}</div>
    <nav aria-label="${BT("店铺","Shop")}"><h3>${B("店铺","Shop")}</h3><a href="#shop" data-fcat="">${B("商品","Products")}</a><a href="#series">${B("图鉴","Card Index")}</a><a href="#market">${B("行情","Market")}</a></nav>
    <nav aria-label="${BT("客户服务","Customer service")}"><h3>${B("客户服务","Customer service")}</h3><a href="#help">${B("常见问题","FAQ")}</a><a href="#shipping">${B("运费和寄送","Shipping")}</a><a href="#refund">${B("退货与退款","Returns &amp; refunds")}</a><a href="#orders">${B("订单状态","Order status")}</a><a href="#" data-contact="1">${B("联系我们","Contact us")}</a></nav>
    <nav aria-label="${BT("信息","Information")}"><h3>${B("信息","Information")}</h3><a href="#about">${B("关于我们","About us")}</a><a href="#news">${B("情报","News")}</a><a href="#fake">${B("防伪指南","Spot fakes")}</a><a href="#wall">${B("晒卡墙","Pull wall")}</a><a href="#lucky">${B("每日签到与幻鹿森盲盒","Daily check-in &amp; Blind Box")}</a><a href="#terms">${B("条款与细则","Terms &amp; conditions")}</a><a href="#privacy">${B("隐私声明","Privacy notice")}</a><a href="#cookies">${B("Cookie 政策","Cookie policy")}</a></nav>
@@ -5088,7 +5176,7 @@ function band(){
 /* v134 页脚「客户服务」三页：常见问题、运费和寄送、退货与退款。内容都从现有资料生成（FAQ、后台运费设置、条款），不另写一套，免得两边不一致 */
 ROUTES.add("help"); ROUTES.add("shipping"); ROUTES.add("returns");
 V.help=()=>{ const L=FAQ(); return `${H1("常见问题","FAQ")}<div class="panel stack" style="gap:4px">${L.map((f,i)=>`<details class="fqb"${i?"":" open"}><summary>${f.q}</summary><div class="muted" style="padding:6px 0 10px 18px">${f.a()}</div></details>`).join("")}</div><button class="morebtn" type="button" data-contact="1">${B("还有问题？联系客服","Still need help? Contact us")}</button>` };
-V.shipping=()=>`${H1("运费和寄送","Shipping")}<div class="panel stack" style="gap:8px"><h3 style="margin:0">${B("各地区运费","Rates by region")}</h3><table class="tight"><tbody>${SHIP.filter(x=>x.on!==false).map(x=>`<tr><td>${B(x.n,x.en)}</td><td>${shipRuleTxt(x.k)}</td></tr>`).join("")}</tbody></table><p class="muted" style="margin:0;font-size:13px">${SHIPCFG.at?B("运费按包裹重量计算，结账时会直接显示。","Shipping is based on parcel weight and shown at checkout."):B("运费还是暂定值，店主确认订单时会告诉你实际运费。","These rates are provisional; we confirm the actual fee when we approve your order.")+OWNER_TBD()}</p></div><div class="panel stack prose legal" style="gap:10px">${legalSecs(TERMS.filter(t=>t[1]==="Shipping"),"h3")}</div><a class="morebtn" href="#terms">${B("看完整条款与细则","Full terms &amp; conditions")}</a>`;
+V.shipping=()=>`${H1("运费和寄送","Shipping")}<div class="panel stack" style="gap:12px"><h3 style="margin:0">${B("各地区运费","Rates by region")}</h3><div class="shrate">${SHIP.filter(x=>x.on!==false&&x.k!=="pickup"&&SHIPCFG.z[x.k]).map(x=>{ const Z=SHIPCFG.z[x.k], p=Z.ps; return `<div class="shcard"><div class="shct"><b>${B(x.n,x.en)}</b>${Z.free>0?`<span class="shfree">${B(`满 ${rm(Z.free)} 免运`,`Free over ${rm(Z.free)}`)}</span>`:""}</div><dl>${[[["只买散包 / 单卡","Packs or singles only"],p[0]],[["1 盒","1 box"],p[1]],[["2 盒","2 boxes"],p[2]],...(p[3]>0?[[["之后每多 1 盒","Each extra box"],p[3],1]]:[])].map(r=>`<div><dt>${B(r[0][0],r[0][1])}</dt><dd>${r[2]?"+":""}${rm(r[1])}</dd></div>`).join("")}</dl></div>` }).join("")}</div>${SHIP.some(x=>x.k==="pickup"&&x.on!==false)?`<p style="margin:0">${B("自取 / 面交：免运费。","Self pickup: no fee.")}</p>`:""}<p class="muted" style="margin:0;font-size:13px">${shipHow()}</p></div><div class="panel stack prose legal" style="gap:10px">${legalSecs(TERMS.filter(t=>t[1]==="Shipping"),"h3")}</div><a class="morebtn" href="#terms">${B("看完整条款与细则","Full terms &amp; conditions")}</a>`;
 V.returns=()=>`${H1("退货与退款","Returns &amp; refunds")}<div class="panel stack prose legal" style="gap:10px">${legalSecs(TERMS.filter(t=>t[1]==="Returns and refunds"),"h3")}<p class="muted">${B("要申请退换，请在「我的订单」找到那张订单联系客服，附上照片。","To request a return, open the order in My orders and contact us with photos.")}</p></div><a class="morebtn" href="#terms">${B("看完整条款与细则","Full terms &amp; conditions")}</a>`;
 document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("[data-fcat],[data-flng]"); if(!a) return; e.preventDefault(); ui.cat=a.dataset.fcat||""; ui.slng=a.dataset.flng||""; ui.series=""; if(location.hash!=="#shop") location.hash="shop"; else render(); scrollTo(0,0) });
 
@@ -5179,8 +5267,8 @@ function FAQ(){ const R=rules(), shp=SHIP.filter(x=>x.on!==false).map(x=>`${B(x.
    ()=>`${B("不用注册也能下单。把商品加进购物车，结账时再填名字、电话和地址就可以。注册会员的话可以累积幻鹿币、签到、玩夹娃娃机。","You can order without an account. Add items to the cart and fill in your name, phone and address at checkout. Members also earn Holo Coins and can check in and play the claw machine.")}<br>${kfA("shop","去商店","Shop")}`],
   ["pay","怎么付款？","How do I pay?","付款 付钱 支付 转账 银行 tng boost grab duitnow 电子钱包 pay payment bank",
    ()=>payReady()?`${B("下单后在「我的订单」会看到本店的 DuitNow QR 和银行户口，直接转账给我们，不经过第三方支付平台。付完选你用的付款平台并上传截图，店主核对后备货。","After ordering, My orders shows our DuitNow QR and bank account. Pay us directly, no payment platform in between. Then choose how you paid and upload the receipt; we pack once we see it.")}<br>${kfA("orders","我的订单","My orders")}`:`${B("线上付款还在接通，下单时不会扣钱。店主确认订单后会联系你付款。付完在「我的订单」选你用的付款平台并上传截图。","Online payment is still being set up, so ordering doesn't charge you. Once we confirm your order we'll contact you about payment. After paying, choose the platform in My orders and upload a screenshot.")}<br><small class="muted">${esc(PAYVIA.map(g=>g[2].join("、")).join("、"))}</small><br>${kfA("orders","我的订单","My orders")}`],
-  ["ship","运费多少？寄哪里？","Shipping cost and destinations?","运费 寄 快递 邮费 新加坡 中国 东马 西马 自取 面交 ship shipping delivery singapore china",
-   ()=>`${B("马来西亚、新加坡、中国都寄：","We ship within Malaysia and to Singapore and China: ")}${shp}${B("。","." )} ${SHIPCFG.at?B("运费按商品重量算，结账时会直接显示。","Shipping is based on weight and shown at checkout."):B("这些运费是暂定值，店主确认订单时会告诉你实际运费。","These are provisional; we confirm the actual fee with your order.")} ${OWNER_TBD()}`],
+  ["ship","运费多少？寄哪里？","Shipping cost and destinations?","运费 寄 快递 邮费 新加坡 东马 西马 自取 面交 免运 散包 ship shipping delivery singapore free",
+   ()=>`${B("寄西马、东马和新加坡（不寄中国），也可以自取或面交：","We ship to West and East Malaysia and Singapore (not China), or you can collect in person: ")}${shp}${B("。","." )} ${shipHow()}`],
   ["track","多久收到？怎么查订单？","How long until it arrives? Tracking?","多久 几天 什么时候 到 追踪 运单 物流 订单状态 track tracking status arrive",
    ()=>`${B("订单进度在「我的订单」看，寄出后会给你运单号。","Track progress in My orders; you get a tracking number once it ships.")} ${B("送达大约要几天：","Delivery time: ")}${OWNER_TBD()}<br>${kfA("orders","我的订单","My orders")}`],
   ["single","卖单卡吗？可以买一包吗？","Do you sell single cards or single packs?","单卡 一张 单包 散包 一包 整盒 盒 box pack single",
@@ -5586,7 +5674,7 @@ V.home=()=>{
   <div class="hero-shell fb">${[0,1].map(r=>cbkStrip("l",r)+cbkStrip("r",r)).join("")}<section class="hero" aria-label="首页主视觉"><a class="hscroll" href="#" data-hscroll="1">${B("往下滑看更多","Scroll for more")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="aur" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="spot" aria-hidden="true"></div>
   ${heroCols()}${(el=>`<div class="stack hero-in${el!=null?" first":""}" style="gap:14px${el!=null?";--el:"+el+"ms":""}">`)(heroFirst())}
     <img class="hlogo" src="intro/holofen-logo.webp" width="756" height="900" alt="Holofen">
-    <h1 class="tag"><span class="htl">${B("下一张闪卡，从这盒开始","Your next big pull starts here")}</span><small class="sub">${B("英文、日文、中文版原盒和补充包，马来西亚发货，也寄新加坡和中国。不用注册，直接下单。","English, Japanese and Chinese booster boxes and packs, shipped from Malaysia to MY, SG and China. No sign-up needed.")}</small></h1>
+    <h1 class="tag"><span class="htl">${B("下一张闪卡，从这盒开始","Your next big pull starts here")}</span><small class="sub">${B("英文、日文、中文版原盒和补充包，马来西亚发货，寄西马、东马和新加坡。不用注册，直接下单。","English, Japanese and Chinese booster boxes and packs, shipped from Malaysia to West and East Malaysia and Singapore. No sign-up needed.")}</small></h1>
     <div class="hero-cta4">${HERO_GO.map((g,k)=>`<a class="hgo hg-${g[0]}${k?"":" main"}" href="#${g[0]}" style="--hc:${g[5]}"><span class="hi" aria-hidden="true">${g[6]}</span><span class="ht"><b>${B(g[1],g[2])}</b></span><span class="hga" aria-hidden="true">→</span></a>`).join("")}</div></div></section></div>
   ${serCarousel()}
   ${pubRev.length?`<section class="stack sec">${H2("顾客评价","Customer reviews")}${reviewList()}</section>`:""}
@@ -5708,14 +5796,16 @@ V.decks=()=>`${H1("比赛卡组","Tournament decks")}
   <div><button class="pri" data-go="build">让店主帮我组一套 <span class="en">Build one for me</span></button></div>`;
 const radio=(name,opts,def)=>`<div class="opts">${opts.map((o,i)=>`<label><input type="radio" name="${name}" id="${name}-${i}" value="${esc(o[0])}" ${(def==null?i===0:def===i)?"checked":""}>${esc(o[0])} <span class="en">${esc(o[1])}</span></label>`).join("")}</div>`;
 const QN=8;
+const BQT=[["赛制","Format"],["用途","Use"],["水平","Level"],["预算","Budget"],["打法","Play style"],["套牌","Deck"],["已有的卡","Your cards"],["联系方式","Contact"]];
 function recPlan(){ const u=rad("b-use")||"",l=rad("b-level")||"",bd=rad("b-budget")||""; return (u.startsWith("区域赛")||l.startsWith("打过")||bd.startsWith("RM300"))?"svc-pro":"svc-basic" }
 V.build=()=>{ const st=ui.bstep||1, done=st>QN;
   const Q=(n,inner)=>`<section class="qs${st===n?" on":""}" data-q="${n}">${inner}</section>`;
   const nav=(n)=>`<div class="row qnav">${n>1?`<button type="button" data-qgo="${n-1}">上一题 <span class="en">Back</span></button>`:""}<button type="button" class="pri" data-qgo="${n+1}">${n===QN?"看我的方案和价格":"下一题"} <span class="en">${n===QN?"See my plan":"Next"}</span></button></div>`;
   return `${H1("组牌服务","Deck building service")}
-  <p>回答 ${QN} 个小问题，大约一分钟。我们按你的需求私人订制一副卡组，按最后的牌表报价，1 天内通知你，你同意了才付款。<span class="en"> Answer ${QN} quick questions. We build a deck for you, quoted from the final list, and you only pay if you agree.</span></p>
-  <div class="two"><form class="panel stack" id="buildform" novalidate>
-    ${done?"":`<div class="qbar"><div style="width:${((st-1)/QN*100).toFixed(0)}%"></div></div><p class="muted">第 ${st} / ${QN} 题 <span class="en">Question ${st} of ${QN}</span></p>`}
+  <ol class="bdsteps">${[["回答 "+QN+" 个小问题","Answer "+QN+" quick questions","大约一分钟","About a minute"],["1 天内收到报价","Quote within 1 day","按最后的牌表报价，在「我的订单」看","Priced from the final list, in My orders"],["同意了才付款","Pay only if you agree","不满意直接取消，不收钱","Not happy? Cancel, no charge"]].map((x,i)=>`<li><b class="bdn">${i+1}</b><div><b>${B(x[0],x[1])}</b><small>${B(x[2],x[3])}</small></div></li>`).join("")}</ol>
+  <div class="two bdwrap"><form class="panel stack bdq" id="buildform" novalidate>
+    <div class="qhead"><div class="qcount">${done?`<b>${B("完成","Done")}</b>`:`<b>${String(st).padStart(2,"0")}</b><span>/ ${String(QN).padStart(2,"0")}</span><em>${B(BQT[st-1][0],BQT[st-1][1])}</em>`}</div>
+    <ol class="qseg" aria-label="${done?"":`第 ${st} / ${QN} 题 Question ${st} of ${QN}`}">${BQT.map((t,i)=>{ const n=i+1, c=done||n<st?"qd":n===st?"on":""; return `<li class="${c}">${c==="qd"?`<button type="button" data-qgo="${n}" title="${esc(t[0]+" "+t[1])}" aria-label="回到第 ${n} 题 Back to question ${n}"></button>`:"<i></i>"}</li>` }).join("")}</ol></div>
     ${Q(1,`<fieldset class="f"><legend>${B("你想打哪种赛制？","Which format?")}</legend>${radio("b-format",[["标准","Standard"],["开放","Expanded"],["不打比赛","Casual"]])}</fieldset>${nav(1)}`)}
     ${Q(2,`<fieldset class="f"><legend>${B("这副牌主要用在哪里？","What is it for?")}</legend>${radio("b-use",[["和朋友玩","With friends"],["本地周赛 / 道馆赛","Local league"],["区域赛或更大","Regionals and up"]])}</fieldset>${nav(2)}`)}
     ${Q(3,`<fieldset class="f"><legend>${B("你现在的水平？","Your level?")}</legend>${radio("b-level",[["刚入门","New"],["玩过一阵","Some experience"],["打过正式比赛","Tournament player"]])}</fieldset>${nav(3)}`)}
@@ -5731,10 +5821,10 @@ V.build=()=>{ const st=ui.bstep||1, done=st>QN;
       <label class="f">${B("或者直接写在这里","Or type them here")}<textarea id="b-note" placeholder="例如：Mega Lucario ex ×2、Ultra Ball ×4……"></textarea></label>${nav(7)}`)}
     ${Q(8,`<p>${B("最后一步：牌表做好后怎么发给你？","Last step: how do we reach you?")}</p><div class="row"><label class="f">${B("联系方式","Contact via")}<select id="b-contact"><option>WhatsApp</option><option>Instagram</option><option>Email</option></select></label><label class="f">${B("号码或账号","Number or handle")}<input id="b-handle"></label></div>${nav(8)}`)}
     <section class="qs${done?" on":""}" data-q="${QN+1}">${done?(()=>{ const sv=SERVICES["svc-deck"]; return `<h3>${B("私人订制组牌","Custom deck building")}</h3>
-      <div class="panel stack" style="gap:6px"><div class="row" style="justify-content:space-between"><b>${B("价格","Price")}</b><b class="bigp" style="font-size:18px">${B("按牌表报价","Quoted per list")}</b></div><p class="muted">${B("每副卡组用的卡不一样，所以按最后的牌表内容报价。提交后店主会在 1 天内在「我的订单」给你报价，你看过同意再付款；不满意可以直接取消，不收钱。","Every deck uses different cards, so we quote from the final list. You'll get a quote under My orders within 1 day and only pay if you agree.")}</p></div>
+      <div class="panel stack" style="gap:6px"><div class="row" style="justify-content:space-between"><b>${B("价格","Price")}</b><b class="bigp" style="font-size:18px">${B("按牌表报价","Quoted per list")}</b></div><p class="muted">${B("每副卡组用的卡不一样，所以按最后的牌表内容报价。","Every deck uses different cards, so we quote from the final list.")}</p></div>
       <div class="row qnav"><button type="button" data-qgo="1">改答案 <span class="en">Edit answers</span></button><button class="pri" type="submit">提交需求，等报价 <span class="en">Request a quote</span></button></div>`})():""}</section>
   </form>
-   <div class="stack"><div class="panel stack"><h3>你会拿到什么 <span class="en">What you get</span></h3><p>${B("一副按你的赛制、预算和已有的卡私人订制的 60 张卡组，参考最近官方比赛环境。按最后的牌表报价。","A 60-card deck built around your format, budget and the cards you own, quoted from the final list.")}</p></div>
+   <div class="stack bdside"><div class="panel stack bdget"><h3>${B("你会拿到什么","What you get")}</h3><ul class="bdlist">${[["一副完整的 60 张卡组","A complete 60-card deck"],["按你的赛制和预算挑卡","Cards picked for your format and budget"],["先用上你已有的卡，少花钱","Uses the cards you already own first"],["参考最近官方比赛的环境","Based on recent official events"]].map(x=>`<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="currentColor" opacity=".16"/><path d="M5 9.3l2.6 2.5L13 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${B(x[0],x[1])}</span></li>`).join("")}</ul></div>
    <div class="buddy">${buddy(40)}<div>${BL(`不知道选哪套？先看看 <a href="#decks">比赛卡组</a> 里最多人用的那份。`,`Not sure? See the most-played list under <a href="#decks">Decks</a>.`)}</div></div></div></div>`};
 const GT={us:["美版","English"],jp:["日版","Japanese"],sc:["简体中文","Simplified Chinese"],tc:["繁体中文","Traditional Chinese"]};
 function gfig(src_,name,sub,extra){ return `<figure class="gcard"><div class="in"><img loading="lazy" src="${src_}" alt="${esc(name)}"><div class="sheen"></div></div><figcaption><b>${esc(name)}</b><div class="muted">${esc(sub)}</div>${extra||""}</figcaption></figure>` }
@@ -5818,8 +5908,8 @@ V.cart=()=>{
    <div class="row"><label class="f">${B("姓名","Name")}<input id="c-name" required value="${esc(ui.cname||"")}"></label><label class="f">${B("手机号码","Phone")}<input id="c-phone" required inputmode="tel" placeholder="${(SHIP.find(x=>x.k===shipK())||{}).cc==="sg"?"+65 xxxx xxxx":(SHIP.find(x=>x.k===shipK())||{}).cc==="cn"?"+86 1xx xxxx xxxx":"01x-xxxxxxx"}" value="${esc(ui.cphone||"")}"></label></div>
    ${`<label class="f">${B("电子邮件","Email")}<input id="c-email" type="email" required autocomplete="email" value="${esc(ui.cemail||ME.email||myEmail()||"")}"><small class="muted">${B("订单进度会寄到这个邮箱。","We'll email your order updates here.")}</small></label>`}
    ${t.onlySvc?`<p class="muted">只买组牌服务不需要寄送。 No shipping needed for the deck service.</p>`:`<label class="f">${B("地址","Address")}<input id="c-addr" required value="${esc(ui.caddr||"")}"></label>
-   ${(()=>{ const cc=(SHIP.find(x=>x.k===shipK())||{}).cc; return `<div class="row"><label class="f">${B("邮编","Postcode")}<input id="c-post" required inputmode="numeric" pattern="${cc?"[0-9]{6}":"[0-9]{5}"}" value="${esc(ui.cpost||"")}"></label>${cc==="sg"?`<label class="f">${B("国家","Country")}<input id="c-state" value="Singapore 新加坡" readonly></label>`:cc==="cn"?`<label class="f">${B("省份和城市","Province & city")}<input id="c-state" required placeholder="例如 广东省 深圳市" value="${esc(STATES.includes(ui.cstate)?"":ui.cstate||"")}"></label>`:`<label class="f">${B("州属","State")}<select id="c-state">${STATES.map(s=>`<option ${ui.cstate===s?"selected":""}>${s}</option>`).join("")}</select></label>`}</div>${cc?`<p class="muted" style="margin:0">${B(cc==="sg"?"寄新加坡：一般 5 到 10 个工作天，进口税费（如有）由收件人支付。":"寄中国：一般 7 到 14 个工作天，进口税费（如有）由收件人支付。","International delivery; any import duties are paid by the recipient.")}</p>`:""}` })()}
-   <label class="f"><span>${B("寄送方式","Shipping")}${SHIPCFG.at?"":` <span class="chip tbd">运费待定 <span class="en">TBD</span></span>`}</span><select id="c-ship">${SHIP.filter(s=>s.on!==false).map(s=>`<option value="${s.k}" ${shipK()===s.k?"selected":""}>${shipOpt(s,cartTotals().sub)}</option>`).join("")}</select></label>${shipNote()}`}
+   ${(()=>{ const cc=(SHIP.find(x=>x.k===shipK())||{}).cc; return `<div class="row"><label class="f">${B("邮编","Postcode")}<input id="c-post" required inputmode="numeric" pattern="${cc?"[0-9]{6}":"[0-9]{5}"}" value="${esc(ui.cpost||"")}"></label>${cc==="sg"?`<label class="f">${B("国家","Country")}<input id="c-state" value="Singapore 新加坡" readonly></label>`:`<label class="f">${B("州属","State")}<select id="c-state">${STATES.map(s=>`<option ${ui.cstate===s?"selected":""}>${s}</option>`).join("")}</select></label>`}</div>${cc?`<p class="muted" style="margin:0">${B("寄新加坡：寄出后一般 5 到 10 个工作天送到，进口税费（如有）由收件人支付。","To Singapore: usually 5 to 10 working days after dispatch; any import duties are paid by the recipient.")}</p>`:""}` })()}
+   <label class="f"><span>${B("寄送方式","Shipping")}</span><select id="c-ship">${SHIP.filter(s=>s.on!==false).map(s=>`<option value="${s.k}" ${shipK()===s.k?"selected":""}>${shipOpt(s,cartTotals().sub)}</option>`).join("")}</select></label>${shipNote()}`}
    <label class="row" style="gap:8px;font-size:14px"><input type="checkbox" id="c-mkt" ${ME.mkt?"checked":""}> ${B("有新优惠或新货时，用电邮通知我（随时可以取消）","Email me about new deals and arrivals (unsubscribe any time)")}</label>
    <label class="f">${B("付款方式","Payment method")}<select id="c-pay">${PAY.map(p=>`<option ${ui.pay===p?"selected":""}>${esc(p)}</option>`).join("")}</select></label>
    ${cps.length?`<fieldset class="cpick"><legend>${B("优惠券（点一张就用）","Coupons (tap one to use)")}</legend>${cps.slice().sort((a,b)=>b.amount-a.amount).map(c=>{ const ok=t.sub>=c.min; return `<label class="${ok?"":"off"}"><input type="radio" name="cpn" value="${esc(c.code)}" ${ok?"":"disabled"} ${ok&&t.cp&&t.cp.code===c.code?"checked":""}><span class="cv">${rm(c.amount)}</span><span class="ci"><b>${B(`满 ${rm(c.min)} 可用`,`On ${rm(c.min)}+`)}</b>${ok?`<small>${esc(c.code)}</small>`:`<small class="need">${B(`还差 ${rm(c.min-t.sub)} 才能用`,`${rm(c.min-t.sub)} more to use`)}</small>`}</span></label>` }).join("")}<label class="no"><input type="radio" name="cpn" value="" ${t.cp?"":"checked"}><span class="ci"><b>${B("不使用优惠券","Don't use a coupon")}</b></span></label></fieldset>`:""}<div class="cpin"><label for="c-cpin">${B("优惠码","Promo code")}</label><div class="row"><input id="c-cpin" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="${BT("输入优惠码","Enter a code")}" value="${esc(t.cp&&t.cp.shop?t.cp.code:(ui.cpin||""))}"><button type="button" data-cpin="1">${B("使用","Apply")}</button></div>${t.cp&&t.cp.shop?`<p class="cpmsg ok">✓ ${B(`已使用 ${esc(t.cp.code)}，减 ${rm(t.cpOff)}`,`${esc(t.cp.code)} applied: ${rm(t.cpOff)} off`)} <button type="button" class="linkbtn" data-cpin="0">${B("不用了","Remove")}</button></p>`:t.cpErr?`<p class="cpmsg bad" role="alert">${esc(t.cpErr)}</p>`:""}</div>
@@ -5834,14 +5924,14 @@ V.cart=()=>{
 };
 /* v76 付款还没接通：商品页、购物车、订单页都用同一段说明。联系渠道、时限、未确认怎么处理都待店主确认，不写成承诺 */
 const OWNER_TBD=()=>`<span class="chip tbd">${B("待店主确认","To be confirmed")}</span>`;
-/* v76 配送说明：地区是真的；运费是暂定值；时效、追踪、关税、退换都待店主确认 */
+/* 2026-12-22 第37期：配送说明全部定好，不再有待店主确认 */
 function shipNote(){ return `<details class="note shipnote"><summary><b>${B("配送说明","Shipping details")}</b></summary><ul>
- <li>${B("可寄：西马、东马、新加坡、中国，也可以自取或面交。","We ship to West and East Malaysia, Singapore and China, or you can collect in person.")}</li>
- <li>${SHIPCFG.at?B("运费：按商品重量算，上面显示的就是这一单的运费。","Fees: based on weight; the amount above is this order's fee."):B("运费：上面的金额是暂定值，店主确认订单时会告诉你实际运费。","Fees: the amounts above are provisional. The shop confirms the real fee with your order.")}</li>
- <li>${B("处理和运送要几天：","Handling and delivery time: ")}${OWNER_TBD()}</li>
- <li>${B("怎么追踪包裹：","Tracking: ")}${OWNER_TBD()}</li>
- <li>${B("寄新加坡、中国的关税和进口费由谁付：","Who pays import duty for Singapore and China: ")}${OWNER_TBD()}</li>
- <li>${B("取消、退换和瑕疵处理：","Cancellations, returns and damaged items: ")}${OWNER_TBD()}</li></ul></details>` }
+ <li>${B("可寄：西马、东马和新加坡（不寄中国），也可以自取或面交。","We ship to West and East Malaysia and Singapore (not China), or you can collect in person.")}</li>
+ <li>${shipHow()}</li>
+ <li>${B("寄出时间：店主确认收款后 1 到 3 个工作天内寄出。送到大约要：西马 1 到 3 个工作天，东马 3 到 7 个工作天，新加坡 5 到 10 个工作天。","Dispatch: within 1 to 3 working days after we confirm payment. Delivery takes about 1 to 3 working days in West Malaysia, 3 to 7 in East Malaysia and 5 to 10 to Singapore.")}</li>
+ <li>${B("追踪：寄出后在「我的订单」可以看到快递公司和运单号。","Tracking: once shipped, My orders shows the courier and tracking number.")}</li>
+ <li>${B("寄新加坡的进口税和清关费（如有）由收件人支付。","Any import duty or clearance fees for Singapore are paid by the recipient.")}</li>
+ <li>${B("包裹遗失、损坏或收到的东西不对：收到后 7 天内联系我们并附照片，详情看","Lost, damaged or wrong items: contact us within 7 days of delivery with photos. See ")}<a href="#returns">${B("退货与退款","Returns &amp; refunds")}</a>${B("。",".")}</li></ul></details>` }
 function payNote(short){ if(payReady()) return `<div class="note paynote"><b>${B("付款：下单后转账到本店户口（DuitNow QR 或银行转账），不经过第三方支付平台。","Payment: after ordering, transfer to our own account (DuitNow QR or bank transfer). No third-party payment platform.")}</b>${short?"":`<br>${B("下单后在「我的订单」会看到户口和 QR，付完上传截图，店主核对收款后备货。","After ordering, My orders shows our account and QR. Upload your receipt after paying and we pack once we see the money.")}`}</div>`; return `<div class="note paynote"><b>${B("线上付款还没接通，现在下单不会扣款。","Online payment is not connected yet. Placing an order does not charge you.")}</b>${short?"":`<br>${B("提交后店主会联系你确认库存、运费和付款方式，你同意了才需要付款。","After you order, the shop contacts you to confirm stock, shipping and how to pay. You only pay once you agree.")}<br>${B("店主确认前，你可以在「我的订单」自己取消。店主 7 天内没确认的订单会自动取消，已付的钱全额退回。","Before we confirm, you can cancel it yourself in My orders. Orders we don't confirm within 7 days are cancelled automatically, with any payment refunded in full.")}${askLinks()}`}</div>` }
 /* 2026-12-19 店主：想问订单进度的顾客可以直接按按钮联系（有 WhatsApp 号码后自动出现，现在先 IG） */
 function askLinks(){ const L=CONTACT.filter(c=>c[3]&&["chat","ig"].includes(c[0])); if(!L.length) return ""; return `<span class="asklk">${B("想问订单进度：","Questions about your order: ")}${L.map(c=>`<a href="${c[3]}" target="_blank" rel="noopener noreferrer">${c[0]==="chat"?"WhatsApp":"Instagram"}</a>`).join("")}</span>` }
@@ -6112,7 +6202,7 @@ const profOK=()=>!!(ME.prof&&ME.prof.name&&ME.prof.phone), signedIn=()=>typeof X
 const myEmail=()=>{ try{ const u=window.HOLO_AUTH&&HOLO_AUTH.user(); return u&&u.email?String(u.email).slice(0,120):"" }catch(e){ return "" } };
 function profFields(pre,pf,withAddr){
   return `<div class="row"><label class="f">${B("姓名","Name")}<input id="${pre}-name" required maxlength="80" autocomplete="name" value="${esc(pf.name)}"></label><label class="f">${B("手机号码","Phone")}<input id="${pre}-phone" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="01x-xxxxxxx" value="${esc(pf.phone)}"></label></div>${!withAddr?"":`
-  <label class="f">${B("寄到哪里","Deliver to")}<select id="${pre}-ship">${SHIP.filter(z=>z.k!=="pickup"&&(z.on!==false||pf.ship===z.k)).map(z=>`<option value="${z.k}" ${pf.ship===z.k?"selected":""}>${isEN()?({wm:"West Malaysia",em:"East Malaysia",sg:"Singapore",cn:"China"}[z.k]||z.en):({wm:"西马",em:"东马",sg:"新加坡",cn:"中国"}[z.k]||z.n)}</option>`).join("")}</select></label>
+  <label class="f">${B("寄到哪里","Deliver to")}<select id="${pre}-ship">${SHIP.filter(z=>z.k!=="pickup"&&(z.on!==false||pf.ship===z.k)).map(z=>`<option value="${z.k}" ${pf.ship===z.k?"selected":""}>${isEN()?({wm:"West Malaysia",em:"East Malaysia",sg:"Singapore"}[z.k]||z.en):({wm:"西马",em:"东马",sg:"新加坡"}[z.k]||z.n)}</option>`).join("")}</select></label>
   <label class="f">${B("收件地址","Delivery address")}<input id="${pre}-addr" maxlength="200" autocomplete="street-address" value="${esc(pf.addr)}"></label>
   <div class="row"><label class="f">${B("邮编","Postcode")}<input id="${pre}-post" maxlength="10" inputmode="numeric" autocomplete="postal-code" value="${esc(pf.post)}"></label><label class="f">${B("州属或城市","State or city")}<input id="${pre}-state" maxlength="40" list="stlist" value="${esc(pf.state)}"></label></div><datalist id="stlist">${STATES.map(z=>`<option value="${z}">`).join("")}</datalist>`}` }
 function readProf(pre){ const o=ME.prof||{}, has=!!document.getElementById(pre+"-addr"); return normProf({name:val(pre+"-name").trim(),phone:val(pre+"-phone").trim(),ship:has?val(pre+"-ship"):o.ship,addr:has?val(pre+"-addr").trim():o.addr,post:has?val(pre+"-post").trim():o.post,state:has?val(pre+"-state").trim():o.state,at:Date.now()}) }
@@ -6303,7 +6393,7 @@ const TERMS=[
   ["线上付款还没接通时，下单不会扣款；店主会联系你确认付款方式。审核通过后若 7 天内没有付款，订单可能会被取消。","While online payment is not connected, ordering does not charge you; we will contact you about payment. Approved orders not paid within 7 days may be cancelled."],
   ["预购商品的到货时间以厂商发货为准。如果厂商延期或减少配货，我们会通知你，你可以等待或取消并全额退款。","Pre-order arrival depends on the manufacturer. If release is delayed or our allocation is cut, we will tell you and you can wait or cancel for a full refund."]]],
  ["寄送","Shipping",[
-  ["我们寄西马、东马、新加坡和中国。运费、快递公司和大约时间在结账页显示。寄出后会给你运单号。","We ship to West and East Malaysia, Singapore and China. Fees, couriers and estimated times are shown at checkout. We send a tracking number when your order ships."],
+  ["我们只寄西马、东马和新加坡，不寄中国。运费按商品算（只买散包或单卡最便宜，按盒数递增），结账时直接显示；西马满 RM500 免运。寄出后会给你运单号。","We ship only to West and East Malaysia and Singapore, not China. Fees depend on what you buy (packs or singles only cost least, then by number of boxes) and are shown at checkout; West Malaysia ships free over RM500. We send a tracking number when your order ships."],
   ["请填正确的收件资料。因地址错误被退回或重寄的运费由买家负责。寄往马来西亚以外的订单，进口税和清关费用由收件人负责。","Please give a correct address. Return or reshipping costs caused by a wrong address are the buyer's. For orders outside Malaysia, import duties and clearance fees are the recipient's."],
   ["包裹在运送途中遗失或严重损坏，请在收到（或预计送达）后 7 天内联系我们并附照片，我们会向快递索赔，并为你补寄或退款。","If a parcel is lost or badly damaged in transit, contact us within 7 days of delivery (or expected delivery) with photos. We will claim from the courier and replace or refund."]]],
  ["退换和退款","Returns and refunds",[
@@ -6447,6 +6537,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v167","2026-12-22",["第37期：英文版和中文版同一套设计（标题字体、字号、颜色一致），逐页检查","手机图鉴和商店的系列标志块放大，系列名一行放得下","代组页重做：三步流程、8 段进度条可点回前题、大选项卡、你会拿到什么清单（电脑和手机）","运费按商品算：西马散包 RM5 / 1 盒 RM8 / 2 盒 RM10，满 RM500 免运；东马和新加坡另计、不免运；后台 设置 › 运费 可改","只寄西马、东马和新加坡，全站拿掉中国；配送说明补齐寄出时间、追踪、关税和退换，不再有暂定"]],
  ["v166.2","2026-12-21",["手机有自己的竖屏开场影片：同一段小鹿从草丛跳出来、最后变成 Holofen 标志，裁成手机全屏，整个草丛和小鹿都在画面里；电脑版照旧横屏 (Mobile gets its own full-screen vertical intro; desktop unchanged)"]],
  ["v166.1","2026-12-21",["顶部「网站刚上线：线上付款还在接通中」黄色提示条不再显示，只在结账页告诉顾客（结账说明和「提交订单（不会扣款）」照旧）；手机的货币切换改放在底部「更多」菜单里 (Removed the top payment notice bar; checkout still explains it; mobile currency moved into More)"]],
  ["v166","2026-12-21",["第36期：手机英文版的五阶等级表名字和颜色点不再重叠，会员分页（会员中心/签到/福利/会员盲盒）不再被挤成一团，手机分页条的箭头不再盖住字；行情涨跌榜在中等宽度和手机把走势线放到名字下面，名字不再被切掉 (No more overlapping text in English or Chinese: tier table, member tabs, market movers)","购物车里重复的「购物保障」拿掉，留页面下方的 (Removed the duplicate trust block from the cart)","手机顶栏图标一样大、一样间距，中/EN 改成圆形 (Tidier mobile header)","账户设置：电邮一行显示完，「已连结 / 未验证」放在名称旁边，修改按钮在电话号码右边；登录方式按 Google 写对说明 (Account settings layout and correct Google sign-in text)","手机首页标题和说明后面加一层白雾，边上的字也看得清 (Stronger fog behind the mobile home headline)","渐变按钮左右两边的白线、黑线去掉 (Fixed light/dark edge lines on gradient buttons)","登录窗放完整 Holofen 标志，登录说明改成 Google 一键登录 (Full logo in the sign-in window)","结账页整体放大，「移除」放到数量下面不再被挤掉 (Wider checkout; Remove sits under the quantity)","会员盲盒页的顶栏和通道出现两次修好 (Member Blind Box no longer shows its header twice)","会员积分进度条改成会流动的渐变 (Animated gradient progress bar)","手机也有树叶背景，叶子少一些、小一些 (Leaf background on mobile too)","收藏和提醒重新排版：新提醒、提醒设置开关、我的收藏三张卡 (Redesigned Saved & alerts)","「查看完整行情榜」改用跟其他行情链接一样的折线底；电脑悬停浮起和光扫过，手机按下有压缩和光扫过 (Market link matches the other market buttons, with desktop hover and mobile tap effects)"]],
@@ -8769,19 +8860,23 @@ if(matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:re
    顾客付的运费规则存在 site/ship（结账要算，所有人能读；前台只显示算好的运费，从不显示重量）。
    实际运费、包装成本和每张订单的成本记录存在 books/ship、books/orders，只有店主和管理员能读写。 */
 /* 2026-11-24 店主要「全部自定义」：寄送方式（名字、开关、寄到哪个国家）、每个方式的免运门槛、重量区间、超重每多几克加多少，全部在后台改；可以自己加新的寄送方式 */
-const SHIPDEF=SHIP.map(x=>({k:x.k,n:x.n,en:x.en,cc:x.cc||"my",on:true,fee:x.fee}));
-const SHCC=[["my","马来西亚","Malaysia"],["sg","新加坡","Singapore"],["cn","中国","China"]];
-const SHIP0={pkgG:150,defG:250};
+const SHIPDEF=SHIP.map(x=>({k:x.k,n:x.n,en:x.en,cc:x.cc||"my",on:true,fee:x.fee,ps:x.ps,free:x.free||0}));
+const SHCC=[["my","马来西亚","Malaysia"],["sg","新加坡","Singapore"]];
+const SHIP0={pkgG:150,defG:250,pk:36};
+/* 第37期：散包和单卡算「小件」；整盒、ETB、组合、礼盒都算 1 盒 */
+const shSmall=p=>p&&(p.c==="pack"||p.c==="single");
 const r2=n=>Math.round(n*100)/100;
 const shZones=()=>SHIPCFG.m.filter(x=>x.k!=="pickup");
 function normShipCfg(d){ d=d&&typeof d==="object"?d:{}; const z={}, seen=new Set(), m=[];
-  arr(d.m).forEach(x=>{ if(!x||typeof x!=="object") return; const k=String(x.k||""); if(!/^[a-z0-9]{1,10}$/.test(k)||seen.has(k)) return; const df=SHIPDEF.find(y=>y.k===k); if(!df&&m.filter(y=>!SHIPDEF.some(q=>q.k===y.k)).length>=12) return; seen.add(k);
+  arr(d.m).forEach(x=>{ if(!x||typeof x!=="object") return; const k=String(x.k||""); if(!/^[a-z0-9]{1,10}$/.test(k)||k==="cn"||seen.has(k)) return; const df=SHIPDEF.find(y=>y.k===k); if(!df&&m.filter(y=>!SHIPDEF.some(q=>q.k===y.k)).length>=12) return; seen.add(k);
     m.push({k,n:cleanTxt(x.n,30)||(df?df.n:"寄送"),en:cleanTxt(x.en,40)||(df?df.en:"Delivery"),cc:k==="pickup"?"my":SHCC.some(c=>c[0]===x.cc)?x.cc:(df?df.cc:"my"),on:x.on!==false,cus:!df}) });
   SHIPDEF.forEach(df=>{ if(!seen.has(df.k)) m.push({k:df.k,n:df.n,en:df.en,cc:df.cc,on:true,cus:false}) });
   m.forEach(x=>{ if(x.k==="pickup") return; const s=(d.z&&d.z[x.k])||{}, df=SHIPDEF.find(y=>y.k===x.k);
     let br=arr(s.br).map(b=>[Math.round(num(arr(b)[0])),r2(num(arr(b)[1]))]).filter(b=>b[0]>0&&b[0]<=100000&&b[1]>=0).sort((a,b)=>a[0]-b[0]).slice(0,20);
-    if(!br.length) br=[[1000,df?df.fee:0]]; const fr=num(s.free), ex=num(s.ex), st=num(s.st); z[x.k]={free:fr>0?r2(fr):0,br,ex:ex>0?r2(ex):0,st:st>=1&&st<=100000?Math.round(st):1000} });
-  const pg=num(d.pkgG), dg=num(d.defG); return {pkgG:pg>=0&&pg<=20000?Math.round(pg):SHIP0.pkgG,defG:dg>=0&&dg<=50000?Math.round(dg):SHIP0.defG,at:num(d.at)||0,m,z} }
+    if(!br.length) br=[[1000,df?df.fee:0]]; const fr=s.free==null?(df?df.free:0):num(s.free), ex=num(s.ex), st=num(s.st);
+    const ps0=(df&&df.ps)||[0,0,0,0], ps=[0,1,2,3].map(i=>{ const v=num(arr(s.ps)[i]); return arr(s.ps).length>i&&v>=0&&v<100000?r2(v):ps0[i] });
+    z[x.k]={free:fr>0?r2(fr):0,br,ex:ex>0?r2(ex):0,st:st>=1&&st<=100000?Math.round(st):1000,ps} });
+  const pg=num(d.pkgG), dg=num(d.defG), pk=num(d.pk); return {pkgG:pg>=0&&pg<=20000?Math.round(pg):SHIP0.pkgG,defG:dg>=0&&dg<=50000?Math.round(dg):SHIP0.defG,pk:pk>=1&&pk<=500?Math.round(pk):SHIP0.pk,at:num(d.at)||0,m,z} }
 function normShipCost(d){ d=d&&typeof d==="object"?d:{}; const z={}, ok=v=>{ const n=num(v); return n>=0?r2(n):null };
   Object.keys((d.z&&typeof d.z==="object")?d.z:{}).slice(0,40).forEach(k=>{ if(!/^[a-z0-9]{1,10}$/.test(k)) return; const s=d.z[k]||{}; z[k]={br:arr(s.br).slice(0,20).map(ok),ex:ok(s.ex)} }); return {pack:ok(d.pack),z} }
 /* 网站其他地方（结账、会员资料、订单）都读 SHIP；设定一变就把它换成店主的寄送方式。关掉的方式留在 SHIP 里给旧订单显示名字，只是结账不给选 */
@@ -8798,18 +8893,25 @@ function shipQ(k,items,sub){ const Z=SHIPCFG.z[k]; let g=0; const miss=[];
   arr(items).forEach(c=>{ const p=item(c.id); if(!p||p.svc) return; const w=num(p.wg), q=clampN(c.qty,1,99); if(!(w>0)) miss.push(p.id); g+=(w>0?w:SHIPCFG.defG)*q });
   if(!Z) return {g,miss,fee:0,full:0,cost:0,free:false,pickup:true,Z:null};
   if(g>0) g+=SHIPCFG.pkgG;
-  const br=Z.br, C=SHIPC.z[k]||{br:[],ex:null}; let i=br.findIndex(b=>g<=b[0]), fee, cost;
-  if(i>=0){ fee=br[i][1]; cost=C.br[i] }
-  else { i=br.length-1; const over=Math.ceil((g-br[i][0])/(Z.st||1000)); fee=br[i][1]+over*Z.ex; cost=C.br[i]==null?null:C.br[i]+over*(C.ex||0) }
-  const free=Z.free>0&&sub>=Z.free; return {g,miss,fee:free?0:r2(fee),full:r2(fee),cost:cost==null?null:r2(cost),free,pickup:false,Z} }
+  /* 顾客付的运费按商品算（第37期）：只有散包/单卡 = ps[0]；盒数 1 = ps[1]；2 = ps[2]；之后每多 1 盒 + ps[3]。散包超过 pk 包，每 pk 包算 1 盒 */
+  let bx=0, pc=0; arr(items).forEach(c=>{ const p=item(c.id); if(!p||p.svc) return; const q=clampN(c.qty,1,99); if(shSmall(p)) pc+=q; else bx+=q });
+  const u=bx+(pc>SHIPCFG.pk?Math.ceil(pc/SHIPCFG.pk):0), ps=Z.ps;
+  const fee=!bx&&!pc?0:u===0?ps[0]:u===1?ps[1]:ps[2]+(u-2)*ps[3];
+  /* 我们实际付（只给后台算利润）：照旧按重量区间 */
+  const br=Z.br, C=SHIPC.z[k]||{br:[],ex:null}; let i=br.findIndex(b=>g<=b[0]), cost;
+  if(i>=0){ cost=C.br[i] }
+  else { i=br.length-1; const over=Math.ceil((g-br[i][0])/(Z.st||1000)); cost=C.br[i]==null?null:C.br[i]+over*(C.ex||0) }
+  const free=Z.free>0&&sub>=Z.free; return {g,miss,u,pc,bx,fee:free?0:r2(fee),full:r2(fee),cost:cost==null?null:r2(cost),free,pickup:false,Z} }
 const kgT=g=>g>=1000?r2(g/1000)+" kg":Math.round(g)+" g";
 /* 结账页：运费选项的文字和免运提示 */
-function shipOpt(s,sub){ const q=shipQ(s.k,cart,sub), E=isEN(), tbd=!SHIPCFG.at;
-  return `${esc(E?s.en:s.n)}　${q.pickup?(E?"No fee":"免运费"):q.free?(E?"Free shipping":"免运费"):rm(q.fee)+(tbd?(E?" (provisional)":"（暂定）"):"")}` }
+function shipOpt(s,sub){ const q=shipQ(s.k,cart,sub), E=isEN();
+  return `${esc(E?s.en:s.n)}　${q.pickup?(E?"No fee":"免运费"):q.free?(E?"Free shipping":"免运费"):rm(q.fee)}` }
 function freeHint(t){ if(!t||!t.q||t.q.pickup||!t.q.Z||!(t.q.Z.free>0)) return ""; return `<p class="note" style="margin:0">${t.q.free?B("这一单免运费。","Free shipping on this order."):B(`商品再买 ${rm(t.q.Z.free-t.sub)} 就免运费。`,`Add ${rm(t.q.Z.free-t.sub)} more for free shipping.`)}</p>` }
 /* 前台说明用：每个地区的运费怎么算（只写金额和门槛，不写商品重量） */
-function shipRuleTxt(k){ const Z=SHIPCFG.z[k]; if(!Z) return B("免运费","free"); const f=Z.br[0];
-  return `${B(`${kgT(f[0])} 以内 ${rm(f[1])}`,`${rm(f[1])} up to ${kgT(f[0])}`)}${Z.br.length>1||Z.ex?B("，越重越贵",", more for heavier parcels"):""}${Z.free>0?B(`，满 ${rm(Z.free)} 免运`,`, free over ${rm(Z.free)}`):""}` }
+function shipRuleTxt(k){ const Z=SHIPCFG.z[k]; if(!Z) return B("免运费","free"); const p=Z.ps;
+  return `${B(`只买散包或单卡 ${rm(p[0])}，1 盒 ${rm(p[1])}，2 盒 ${rm(p[2])}`,`packs or singles only ${rm(p[0])}, 1 box ${rm(p[1])}, 2 boxes ${rm(p[2])}`)}${p[3]>0?B(`，之后每多 1 盒加 ${rm(p[3])}`,`, then ${rm(p[3])} per extra box`):""}${Z.free>0?B(`；商品满 ${rm(Z.free)} 免运费`,`; free over ${rm(Z.free)}`):B("；不设免运","; no free shipping")}` }
+/* 前台一句话说明运费怎么算（运费页、常见问题、结账配送说明共用） */
+function shipHow(){ return B(`运费按买的商品算：只买散包或单卡最便宜；整盒、ETB 和礼盒按盒数算；散包超过 ${SHIPCFG.pk} 包，每 ${SHIPCFG.pk} 包算 1 盒。结账时直接显示这一单的运费。`,`Shipping depends on what you buy: packs or singles only cost least; boxes, ETBs and collections count by the box; over ${SHIPCFG.pk} packs, every ${SHIPCFG.pk} packs count as 1 box. Checkout shows this order's exact fee.`) }
 
 /* 每张订单的钱：收入（商品、运费、折扣）和付出（商品成本、实际运费、包装）。
    通过审核时把当下的估算记进 books/orders；之后店主可以在订单卡上改成实际数字。 */
@@ -8851,14 +8953,17 @@ function admShipFee(){ const S=ui.shd||(ui.shd={cfg:JSON.parse(JSON.stringify(SH
     ${x.k==="pickup"?"":`<label class="f">${B("寄到哪个国家","Destination country")}<select id="sf-cc-${x.k}">${SHCC.map(c=>`<option value="${c[0]}" ${x.cc===c[0]?"selected":""}>${E?c[2]:c[1]}</option>`).join("")}</select></label>`}</div>`;
   const zone=x=>{ const k=x.k, Z=S.cfg.z[k], C=S.cost.z[k]||(S.cost.z[k]={br:[],ex:null}), last=Z.br[Z.br.length-1][0];
     return `<div class="panel stack shz"><h3 style="margin:0">${esc(E?x.en:x.n)}</h3>${head(x)}
-    <div class="agrid"><label class="f">${B("商品满多少 RM 免运费（0 = 不免运）","Free shipping over RM (0 = never)")}${nf("sf-free-"+k,Z.free||0,"0.01","",BT("免运门槛","Free over"))}</label></div>
-    <div class="shrows">${Z.br.map((b,i)=>`<div class="shrow"><label class="f">${B("重量到（克）","Up to (g)")}${nf(`sf-g-${k}-${i}`,b[0],"1","",BT("重量上限","Up to grams"))}</label><label class="f">${B("顾客付 RM","Customer pays RM")}${nf(`sf-f-${k}-${i}`,b[1],"0.01","",BT("顾客付","Customer pays"))}</label><label class="f">${B("我们实际付 RM","We pay RM")}${nf(`sf-c-${k}-${i}`,C.br[i],"0.01",E?"not set":"未填",BT("实际付","We pay"))}</label>${Z.br.length>1?`<button type="button" class="sm" data-sfdel="${k}:${i}">${B("删掉这行","Remove")}</button>`:""}</div>`).join("")}
-    <div class="shrow"><div class="muted" style="grid-column:1/-1">${B(`超过 ${kgT(last)} 之后`,`Over ${kgT(last)}`)}</div><label class="f">${B("每多（克）","Every extra (g)")}${nf("sf-st-"+k,Z.st||1000,"1","",BT("每多几克","Every extra grams"))}</label><label class="f">${B("顾客多付 RM","Customer pays more RM")}${nf("sf-ex-"+k,Z.ex||0,"0.01","",BT("顾客多付","Customer extra"))}</label><label class="f">${B("我们多付 RM","We pay more RM")}${nf("sf-cx-"+k,C.ex,"0.01",E?"not set":"未填",BT("我们多付","We pay extra"))}</label></div></div>
+    <h4 class="shsub">${B("顾客付的运费（按商品）","What customers pay (by item)")}</h4>
+    <div class="agrid">${[["只有散包 / 单卡 RM","Packs or singles only RM"],["1 盒 RM","1 box RM"],["2 盒 RM","2 boxes RM"],["之后每多 1 盒加 RM","Each extra box RM"]].map((l,i)=>`<label class="f">${B(l[0],l[1])}${nf(`sf-ps-${k}-${i}`,Z.ps[i],"0.01","",BT(l[0],l[1]))}</label>`).join("")}<label class="f">${B("商品满多少 RM 免运费（0 = 不免运）","Free shipping over RM (0 = never)")}${nf("sf-free-"+k,Z.free||0,"0.01","",BT("免运门槛","Free over"))}</label></div>
+    <h4 class="shsub">${B("我们实际付的快递费（按包裹重量，只用来算每单赚多少）","What we pay the courier (by parcel weight, for profit only)")}</h4>
+    <div class="shrows">${Z.br.map((b,i)=>`<div class="shrow"><label class="f">${B("重量到（克）","Up to (g)")}${nf(`sf-g-${k}-${i}`,b[0],"1","",BT("重量上限","Up to grams"))}</label><label class="f">${B("我们实际付 RM","We pay RM")}${nf(`sf-c-${k}-${i}`,C.br[i],"0.01",E?"not set":"未填",BT("实际付","We pay"))}</label>${Z.br.length>1?`<button type="button" class="sm" data-sfdel="${k}:${i}">${B("删掉这行","Remove")}</button>`:""}</div>`).join("")}
+    <div class="shrow"><div class="muted" style="grid-column:1/-1">${B(`超过 ${kgT(last)} 之后`,`Over ${kgT(last)}`)}</div><label class="f">${B("每多（克）","Every extra (g)")}${nf("sf-st-"+k,Z.st||1000,"1","",BT("每多几克","Every extra grams"))}</label><label class="f">${B("我们多付 RM","We pay more RM")}${nf("sf-cx-"+k,C.ex,"0.01",E?"not set":"未填",BT("我们多付","We pay extra"))}</label></div></div>
     <div><button type="button" class="sm" data-sfadd="${k}">${B("加一行重量区间","Add a weight row")}</button></div></div>` };
   const pk=S.cfg.m.find(x=>x.k==="pickup");
-  return `${H2("运费","Shipping fees")}<p class="muted">${BL("这里的每一项都可以自己改。顾客结账时，按购物车里商品的重量（在「商品」里填，只有后台看得到）加上包装重量，找到对应的重量区间算运费。「我们实际付」和包装成本只用来算每张订单赚多少，顾客看不到。"+(SHIPCFG.at?"":"现在的金额是网站原本的暂定运费，请按快递报价改好后保存。"),"Everything here is yours to set. At checkout the fee comes from the items' weights (set in Products, admin only) plus packing weight, matched to a weight row. What we pay and packaging cost are only used for each order's profit; customers never see them."+(SHIPCFG.at?"":" These are the site's provisional fees; update them from your courier quotes and save."))}</p>
-  ${noW?`<p class="note">${B(`在售商品里有 ${noW} 件还没填重量，结账时按每件 ${S.cfg.defG} 克算。`,`${noW} listed items have no weight and count as ${S.cfg.defG} g each.`)} <button type="button" class="linkbtn" data-atab="products">${B("去填重量","Add weights")}</button></p>`:""}
+  return `${H2("运费","Shipping fees")}<p class="muted">${BL("这里的每一项都可以自己改。顾客付的运费按购物车里的商品算：只有散包或单卡一个价，整盒、ETB、组合和礼盒按盒数算。「我们实际付」按包裹重量（在「商品」里填，只有后台看得到）加包装重量，和包装成本一起只用来算每张订单赚多少，顾客看不到。","Everything here is yours to set. Customers pay by item: one price for packs or singles only, and boxes, ETBs, bundles and collections by the box. What we pay uses parcel weight (set in Products, admin only) plus packing weight; it and packaging cost are only used for each order's profit and customers never see them.")}</p>
+  ${noW?`<p class="note">${B(`在售商品里有 ${noW} 件还没填重量，算「我们实际付」时按每件 ${S.cfg.defG} 克算（顾客付的运费不受影响）。`,`${noW} listed items have no weight; our courier cost estimate uses ${S.cfg.defG} g each (customer fees are not affected).`)} <button type="button" class="linkbtn" data-atab="products">${B("去填重量","Add weights")}</button></p>`:""}
   <div class="panel stack"><h3 style="margin:0">${B("每个包裹","Every parcel")}</h3><div class="agrid">
+   <label class="f">${B("散包几包算 1 盒","Packs that count as 1 box")}${nf("sf-pk",S.cfg.pk,"1","",BT("散包几包算 1 盒","Packs per box"))}</label>
    <label class="f">${B("包装重量（克）","Packing weight (g)")}${nf("sf-pkg",S.cfg.pkgG,"1","",BT("包装重量","Packing weight"))}</label>
    <label class="f">${B("没填重量的商品按几克算","Weight for items without one (g)")}${nf("sf-def",S.cfg.defG,"1","",BT("默认重量","Default weight"))}</label>
    <label class="f">${B("包装成本 RM（箱子、泡泡纸等）","Packaging cost RM")}${nf("sf-pack",S.cost.pack,"0.01",E?"not set":"未填",BT("包装成本","Packaging cost"))}</label>
@@ -8869,25 +8974,27 @@ function admShipFee(){ const S=ui.shd||(ui.shd={cfg:JSON.parse(JSON.stringify(SH
   <div class="row"><button class="pri" data-sfsave="1">${B("保存运费设置","Save shipping settings")}</button></div>` }
 /* 先把表单里的数字读进草稿，加行 / 删行 / 加方式时不会丢掉还没保存的内容 */
 function sfRead(){ const S=ui.shd; if(!S) return; const g=id=>{ const el=document.getElementById(id); return el?el.value.trim():null }, n0=v=>v===""?0:num(v), nn=v=>v===""?null:num(v);
-  const v=g("sf-pkg"); if(v!=null) S.cfg.pkgG=n0(v); const d=g("sf-def"); if(d!=null) S.cfg.defG=n0(d); const pk=g("sf-pack"); if(pk!=null) S.cost.pack=nn(pk);
+  const v=g("sf-pkg"); if(v!=null) S.cfg.pkgG=n0(v); const pk0=g("sf-pk"); if(pk0!=null) S.cfg.pk=num(pk0); const d=g("sf-def"); if(d!=null) S.cfg.defG=n0(d); const pk=g("sf-pack"); if(pk!=null) S.cost.pack=nn(pk);
   S.cfg.m.forEach(x=>{ const k=x.k, on=document.getElementById("sf-on-"+k); if(on) x.on=on.checked; const n=g("sf-n-"+k); if(n!=null) x.n=n; const en=g("sf-en-"+k); if(en!=null) x.en=en; const cc=g("sf-cc-"+k); if(cc!=null) x.cc=cc;
     if(k==="pickup") return; const Z=S.cfg.z[k], C=S.cost.z[k]||(S.cost.z[k]={br:[],ex:null});
-    const fr=g("sf-free-"+k); if(fr!=null) Z.free=n0(fr); const ex=g("sf-ex-"+k); if(ex!=null) Z.ex=n0(ex); const st=g("sf-st-"+k); if(st!=null) Z.st=num(st); const cx=g("sf-cx-"+k); if(cx!=null) C.ex=nn(cx);
+    const fr=g("sf-free-"+k); if(fr!=null) Z.free=n0(fr); [0,1,2,3].forEach(i=>{ const v=g(`sf-ps-${k}-${i}`); if(v!=null) Z.ps[i]=n0(v) }); const ex=g("sf-ex-"+k); if(ex!=null) Z.ex=n0(ex); const st=g("sf-st-"+k); if(st!=null) Z.st=num(st); const cx=g("sf-cx-"+k); if(cx!=null) C.ex=nn(cx);
     Z.br.forEach((b,i)=>{ const a=g(`sf-g-${k}-${i}`), f=g(`sf-f-${k}-${i}`), c=g(`sf-c-${k}-${i}`); if(a!=null) b[0]=num(a); if(f!=null) b[1]=num(f); if(c!=null) C.br[i]=nn(c) }) }) }
 document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-sfadd],[data-sfdel],[data-sfsave],[data-sfnew],[data-sfrm]"); if(!t||!owner) return; sfRead(); const S=ui.shd; if(!S) return;
   if(t.dataset.sfadd){ const k=t.dataset.sfadd, Z=S.cfg.z[k], C=S.cost.z[k], L=Z.br[Z.br.length-1]; Z.br.push([L[0]+1000,L[1]]); C.br[Z.br.length-1]=C.br[Z.br.length-2]??null; return render() }
   if(t.dataset.sfdel){ const [k,i]=t.dataset.sfdel.split(":"); S.cfg.z[k].br.splice(+i,1); S.cost.z[k].br.splice(+i,1); return render() }
   if(t.dataset.sfnew){ if(S.cfg.m.filter(x=>x.cus).length>=12) return toast("最多加 12 个寄送方式"); let i=1; while(S.cfg.m.some(x=>x.k==="x"+i)) i++; const k="x"+i, at=S.cfg.m.findIndex(x=>x.k==="pickup");
-    S.cfg.m.splice(at<0?S.cfg.m.length:at,0,{k,n:"新寄送方式",en:"New delivery method",cc:"my",on:false,cus:true}); S.cfg.z[k]={free:0,br:[[1000,0]],ex:0,st:1000}; S.cost.z[k]={br:[null],ex:null}; return render() }
+    S.cfg.m.splice(at<0?S.cfg.m.length:at,0,{k,n:"新寄送方式",en:"New delivery method",cc:"my",on:false,cus:true}); S.cfg.z[k]={free:0,br:[[1000,0]],ex:0,st:1000,ps:[0,0,0,0]}; S.cost.z[k]={br:[null],ex:null}; return render() }
   if(t.dataset.sfrm){ const k=t.dataset.sfrm; S.cfg.m=S.cfg.m.filter(x=>x.k!==k); delete S.cfg.z[k]; delete S.cost.z[k]; return render() }
   if(!S.cfg.m.some(x=>x.on!==false)) return toast("至少要开放一个寄送方式");
   if(S.cfg.m.some(x=>!x.n.trim()||!x.en.trim())) return toast("每个寄送方式都要有中文和英文名称");
   for(const x of S.cfg.m){ if(x.k==="pickup") continue; const k=x.k, Z=S.cfg.z[k], C=S.cost.z[k];
-    if(Z.br.some(b=>!(b[0]>0)||!(b[1]>=0))) return toast(`「${x.n}」每一行都要填重量（克）和顾客付的运费`);
+    if(Z.br.some(b=>!(b[0]>0)||!(b[1]>=0))) return toast(`「${x.n}」每一行都要填重量（克）`);
     if(new Set(Z.br.map(b=>Math.round(b[0]))).size!==Z.br.length) return toast(`「${x.n}」的重量不能重复`);
     if(!(Z.st>=1)) return toast(`「${x.n}」超重后「每多几克」至少 1 克`);
+    if(Z.ps.some(v=>!(v>=0))) return toast(`「${x.n}」顾客付的运费要填 0 或以上的数字`);
     if(!(Z.free>=0)||!(Z.ex>=0)||C.br.some(v=>v!=null&&!(v>=0))||(C.ex!=null&&!(C.ex>=0))) return toast("金额要填 0 或以上的数字");
     const ord=Z.br.map((b,i)=>[b,C.br[i]]).sort((a,b)=>a[0][0]-b[0][0]); Z.br=ord.map(y=>y[0]); C.br=ord.map(y=>y[1]??null) }
+  if(!(S.cfg.pk>=1)) return toast("散包几包算 1 盒，至少填 1");
   if(!(S.cfg.pkgG>=0)||!(S.cfg.defG>=0)||(S.cost.pack!=null&&!(S.cost.pack>=0))) return toast("重量和包装成本要填 0 或以上的数字");
   const cfg=normShipCfg({...S.cfg,at:Date.now()}), cost=normShipCost(S.cost); SHIPCFG=cfg; SHIPC=cost; applyShip(); ui.shd=null; render();
   Promise.all([XDB?XDB.doc("site/ship").set(JSON.parse(JSON.stringify(cfg))):lsSet("shipcfg",cfg),XDB?XDB.doc("books/ship").set(JSON.parse(JSON.stringify(cost))):lsSet("shipcost",cost)]).then(()=>toast("运费设置已保存 Saved"),()=>toast("运费设置没有保存成功 Could not save")) });
