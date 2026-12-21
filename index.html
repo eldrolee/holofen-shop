@@ -3994,6 +3994,9 @@ html body .morebtn[href^="#market"]:active::after{transform:translateX(110%);tra
 nav.btm .msheet .mscur{grid-column:1/-1;border-top:1px solid var(--line);padding:8px 4px 2px}
 nav.btm .msheet .mscur .cursel{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;color:var(--ink)}
 nav.btm .msheet .mscur select{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 10px;font-size:14px;max-width:60%}
+/* 2026-12-21 手机竖屏开场影片铺满整个画面 */
+#intro video.vm{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;-webkit-mask-image:none!important;mask-image:none!important}
+#intro:has(video.vm){background:linear-gradient(#86ccf9 0%,#a9dcf6 30%,#b9e2d8 62%,#9fcf86 100%)}#intro:has(video.vm)::before{display:none}
 /* 第36期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
@@ -4037,6 +4040,9 @@ nav.btm .msheet .mscur select{min-height:40px;border-radius:12px;border:1px soli
 <div id="intro" role="img" aria-label="Holofen 开场动画"><video muted playsinline preload="auto" poster="intro/holofen-intro-first.jpg" src="intro/holofen-intro-720.mp4"></video><button class="skip" type="button">跳过 <span class="en">Skip</span></button></div>
 <script>
 (function(){ var el=document.getElementById("intro"), h=location.hash.replace("#",""), v=el.querySelector("video"), done=false, swapped=false, started=false;
+  /* 2026-12-21 店主：手机有自己的竖屏开场（同一段小鹿跳出原片裁成 9:16），电脑照旧横屏 */
+  var mob=window.matchMedia&&matchMedia("(max-width:640px),(orientation:portrait) and (max-width:900px)").matches;
+  if(mob&&v){ v.classList.add("vm"); v.poster="intro/holofen-intro-m-first.jpg"; v.src="intro/holofen-intro-m.mp4"; try{ v.load() }catch(e){} }
   function end(){ if(done) return; done=true; try{ sessionStorage.setItem("introSeen","1") }catch(e){} setTimeout(function(){ window.dispatchEvent(new Event("introdone")) },850); document.removeEventListener("keydown",esc); el.classList.add("out"); document.documentElement.classList.remove("intro-on"); setTimeout(function(){ try{ v.pause() }catch(e){} el.remove() },800) }
   /* 浏览器不让视频自动播放时，换成会动的图片 */
   function swap(){ if(swapped||done) return; swapped=true; var im=new Image(); im.alt=""; im.className="iv";
@@ -6441,6 +6447,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v166.2","2026-12-21",["手机有自己的竖屏开场影片：同一段小鹿从草丛跳出来、最后变成 Holofen 标志，裁成手机全屏；电脑版照旧横屏 (Mobile gets its own full-screen vertical intro; desktop unchanged)"]],
  ["v166.1","2026-12-21",["顶部「网站刚上线：线上付款还在接通中」黄色提示条不再显示，只在结账页告诉顾客（结账说明和「提交订单（不会扣款）」照旧）；手机的货币切换改放在底部「更多」菜单里 (Removed the top payment notice bar; checkout still explains it; mobile currency moved into More)"]],
  ["v166","2026-12-21",["第36期：手机英文版的五阶等级表名字和颜色点不再重叠，会员分页（会员中心/签到/福利/会员盲盒）不再被挤成一团，手机分页条的箭头不再盖住字；行情涨跌榜在中等宽度和手机把走势线放到名字下面，名字不再被切掉 (No more overlapping text in English or Chinese: tier table, member tabs, market movers)","购物车里重复的「购物保障」拿掉，留页面下方的 (Removed the duplicate trust block from the cart)","手机顶栏图标一样大、一样间距，中/EN 改成圆形 (Tidier mobile header)","账户设置：电邮一行显示完，「已连结 / 未验证」放在名称旁边，修改按钮在电话号码右边；登录方式按 Google 写对说明 (Account settings layout and correct Google sign-in text)","手机首页标题和说明后面加一层白雾，边上的字也看得清 (Stronger fog behind the mobile home headline)","渐变按钮左右两边的白线、黑线去掉 (Fixed light/dark edge lines on gradient buttons)","登录窗放完整 Holofen 标志，登录说明改成 Google 一键登录 (Full logo in the sign-in window)","结账页整体放大，「移除」放到数量下面不再被挤掉 (Wider checkout; Remove sits under the quantity)","会员盲盒页的顶栏和通道出现两次修好 (Member Blind Box no longer shows its header twice)","会员积分进度条改成会流动的渐变 (Animated gradient progress bar)","手机也有树叶背景，叶子少一些、小一些 (Leaf background on mobile too)","收藏和提醒重新排版：新提醒、提醒设置开关、我的收藏三张卡 (Redesigned Saved & alerts)","「查看完整行情榜」改用跟其他行情链接一样的折线底；电脑悬停浮起和光扫过，手机按下有压缩和光扫过 (Market link matches the other market buttons, with desktop hover and mobile tap effects)"]],
  ["v165.1","2026-12-20",["手机版颜色跟电脑版一样：拿掉手机专用的浅色底、白卡片和另一套文字颜色，背景渐变、卡片、表格和文字都用电脑版的配色"]],
