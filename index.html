@@ -4078,6 +4078,10 @@ html[data-lang="en"] .backbtn .en{display:inline!important}
 .shcard dt{color:var(--muted,#5b6b6c);font-size:14px;min-width:0}
 .shcard dd{margin:0;font-weight:800;font-family:var(--num);white-space:nowrap;color:var(--ink)}
 .ixph h2 .muted{white-space:nowrap}
+.todo.ask{border-color:#c9dcd6;background:#f7fbf9}
+.todo.ask .todoi{background:#fff;border-color:#d6e5e0}
+.todo.ask div.todoi .todog{color:var(--muted,#5b6b6c);font-weight:600}
+.todo.ask .todon{background:#e3efeb;color:#0f5e63}
 /* 第37期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
@@ -4795,7 +4799,7 @@ function detail(p){
     ${p.svc?"":trustLine("item","t2")}
     ${preBox(p)}
     ${p.lng||p.cond?`<div class="row" style="gap:6px">${p.lng?`<span class="chip">${esc(lngT(p.lng))}</span>`:""}${p.cond?`<span class="chip">${B("卡况","Condition")} ${esc(p.cond)}</span>`:""}</div>`:""}
-    ${p.c==="single"&&c?(p.desc?`<div class="note" style="white-space:pre-line">${esc(p.desc)}</div>`:"")+cardInfo(p,1):`<div class="pdesc"><h3>${B("内容","What's inside")}</h3>${p.desc?`<p style="white-space:pre-line">${esc(p.desc)}</p>`:`<p><span class="chip tbd">${B("待核对","Pending Verification")}</span></p><p class="muted">${B("这件商品的内容店主还在逐一核对，核对好会写在这里。想先知道的话可以问客服。","We're still checking what's inside this item and will list it here. Ask us if you'd like to know now.")}</p>`}</div>`}
+    ${p.c==="single"&&c?(p.desc?`<div class="note" style="white-space:pre-line">${esc(p.desc)}</div>`:"")+cardInfo(p,1):`<div class="pdesc"><h3>${B("内容","What's inside")}</h3>${p.desc?`<p style="white-space:pre-line">${esc(p.desc)}</p>`:`<p class="muted">${B("想知道这件商品的详细内容，可以问客服。","Ask us if you'd like details on what's inside.")}</p>`}</div>`}
     ${!p.loose&&p.c!=="single"&&p.s?looseBox(p.s,p.id,1,p.lng||""):""}
   </div></div></div>`;
 }
@@ -4998,7 +5002,7 @@ V.market=()=>{
   const med=ui.med||"";
   const edbar=`<div class="seg edseg" role="group" aria-label="${BT("版本","Edition")}" style="margin:4px 0 8px">${[["","全部版本","All editions"],["en","英文版","English"],["jp","日文版","Japanese"]].map(r=>`<button data-med="${r[0]}" class="${med===r[0]?"on":""}" aria-pressed="${med===r[0]}">${B(r[1],r[2])}</button>`).join("")}</div>`;
   if(med==="jp") return `<section class="mhero"><div class="mh1"><span class="tag live">MARKET</span><h1>${B("行情","Market")}</h1>${edbar}</div></section>
-  <div class="panel stack" style="gap:8px"><h3 style="margin:0">${B("日文版市价：暂无数据","Japanese prices: no data yet")}</h3><p style="margin:0">${B("我们现在用的价格来源（TCGdex 读取的 TCGplayer 和 Cardmarket）都是英文版市场，没有日文版成交价。日文版和英文版价格差很多，所以这里不拿英文版价格代替。等找到可以核实的日文版来源再补上。","Our current price sources (TCGplayer and Cardmarket via TCGdex) only cover the English market. Japanese prints sell at very different prices, so we do not show English prices in their place. We will add Japanese prices once there is a source we can verify.")} ${OWNER_TBD()}</p><p class="muted" style="margin:0">${B("日文版完整卡表在这里：","Japanese card lists:")} <a href="${setUrl(JSETS[0])}">${B("日文版卡表","Japanese card lists")} ›</a></p></div>`;
+  <div class="panel stack" style="gap:8px"><h3 style="margin:0">${B("日文版市价：暂无数据","Japanese prices: no data yet")}</h3><p style="margin:0">${B("我们现在用的价格来源（TCGdex 读取的 TCGplayer 和 Cardmarket）都是英文版市场，没有日文版成交价。日文版和英文版价格差很多，所以这里不拿英文版价格代替。等找到可以核实的日文版来源再补上。","Our current price sources (TCGplayer and Cardmarket via TCGdex) only cover the English market. Japanese prints sell at very different prices, so we do not show English prices in their place. We will add Japanese prices once there is a source we can verify.")}</p><p class="muted" style="margin:0">${B("日文版完整卡表在这里：","Japanese card lists:")} <a href="${setUrl(JSETS[0])}">${B("日文版卡表","Japanese card lists")} ›</a></p></div>`;
   const sel=ui.mser, MS=mSold(), callp=Object.values(CARDS).filter(c=>MS.has(c.s)&&(!sel||c.s===sel)&&(!med||(c.ja?"jp":cEd(c))===med)), priced=callp.filter(c=>cRM(c)!=null);
   const mov=priced.filter(c=>c.tr!=null&&cRM(c)>=20);
   const gain=mov.filter(c=>c.tr>0).sort((a,b)=>b.tr-a.tr||cRM(b)-cRM(a)).slice(0,10), lose=mov.filter(c=>c.tr<0).sort((a,b)=>a.tr-b.tr||cRM(b)-cRM(a)).slice(0,10), hot=priced.slice().sort((a,b)=>cRM(b)-cRM(a)).slice(0,10);
@@ -5270,7 +5274,7 @@ function FAQ(){ const R=rules(), shp=SHIP.filter(x=>x.on!==false).map(x=>`${B(x.
   ["ship","运费多少？寄哪里？","Shipping cost and destinations?","运费 寄 快递 邮费 新加坡 东马 西马 自取 面交 免运 散包 ship shipping delivery singapore free",
    ()=>`${B("寄西马、东马和新加坡（不寄中国），也可以自取或面交：","We ship to West and East Malaysia and Singapore (not China), or you can collect in person: ")}${shp}${B("。","." )} ${shipHow()}`],
   ["track","多久收到？怎么查订单？","How long until it arrives? Tracking?","多久 几天 什么时候 到 追踪 运单 物流 订单状态 track tracking status arrive",
-   ()=>`${B("订单进度在「我的订单」看，寄出后会给你运单号。","Track progress in My orders; you get a tracking number once it ships.")} ${B("送达大约要几天：","Delivery time: ")}${OWNER_TBD()}<br>${kfA("orders","我的订单","My orders")}`],
+   ()=>`${B("订单进度在「我的订单」看，寄出后会给你运单号。","Track progress in My orders; you get a tracking number once it ships.")} ${B("收款后 1 到 3 个工作天内寄出，送到大约要：西马 1 到 3 个工作天，东马 3 到 7 个，新加坡 5 到 10 个。","We ship within 1 to 3 working days of payment; delivery takes about 1 to 3 working days in West Malaysia, 3 to 7 in East Malaysia and 5 to 10 to Singapore.")}<br>${kfA("orders","我的订单","My orders")}`],
   ["single","卖单卡吗？可以买一包吗？","Do you sell single cards or single packs?","单卡 一张 单包 散包 一包 整盒 盒 box pack single",
    ()=>`${B("我们卖未拆封的商品：补充包盒、ETB、礼盒和散包。散包可以买整盒，也可以自己填 1 到 99 包。单卡不卖，卡牌页只给你看行情。","We sell sealed product: booster boxes, ETBs, collections and loose packs. Packs can be bought by the box or 1 to 99 at a time. We don't sell single cards; card pages are for price reference.")}<br>${kfA("shop","去商店","Shop")}`],
   ["lang","有哪些语言版本？","Which languages?","中文 英文 日文 中文版 英文版 日文版 日版 语言 版本 简体 繁体 japanese chinese english language",
@@ -5786,7 +5790,7 @@ function listBox(id){ const lg=listLang(id); return `<div class="panel stack" st
 V.decks=()=>`${H1("比赛卡组","Tournament decks")}
   <p>只收官方比赛：下面是 Play! Pokémon 的一场国际锦标赛（International Championship）和五场区域锦标赛（Regional Championships），不含店铺自办的普通比赛。数据来自 Limitless TCG，读取于 ${DATA_DATE}。<span class="en"> Official events only: one Play! Pokémon International Championship and five Regional Championships. Data from Limitless TCG.</span></p>
   ${H2("使用率排名（标准赛制 TEF–DLR）","Most-played decks, Standard")}
-  <div class="note" style="font-size:12.5px">${B(`统计范围：Limitless TCG 收录的全球标准赛制（TEF–DLR）比赛，不含马来西亚本地赛。百分比是 Limitless 算的幻鹿币占比。统计起止日期和分母（多少场比赛、多少副卡组）Limitless 页面没有写。读取日期 ${DATA_DATE}。`,`Scope: Standard (TEF–DLR) events tracked by Limitless TCG worldwide, not Malaysian local events. Percentages are the share of Holo Coins as Limitless calculates it. The date range and denominator (events, decks) are not shown on the page. Retrieved ${DATA_DATE}.`)} ${OWNER_TBD()}</div><p class="muted">来源 Source: ${src("limitlesstcg.com/decks","https://limitlesstcg.com/decks")}</p>
+  <div class="note" style="font-size:12.5px">${B(`统计范围：Limitless TCG 收录的全球标准赛制（TEF–DLR）比赛，不含马来西亚本地赛。百分比是 Limitless 算的幻鹿币占比。统计起止日期和分母（多少场比赛、多少副卡组）Limitless 页面没有写。读取日期 ${DATA_DATE}。`,`Scope: Standard (TEF–DLR) events tracked by Limitless TCG worldwide, not Malaysian local events. Percentages are the share of Holo Coins as Limitless calculates it. The date range and denominator (events, decks) are not shown on the page. Retrieved ${DATA_DATE}.`)}</div><p class="muted">来源 Source: ${src("limitlesstcg.com/decks","https://limitlesstcg.com/decks")}</p>
   <div class="panel"><div class="share">${META.map((m,i)=>`<div style="min-width:0" class="dn"><a class="dnim" href="${esc("https://limitlesstcg.com/decks/"+m[2])}" target="_blank" rel="noopener" aria-label="${esc(dkNH(m[0]).replace(/<[^>]+>/g,""))}" tabindex="-1">${dkIm(m[0])}</a><span>${i+1}. ${`<a href="${esc("https://limitlesstcg.com/decks/"+m[2])}" target="_blank" rel="noopener">${dkNH(m[0])}</a>`}</span></div><div><div class="b${i?"":" top"}" style="width:${(m[1]/META[0][1]*100).toFixed(1)}%"></div></div><div class="price" style="text-align:right">${m[1].toFixed(2)}%</div>`).join("")}</div></div>
   ${top3Decks()}
   ${H2("谁在哪场比赛用什么拿了第几名","Who placed where, with what")}
@@ -5923,7 +5927,8 @@ V.cart=()=>{
   <p class="muted">${B("店主确认收到款、确认有货后才会寄出。","We ship only after payment and stock are confirmed.")}</p></div></div>`;
 };
 /* v76 付款还没接通：商品页、购物车、订单页都用同一段说明。联系渠道、时限、未确认怎么处理都待店主确认，不写成承诺 */
-const OWNER_TBD=()=>`<span class="chip tbd">${B("待店主确认","To be confirmed")}</span>`;
+/* 2026-12-22 店主：待店主确认的内容不给顾客看，只在后台「等你确认」提示 */
+const OWNER_TBD=()=>"";
 /* 2026-12-22 第37期：配送说明全部定好，不再有待店主确认 */
 function shipNote(){ return `<details class="note shipnote"><summary><b>${B("配送说明","Shipping details")}</b></summary><ul>
  <li>${B("可寄：西马、东马和新加坡（不寄中国），也可以自取或面交。","We ship to West and East Malaysia and Singapore (not China), or you can collect in person.")}</li>
@@ -6342,9 +6347,9 @@ V.wall=()=>{ const mine=MYPULLS.slice().reverse(), pubKeys=new Set(WALL.map(w=>w
    <li>${B("显示在哪里：晒卡墙，也可能出现在首页。","Where it shows: the pull wall, and possibly the home page.")}</li>
    <li>${B("会显示：照片、卡名、系列、你写的话和你自己填的昵称（不填就显示「顾客」）。不会显示你的名字、邮箱、手机或地址。","What shows: the photo, card name, set, your words and the nickname you type (blank shows “Customer”). Your name, email, phone and address are never shown.")}</li>
    <li>${B("只拍卡。照片里不要有人脸、地址、单据或手机号码。","Photograph the card only. No faces, addresses, receipts or phone numbers.")}</li>
-   <li>${B("店主看过才公开，不合适的不会放上来。审核要多久：","The shop approves each photo before it goes up. How long review takes: ")}${OWNER_TBD()}</li>
-   <li>${B("想撤下已公开的照片：联系店主删除。联系渠道：","To take a photo down: ask the shop to remove it. Contact: ")}${OWNER_TBD()}</li>
-   <li>${B("投稿就是同意本店在这个网站上展示这张照片。会不会用在 IG、FB 等其他地方：","Posting means you agree we can show the photo on this website. Use on IG, FB or elsewhere: ")}${OWNER_TBD()}</li></ul></details>
+   <li>${B("店主看过才公开，不合适的不会放上来。","The shop approves each photo before it goes up.")}</li>
+   <li>${B("想撤下已公开的照片：用页脚的电邮或 Instagram 联系我们删除。","To take a photo down, contact us by email or Instagram (in the footer) and we will remove it.")}</li>
+   <li>${B("投稿就是同意本店在这个网站上展示这张照片；要用在 IG、FB 等其他地方前，我们会另外问你。","Posting means you agree we can show the photo on this website. We will ask you first before using it on IG, FB or elsewhere.")}</li></ul></details>
   ${typeof isGuest==="function"&&isGuest()?`<div class="panel stack"><p style="margin:0">${B("访客不能投稿。登录或注册后就能晒卡。","Guests can't post. Sign in or register to share your pulls.")}</p><div><button class="pri" data-needlogin="1">${B("登录后晒卡","Sign in to post")}</button></div></div>`:assets?`<form class="panel stack" id="wallform" style="gap:10px"><div class="row"><label class="f">${B("卡名","Card name")}<input id="w-name" required maxlength="60" placeholder="例如 Umbreon ex"></label><label class="f">${B("系列","Set")}<select id="w-set"><option value="">不确定</option>${SETS.map(s=>`<option>${esc(s)}</option>`).join("")}</select></label><label class="f">${B("怎么称呼你","Your nickname")}<input id="w-nick" maxlength="20" placeholder="可不填"></label></div>
    <label class="f">${B("想说的话（可不填）","A few words (optional)")}<input id="w-text" maxlength="120" placeholder="例如：第三包就开到了！"></label>
    <label class="f">${B("照片","Photo")}<input type="file" id="w-file" accept="image/*" required></label>
@@ -6376,7 +6381,7 @@ document.addEventListener("click",async e=>{ const b=e.target.closest&&e.target.
    Consumer Protection Act 1999、Consumer Protection (Electronic Trade Transactions) Regulations 2012、Contracts Act 1950。
    这是按公开法规写的草稿，不是律师意见；标「待店主确认」的要店主补。版本号改了，所有会员下次登录都要重新同意。 */
 const TERMS_V="2026-11-19";
-const LEGAL_TBD=()=>`<span class="chip tbd">${B("待店主确认","To be confirmed")}</span>`;
+const LEGAL_TBD=()=>"";
 const TERMS=[
  ["关于我们","Who we are",[
   [`本网站由 ARROKOTH PARTNERSHIP 经营（马来西亚），Holofen 是它的品牌。商业登记号码：202603312891 (003912333-M)。联系：电邮 holofenn@gmail.com，Instagram @holofen。`,`This website is run by ARROKOTH PARTNERSHIP (Malaysia), which trades as Holofen. Business registration number: 202603312891 (003912333-M). Contact: holofenn@gmail.com, Instagram @holofen.`],
@@ -6405,7 +6410,7 @@ const TERMS=[
  ["会员、幻鹿币、签到和夹娃娃机","Membership, Holo Coins, check-ins and draws",[
   ["幻鹿币只按已送达、非测试的订单和签到计算，没有现金价值，不能转让或兑换现金。幻鹿币规则、等级和奖品可能调整，调整前已得到的幻鹿币不受影响。","Holo Coins come only from delivered, non-test orders and check-ins. They have no cash value and cannot be transferred or exchanged for cash. Rules, tiers and prizes may change; Holo Coins already earned are kept."],
   ["用作弊、多个账号或自动程序取得的幻鹿币和奖品会被取消。","Holo Coins or prizes obtained by cheating, multiple accounts or automated tools will be cancelled."],
-  [`幻鹿币夹娃娃机开放前，会公布奖品、中奖率和规则。夹娃娃机是否需要向政府申请准证：${"\u0000"}`,`Before the Holo Coins draw opens we will publish prizes, odds and rules. Whether a government permit is needed: ${"\u0000"}`]]],
+  ["幻鹿币夹娃娃机开放前，会公布奖品、中奖率和规则。","Before the Holo Coins draw opens we will publish prizes, odds and rules."]]],
  ["你上传的内容","Content you post",[
   ["你在晒卡墙或评价里上传的照片和文字要是你自己的，不能侵犯他人权利或含有违法、冒犯内容。你保留著作权，并允许本店在这个网站上免费展示；用在其他平台前我们会另外问你。我们可以不公开或删除任何投稿。","Photos and text you post on the pull wall or in reviews must be your own and must not infringe others' rights or be unlawful or offensive. You keep the copyright and let us show it on this site free of charge; we will ask before using it elsewhere. We may decline or remove any post."]]],
  ["责任范围","Liability",[
@@ -6537,6 +6542,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v167.1","2026-12-22",["店主：「待店主确认」不给顾客看。前台拿掉全部待确认标签（晒卡说明、会员活动、常见问题送达时间、比赛卡组、条款准证、商品内容待核对）","后台订单页「今天要办」下面加「等你确认」：收款户口、运费金额、WhatsApp 号码、商品内容、晒卡审核时间、准证、律师、日文价格来源、比赛日期"]],
  ["v167","2026-12-22",["第37期：英文版和中文版同一套设计（标题字体、字号、颜色一致），逐页检查","手机图鉴和商店的系列标志块放大，系列名一行放得下","代组页重做：三步流程、8 段进度条可点回前题、大选项卡、你会拿到什么清单（电脑和手机）","运费按商品算：西马散包 RM5 / 1 盒 RM8 / 2 盒 RM10，满 RM500 免运；东马和新加坡另计、不免运；后台 设置 › 运费 可改","只寄西马、东马和新加坡，全站拿掉中国；配送说明补齐寄出时间、追踪、关税和退换，不再有暂定"]],
  ["v166.2","2026-12-21",["手机有自己的竖屏开场影片：同一段小鹿从草丛跳出来、最后变成 Holofen 标志，裁成手机全屏，整个草丛和小鹿都在画面里；电脑版照旧横屏 (Mobile gets its own full-screen vertical intro; desktop unchanged)"]],
  ["v166.1","2026-12-21",["顶部「网站刚上线：线上付款还在接通中」黄色提示条不再显示，只在结账页告诉顾客（结账说明和「提交订单（不会扣款）」照旧）；手机的货币切换改放在底部「更多」菜单里 (Removed the top payment notice bar; checkout still explains it; mobile currency moved into More)"]],
@@ -7504,9 +7510,9 @@ V.member=()=>{ const E=isEN();
   if(isGuest()) return `${H1("会员中心","Membership")}<div class="buddy">${buddy(52)}<div>${B("登录后可以看会员等级、幻鹿币、夹娃娃机和活动计划。","Sign in to see your tier, Holo Coins, claw machine and upcoming events.")}</div></div><div><button class="pri" data-needlogin="1">${B("登录或注册","Sign in or register")}</button></div>`;
   const m=member(uid), r=LUCKY.on?curRound():null, st=ciStreak(XU), done=ciDone();
   const ev=[[B("签到奖励","Check-in rewards"),B(`连续第 3、7 天，还有月度和年度都有加送。现在是第 ${st} / 7 天${done?"，今天已签到":"，今天还没签"}。`,`Check in 7 days in a row for a bonus on day 7. Day ${st} of 7${done?", done today":", not yet today"}.`),'<a href="#lucky">'+B("去签到","Check in")+' ›</a>',1],
-   [B("幻鹿币夹娃娃机","Holo Coins claw machine"),r?B(`进行中，每次 ${r.cost} 幻鹿币。你有 ${m.left} 幻鹿币，可以抽 ${Math.floor(m.left/Math.max(1,r.cost))} 次。`,`Running now: ${r.cost} Holo Coins per draw. You have ${m.left} Holo Coins.`):B("还没开放。开放时间和奖品：","Not open yet. Dates and prizes:"),r?'<a href="#lucky">'+B("查看","View")+' ›</a>':OWNER_TBD(),!!r],
+   [B("幻鹿币夹娃娃机","Holo Coins claw machine"),r?B(`进行中，每次 ${r.cost} 幻鹿币。你有 ${m.left} 幻鹿币，可以抽 ${Math.floor(m.left/Math.max(1,r.cost))} 次。`,`Running now: ${r.cost} Holo Coins per draw. You have ${m.left} Holo Coins.`):B("还没开放，开放时会在这里公布时间和奖品。","Not open yet. Dates and prizes will be posted here."),r?'<a href="#lucky">'+B("查看","View")+' ›</a>':"",!!r],
    [B("新系列到货提醒","New set alerts"),B("在收藏页打开提醒，新系列上架时通知你。","Turn on alerts in Saved to hear about new sets."),'<a href="#wish">'+B("设置","Set up")+' ›</a>',1],
-   [B("线下比赛和新手教学","Tournaments and beginner sessions"),B("开实体店后定期举办。日期和地点：","Planned once our store opens. Dates and venue:"),OWNER_TBD(),0]];
+   [B("线下比赛和新手教学","Tournaments and beginner sessions"),B("开实体店后定期举办，日期和地点会在「情报」公布。","Planned once our store opens; dates and venue will be posted in News."),'<a href="#news">'+B("情报","News")+' ›</a>',0]];
   const os=liveO(uid,mine.orders).map(o=>eff(uid,o)).sort((a,b)=>b.at-a.at), bought=os.filter(o=>PAID.includes(o.status));
   const histSec=(()=>{ const os=myOrders().slice(0,3); return os.length?`<section class="panel stack" style="gap:8px"><div class="row" style="justify-content:space-between">${H2("最近订单","Recent orders")}<a href="#orders">${B("全部订单","All orders")} ›</a></div><div class="olist2">${os.map(oCard).join("")}</div></section>`:"" })();
   const nm=(()=>{ const u=window.HOLO_AUTH&&HOLO_AUTH.user&&HOLO_AUTH.user(); const md=(u&&u.user_metadata)||{}; return ME.nick||(ME.prof&&ME.prof.name)||md.name||md.full_name||((u&&u.email)||myEmail()||"").split("@")[0]||(isEN()?"Member":"会员") })();
@@ -8235,8 +8241,23 @@ function todoList(){ const c={rev:0,pre:0,ship:0,quote:0}; Object.entries(all||{
     [low,"库存快没了","Low stock","在卖的商品库存剩 3 件或更少。","Items on sale with 3 or fewer left.","stock",""]].filter(x=>x[0]>0) }
 function todoBox(){ if(!(owner&&admAllowed("orders"))) return ""; const L=todoList();
   return `<section class="todo" aria-label="${BT("今天要办","To do today")}"><h3>${B("今天要办","To do today")}</h3>${L.length?L.map(x=>`<a href="#admin" class="todoi" data-todo="${x[5]}" data-tf="${x[6]}"><span class="todon">${x[0]}</span><span class="todot"><b>${B(x[1],x[2])}</b><small>${B(x[3],x[4])}</small></span><span class="todog">${B("去处理","Go")} →</span></a>`).join(""):`<p class="muted" style="margin:0">${B("都处理好了，今天没有要办的事。","All clear, nothing to do today.")}</p>`}</section>` }
-{ const f=V.admin; V.admin=()=>{ const h=f(); if(!(owner&&route==="admin"&&ui.atab==="orders")) return h; const i=h.indexOf(`<nav class="ashelf"`), j=i<0?-1:h.indexOf("</nav>",i); return j<0?todoBox()+h:h.slice(0,j+6)+todoBox()+h.slice(j+6) } }
-document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("[data-todo]"); if(!a||!owner) return; e.preventDefault(); ui.atab=a.dataset.todo; if(a.dataset.tf) ui.ofil=a.dataset.tf; if(a.dataset.todo==="stock") ui.stv2=""; ZANC=null; render(); scrollTo({top:0}) });
+/* 2026-12-22 店主：「待店主确认」的事不给顾客看，全部放在后台「等你确认」。[数量或"", 中文, 英文, 说明中文, 说明英文, 去哪(atab), 设置分页(stab)]；没有后台页面的写「回复 Claude」 */
+function askList(){ const boss=window.HOLO_AUTH&&HOLO_AUTH.role&&HOLO_AUTH.role()==="owner";
+  const noDesc=ALLP.filter(p=>listed(p)&&!p.svc&&p.c!=="single"&&!p.desc).length, noWA=!(CONTACT.find(c=>c[0]==="chat")||[])[3];
+  return [
+    [!payReady()&&boss?"!":0,"填收款户口","Add your payment account","顾客下单后要看到户口或 DuitNow QR 才能付款。","Customers need your account or DuitNow QR to pay.","settings","pay"],
+    ["!","确认运费金额","Confirm shipping rates","西马散包 RM5、1 盒 RM8、2 盒 RM10（满 RM500 免运）；东马 RM8/15/22、新加坡 RM15/28/40 是我设计的，可直接改。","West Malaysia RM5/8/10 (free over RM500); East Malaysia RM8/15/22 and Singapore RM15/28/40 were set by Claude. Edit them here.","settings","shipfee"],
+    [noWA?"!":0,"WhatsApp 号码","WhatsApp number","给我店里的 WhatsApp 号码，顾客「想问订单进度」就能直接按。","Send your shop WhatsApp number so customers can message you.","",""],
+    [noDesc,"商品内容还没写","Products without contents","这些在卖的商品还没写「内容」，顾客页面只显示「可以问客服」。","These listed items have no contents yet; customers only see \"ask us\".","products",""],
+    ["?","晒卡审核要多久","Pull wall review time","顾客投稿后多久审核完（例如 1 到 2 天），定了我写上网站。","How long you take to approve pull posts; tell Claude and it goes on the site.","",""],
+    ["?","夹娃娃机要不要申请准证","Claw machine permit","开放幻鹿币夹娃娃机前，要先问律师或政府需不需要准证。","Before opening the claw machine, check with a lawyer whether a permit is needed.","",""],
+    ["?","条款请律师看","Terms legal review","条款、隐私、退款政策是草稿，上线收钱前要请律师看过。","Terms, privacy and refund policy are drafts; have a lawyer review them before taking payments.","",""],
+    ["?","日文版市价来源","Japanese price source","日文版卡的市价还没有可以核对的来源，有了就能显示。","Japanese card prices need a source we can verify.","",""],
+    ["?","线下比赛日期和地点","Tournament dates and venue","开实体店后定了日期和地点，我放进「情报」。","Once the store opens, send dates and venue for News.","",""]].filter(x=>x[0]) }
+function askBox(){ if(!(owner&&admAllowed("orders"))) return ""; const L=askList(); if(!L.length) return "";
+  return `<section class="todo ask" aria-label="${BT("等你确认","Waiting on you")}"><h3>${B("等你确认","Waiting on you")}</h3><p class="muted" style="margin:0;font-size:13px">${B("这些还没定的事顾客看不到，只在这里提醒你。","Customers don't see these; they only show here for you.")}</p>${L.map(x=>{ const go=x[5]; return `<${go?`a href="#admin" data-todo="${go}"${x[6]?` data-ts="${x[6]}"`:""}`:"div"} class="todoi"><span class="todon">${x[0]}</span><span class="todot"><b>${B(x[1],x[2])}</b><small>${B(x[3],x[4])}</small></span><span class="todog">${go?B("去处理","Go")+" →":B("回复 Claude","Tell Claude")}</span></${go?"a":"div"}>` }).join("")}</section>` }
+{ const f=V.admin; V.admin=()=>{ const h=f(); if(!(owner&&route==="admin"&&ui.atab==="orders")) return h; const i=h.indexOf(`<nav class="ashelf"`), j=i<0?-1:h.indexOf("</nav>",i), T=todoBox()+askBox(); return j<0?T+h:h.slice(0,j+6)+T+h.slice(j+6) } }
+document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("[data-todo]"); if(!a||!owner) return; e.preventDefault(); ui.atab=a.dataset.todo; if(a.dataset.tf) ui.ofil=a.dataset.tf; if(a.dataset.ts) ui.stab=a.dataset.ts; if(a.dataset.todo==="stock") ui.stv2=""; ZANC=null; render(); scrollTo({top:0}) });
 
 /* ===== 2026-12-10 v3 终版第一、二部分 ===== */
 /* 1.2 签到：按下回弹 + 星芒粒子 + 加分飘字 */
