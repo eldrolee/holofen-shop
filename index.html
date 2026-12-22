@@ -434,7 +434,7 @@ html[data-lang] nav.tabs a .lgp>i{font-size:13.5px;opacity:1}
 html[data-lang] th .lgp>i{font-size:12px}
 html:not([data-lang="en"]) .tr:not(.lgp>.tr){display:none!important}
 html[data-lang="en"] .en{color:inherit;font-size:inherit;opacity:1}
-html[data-lang="en"] h1>small,html[data-lang="en"] h2>small{font-size:1em;color:inherit;font-weight:inherit;letter-spacing:normal}
+html[data-lang="en"] h1>small:not(.sub),html[data-lang="en"] h2>small:not(.sub){font-size:1em;color:inherit;font-weight:inherit;letter-spacing:normal}
 html[data-lang="en"] nav.tabs a i{font-size:13.5px;opacity:1}
 html[data-lang="en"] th i{font-size:12px}
 /* home logo */
@@ -1297,7 +1297,7 @@ header.bar::after{margin-top:8px}
 @media (min-width:641px){.bar:not(.adm) nav.tabs{flex:1 1 auto;justify-content:center;gap:4px}.bar:not(.adm) nav.tabs a{padding:8px 12px}.bar.stack:not(.adm) nav.tabs{justify-content:center;gap:6px}.bar.stack:not(.adm) nav.tabs a{padding:8px 12px}}
 
 /* 导航不用中英叠放（叠放会按较长的英文留空，间距不均）：只显示当前语言 */
-html[data-lang="zh"] nav.tabs .lgp>:not(.lpz),html[data-lang="en"] nav.tabs .lgp>.lpz{display:none}
+/* 2026-12-22 店主：中英文排版要一样。顶部导航也叠在同一格（取两种语言较宽的），切换语言时导航不会一个一行、一个两行 */
 
 /* 3.3① 右上角：统一细线条图标（客服、个人中心、收藏、购物车），数字用小角标 */
 .bar:not(.adm) .hicon{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;min-height:42px;padding:0!important;border-radius:50%!important;border:0!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;flex:none;transform:none}
@@ -4082,6 +4082,14 @@ html[data-lang="en"] .backbtn .en{display:inline!important}
 .todo.ask .todoi{background:#fff;border-color:#d6e5e0}
 .todo.ask div.todoi .todog{color:var(--muted,#5b6b6c);font-weight:600}
 .todo.ask .todon{background:#e3efeb;color:#0f5e63}
+/* 2026-12-22 中英文截断一致 */
+.lgp.lpe{display:grid;grid-template-columns:minmax(0,1fr);max-width:100%;width:100%}
+.lgp.lpe>*,.lgp.lpe>.lpz>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lgp.lpc{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+.lgp.lpc>*,.lgp.lpc>.lpz>*{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lc);overflow:hidden;min-width:0}
+.lgp.lpc>.lpz{display:block}
+/* 2026-12-22 电脑顶部导航：英文和中文同字号同粗细 */
+html[data-lang="en"] .bar:not(.adm) nav.tabs a .lgp>i,html[data-lang="en"] .bar:not(.adm) nav.tabs a i{font-size:1em!important;font-weight:inherit}
 /* 第37期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
@@ -5088,6 +5096,8 @@ function lpWrap(root){
     if(!zs.length) return;
     const BK=/^(block|flex|grid|list-item|table)/, blk=BK.test(getComputedStyle(zs[0]).display)||BK.test(getComputedStyle(el).display);
     const w=document.createElement("span"); w.className="lgp"+(blk?" lpb":""); const z=document.createElement("span"); z.className="lpz";
+    /* 2026-12-22 店主：英文太长不能出格。父元素是一行省略号（…）或几行截断的，叠层也要照样截断，不然英文会被硬切掉 */
+    { const pe=zs[0].parentElement, cs=pe&&getComputedStyle(pe); if(cs){ if(cs.textOverflow==="ellipsis"&&/nowrap/.test(cs.whiteSpace)) w.classList.add("lpe"); const lc=cs.webkitLineClamp||cs.getPropertyValue("-webkit-line-clamp"); if(lc&&lc!=="none"&&+lc>0){ w.classList.add("lpc"); w.style.setProperty("--lc",lc) } } }
     brs.forEach(x=>x.remove()); zs[0].before(w); zs.forEach(x=>z.appendChild(x)); w.appendChild(z); w.appendChild(el);
   });
 }
@@ -5194,9 +5204,11 @@ document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closes
     for(const c of ["pt1","pt2","pt3","pt4"]){ if(!clip()) break; bar.classList.add(c) } return }
   if(bar.classList.contains("adm")){ bar.classList.remove("stack","tight"); return }
   bar.classList.remove("stack","tight","tight2","tight3");
-  const over=()=>{ const tr=t.getBoundingClientRect(), as=t.querySelectorAll(":scope>a"); if(!as.length) return false; const lr=as[as.length-1].getBoundingClientRect().right; if(lr-as[0].getBoundingClientRect().left>tr.width-8) return true;
+  let over=()=>{ const tr=t.getBoundingClientRect(), as=t.querySelectorAll(":scope>a"); if(!as.length) return false; const lr=as[as.length-1].getBoundingClientRect().right; if(lr-as[0].getBoundingClientRect().left>tr.width-8) return true;
     return [...wrap.children].some(k=>k!==t&&k.offsetParent!==null&&getComputedStyle(k).position!=="absolute"&&(r=>r.left>tr.left&&r.left<lr+6)(k.getBoundingClientRect())) };
   const wrap=bar.querySelector(".wrap");
+  /* 2026-12-22：中英文用同一个排版决定。两种语言都量一次，有一种放不下就两种都换紧凑/两行 */
+  { const o1=over; over=()=>{ if(o1()) return true; const h=document.documentElement, L=h.dataset.lang; if(!L) return false; h.dataset.lang=L==="en"?"zh":"en"; const r=o1(); h.dataset.lang=L; return r } }
   if(over()){ bar.classList.add("tight"); if(over()){ bar.classList.add("tight2"); if(over()){ bar.classList.add("tight3"); if(over()) bar.classList.add("stack") } } }
   const on=t.querySelector("a.on")||t.querySelector("a"); if(on){ const gap=Math.max(8,Math.round(bar.getBoundingClientRect().bottom-on.getBoundingClientRect().bottom+6)); bar.style.setProperty("--nhgap",gap+"px") } }
   window.fitBar=fitBar; addEventListener("resize",fitBar); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitBar);
@@ -6542,6 +6554,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v167.2","2026-12-22",["中英文统一标准：新检查工具逐页对比中文和英文的字号、粗细、颜色、字体（含弹窗、购物车、登录、单卡和系列页）","英文小字（商品标签、图鉴标签、签到日、全部系列）和中文一样至少 12px","英文太长不再被硬切，和中文一样用「…」截断","首页副标题英文颜色和中文一样","电脑顶部导航英文和中文同字号同粗细；平板宽度中英文用同一种排版（不会一个一行、一个两行）"]],
  ["v167.1","2026-12-22",["店主：「待店主确认」不给顾客看。前台拿掉全部待确认标签（晒卡说明、会员活动、常见问题送达时间、比赛卡组、条款准证、商品内容待核对）","后台订单页「今天要办」下面加「等你确认」：收款户口、运费金额、WhatsApp 号码、商品内容、晒卡审核时间、准证、律师、日文价格来源、比赛日期"]],
  ["v167","2026-12-22",["第37期：英文版和中文版同一套设计（标题字体、字号、颜色一致），逐页检查","手机图鉴和商店的系列标志块放大，系列名一行放得下","代组页重做：三步流程、8 段进度条可点回前题、大选项卡、你会拿到什么清单（电脑和手机）","运费按商品算：西马散包 RM5 / 1 盒 RM8 / 2 盒 RM10，满 RM500 免运；东马和新加坡另计、不免运；后台 设置 › 运费 可改","只寄西马、东马和新加坡，全站拿掉中国；配送说明补齐寄出时间、追踪、关税和退换，不再有暂定"]],
  ["v166.2","2026-12-21",["手机有自己的竖屏开场影片：同一段小鹿从草丛跳出来、最后变成 Holofen 标志，裁成手机全屏，整个草丛和小鹿都在画面里；电脑版照旧横屏 (Mobile gets its own full-screen vertical intro; desktop unchanged)"]],
@@ -9193,7 +9206,7 @@ document.addEventListener("pointerdown",function(e){ var b=e.target&&e.target.cl
 /* v163.5 第34期 11：手机上正文最小 12px。只放大实际小于 12px 的字（盲盒和后台不动） */
 (function(){ /* 2026-12-19 店主：手机和电脑都要清楚，正文最小 12px（盲盒和后台不动；svg 图表不动） */
   var t=0; function run(){ t=0; var r=document.documentElement.dataset.route||""; if(/^box/.test(r)||r==="admin") return;
-    var L=document.querySelectorAll("main *,footer *,nav.btm a>span"); for(var i=0;i<L.length;i++){ var e=L[i]; if(e.dataset.f12||e.closest("svg")) continue; var hasT=false; for(var n=e.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.textContent.trim()){ hasT=true; break } } if(!hasT) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95){ e.style.fontSize="12px"; e.dataset.f12="1" } } }
+    var L=document.querySelectorAll("main *,footer *,nav.btm a>span"); for(var i=0;i<L.length;i++){ var e=L[i]; if(e.dataset.f12||e.closest("svg")) continue; var hasT=false; for(var n=e.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.textContent.trim()){ hasT=true; break } } if(!hasT) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95){ e.style.setProperty("font-size","12px","important"); e.dataset.f12="1" } } }
   function q(){ if(!t) t=setTimeout(run,150) }
   addEventListener("load",function(){ run(); var v=document.getElementById("view"); if(v) new MutationObserver(q).observe(v,{childList:true,subtree:true}); var b=document.getElementById("btm"); if(b) new MutationObserver(q).observe(b,{childList:true}) }); addEventListener("resize",q) })();
 </script>
