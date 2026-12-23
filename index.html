@@ -4100,6 +4100,14 @@ html[data-lang="en"] .bar:not(.adm) nav.tabs a .lgp>i,html[data-lang="en"] .bar:
 html[data-lang] .hero h1.tag .lgp>*{display:block!important}
 html[data-lang] .hero h1.tag .lgp>span.lpz>*{display:inline!important}
 html[data-lang] .hero h1.tag .lgp>*{align-self:center}
+/* 2026-12-23 店主：折扣价在商店、图鉴、购物车、结账全部同一排法：原价（划线）/ 现价 / 省 RMx，三行靠左；同一栏里每行左边对齐 */
+.psale,td.n .psale,.n .psale,.r .psale,#cdraw .cdp .psale{align-items:flex-start!important;text-align:left}
+.psale>.psv,td.n .psale>.psv,.n .psale>.psv{align-self:flex-start!important}
+td.n .psale,.n .psale{min-width:6.6em}
+#cdraw .cdp{align-items:flex-start!important;min-width:88px}
+#cdraw .cdp>small{align-self:flex-start}
+table:has(td.n .psale) :is(th,td).n{text-align:left!important}
+th.n,th.n *{font-family:inherit!important}
 /* 第37期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
@@ -4800,7 +4808,7 @@ function prodCard(p){
   const c=CI[p.id], tc=c&&TYPEC[c.type];
   return `<div class="prod" data-goitem="${p.id}"${tc?` style="--glow:${tc[0]}99"`:""}><div class="pic"><a href="#p/${p.id}" aria-label="${esc(pname(p))} ${BT("快速查看","Quick view")}"><img loading="lazy" src="${simg(p)}" alt=""></a><button class="qv" data-open="${p.id}">快速查看 <span class="en">Quick view</span></button>${wishBtn(p)}${preAct(p)?`<span class="prebdg">${preLogo(14)}${nowSell(p)?B("现货 + 预购","In stock + pre-order"):B("预购","Pre-order")} · ${isEN()?etaTxt(preCfg(p).eta):preTxt(p)}</span>`:""}</div>
   <div class="info">${p.no?`<div class="cno">${esc(numTxt(p))}</div>`:""}${p.lng?`<span class="lgc lg-${{"日文版":"ja","中文版":"zh"}[p.lng]||"en"}">${esc(lngT(p.lng))}</span>`:""}<a class="nm" href="#p/${p.id}">${PZH(p)}</a><div class="muted set">${slogo(p.s)}<span>${esc(p.s)}</span></div>
-  ${pfoot(preOnly(p)?`${rm(prePrice(p))}<small class="ppl">${B("预购价","Pre-order")}</small>`:p.price>0?(p.was?`<span class="psale">${wasP(p)}<b>${rm(p.price)}</b></span>`:rm(p.price)):`<span class="np">${B("价格待定","Price TBD")}</span>`,tbdShow(p)?"":p.c==="single"&&!listed(p)?(p.ck?`<a class="pmore" href="#card/${esc(p.ck)}">${B("看卡价","Card prices")} ›</a>`:""):preOnly(p)?padd(`data-add="${preId(p)}" data-pre="1"`,["预购","Pre-order"],pname(p)):!nowSell(p)?`<span class="pso">${B("缺货","Sold out")}</span>`:padd(`data-add="${p.id}"`,["加入购物车","Add to cart"],pname(p)))}</div></div>`;
+  ${pfoot(preOnly(p)?`${rm(prePrice(p))}<small class="ppl">${B("预购价","Pre-order")}</small>`:p.price>0?prc(p):`<span class="np">${B("价格待定","Price TBD")}</span>`,tbdShow(p)?"":p.c==="single"&&!listed(p)?(p.ck?`<a class="pmore" href="#card/${esc(p.ck)}">${B("看卡价","Card prices")} ›</a>`:""):preOnly(p)?padd(`data-add="${preId(p)}" data-pre="1"`,["预购","Pre-order"],pname(p)):!nowSell(p)?`<span class="pso">${B("缺货","Sold out")}</span>`:padd(`data-add="${p.id}"`,["加入购物车","Add to cart"],pname(p)))}</div></div>`;
 }
 /* v94 没有独立商品页：点商品就开这个快速查看面板，关掉后留在原来的列表、筛选和位置 */
 function buyRow(p){ return `<div class="row">${tbdShow(p)?`<button disabled>${B("价格待定，店主定价后就能买","Price TBD, available once priced")}</button>`:!listed(p)?(p.c==="single"&&p.ck?`<a class="btnl" href="#card/${esc(p.ck)}" data-close="1">${B("看这张卡的价格","See card prices")} ›</a>`:`<button disabled>已下架 <span class="en">Not for sale</span></button>`):preOnly(p)?"":!nowSell(p)?`<button disabled>缺货 <span class="en">Out of stock</span></button>`:p.loose?(()=>{ const k=p.id, cap=p.stock>0?Math.min(99,p.stock):99; return `<div class="lq lcus"><span class="row" style="gap:4px;flex-wrap:nowrap"><button type="button" data-lstep="${k}" data-d="-1" aria-label="${BT("少一包","One less")}">−</button><input id="lq-${k}" type="number" min="1" max="${cap}" step="1" inputmode="numeric" value="1" aria-label="${BT("要几包","Number of packs")}" data-lprice="${p.price||0}"><button type="button" data-lstep="${k}" data-d="1" aria-label="${BT("多一包","One more")}">+</button></span><button class="pri" data-addq="${k}">${B("加入购物车","Add to cart")}<small id="lqt-${k}">${p.price>0?`1 ${BT("包","pack")} · ${rm(p.price)}`:B("价格待定","Price TBD")}</small></button></div>` })():`<button class="pri" data-add="${p.id}">加入购物车 <span class="en">Add to cart</span></button>`}${listed(p)?wishBtn(p,1):""}<span class="muted">${isPre(p)||!listed(p)?"":p.stock>0?`${B("现货","In stock")} ${p.stock}`:p.stock===0?"":B("库存待店主录入","Stock TBD")}</span></div>` }
@@ -6564,6 +6572,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v167.4","2026-12-23",["折扣价全站同一排法：原价（划线）/ 现价 / 省 RMx 三行靠左，商店、图鉴、商品页、购物车、结账都一样","商店商品卡也显示「省 RMx」","购物车每行价格左边对齐；结账页单价和小计栏靠左，表头跟内容对齐、同字体"]],
  ["v167.3","2026-12-23",["电脑顶部导航中文和英文一样从 logo 后面开始排，切换语言不会左右漂移","首页标题和说明中英文占同样高度，商店按钮和行情、图鉴、代组三个入口切换语言时位置不动","所有弹窗和单卡页右上角关闭叉统一：圆形 38px，叉 18px 放正中间"]],
  ["v167.2","2026-12-22",["中英文统一标准：新检查工具逐页对比中文和英文的字号、粗细、颜色、字体（含弹窗、购物车、登录、单卡和系列页）","英文小字（商品标签、图鉴标签、签到日、全部系列）和中文一样至少 12px","英文太长不再被硬切，和中文一样用「…」截断","首页副标题英文颜色和中文一样","电脑顶部导航英文和中文同字号同粗细；平板宽度中英文用同一种排版（不会一个一行、一个两行）"]],
  ["v167.1","2026-12-22",["店主：「待店主确认」不给顾客看。前台拿掉全部待确认标签（晒卡说明、会员活动、常见问题送达时间、比赛卡组、条款准证、商品内容待核对）","后台订单页「今天要办」下面加「等你确认」：收款户口、运费金额、WhatsApp 号码、商品内容、晒卡审核时间、准证、律师、日文价格来源、比赛日期"]],
