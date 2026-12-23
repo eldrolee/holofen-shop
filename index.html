@@ -4108,6 +4108,45 @@ td.n .psale,.n .psale{min-width:6.6em}
 #cdraw .cdp>small{align-self:flex-start}
 table:has(td.n .psale) :is(th,td).n{text-align:left!important}
 th.n,th.n *{font-family:inherit!important}
+/* 2026-12-24 店主全站检查后修改 */
+#checkout .bad{border-color:#d9534f!important;box-shadow:0 0 0 3px rgba(217,83,79,.15)!important}
+.ixother{padding:12px 14px;border-radius:14px;background:var(--cream,#fff8e8);border:1px solid #f0e2c4}
+.ixother p{margin:0 0 8px;font-weight:700}
+.ixother .chips{display:flex;flex-wrap:wrap;gap:8px}
+.ixother .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;text-decoration:none;color:inherit;font-size:13px}
+.bxsoon{margin:8px 0;padding:18px;border-radius:16px;background:rgba(255,255,255,.08);text-align:center}
+html:not([data-lang="en"]) .bxlogo b,html:not([data-lang="en"]) .bxlogo b *{white-space:nowrap!important}
+@media (max-width:640px){
+ .trustx{flex-wrap:wrap!important;row-gap:4px}
+ .trustx>a{margin-left:20px}
+ .bxtopbar .bxlogo b,.bxtopbar .bxlogo b *{font-size:14px!important}
+ body>footer .fcols{grid-template-columns:1fr!important;gap:0!important}
+ body>footer .fcols>.fbr,body>footer .fcols>.ftrust{grid-column:1/-1;padding:6px 0 14px}
+ body>footer .fcols>nav{border-bottom:1px solid var(--line);display:block}
+ body>footer .fcols>nav>h3{display:flex;justify-content:space-between;align-items:center;margin:0;padding:14px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ body>footer .fcols>nav>h3::after{content:"+";font-size:20px;font-weight:400;line-height:1;opacity:.7}
+ body>footer .fcols>nav.fo>h3::after{content:"−"}
+ body>footer .fcols>nav>a{display:none!important}
+ body>footer .fcols>nav.fo>a{display:block!important;padding:8px 2px}
+ body>footer .fcols>nav.fo{padding-bottom:8px}
+ #cobar{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:#fffdf7;border:1px solid #eadfca;box-shadow:0 8px 24px rgba(16,22,43,.16)}
+ #cobar[hidden]{display:none}
+ #cobar small{display:block;font-size:12px;color:#5b6b6d}
+ #cobar b{font-size:18px;font-weight:800;color:#0F5E63;font-family:var(--num)}
+ #cobar button{flex:none;min-height:44px;padding:0 18px;border-radius:14px}
+}
+@media (min-width:641px){#cobar{display:none!important}}
+@media (min-width:821px){
+ .two:has(#checkout)>:last-child{position:sticky;top:96px;align-self:start}
+ main:has(.hnews){padding-bottom:20px!important}
+}
+@media (max-width:640px){
+ .bxtopbar .bxlang{width:36px;height:36px;padding:0;justify-content:center;gap:0}
+ .bxtopbar .bxlang span.on{display:none}
+ .bxtopbar .bxlang span{min-width:0;height:auto;padding:0;background:none!important;color:var(--bxt);font-size:13px}
+}
+@media (max-width:640px){ html[data-lang="en"] .bxtopbar .bxlogo b{max-width:6.2em} }
+@media (max-width:380px){ html:not([data-lang="en"]) .bxtopbar .bxlogo b{font-size:14px;letter-spacing:0} .bxtopbar .bxlogo{gap:6px} }
 /* 第37期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
@@ -4746,7 +4785,7 @@ const ATABS=[["orders","订单","Orders"],["products","商品管理","Products"]
 let route="home", ui={mser:"",mq:"",mrar:"",msort:"hot",mid:null,sc:0,q:"",series:"",cat:"",sort:"rec",pq:"",stars:{},shown:24,ncat:"all",tdir:"all",gtab:"us",mtab:"move",atab:"orders",open:{},pid:null,files:[]};
 function toast(t){ const el=$("#toast"); t=String(t); if(lang==="en"&&window.trT) t=trT(t); else { const m=t.match(/^(.*?[\u3400-\u9fff）」。！？])\s+[A-Z][\x20-\x7e\u2019\u2014\u2013\u00e9：:]*$/); if(m) t=m[1] } el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,2800) }
 function go(r){ if(location.hash!=="#"+r) location.hash=r; else {route=r;render()} }
-function readHash(){ ui.msheet=false; if(location.hash!=="#orders") ui.hl=[]; let h=location.hash.replace("#",""); try{ h=decodeURIComponent(h) }catch(e){ h="" } ui.pid=null; ui.mid=null; if(h.startsWith("p/")&&own(PM,h.slice(2))){ const it=PM[h.slice(2)]; if(it.c==="single"&&it.ck&&!listed(it)){ location.replace("#card/"+it.ck); return } try{ history.replaceState(null,"",location.pathname+location.search+"#shop") }catch(e){} route="shop"; ui.pid=it.id; render(); return window.scrollTo(0,0) } if(h==="pre") ui.prid=null; if(h.startsWith("pre/")){ ui.prid=h.slice(4).slice(0,40); route="pre"; render(); return window.scrollTo(0,0) } if(h.startsWith("order/")){ ui.oid=h.slice(6).slice(0,40); route="order"; render(); return window.scrollTo(0,0) } if(h.startsWith("card/")){ let k=h.slice(5); if(own(PM,k)&&PM[k].ck) k=PM[k].ck; if(own(CARDS,k)){ ui.card=k; ui.cid=null; route="card"; render(); window.scrollTo(0,0); if(ui.toPrice){ ui.toPrice=false; const el=document.getElementById("pricearea"); if(el) el.scrollIntoView({block:"start"}) } return } }
+function readHash(){ ui.msheet=false; if(location.hash!=="#orders") ui.hl=[]; let h=location.hash.replace("#",""); try{ h=decodeURIComponent(h) }catch(e){ h="" } ui.pid=null; ui.mid=null; ui.cid=null; if(h.startsWith("p/")&&own(PM,h.slice(2))){ const it=PM[h.slice(2)]; if(it.c==="single"&&it.ck&&!listed(it)){ location.replace("#card/"+it.ck); return } try{ history.replaceState(null,"",location.pathname+location.search+"#shop") }catch(e){} route="shop"; ui.pid=it.id; render(); return window.scrollTo(0,0) } if(h==="pre") ui.prid=null; if(h.startsWith("pre/")){ ui.prid=h.slice(4).slice(0,40); route="pre"; render(); return window.scrollTo(0,0) } if(h.startsWith("order/")){ ui.oid=h.slice(6).slice(0,40); route="order"; render(); return window.scrollTo(0,0) } if(h.startsWith("card/")){ let k=h.slice(5); if(own(PM,k)&&PM[k].ck) k=PM[k].ck; if(own(CARDS,k)){ ui.card=k; ui.cid=null; route="card"; render(); window.scrollTo(0,0); if(ui.toPrice){ ui.toPrice=false; const el=document.getElementById("pricearea"); if(el) el.scrollIntoView({block:"start"}) } return } }
   if(h.startsWith("p/")&&own(PM,h.slice(2))&&PM[h.slice(2)].c==="single"&&PM[h.slice(2)].ck){ location.replace("#card/"+PM[h.slice(2)].ck); return }
   if(h.startsWith("set/")&&own(SI,h.slice(4))){ if(ui.set!==h.slice(4)){ ui.crar=""; ui.ckind="" } ui.set=h.slice(4); route="set"; render(); return window.scrollTo(0,0) } route=ROUTES.has(h)?h:({prices:"market",trends:"market",gallery:"market"}[h]||"home"); if(h==="prices") ui.mtab="price"; if(h==="gallery") ui.mtab="gal"; if(route==="admin"&&!owner) route="home"; render(); window.scrollTo(0,0) }
 
@@ -5614,6 +5653,8 @@ V.set=()=>{
    <div class="ixv" role="group" aria-label="${BT("显示方式","View")}"><button type="button" data-cview="g" class="${vw==="g"?"on":""}" aria-pressed="${vw==="g"}" aria-label="${BT("网格","Grid")}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" data-cview="l" class="${vw==="l"?"on":""}" aria-pressed="${vw==="l"}" aria-label="${BT("列表","List")}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div>`:""}
   </div>
   ${mode==="p"?(prods.length?`<div class="grid">${prods.map(prodCard).join("")}</div>`:`<p class="muted">${B("本店暂时没有这个系列的商品。","We have no products from this set yet.")}</p>`):`${(fr||fk||qw.length)?`<p class="muted ixn">${B(`找到 ${list.length} / ${all.length} 张`,`${list.length} of ${all.length} cards`)} · <button type="button" class="lnk" data-crar="" data-ckind="" data-cqclr="1">${B("清除筛选","Clear")}</button></p>`:""}
+  ${!list.length&&qw.length?(()=>{ /* 2026-12-24 这个系列搜不到时，告诉顾客其他系列有几张 */ const hit=(st.ja?JSETS:SETS).filter(x=>x!==s).map(x=>[x,(CBYSET[x]||[]).filter(c=>qw.every(w=>(c.n+" "+(c.zh||"")+" "+c.num).toLowerCase().includes(w))).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    return hit.length?`<div class="ixother"><p>${B(`「${esc(ui.cq.trim())}」在其他系列找到：`,`Found "${esc(ui.cq.trim())}" in other sets:`)}</p><div class="chips">${hit.map(x=>`<a class="chip" href="${setUrl(x[0])}">${esc(x[0])} <span class="cnt">${x[1]}</span></a>`).join("")}</div></div>`:"" })():""}
   ${so?`<div class="${vw==="l"?"clist":"cgrid"}">${list.map(vw==="l"?crow2:ctile).join("")||`<p class="muted">${B("没有符合的卡","No cards match")}</p>`}</div>`:`  ${main.length?`<section class="stack" style="gap:10px">${H2(B2("主系列","Main set")+` <span class="muted" style="font-size:15px">${main.length}</span>`,"")}<div class="${vw==="l"?"clist":"cgrid"}">${main.map(vw==="l"?crow2:ctile).join("")}</div></section>`:""}
   ${sec.length?`<section class="stack" style="gap:10px">${H2(B2("隐藏稀有","Secret rares")+` <span class="muted" style="font-size:15px">${sec.length}</span>`,"")}<div class="${vw==="l"?"clist":"cgrid"}">${sec.map(vw==="l"?crow2:ctile).join("")}</div></section>`:""}
   ${ccl.length?`<section class="stack" style="gap:10px">${H2(B2("经典典藏 Classic Collection","")+` <span class="muted" style="font-size:15px">${ccl.length}</span>`,"")}<p class="muted">${B("30 张重印的历代名卡，编号 001 到 030，卡面印有 ★C。卡表和价格来自 TCGdex，卡图还没收录。","30 reprinted classic cards (001–030), marked ★C. List and prices from TCGdex; images not yet added.")}</p><div class="${vw==="l"?"clist":"cgrid"}">${ccl.map(vw==="l"?crow2:ctile).join("")}</div></section>`:""}
@@ -5749,7 +5790,7 @@ V.shop=()=>{
   const n=c=>SP.filter(p=>p.c===c&&(!ui.slng||p.lng===ui.slng)&&(!ui.series||p.s===ui.series)).length;
   return `${H1("商店","Shop")}
   ${lgs.length>1?`<div class="seg2 slang" role="group" aria-label="版本 Edition">${[["",B("全部版本","All editions")]].concat(lgs.map(l=>[l,B(l,LNGEN[l]||l)])).map(x=>`<button data-slng="${x[0]}" class="${(ui.slng||"")===x[0]?"on":""}" aria-pressed="${(ui.slng||"")===x[0]}">${x[1]}${x[0]?` <small class="muted">${SP.filter(p=>p.lng===x[0]).length}</small>`:""}</button>`).join("")}</div>`:""}
-  <div class="chips" role="group" aria-label="产品类别"><button data-cat="" class="${ui.cat===""?"on":""}">全部 <span class="en">All</span></button>${Object.entries(CATS).filter(([k])=>k!=="single").map(([k,v])=>`<button data-cat="${k}" class="${ui.cat===k?"on":""}">${v[0]} <span class="en">${v[1]}</span> <span class="cnt">${n(k)}</span></button>`).join("")}</div>
+  <div class="chips" role="group" aria-label="产品类别"><button data-cat="" class="${ui.cat===""?"on":""}">全部 <span class="en">All</span></button>${Object.entries(CATS).filter(([k])=>k!=="single"&&(ui.cat===k||SP.some(p=>p.c===k))).map(([k,v])=>`<button data-cat="${k}" class="${ui.cat===k?"on":""}">${v[0]} <span class="en">${v[1]}</span> <span class="cnt">${n(k)}</span></button>`).join("")}</div>
   <div class="serstrip" role="group" aria-label="选择系列 Series"><button class="all${ui.series===""?" on":""}" data-ser="">全部系列<span class="en">All sets</span></button>${series.map(s=>`<button data-ser="${esc(s)}" class="${ui.series===s?"on":""}" aria-pressed="${ui.series===s}" title="${esc(s)}" style="--sc:${SETC[s]||"#1c8fc4"}">${slogo(s,"")}<span>${esc(s)}</span></button>`).join("")}</div>
   ${ui.series&&SI[ui.series]?`<div class="serhead">${slogo(ui.series,"")}<div><b>${esc(ui.series)}</b><div class="muted">${SI[ui.series].date} ${B("发售","released")} · ${setCnt(ui.series)} · 本店 ${SP.filter(p=>p.s===ui.series).length} 件商品 · <a href="${setUrl(ui.series)}">${B("看这个系列的图鉴","See this set in the Card Index")} ›</a></div></div></div>`:""}
   <div class="row"><input id="q" type="search" placeholder="搜索卡名或编号" value="${esc(ui.q)}" style="flex:1 1 220px">
@@ -5938,11 +5979,11 @@ V.cart=()=>{
   const t=cartTotals(), cps=couponsOf(uid).filter(c=>!c.used);
   return `${H1("结账","Checkout")}<div class="row" style="gap:10px;margin-top:-6px">${cartLinks()}</div><div class="two"><div class="stack">
   <div class="tw"><table class="ctab"><thead><tr><th></th>${TH("商品","Item")}${TH("单价","Price",1)}${TH("数量","Qty")}${TH("小计","Subtotal",1)}<th></th></tr></thead><tbody>${cart.map((c,i)=>{const p=item(c.id);return `<tr><td class="th">${p.svc?buddy(30):`<img src="${simg(p)}" alt="">`}</td><td>${esc(p.svc?(lang==="en"?p.en:p.n):PN(p))}<div class="muted">${esc(p.svc?(c.brief?`${c.brief.format} · ${c.brief.budget} · ${c.brief.want}`:""):(PNs(p)?PNs(p)+" · ":"")+p.s)}${!p.svc&&isPre(p)?`<div class="up">${B(`预购，预计 ${preTxt(p)}到货`,`Pre-order, expected ${isPre(p)}`)}</div>`:""}</div></td><td class="n">${p.quote?`<span class="muted">${B("待报价","To be quoted")}</span>`:prc(p)}</td><td>${p.svc?"1":`<span class="stp"><button type="button" data-qty="${i}" data-d="-1" aria-label="${BT("减少","Decrease")}"${c.qty<=1?" disabled":""}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span aria-live="polite">${c.qty}</span><button type="button" data-qty="${i}" data-d="1" aria-label="${BT("增加","Increase")}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></span>`}<button type="button" class="crm2" data-rm="${i}">${B("移除","Remove")}</button></td><td class="n">${p.preOf?(()=>{ const d=r2(depOf(p)*c.qty), bl=r2(p.price*c.qty-d); return `<b class="price">${rm(d)}</b><small class="dsub">${B(`付 1/3 订金 · 到货补尾款 ${rm(bl)}`,`1/3 deposit · balance ${rm(bl)} on arrival`)}</small>` })():prc(p,c.qty)}</td><td><button data-rm="${i}">${B("移除","Remove")}</button></td></tr>`}).join("")}</tbody></table></div>
-  <form class="panel stack" id="checkout">${H2("收件资料","Delivery details")}${signedIn()?`<p class="muted" style="margin:0">${myEmail()?`${B("登录账号","Signed in as")}：${esc(myEmail())}。`:""}${profOK()?B("已带入你保存的资料，可以直接改；这次填的会更新到「我的资料」。","Filled in from your saved details. Changes here update your saved details."):B("这次填的会保存到「我的资料」，下次不用重填。","What you enter here is saved to your details for next time.")}</p>`:""}
+  <form class="panel stack" id="checkout" novalidate>${H2("收件资料","Delivery details")}${signedIn()?`<p class="muted" style="margin:0">${myEmail()?`${B("登录账号","Signed in as")}：${esc(myEmail())}。`:""}${profOK()?B("已带入你保存的资料，可以直接改；这次填的会更新到「我的资料」。","Filled in from your saved details. Changes here update your saved details."):B("这次填的会保存到「我的资料」，下次不用重填。","What you enter here is saved to your details for next time.")}</p>`:""}
    <div class="row"><label class="f">${B("姓名","Name")}<input id="c-name" required value="${esc(ui.cname||"")}"></label><label class="f">${B("手机号码","Phone")}<input id="c-phone" required inputmode="tel" placeholder="${(SHIP.find(x=>x.k===shipK())||{}).cc==="sg"?"+65 xxxx xxxx":(SHIP.find(x=>x.k===shipK())||{}).cc==="cn"?"+86 1xx xxxx xxxx":"01x-xxxxxxx"}" value="${esc(ui.cphone||"")}"></label></div>
    ${`<label class="f">${B("电子邮件","Email")}<input id="c-email" type="email" required autocomplete="email" value="${esc(ui.cemail||ME.email||myEmail()||"")}"><small class="muted">${B("订单进度会寄到这个邮箱。","We'll email your order updates here.")}</small></label>`}
    ${t.onlySvc?`<p class="muted">只买组牌服务不需要寄送。 No shipping needed for the deck service.</p>`:`<label class="f">${B("地址","Address")}<input id="c-addr" required value="${esc(ui.caddr||"")}"></label>
-   ${(()=>{ const cc=(SHIP.find(x=>x.k===shipK())||{}).cc; return `<div class="row"><label class="f">${B("邮编","Postcode")}<input id="c-post" required inputmode="numeric" pattern="${cc?"[0-9]{6}":"[0-9]{5}"}" value="${esc(ui.cpost||"")}"></label>${cc==="sg"?`<label class="f">${B("国家","Country")}<input id="c-state" value="Singapore 新加坡" readonly></label>`:`<label class="f">${B("州属","State")}<select id="c-state">${STATES.map(s=>`<option ${ui.cstate===s?"selected":""}>${s}</option>`).join("")}</select></label>`}</div>${cc?`<p class="muted" style="margin:0">${B("寄新加坡：寄出后一般 5 到 10 个工作天送到，进口税费（如有）由收件人支付。","To Singapore: usually 5 to 10 working days after dispatch; any import duties are paid by the recipient.")}</p>`:""}` })()}
+   ${(()=>{ const cc=(SHIP.find(x=>x.k===shipK())||{}).cc; return `<div class="row"><label class="f">${B("邮编","Postcode")}<input id="c-post" required inputmode="numeric" pattern="${cc?"[0-9]{6}":"[0-9]{5}"}" value="${esc(ui.cpost||"")}"></label>${cc==="sg"?`<label class="f">${B("国家","Country")}<input id="c-state" value="Singapore 新加坡" readonly></label>`:`<label class="f">${B("州属","State")}<select id="c-state" required><option value="" disabled ${STATES.includes(ui.cstate)?"":"selected"} hidden>${BT("请选择州属","Select state")}</option>${STATES.map(s=>`<option ${ui.cstate===s?"selected":""}>${s}</option>`).join("")}</select></label>`}</div>${cc?`<p class="muted" style="margin:0">${B("寄新加坡：寄出后一般 5 到 10 个工作天送到，进口税费（如有）由收件人支付。","To Singapore: usually 5 to 10 working days after dispatch; any import duties are paid by the recipient.")}</p>`:""}` })()}
    <label class="f"><span>${B("寄送方式","Shipping")}</span><select id="c-ship">${SHIP.filter(s=>s.on!==false).map(s=>`<option value="${s.k}" ${shipK()===s.k?"selected":""}>${shipOpt(s,cartTotals().sub)}</option>`).join("")}</select></label>${shipNote()}`}
    <label class="row" style="gap:8px;font-size:14px"><input type="checkbox" id="c-mkt" ${ME.mkt?"checked":""}> ${B("有新优惠或新货时，用电邮通知我（随时可以取消）","Email me about new deals and arrivals (unsubscribe any time)")}</label>
    <label class="f">${B("付款方式","Payment method")}<select id="c-pay">${PAY.map(p=>`<option ${ui.pay===p?"selected":""}>${esc(p)}</option>`).join("")}</select></label>
@@ -6572,6 +6613,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v167.5","2026-12-24",["店主全站检查 20 项改善","手机返回键先关商品/卡片/客服弹窗","加入购物车更快（约 1 秒开抽屉）","结账：漏填的栏位红框+提示并跳过去；州属先显示「请选择州属」；先关掉自取（设置 › 运费 可再打开）","商店分类只显示有商品的；图鉴搜不到时列出其他系列找到几张","登录窗推荐码提示跟语言；幻鹿币数字没设定时显示 —","盲盒大厅只放已开放的部分（开放后自动出现），拿掉重复的语言键和浮动迎新礼按钮；手机盲盒标题一行","旧网址 #howto 导去情报「怎么玩」；手机商品页防伪指南自己一行","手机页脚分组可折叠；手机结账底部固定显示应付和提交订单","电脑结账账单跟着滚；首页底部空白变小"]],
  ["v167.4","2026-12-23",["折扣价全站同一排法：原价（划线）/ 现价 / 省 RMx 三行靠左，商店、图鉴、商品页、购物车、结账都一样","商店商品卡也显示「省 RMx」","购物车每行价格左边对齐；结账页单价和小计栏靠左，表头跟内容对齐、同字体"]],
  ["v167.3","2026-12-23",["电脑顶部导航中文和英文一样从 logo 后面开始排，切换语言不会左右漂移","首页标题和说明中英文占同样高度，商店按钮和行情、图鉴、代组三个入口切换语言时位置不动","所有弹窗和单卡页右上角关闭叉统一：圆形 38px，叉 18px 放正中间"]],
  ["v167.2","2026-12-22",["中英文统一标准：新检查工具逐页对比中文和英文的字号、粗细、颜色、字体（含弹窗、购物车、登录、单卡和系列页）","英文小字（商品标签、图鉴标签、签到日、全部系列）和中文一样至少 12px","英文太长不再被硬切，和中文一样用「…」截断","首页副标题英文颜色和中文一样","电脑顶部导航英文和中文同字号同粗细；平板宽度中英文用同一种排版（不会一个一行、一个两行）"]],
@@ -7663,13 +7705,13 @@ let lastTap=null; document.addEventListener("pointerdown",e=>{ lastTap=e.target 
 function addFx(p,q,name){ const useCd=typeof cdOpen==="function"&&route!=="admin", rmo=matchMedia("(prefers-reduced-motion:reduce)").matches; let flew=false;
   const vis=el=>el&&el.offsetParent!==null&&el.getBoundingClientRect().width>0, tgt=[$("#cartbtn"),document.querySelector('#btm a[href="#cart"]')].find(vis);
   const host=lastTap&&lastTap.closest&&lastTap.closest(".prod,.qvbox,.loose,.panel,.modal .box"), im=host&&host.querySelector("img");
-  const pad=!rmo&&lastTap&&lastTap.closest&&lastTap.closest(".prod .padd"), wait=pad?720:0; if(pad){ pad.classList.add("adding"); clearTimeout(pad._at); pad._at=setTimeout(()=>pad.classList.remove("adding"),wait+3500) }
+  const pad=!rmo&&lastTap&&lastTap.closest&&lastTap.closest(".prod .padd"), wait=pad?240:0; if(pad){ pad.classList.add("adding"); clearTimeout(pad._at); pad._at=setTimeout(()=>pad.classList.remove("adding"),wait+3500) }
   if(!rmo&&tgt&&im&&vis(im)){ flew=true; setTimeout(()=>{ const a=im.getBoundingClientRect(), b=tgt.getBoundingClientRect(), f=document.createElement("img"); f.src=im.currentSrc||im.src; f.alt=""; f.className="flyimg";
     const w=Math.min(90,a.width), h=w*(a.height/a.width||1.4); f.style.cssText=`left:${a.left+a.width/2-w/2}px;top:${a.top+a.height/2-h/2}px;width:${w}px;height:${h}px`; document.body.appendChild(f);
     const dx=b.left+b.width/2-(a.left+a.width/2), dy=b.top+b.height/2-(a.top+a.height/2);
-    const an=f.animate([{transform:"translate3d(0,0,0) scale(1)",opacity:1},{transform:`translate3d(${dx*.35}px,${dy*.35-70}px,0) scale(.78)`,opacity:1,offset:.4},{transform:`translate3d(${dx*.75}px,${dy*.75-30}px,0) scale(.45)`,opacity:.95,offset:.75},{transform:`translate3d(${dx}px,${dy}px,0) scale(.16)`,opacity:.35}],{duration:820,easing:"cubic-bezier(.45,.05,.35,1)"});
-    let done=false; const fin=()=>{ if(done) return; done=true; f.remove(); const cb=tgt; if(cb){ cb.classList.remove("wig"); void cb.offsetWidth; cb.classList.add("wig"); setTimeout(()=>cb.classList.remove("wig"),1200) } else tgt.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:260,easing:"ease-out"}); if(useCd){ if(rmo) cdOpen(p&&p.id); else setTimeout(()=>cdOpen(p&&p.id,340),960) } };
-    an.onfinish=fin; setTimeout(fin,1100) },wait) }
+    const an=f.animate([{transform:"translate3d(0,0,0) scale(1)",opacity:1},{transform:`translate3d(${dx*.35}px,${dy*.35-70}px,0) scale(.78)`,opacity:1,offset:.4},{transform:`translate3d(${dx*.75}px,${dy*.75-30}px,0) scale(.45)`,opacity:.95,offset:.75},{transform:`translate3d(${dx}px,${dy}px,0) scale(.16)`,opacity:.35}],{duration:560,easing:"cubic-bezier(.45,.05,.35,1)"});
+    let done=false; const fin=()=>{ if(done) return; done=true; f.remove(); const cb=tgt; if(cb){ cb.classList.remove("wig"); void cb.offsetWidth; cb.classList.add("wig"); setTimeout(()=>cb.classList.remove("wig"),1200) } else tgt.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:260,easing:"ease-out"}); if(useCd){ if(rmo) cdOpen(p&&p.id); else setTimeout(()=>cdOpen(p&&p.id),90) } };
+    an.onfinish=fin; setTimeout(fin,760) },wait) }
   /* v142 改善方面 15：先看到商品飞进购物车，再滑出购物车 */
   if(useCd){ if(!flew) cdOpen(p&&p.id); return }
   let c=document.getElementById("addok"); if(!c){ c=document.createElement("div"); c.id="addok"; c.setAttribute("role","status"); c.setAttribute("aria-live","polite"); document.body.appendChild(c) }
@@ -7871,7 +7913,13 @@ document.addEventListener("submit",e=>{
     const plan="svc-deck";
     add(plan,{format:rad("b-format"),use:rad("b-use"),level:rad("b-level"),budget:rad("b-budget"),style:rad("b-style"),want:val("b-want"),must:val("b-must"),note:val("b-note"),list:val("b-list").slice(0,3000),contact:val("b-contact"),handle:val("b-handle"),files:ui.files.slice()});
     ui.files=[]; ui.bstep=1; return go("cart") }
-  if(e.target.id==="checkout"){ const _g=cgrp(), _rest=cart.filter(c=>cgOf(c)!==_g); cart=cart.filter(c=>cgOf(c)===_g); try{
+  if(e.target.id==="checkout"){ /* 2026-12-24 没填的用网站自己的中英文提示，标红并滑过去 */
+    { const fm=e.target; fm.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad")); const bad=[...fm.querySelectorAll("input,select,textarea")].filter(x=>x.id!=="c-agree"&&x.willValidate&&!x.checkValidity());
+      if(bad.length){ bad.forEach(x=>x.classList.add("bad")); const f=bad[0]; f.scrollIntoView({block:"center",behavior:"smooth"}); setTimeout(()=>{ try{ f.focus({preventScroll:true}) }catch(_){} },350);
+        const nm=bad.map(x=>{ const l=x.closest("label"); const t=l?(l.querySelector("span:not(.lgp *)")||l).innerText:""; return (t||"").split("\n")[0].trim() }).filter(Boolean).slice(0,4).join(isEN()?", ":"、");
+        const bad1=bad.find(x=>x.value&&x.validity&&x.validity.patternMismatch);
+        return toast(bad1&&!bad.some(x=>!x.value)?(isEN()?"Please check the format: ":"请检查格式：")+nm:(isEN()?"Please fill in: ":"请填写：")+nm) } }
+    const _g=cgrp(), _rest=cart.filter(c=>cgOf(c)!==_g); cart=cart.filter(c=>cgOf(c)===_g); try{
     if(!(document.getElementById("c-agree")||{}).checked) return toast(isEN()?"Please tick that you agree to the terms and privacy notice":"请先勾选同意条款与细则和隐私声明");
     if(window.HOLO_SB&&uid==="guest"){ const keep={}; e.target.querySelectorAll("input,select,textarea").forEach(x=>{ if(x.id) keep[x.id]=(x.type==="checkbox"||x.type==="radio")?{c:x.checked}:x.value }); try{ sessionStorage.setItem("resumeCo",JSON.stringify(keep)) }catch(_){}
       toast(isEN()?"Placing your order as a guest…":"正在用访客身份下单…"); HOLO_AUTH.anon().then(ok=>{ if(!ok){ try{ sessionStorage.removeItem("resumeCo") }catch(_){} HOLO_AUTH.open(); toast(isEN()?"Guest checkout isn't available yet. Please sign in.":"访客下单暂时不能用，请先登录") } }); return }
@@ -8429,7 +8477,7 @@ V.box=()=>{ hbLoad(); const c=HB.cfg||{}, g=!signedIn();
   return `${hbTop()}${intro}${g?`<section class="hbgate"><img src="av/fawn.webp" alt="" width="72" height="72"><div><h2>${B("登录会员才能开盒","Sign in to open boxes")}</h2><p>${B(`登录并确认已满 18 岁，就送 ${c.welcome||30} 幻鹿币迎新礼。`,`Sign in and confirm you are 18+ to get ${c.welcome||30} welcome coins.`)}</p><button type="button" class="hbgo" data-hblogin="1">${B("登录 / 注册","Sign in / Register")}</button></div></section>`:HB.me&&!HB.me.age?hbGate():""}
    <h2 class="hbh2">${B("会员免费盲盒","Free member boxes")}<small>${B("只用幻鹿币，不花钱","Holo Coins only, no purchase")}</small></h2>${body}
    <h2 class="hbh2">${B("付费盲盒系列","Paid box series")}<small>${B("准备中","Coming later")}</small></h2><div class="hbempty sm"><p>${B("付费系列开放前，会先公布每一箱的全部商品清单、数量和保底内容。","Before paid series open we will publish every item, quantity and guaranteed content for each box.")}</p></div>
-   <h2 class="hbh2">${B("幻鹿币怎么拿","How to get Holo Coins")}</h2><ul class="hbearn"><li>${B(`第一次进入盲盒大厅：${c.welcome||0} 币`,`First visit to the box hall: ${c.welcome||0}`)}</li><li>${B(`每日签到：${c.ci||0} 币`,`Daily check-in: ${c.ci||0}`)}</li><li>${B(`晒卡墙审核公开：${c.wall||0} 币`,`Pull wall post approved: ${c.wall||0}`)}</li><li>${B("免费盲盒开到的东西不想要，可以换回幻鹿币","Return free box items you don't want for coins")}</li></ul>
+   <h2 class="hbh2">${B("幻鹿币怎么拿","How to get Holo Coins")}</h2><ul class="hbearn"><li>${B(`第一次进入盲盒大厅：${c.welcome??"—"} 币`,`First visit to the box hall: ${c.welcome??"—"}`)}</li><li>${B(`每日签到：${c.ci??"—"} 币`,`Daily check-in: ${c.ci??"—"}`)}</li><li>${B(`晒卡墙审核公开：${c.wall??"—"} 币`,`Pull wall post approved: ${c.wall??"—"}`)}</li><li>${B("免费盲盒开到的东西不想要，可以换回幻鹿币","Return free box items you don't want for coins")}</li></ul>
    ${hbFoot()}` };
 const hbFoot=()=>`<footer class="hbfoot"><p>${B("经营者：ARROKOTH PARTNERSHIP（SSM：202603312891 / 003912333-M）。只限 18 岁以上会员。幻鹿币是会员免费回馈，不出售、不能提现、不能转让。每盒商品 100% 正版。","Operated by ARROKOTH PARTNERSHIP (SSM: 202603312891 / 003912333-M). Members aged 18+ only. Holo Coins are a member reward: never sold, no cash-out, no transfer. Every item is 100% authentic.")}</p></footer>`;
 V.boxvault=()=>{ hbLoad(); if(!signedIn()) return hbTop()+`<section class="hbgate"><div><h2>${B("登录后看你获得的商品","Sign in to see your prizes")}</h2><button type="button" class="hbgo" data-hblogin="1">${B("登录 / 注册","Sign in / Register")}</button></div></section>`;
@@ -8528,10 +8576,14 @@ V.box=()=>{ hbLoad(); const c=HB.cfg||{}, g=!signedIn(), ch=route==="boxfree"?"m
   const gate=g?`<section class="hbgate"><img src="av/fawn.webp" alt="" width="72" height="72"><div><h2>${B("登录会员才能开盒","Sign in to open boxes")}</h2><p>${B(`登录并确认已满 18 岁，就送 ${c.welcome||30} 幻鹿币迎新礼。`,`Sign in and confirm you are 18+ to get ${c.welcome||30} welcome Holo Coins.`)}</p><button type="button" class="hbgo" data-hblogin="1">${B("登录 / 注册","Sign in / Register")}</button></div></section>`:HB.me&&!HB.me.age?hbGate():"";
   const paid=`<h2 class="hbh2">${B("幻鹿森盲盒","Holofen Blind Box")}<small>${B("付费正版盲盒 · 1 幻鹿森币 = RM 1","Paid · 1 HoloFen Coin = RM 1")}</small></h2>${loading||(PL.length?hbCar(PL):c.paid_on?empty(B("这个筛选下暂时没有盒子。","No boxes match this filter yet.")):`<div class="hbempty sm"><p>${B("付费系列准备中。开放前会先公布每一箱的全部商品清单、数量和尾箱赠礼。","Paid series are coming. Before they open we'll publish every item, quantity and last-box bonus for each box.")}</p></div>`)}`;
   const free=`<h2 class="hbh2">${B("会员盲盒","Member Blind Box")}<small>${B("只用免费幻鹿币，不花钱","Free Holo Coins only, no purchase")}</small></h2>${loading||(L.length?`${hbCar(L)}${hbPulls(L)}`:f?empty(B("这个筛选下暂时没有盒子。","No boxes match this filter yet.")):`<div class="hbempty"><img src="av/fawn.webp" alt="" width="64" height="64"><p>${B("会员盲盒正在准备中，开放后会在这里看到全部奖品和数量。","Member boxes are being prepared. When they open you'll see every prize and quantity here.")}</p></div>`)}
-   <h2 class="hbh2">${B("幻鹿币怎么拿","How to get Holo Coins")}</h2><ul class="hbearn"><li>${B(`第一次进入幻鹿森盲盒：${c.welcome||0} 幻鹿币`,`First visit: ${c.welcome||0} Holo Coins`)}</li><li>${B(`每日签到：${c.ci||0} 幻鹿币`,`Daily check-in: ${c.ci||0} Holo Coins`)}</li><li>${B(`晒卡墙审核公开：${c.wall||0} 幻鹿币`,`Pull wall post approved: ${c.wall||0} Holo Coins`)}</li><li>${B("会员盲盒开到的东西不想要，可以换回幻鹿币","Return member box items you don't want for Holo Coins")}</li></ul>`;
+   <h2 class="hbh2">${B("幻鹿币怎么拿","How to get Holo Coins")}</h2><ul class="hbearn"><li>${B(`第一次进入幻鹿森盲盒：${c.welcome??"—"} 幻鹿币`,`First visit: ${c.welcome??"—"} Holo Coins`)}</li><li>${B(`每日签到：${c.ci??"—"} 幻鹿币`,`Daily check-in: ${c.ci??"—"} Holo Coins`)}</li><li>${B(`晒卡墙审核公开：${c.wall??"—"} 幻鹿币`,`Pull wall post approved: ${c.wall??"—"} Holo Coins`)}</li><li>${B("会员盲盒开到的东西不想要，可以换回幻鹿币","Return member box items you don't want for Holo Coins")}</li></ul>`;
   const claw=`<a class="bxclawcard" href="#boxclaw">${BXI.claw}<span><b>${B("夹娃娃","Claw Machine")}</b><small>${B("用幻鹿币或免费次数玩，奖品和中奖率都公开","Play with Holo Coins or free plays; prizes and odds are shown")}</small></span>${BXI.chev}</a>`;
   const gift=g&&(c.welcome||0)>0?`<button type="button" class="bxgift" data-hblogin="1"><span aria-hidden="true">🎁</span>${B(`${c.welcome} 个幻鹿币迎新礼`,`${c.welcome} welcome Holo Coins`)}</button>`:"";
-  return (ch==="all"?hero:"")+gate+(ch==="member"?free:ch==="paid"?paid:paid+free+claw)+gift };
+  /* 2026-12-24 店主：大厅只放已经开放的部分，「准备中」的先藏起来（付费盲盒、没上架的会员盲盒、没开的夹娃娃）；开放后自动出现 */
+  const cr=typeof curRound==="function"?curRound():null, clawOK=!!(LUCKY.on&&cr&&(cr.machines||[]).length), paidOK=!!(loading||PL.length||c.paid_on), freeOK=!!(loading||L.length||f), earnI=free.indexOf('<h2 class="hbh2">'+B("幻鹿币怎么拿","How to get Holo Coins")), earn=earnI>0?free.slice(earnI):"";
+  const lobby=(!paidOK&&!freeOK&&!clawOK?`<p class="bxsoon">${B("盲盒正在准备中，开放后会在这里通知。","Blind boxes are being prepared. They will appear here when open.")}</p>`:"")+(paidOK?paid:"")+(freeOK?free:earn)+(clawOK?claw:"");
+  /* 2026-12-24：右下角浮动「迎新礼」按钮跟上面的登录框重复，又会盖住文字，拿掉 */
+  return (ch==="all"?hero:"")+gate+(ch==="member"?free:ch==="paid"?paid:lobby) };
 /* v163 第32期：大厅卡片（奶油白展柜卡，点进去看详情）、近期开出、详情页（说明卡 + 1–4 等实物奖品墙 + 重要须知 + 胡桃棕吸底购买栏） */
 function hbCar(L){ return `<div class="hbgrid c3d">${L.map(hbCard).join("")}</div>${L.length>1?`<div class="hbdots" aria-hidden="true">${L.map((_,i)=>`<i data-hbdot="${i}"${i?"":' class="on"'}></i>`).join("")}</div>`:""}` }
 function hbCard(p){ const L=HB.prizes[p.id]||[], th=HBT[p.theme]||HBT.theme1_sky, live=p.status==="live", pct=p.total?Math.round(p.remaining/p.total*100):0, lo=L.find(z=>z.tier==="lastone"), top=L.filter(z=>z.tier==="t1"), img=(top.find(z=>z.img)||lo||{}).img;
@@ -8601,7 +8653,7 @@ V.boxme=()=>{ hbLoad(); const s=signedIn(), m=s?member(uid):null, k=m?bxTierKey(
    ${it("priv",BXI.me,"隐私政策","Privacy Policy","#privacy")}
    ${it("co",BXI.gift,"运营公司信息","Company Info",null,`<dl class="bxkv"><div><dt>${B("经营者","Operator")}</dt><dd>ARROKOTH PARTNERSHIP</dd></div><div><dt>SSM</dt><dd>202603312891 (003912333-M)</dd></div><div><dt>${B("电邮","Email")}</dt><dd>holofenn@gmail.com</dd></div></dl>`)}
   </section>`;
-  const soc=`<section class="bxsoc"><p>${B("关注我们的社交媒体，获取新品发售与独家福利信息！","Follow us for new releases and member perks!")}</p><div class="bxsl"><a href="https://instagram.com/holofen" target="_blank" rel="noopener">Instagram @holofen</a><a href="https://www.facebook.com/share/14yoksfBLKP/" target="_blank" rel="noopener">Facebook</a><a href="mailto:holofenn@gmail.com">Email</a></div><button type="button" class="bxlang lg" data-bxlang="1"><span>Language</span><span class="${lang==="zh"?"on":""}">中</span><span class="${lang==="en"?"on":""}">EN</span></button></section>`;
+  const soc=`<section class="bxsoc"><p>${B("关注我们的社交媒体，获取新品发售与独家福利信息！","Follow us for new releases and member perks!")}</p><div class="bxsl"><a href="https://instagram.com/holofen" target="_blank" rel="noopener">Instagram @holofen</a><a href="https://www.facebook.com/share/14yoksfBLKP/" target="_blank" rel="noopener">Facebook</a><a href="mailto:holofenn@gmail.com">Email</a></div></section>`;
   return `<h1 class="sr-only">${B("我的页面","My Page")}</h1>${head}${tier}${bar}${list}${soc}` };
 var V0BOXME=V.boxme;
 BXR.forEach(r=>{ const f=V[r]; V[r]=()=>bxShell(f(),{ch:r==="box"||r==="boxfree"||r==="boxclaw",flt:r==="box"||r==="boxfree"}) });
@@ -8924,7 +8976,7 @@ const shZones=()=>SHIPCFG.m.filter(x=>x.k!=="pickup");
 function normShipCfg(d){ d=d&&typeof d==="object"?d:{}; const z={}, seen=new Set(), m=[];
   arr(d.m).forEach(x=>{ if(!x||typeof x!=="object") return; const k=String(x.k||""); if(!/^[a-z0-9]{1,10}$/.test(k)||k==="cn"||seen.has(k)) return; const df=SHIPDEF.find(y=>y.k===k); if(!df&&m.filter(y=>!SHIPDEF.some(q=>q.k===y.k)).length>=12) return; seen.add(k);
     m.push({k,n:cleanTxt(x.n,30)||(df?df.n:"寄送"),en:cleanTxt(x.en,40)||(df?df.en:"Delivery"),cc:k==="pickup"?"my":SHCC.some(c=>c[0]===x.cc)?x.cc:(df?df.cc:"my"),on:x.on!==false,cus:!df}) });
-  SHIPDEF.forEach(df=>{ if(!seen.has(df.k)) m.push({k:df.k,n:df.n,en:df.en,cc:df.cc,on:true,cus:false}) });
+  SHIPDEF.forEach(df=>{ if(!seen.has(df.k)) m.push({k:df.k,n:df.n,en:df.en,cc:df.cc,on:df.k!=="pickup",cus:false}) }); /* 2026-12-24 店主：自取默认关，要用可在 设置 › 运费 打开 */
   m.forEach(x=>{ if(x.k==="pickup") return; const s=(d.z&&d.z[x.k])||{}, df=SHIPDEF.find(y=>y.k===x.k);
     let br=arr(s.br).map(b=>[Math.round(num(arr(b)[0])),r2(num(arr(b)[1]))]).filter(b=>b[0]>0&&b[0]<=100000&&b[1]>=0).sort((a,b)=>a[0]-b[0]).slice(0,20);
     if(!br.length) br=[[1000,df?df.fee:0]]; const fr=s.free==null?(df?df.free:0):num(s.free), ex=num(s.ex), st=num(s.st);
@@ -9229,4 +9281,39 @@ document.addEventListener("pointerdown",function(e){ var b=e.target&&e.target.cl
     var L=document.querySelectorAll("main *,footer *,nav.btm a>span"); for(var i=0;i<L.length;i++){ var e=L[i]; if(e.dataset.f12||e.closest("svg")) continue; var hasT=false; for(var n=e.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.textContent.trim()){ hasT=true; break } } if(!hasT) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95){ e.style.setProperty("font-size","12px","important"); e.dataset.f12="1" } } }
   function q(){ if(!t) t=setTimeout(run,150) }
   addEventListener("load",function(){ run(); var v=document.getElementById("view"); if(v) new MutationObserver(q).observe(v,{childList:true,subtree:true}); var b=document.getElementById("btm"); if(b) new MutationObserver(q).observe(b,{childList:true}) }); addEventListener("resize",q) })();
+</script>
+<script>
+/* 2026-12-24 店主全站检查后修改 */
+(function(){
+  /* 1. 弹窗（商品、卡片、客服）打开时记一笔历史，按手机返回键先关弹窗 */
+  var pushed=false, skip=false, R0=render;
+  var isOpen=function(){ return !!(ui.pid||ui.mid||ui.cid||ui.kf) };
+  render=function(){ var r=R0.apply(this,arguments); try{ var o=isOpen()&&route!=="admin";
+    if(o&&!pushed){ history.pushState({hfm:1},"",location.href); pushed=true }
+    else if(!o&&pushed){ pushed=false; if(history.state&&history.state.hfm){ skip=true; history.back() } } }catch(e){} return r };
+  addEventListener("popstate",function(e){ if(skip){ skip=false; return } if(pushed&&!(e.state&&e.state.hfm)){ pushed=false; ui.pid=null; ui.mid=null; ui.cid=null; ui.kf=false; R0() } });
+  /* 12. 旧网址 #howto 导到情报「怎么玩」 */
+  function howto(){ if(location.hash==="#howto"){ ui.ncat="learn"; location.replace("#news") } }
+  addEventListener("hashchange",howto); howto();
+  /* 3. 填了就去掉红框 */
+  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ var x=e.target; if(x.classList&&x.classList.contains("bad")&&x.checkValidity()) x.classList.remove("bad") },true) });
+  /* 8. 登录窗推荐码提示只显示当前语言 */
+  function ph(){ var i=document.getElementById("lgref"); if(i) i.placeholder=document.documentElement.dataset.lang==="en"?"Referral code (optional)":"朋友或活动推荐码（选填）" }
+  new MutationObserver(ph).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]}); ph();
+  /* 16. 手机页脚分组折叠 */
+  document.addEventListener("click",function(e){ var h=e.target.closest&&e.target.closest("body>footer .fcols>nav>h3"); if(!h||!matchMedia("(max-width:640px)").matches) return; var n=h.parentElement; n.classList.toggle("fo"); h.setAttribute("aria-expanded",n.classList.contains("fo")) });
+  /* 17. 手机结账底栏：应付 + 提交订单（真按钮在画面里时藏起来） */
+  var bar=document.createElement("div"); bar.id="cobar"; bar.hidden=true; document.body.appendChild(bar);
+  var io=null;
+  function cob(){ var f=document.getElementById("checkout"), mob=matchMedia("(max-width:640px)").matches; if(!f||!mob||route!=="cart"){ bar.hidden=true; if(io){ io.disconnect(); io=null } return }
+    var tot=[].slice.call(document.querySelectorAll("#view b.price")).find(function(b){ var l=b.previousElementSibling; return l&&/应付|现在付|Total|Pay now/.test(l.innerText) });
+    var sb=f.querySelector('button[type="submit"]'); if(!sb||!tot){ bar.hidden=true; return }
+    var lab=tot.previousElementSibling.innerText, v=tot.cloneNode(true); [].slice.call(v.querySelectorAll("s")).forEach(function(x){ x.remove() });
+    bar.innerHTML='<div><small>'+lab+'</small><b>'+v.innerText.trim()+'</b></div><button type="button" class="pri" data-cosub="1">'+sb.innerText.trim()+'</button>';
+    if(io) io.disconnect(); io=new IntersectionObserver(function(es){ bar.hidden=es[0].isIntersecting }); io.observe(sb) }
+  bar.addEventListener("click",function(e){ if(!e.target.closest("[data-cosub]")) return; var f=document.getElementById("checkout"); if(f){ if(f.requestSubmit) f.requestSubmit(); else f.querySelector('button[type="submit"]').click() } });
+  var t=null; function q(){ clearTimeout(t); t=setTimeout(cob,150) }
+  function obs(){ var v=document.getElementById("view"); if(v) new MutationObserver(q).observe(v,{childList:true,subtree:true}); q() }
+  if(document.readyState==="complete") obs(); else addEventListener("load",obs); addEventListener("hashchange",q); addEventListener("resize",q);
+})();
 </script>
