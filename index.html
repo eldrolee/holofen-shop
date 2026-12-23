@@ -1297,7 +1297,8 @@ header.bar::after{margin-top:8px}
 @media (min-width:641px){.bar:not(.adm) nav.tabs{flex:1 1 auto;justify-content:center;gap:4px}.bar:not(.adm) nav.tabs a{padding:8px 12px}.bar.stack:not(.adm) nav.tabs{justify-content:center;gap:6px}.bar.stack:not(.adm) nav.tabs a{padding:8px 12px}}
 
 /* 导航不用中英叠放（叠放会按较长的英文留空，间距不均）：只显示当前语言 */
-/* 2026-12-22 店主：中英文排版要一样。顶部导航也叠在同一格（取两种语言较宽的），切换语言时导航不会一个一行、一个两行 */
+/* 2026-12-23 店主：中文导航按中文自己的宽度排（叠在英文宽度里会间距不均）；一行/两行的决定由 fitBar 两种语言一起量 */
+html[data-lang="zh"] nav.tabs .lgp>:not(.lpz),html[data-lang="en"] nav.tabs .lgp>.lpz{display:none}
 
 /* 3.3① 右上角：统一细线条图标（客服、个人中心、收藏、购物车），数字用小角标 */
 .bar:not(.adm) .hicon{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;min-height:42px;padding:0!important;border-radius:50%!important;border:0!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;flex:none;transform:none}
@@ -4090,6 +4091,15 @@ html[data-lang="en"] .backbtn .en{display:inline!important}
 .lgp.lpc>.lpz{display:block}
 /* 2026-12-22 电脑顶部导航：英文和中文同字号同粗细 */
 html[data-lang="en"] .bar:not(.adm) nav.tabs a .lgp>i,html[data-lang="en"] .bar:not(.adm) nav.tabs a i{font-size:1em!important;font-weight:inherit}
+/* 2026-12-23 店主：所有右上角关闭叉统一：圆形 38px，叉 18px 正中间 */
+:is(button.qvx,button.cdx,button.gx,button.bxdrx,button.x[data-hbx],button.x[data-lgclose],button[data-close][aria-label],button[data-aclose],button[data-rkx],button[data-udx]){box-sizing:border-box;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;line-height:0!important;font-size:0;flex:none;text-align:center}
+:is(button.qvx,button.cdx,button.gx,button.bxdrx,button.x[data-hbx],button.x[data-lgclose],button[data-close][aria-label],button[data-aclose],button[data-rkx],button[data-udx])>svg{display:block;width:18px!important;height:18px!important;margin:0!important;flex:none}
+/* 2026-12-23 店主：中文导航跟英文一样从 logo 后面开始排，不再置中漂移 */
+.bar:not(.adm) nav.tabs{justify-content:flex-start!important}
+/* 2026-12-23 店主：首页 hero 标题和说明中英文占同样高度（叠层），商店按钮和三个入口在两种语言位置一样 */
+html[data-lang] .hero h1.tag .lgp>*{display:block!important}
+html[data-lang] .hero h1.tag .lgp>span.lpz>*{display:inline!important}
+html[data-lang] .hero h1.tag .lgp>*{align-self:center}
 /* 第37期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
@@ -6554,6 +6564,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v167.3","2026-12-23",["电脑顶部导航中文和英文一样从 logo 后面开始排，切换语言不会左右漂移","首页标题和说明中英文占同样高度，商店按钮和行情、图鉴、代组三个入口切换语言时位置不动","所有弹窗和单卡页右上角关闭叉统一：圆形 38px，叉 18px 放正中间"]],
  ["v167.2","2026-12-22",["中英文统一标准：新检查工具逐页对比中文和英文的字号、粗细、颜色、字体（含弹窗、购物车、登录、单卡和系列页）","英文小字（商品标签、图鉴标签、签到日、全部系列）和中文一样至少 12px","英文太长不再被硬切，和中文一样用「…」截断","首页副标题英文颜色和中文一样","电脑顶部导航英文和中文同字号同粗细；平板宽度中英文用同一种排版（不会一个一行、一个两行）"]],
  ["v167.1","2026-12-22",["店主：「待店主确认」不给顾客看。前台拿掉全部待确认标签（晒卡说明、会员活动、常见问题送达时间、比赛卡组、条款准证、商品内容待核对）","后台订单页「今天要办」下面加「等你确认」：收款户口、运费金额、WhatsApp 号码、商品内容、晒卡审核时间、准证、律师、日文价格来源、比赛日期"]],
  ["v167","2026-12-22",["第37期：英文版和中文版同一套设计（标题字体、字号、颜色一致），逐页检查","手机图鉴和商店的系列标志块放大，系列名一行放得下","代组页重做：三步流程、8 段进度条可点回前题、大选项卡、你会拿到什么清单（电脑和手机）","运费按商品算：西马散包 RM5 / 1 盒 RM8 / 2 盒 RM10，满 RM500 免运；东马和新加坡另计、不免运；后台 设置 › 运费 可改","只寄西马、东马和新加坡，全站拿掉中国；配送说明补齐寄出时间、追踪、关税和退换，不再有暂定"]],
