@@ -3924,12 +3924,14 @@ nav.sub>a{flex:none!important}
 .ctab .crm2{display:none;margin-top:6px;white-space:nowrap;padding:4px 12px;min-height:30px;font-size:12.5px}
 /* 36-11 会员积分进度条：渐变 + 流光，进场从左长出来 */
 .bar2{height:12px!important;background:linear-gradient(180deg,#ECE6D8,#F6F2E9)!important;box-shadow:inset 0 1px 2px rgba(30,52,63,.12);overflow:hidden;position:relative}
-.bar2 i{position:relative;min-width:12px;border-radius:99px;background:linear-gradient(90deg,#8FDCC0 0%,#2BA59A 38%,#16807F 62%,#E5B55C 100%)!important;background-size:200% 100%!important;box-shadow:0 0 12px rgba(22,128,127,.45);transform-origin:left;animation:bar2In 1.1s cubic-bezier(.2,.8,.2,1) both,bar2Flow 4s linear 1.1s infinite}
-.bar2 i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,transparent 0 35%,rgba(255,255,255,.6) 50%,transparent 65% 100%);background-size:220% 100%;animation:bar2Shine 2.6s ease-in-out infinite}
+/* 2026-12-25 店主：亮面放慢、不能闪到一半卡住。渐变和亮面都只用 transform 移动（显卡合成，不重画），亮面从左边外面滑到右边外面才停 */
+.bar2 i{position:relative;min-width:12px;border-radius:99px;overflow:hidden;isolation:isolate;background:#2BA59A!important;box-shadow:0 0 12px rgba(22,128,127,.45);transform-origin:left;animation:bar2In 1.1s cubic-bezier(.2,.8,.2,1) both}
+.bar2 i::before{content:"";position:absolute;inset:0 auto 0 0;width:200%;background:linear-gradient(90deg,#8FDCC0 0%,#2BA59A 12.5%,#16807F 25%,#E5B55C 37.5%,#8FDCC0 50%,#2BA59A 62.5%,#16807F 75%,#E5B55C 87.5%,#8FDCC0 100%);will-change:transform;animation:bar2Flow 12s linear infinite}
+.bar2 i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 15%,rgba(255,255,255,.18) 32%,rgba(255,255,255,.6) 50%,rgba(255,255,255,.18) 68%,transparent 85%);transform:translateX(-101%);will-change:transform;animation:bar2Shine 6s linear 1.1s infinite}
 @keyframes bar2In{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes bar2Flow{from{background-position:0 0}to{background-position:-200% 0}}
-@keyframes bar2Shine{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
-@media (prefers-reduced-motion:reduce){.bar2 i,.bar2 i::after{animation:none}}
+@keyframes bar2Flow{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes bar2Shine{0%{transform:translateX(-101%);animation-timing-function:cubic-bezier(.4,.1,.6,.9)}65%,100%{transform:translateX(101%)}}
+@media (prefers-reduced-motion:reduce){.bar2 i,.bar2 i::before,.bar2 i::after{animation:none}}
 /* 36-12 手机也有树叶背景：手机版自己的排法（叶子少一些、小一些、慢一些，角落色块小一点淡一点） */
 @media (max-width:640px){
  .bgleaf.v77{display:block!important}
@@ -6843,6 +6845,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v168.7","2026-12-25",["会员中心等级进度条：亮面放慢，从头滑到尾才停，不再闪到一半卡住；渐变色流动接得上，没有断开的边"]],
  ["v168.6","2026-12-25",["手机顶栏：logo 图案和 Holofen 名字放大，右边按钮按剩下的空间重新排","手机收藏键和里面的爱心再放大 15%"]],
  ["v168.5","2026-12-25",["电脑顶栏：七个菜单靠近，logo 往右靠近菜单，右边一排再往右靠；没有「店主后台」的顾客由汇率键补上那个位置","顶栏整排在网站最上边和彩色线正中间","收藏、购物车、会员的图案和可点范围放大，比客服、音乐、语言、汇率大（电脑和手机一样）"]],
  ["v168.4","2026-12-25",["电脑顶栏顺序不变，logo 靠左、幻鹿森盲盒靠右，中间不留空位；客服、音乐、语言、汇率、店主后台、收藏、购物车、会员、盲盒都放宽，更好点","顶栏间距按画面宽度自动算，中文和英文右边按钮在同一位置，菜单也占满中间","英文菜单大小写统一（Decks & Building、About Us）；缩小窗口时选中的菜单字不再变大"]],
