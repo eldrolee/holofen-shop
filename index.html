@@ -4297,6 +4297,23 @@ html:not([data-lang="en"]) .bxlogo b,html:not([data-lang="en"]) .bxlogo b *{whit
 @media(min-width:1600px){.bar.roomy:not(.adm)>.wrap>.bxgo{padding-inline:20px}}
 .bar.bar:not(.adm)>.wrap>.bxgo{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)!important}
 .bar.bar:not(.adm)>.wrap>:is(.hicon,.lang,.hcur,.ownbtn){transition:background-color .15s,border-color .15s,transform .15s!important}
+/* 2026-12-25 店主：菜单靠近、logo 靠近菜单；整排在最上边和彩色线正中间；收藏、购物车、会员比其他按钮大（电脑和手机） */
+@media(min-width:641px){
+ header.bar.bar.bar:not(.adm){padding-top:4px!important}
+ header.bar.bar:not(.adm)::after{margin-top:4px!important}
+ .bar.bar.bar:not(.stack):not(.adm)>.wrap>#brand{margin-left:var(--bl,0px)!important}
+ .bar.bar.bar.bar.bar:not(.adm)>.wrap>:is(.lang,.hcur,.ownbtn){margin-inline:calc(var(--x)*.35)!important}
+ .bar.bar.bar:not(.adm)>.wrap>.bxgo{margin-left:calc(var(--x)*.35)!important}
+ .bar.bar.bar.bar.bar:not(.adm)>.wrap>:is(.wishbtn,.cartbtn){width:calc(26px + var(--x))!important;height:54px!important}
+ .bar.bar.bar.bar.bar:not(.adm)>.wrap>:is(.loginbtn,.mebtn,.loginbtn:has(.av)){width:calc(34px + var(--x))!important;height:54px!important}
+ .bar.bar.bar:not(.adm)>.wrap>:is(#wishbtn,#cartbtn,#loginbtn,#mebtn)>svg{width:29px!important;height:29px!important}
+ .bar.bar.bar:not(.adm)>.wrap>#loginbtn .av{width:34px;height:34px;font-size:15px}
+}
+@media(max-width:640px){
+ .bar.bar.bar:not(.adm)>.wrap>:is(#wishbtn,#cartbtn,#loginbtn,#mebtn)>svg{width:28px!important;height:28px!important}
+ .bar.bar.bar.bar:not(.adm)>.wrap>:is(.wishbtn,.cartbtn,.loginbtn){height:52px!important;width:44px!important;flex-basis:44px!important;border-radius:14px!important}
+ .bar.bar.bar:not(.adm)>.wrap>#loginbtn .av{width:32px;height:32px;font-size:14px}
+}
 /* 第37期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
@@ -5410,7 +5427,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closes
 (function(){ function fitBar(){ const bar=document.getElementById("bar"), t=document.getElementById("tabs"); if(!bar||!t) return;
   /* 2026-11-19 用户规则：手机上 Holofen 字标不能被挤掉。字标不缩，放不下就依次收紧右边按钮 */
   bar.classList.remove("pt1","pt2","pt3","pt4");
-  bar.classList.remove("roomy"); { const w=bar.querySelector(".wrap"); if(w) ["--x","--tz","--te"].forEach(p=>w.style.removeProperty(p)) }
+  bar.classList.remove("roomy"); { const w=bar.querySelector(".wrap"); if(w) ["--x","--tz","--te","--bl"].forEach(p=>w.style.removeProperty(p)) }
   if(innerWidth<641&&!bar.classList.contains("adm")){ bar.classList.remove("stack","tight"); const br=bar.querySelector(".brand"); if(!br) return;
     const clip=()=>br.scrollWidth>br.clientWidth+1||bar.querySelector(".wrap").scrollWidth>bar.querySelector(".wrap").clientWidth+1;
     for(const c of ["pt1","pt2","pt3","pt4"]){ if(!clip()) break; bar.classList.add(c) } return }
@@ -5429,13 +5446,15 @@ document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closes
     /* 量的时候先当没有选中的一项（选中是粗体），每一页的按钮位置才会一样 */
     const onA=t.querySelector("a.on"); if(onA) onA.classList.remove("on");
     /* 按钮太窄就先缩短汇率和后台按钮，再不够才换两行 */
-    for(let g=0;g<5&&as.length&&br;g++){ const two=t.getBoundingClientRect().top>br.getBoundingClientRect().bottom-4, P=two?12:8, max=innerWidth>=2200?50:innerWidth>=1700?40:36, cap=Math.max(30,Math.round(innerWidth*.0235));
+    for(let g=0;g<5&&as.length&&br;g++){ const two=t.getBoundingClientRect().top>br.getBoundingClientRect().bottom-4, P=two?12:7, max=innerWidth>=2200?50:innerWidth>=1700?40:36, cz=innerWidth>=2200?24:innerWidth>=1700?18:14, ce=innerWidth>=2200?20:innerWidth>=1700?14:10;
       const free=()=>both(()=>lf()-(two?br:as[as.length-1]).getBoundingClientRect().right-(two?32:14));
-      const n=rt().reduce((a,k)=>a+(k.matches(".bxgo")?.5:1),0); let x=0;
-      for(const big of [1,0]){ bar.classList.toggle("roomy",!!big); W.setProperty("--tz",P+"px"); W.setProperty("--te",P+"px"); x=big?24:16; W.setProperty("--x",x+"px"); const f=free(), m=Math.min(f.zh,f.en); x=Math.min(max,Math.floor((x+m/n)*2)/2); if(!big||x>=25) break }
+      const n=rt().reduce((a,k)=>a+(k.matches(".bxgo")?.35:k.matches(".lang,.hcur,.ownbtn")?.7:1),0); let x=0;
+      const own=rt().some(k=>k.matches(".ownbtn")); W.removeProperty("--bl");
+      for(const big of [1,0]){ bar.classList.toggle("roomy",!!big); W.setProperty("--tz",P+"px"); W.setProperty("--te",P+"px"); x=big?24:16; W.setProperty("--x",x+"px"); const f=free(), m=Math.min(f.zh,f.en); { const x1=x+m/n, x2=own?x1:(x*n+m-(big?84:76))/(n+.7); x=Math.min(max,Math.floor(Math.max(x2,Math.min(x1,26))*2)/2) } if(!big||x>=25) break }
       if(!two){ const nx=x<20&&!bar.classList.contains("tight2")?["tight","tight2"]:x<15&&!bar.classList.contains("tight3")?["tight3"]:x<14?["stack"]:null; if(nx){ bar.classList.add(...nx); continue } }
       W.setProperty("--x",Math.max(12,x)+"px");
-      if(!two){ const f=free(), k=as.length*2; W.setProperty("--tz",Math.min(cap,P+f.zh/k).toFixed(2)+"px"); W.setProperty("--te",Math.min(cap,P+f.en/k).toFixed(2)+"px") } break } if(onA) onA.classList.add("on") }
+      if(!two){ const f=free(), k=as.length*2; W.setProperty("--tz",Math.min(cz,P+f.zh/k).toFixed(2)+"px"); W.setProperty("--te",Math.min(ce,P+f.en/k).toFixed(2)+"px");
+        const e=free(); W.setProperty("--bl",Math.max(0,Math.min(innerWidth*.035,Math.min(e.zh,e.en)*.5)).toFixed(1)+"px") } break } if(onA) onA.classList.add("on") }
   const on=t.querySelector("a.on")||t.querySelector("a"); if(on){ const gap=Math.max(8,Math.round(bar.getBoundingClientRect().bottom-on.getBoundingClientRect().bottom+6)); bar.style.setProperty("--nhgap",gap+"px") } }
   window.fitBar=fitBar; addEventListener("resize",fitBar); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitBar);
   if(window.ResizeObserver) new ResizeObserver(()=>fitBar()).observe(document.documentElement); setTimeout(fitBar,300) })();
@@ -6810,6 +6829,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v168.5","2026-12-25",["电脑顶栏：七个菜单靠近，logo 往右靠近菜单，右边一排再往右靠；没有「店主后台」的顾客由汇率键补上那个位置","顶栏整排在网站最上边和彩色线正中间","收藏、购物车、会员的图案和可点范围放大，比客服、音乐、语言、汇率大（电脑和手机一样）"]],
  ["v168.4","2026-12-25",["电脑顶栏顺序不变，logo 靠左、幻鹿森盲盒靠右，中间不留空位；客服、音乐、语言、汇率、店主后台、收藏、购物车、会员、盲盒都放宽，更好点","顶栏间距按画面宽度自动算，中文和英文右边按钮在同一位置，菜单也占满中间","英文菜单大小写统一（Decks & Building、About Us）；缩小窗口时选中的菜单字不再变大"]],
  ["v168.3","2026-12-25",["电脑顶栏排回原来的位置：logo、菜单、盲盒（最右）照旧，音乐开关在客服隔壁；修好登录后在宽屏被挤乱的问题","顶栏右边每个图案间距一样（登录前后、中英文、手机平板电脑）；按钮文字居中","幻鹿森盲盒「获得的商品」标题和卡片、「确认进入」按钮和上面的字不再贴在一起"]],
  ["v168.2","2026-12-25",["音乐开关：每次进站手机和电脑都显示「开」，顾客自己点才关；关了这一趟保持关，下次进站又是开"]],
