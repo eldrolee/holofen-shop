@@ -1,0 +1,32 @@
+{
+ "lead_in": 0.5,
+ "ambience": {
+  "id": "forest_ambience",
+  "duration": 96.0
+ },
+ "tracks": [
+  {
+   "id": "01_fresh_drop",
+   "zh": "新卡到货",
+   "en": "Fresh Drop",
+   "dir": "逛商店、寻宝小窗",
+   "bpm": 100,
+   "key": "A",
+   "leaves": [
+    8.4,
+    25.8,
+    43.8,
+    60.0,
+    72.6,
+    85.2,
+    100.8,
+    118.8,
+    135.0,
+    153.0,
+    165.6
+   ],
+   "sfx": "01_fresh_drop",
+   "duration": 172.8
+  }
+ ]
+}
