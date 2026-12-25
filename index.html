@@ -4216,7 +4216,7 @@ html:not([data-lang="en"]) .bxlogo b,html:not([data-lang="en"]) .bxlogo b *{whit
 @media (max-width:350px){.bxtopbar .bxcoins{overflow-x:auto!important;flex:1 1 0!important;width:0!important}.bxtopbar .bxr{min-width:0}.bxtopbar::after{content:"";order:8;flex-basis:100%;height:0;margin-top:-8px}}
 @media (min-width:641px) and (max-width:1100px){.bar:not(.adm)>.wrap>.kfbtn{margin-left:auto!important}.bar:not(.adm)>.wrap>.lang{margin-left:0!important}}
 @media (min-width:641px){.bar.stack:not(.adm)>.wrap>.kfbtn{margin-left:auto!important}.bar.stack:not(.adm)>.wrap>.lang{margin-left:0!important}}
-@media (min-width:1101px) and (max-width:1279px){.bar:not(.adm):not(.stack) .hicon{width:38px!important;height:38px!important;min-width:0!important}.bar:not(.adm):not(.stack) nav.tabs a{padding-inline:4px!important}.bar:not(.adm):not(.stack) .wrap{gap:4px!important}}
+@media (min-width:1101px) and (max-width:1279px){.bar.bar.bar:not(.adm)>.wrap{--x:7px}}
 .bar.adm .musicbtn{display:inline-grid;place-items:center;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;padding:0!important;border-radius:50%!important;border:0!important;box-shadow:none!important;background:#fffaf0!important;flex:none!important}
 /* 2026-12-25 店主：等级表滑动时颜色线不能碰到左边白格 → 不用颜色线，颜色只在等级格底色 */
 .tier5{border-collapse:separate!important;border-spacing:0}
@@ -4246,17 +4246,18 @@ html:not([data-lang="en"]) .bxlogo b,html:not([data-lang="en"]) .bxlogo b *{whit
  .bar:not(.adm)>.wrap>.cartbtn{width:36px!important;flex-basis:36px!important}
  .bar:not(.adm)>.wrap>:is(.loginbtn,.mebtn){width:37px!important;flex-basis:37px!important}
 }
+/* 2026-12-25 店主：电脑顶栏位置照旧（logo、菜单、盲盒最右），音乐在客服隔壁。右边每个图案之间同一间距：宽 = 图案宽 + --x */
 @media(min-width:641px){
- .bar:not(.adm)>.wrap>.hicon{width:40px!important;min-width:0!important}
- .bar:not(.adm)>.wrap>:is(.wishbtn,.cartbtn){width:37px!important}
- .bar:not(.adm)>.wrap>:is(.lang,.hcur){margin-inline:9px!important}
- .bar.bar.bar:not(.adm)>.wrap>.lang{margin-left:9px!important}.bar.bar:not(.adm)>.wrap>.lang+.hcur{margin-left:10px!important}.bar:not(.adm)>.wrap>.bxgo{margin-left:8px!important}
- .bar:not(.adm)>.wrap>.lang>span{display:grid;place-items:center;height:26px;padding:0!important;width:34px}
-}
-@media(min-width:1101px) and (max-width:1279px){
- .bar:not(.adm):not(.stack)>.wrap>.hicon{width:34px!important}
- .bar:not(.adm):not(.stack)>.wrap>:is(.wishbtn,.cartbtn){width:31px!important}
- .bar.bar.bar:not(.adm):not(.stack)>.wrap>:is(.lang,.hcur){margin-inline:6px!important}.bar.bar:not(.adm):not(.stack)>.wrap>.bxgo{margin-left:6px!important}
+ .bar:not(.adm)>.wrap{--x:11px}
+ .bar.bar.tight2:not(.adm)>.wrap{--x:9px}
+ .bar.bar.stack:not(.adm)>.wrap{--x:14px}
+ .bar.bar:not(.adm)>.wrap>.hicon{width:calc(21px + var(--x))!important;min-width:0!important;flex:none!important}
+ .bar.bar.bar:not(.adm)>.wrap>:is(.wishbtn,.cartbtn,.loginbtn){width:calc(18px + var(--x))!important}
+ .bar.bar.bar.bar:not(.adm)>.wrap>.loginbtn:has(.av){width:calc(28px + var(--x))!important}
+ .bar.bar.bar.bar:not(.adm)>.wrap>:is(.lang,.hcur,.ownbtn){margin-inline:calc(var(--x)/2)!important}
+ .bar.bar:not(.adm)>.wrap>.bxgo{margin-left:calc(var(--x)/2)!important}
+ .bar:not(.adm)>.wrap>.lang>span{display:grid;place-items:center;height:24px;padding:0!important;width:31px}
+ .bar.tight3:not(.adm)>.wrap>.lang>span{width:26px}
 }
 /* 2026-12-25 逐页检查：编号、图标、来源跟文字同一行；盲盒顶栏全部正圆同大小 */
 .trustx>span .lgp,.nsrc2 .lgp,.legal li .lgp,.dn .lgp,.ixph h2 .lgp{display:inline!important}
@@ -4270,6 +4271,9 @@ html:not([data-lang="en"]) .bxlogo b,html:not([data-lang="en"]) .bxlogo b *{whit
  .bxtopbar .bxlang>.on{display:none!important}
  .bxtopbar .bxav svg{width:20px;height:20px}
 }
+.bar:not(.adm)>.wrap>:is(.ownbtn,.bxgo){justify-content:center!important}.bar:not(.adm)>.wrap>:is(.ownbtn,.bxgo) .lgp{justify-items:center;text-align:center}
+@media(max-width:640px){.bar.bar.bar:not(.adm)>.wrap>.loginbtn:has(.av){width:46px!important;flex-basis:46px!important}}
+.bxw .ck+.hbgo{margin-top:14px!important}.bxw .hbh1{margin:18px 0 6px!important}.bxw .hbh1+.muted{margin:0 0 16px!important}
 /* 第37期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
@@ -6768,6 +6772,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v168.3","2026-12-25",["电脑顶栏排回原来的位置：logo、菜单、盲盒（最右）照旧，音乐开关在客服隔壁；修好登录后在宽屏被挤乱的问题","顶栏右边每个图案间距一样（登录前后、中英文、手机平板电脑）；按钮文字居中","幻鹿森盲盒「获得的商品」标题和卡片、「确认进入」按钮和上面的字不再贴在一起"]],
  ["v168.2","2026-12-25",["音乐开关：每次进站手机和电脑都显示「开」，顾客自己点才关；关了这一趟保持关，下次进站又是开"]],
  ["v168.1","2026-12-25",["会员福利等级表：滑动时颜色线不再碰到左边白格，颜色只在等级格里；中文版补上等级圆点","顶栏图标间距统一、上下居中，「中」改用图形画，手机电脑都正中","主题音乐一开始的音量调大 15%（35% 到 50%）","逐页检查：卡组页「积分占比」写错改回；商品页不再显示「库存待店主录入」；盲盒顶栏按钮统一正圆；编号、图标、来源不再自己占一行"]],
  ["v168","2026-12-25",["主题音乐「新卡到货」：全站循环，换页不中断；顶栏（和盲盒顶栏）有音乐开关，默认播放，浏览器挡住时顾客点第一下就开始；关过的不会自己响；开盒动画时自动变小声；页脚加钢琴采样署名","登录窗重做：Holofen logo、使用 Google 登录、先以游客身份逛逛；未登录的会员中心用同一套登录卡","晒卡墙重做：大图照片墙、系列筛选、点图看大图可左右翻、三步说明、选照片即时预览；手机和电脑各自排版","手机顶栏往下调，logo 和按钮上下居中；手机页脚「购物保障」上面多出来的线拿掉"]],
