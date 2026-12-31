@@ -4628,6 +4628,14 @@ html:not([data-lang="en"]) .bxlogo b,html:not([data-lang="en"]) .bxlogo b *{whit
  .mspot.mspot .spt button{padding:6px 5px!important;font-size:clamp(11px,3.15vw,14px)!important}
 }
 @media(min-width:641px){.spft{background:conic-gradient(from 160deg at 50% -14%,transparent 0 3deg,rgba(255,246,208,.9) 13deg 27deg,transparent 37deg),radial-gradient(60% 42% at 50% 38%,color-mix(in srgb,var(--gl) 40%,#fff),transparent 78%),linear-gradient(180deg,#d9ebff,#fff 78%)}}
+/* 2026-12-31 店主：全站点击流畅柔和。换页、弹窗、菜单都慢慢进出，只动透明度和位置，不会卡 */
+@keyframes mOut{to{opacity:0}}@keyframes mOutBox{to{opacity:0;transform:translateY(10px) scale(.985)}}@keyframes mOutSheet{to{transform:translateY(40px);opacity:0}}
+.modal:not(.mout){animation-duration:.26s}.modal:not(.mout) .box{animation-duration:.34s}
+.modal.mout.mout{animation:mOut .25s ease-in-out both!important;pointer-events:none}.modal.mout.mout .box{animation:mOutBox .25s ease-in-out both!important}
+@media(max-width:600px){.modal.mout.mout .box{animation-name:mOutSheet!important}}
+@media(max-width:640px){html.pgin #view>*{animation-duration:.4s!important}}
+nav.btm .msheet{animation:shUp .28s cubic-bezier(.22,.8,.26,1)}@keyframes shUp{from{opacity:0;transform:translateY(12px)}}
+#view button,#view .btnl,.bar .hicon,nav.btm a{transition-duration:.2s}
 /* 第37期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
@@ -5278,7 +5286,7 @@ function readHash(){ ui.msheet=false; if(location.hash!=="#orders") ui.hl=[]; le
 
 let lang=(()=>{ try{ const v=localStorage.getItem("lang"); if(v==="en"||v==="zh") return v }catch(e){} const l=String((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase(); return /^zh\b/.test(l)?"zh":"en" })();
 function zhI(){ return `<svg class="zhi" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 3.8h10v5.4H2zM7 1v12"/></svg>` }
-function applyLang(){ document.documentElement.dataset.lang=lang; document.documentElement.lang=lang==="en"?"en":"zh"; const b=$("#langbtn"); if(b){ b.innerHTML=`<span class="${lang==="zh"?"on":""}">${zhI()}</span><span class="${lang==="en"?"on":""}">EN</span>`; b.setAttribute("aria-label",lang==="zh"?"Switch to English":"切换到中文") } langPass() }
+function applyLang(skip){ document.documentElement.dataset.lang=lang; document.documentElement.lang=lang==="en"?"en":"zh"; const b=$("#langbtn"); if(b){ b.innerHTML=`<span class="${lang==="zh"?"on":""}">${zhI()}</span><span class="${lang==="en"?"on":""}">EN</span>`; b.setAttribute("aria-label",lang==="zh"?"Switch to English":"切换到中文") } if(!skip) langPass() }
 function adminTabs(){ return ATABS.concat(window.HOLO_AUTH&&HOLO_AUTH.role()==="owner"?[["staff","员工权限","Staff"]]:[]) }
 let NAVN=0;
 /* v146 改善方面 21 第 17 项：主内容只换有变的那一段。登录后资料一份份到、加购物车、签到时，首页背后滚动的卡、轮播、TOP 10 都不会整段重画（之前会闪一下、卡一下） */
@@ -5286,7 +5294,16 @@ function setView(h){ const k="#view|"+lang; if(_html["#view"]===k+h) return fals
   const nn=[...t.content.childNodes], on=[...v.childNodes], src=n=>n.nodeType===1?n.outerHTML:n.nodeType===3?"#t"+n.data:"#c", ns=nn.map(src);
   if(on.length!==nn.length||on.some(n=>n._src==null)){ v.replaceChildren(...nn); nn.forEach((n,i)=>n._src=ns[i]); return true }
   for(let i=0;i<nn.length;i++){ if(on[i]._src!==ns[i]){ nn[i]._src=ns[i]; v.replaceChild(nn[i],on[i]) } } return true }
-const _html={}; function setHTML(sel,h){ const k=sel+"|"+lang; if(_html[sel]===k+h) return false; _html[sel]=k+h; $(sel).innerHTML=h; return true }
+/* 2026-12-31 店主：点击要流畅柔和。弹窗关掉时慢慢淡出；分类切换后新的内容轻轻浮上来 */
+function modalOut(){ const g=$("#modal").firstElementChild; if(!g||route==="admin"||!g.classList.contains("modal")) return; const bx=g.querySelector(".box"), y=bx?bx.scrollTop:0; g.classList.add("mout"); g.setAttribute("aria-hidden","true"); g.inert=true; g.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id")); document.body.appendChild(g); if(bx) bx.scrollTop=y; setTimeout(()=>g.remove(),260) }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("#view button,#view a[role=tab]"); if(!b||route==="admin") return; const at=[...b.attributes].find(a=>/^data-/.test(a.name)&&a.value); if(!at||/^data-sc/.test(at.name)) return; const h=location.hash;
+  setTimeout(()=>{ if(b.isConnected||location.hash!==h) return; const n=[...document.querySelectorAll("#view ["+at.name+"]")].find(x=>x.getAttribute(at.name)===at.value); if(!n||n.hasAttribute("aria-expanded")||!n.matches(".on,[aria-selected=true],[aria-pressed=true]")) return; let c=n.parentElement; if(!c||c.querySelectorAll("["+at.name+"]").length<2) return;
+    let k=[]; for(let i=0;i<3&&c&&c.id!=="view"&&!k.length;i++,c=c.parentElement) for(let z=c.nextElementSibling;z;z=z.nextElementSibling) k.push(z);
+    k.slice(0,6).forEach(z=>z.animate&&z.animate([{opacity:.15,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.22,.8,.26,1)"})) },0) });
+/* 购物车移除商品：那一行先淡出收起，再真的移除 */
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("#cdraw [data-cdrm]"); if(!b||b._go) return; const r=b.closest(".cdi"); if(!r||!r.animate) return; e.preventDefault(); e.stopImmediatePropagation(); if(r._out) return; r._out=1; const h=r.offsetHeight, cs=getComputedStyle(r); r.style.overflow="hidden";
+  const a=r.animate([{opacity:1,transform:"none",height:h+"px",paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom},{opacity:0,transform:"translateX(24px)",height:h+"px",paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,offset:.5},{opacity:0,transform:"translateX(24px)",height:"0px",paddingTop:"0px",paddingBottom:"0px"}],{duration:360,easing:"cubic-bezier(.22,.8,.26,1)",fill:"forwards"}); const go=()=>{ if(b._go) return; b._go=1; b.click() }; a.onfinish=go; setTimeout(go,600) },true);
+const _html={}; function setHTML(sel,h){ const k=sel+"|"+lang; if(_html[sel]===k+h) return false; _html[sel]=k+h; if(sel==="#modal"&&!h) modalOut(); $(sel).innerHTML=h; return true }
 const FOREST=false; /* 2026-11-19 用户看过深色森林样板，不要，已拿掉 */
 /* 2026-11-21 店主要：横向滑动的条（系列条、分类条等）按了其中一个之后，停在原来滑到的位置，不要跳回第一个 */
 const HS_SEL=".serstrip,.setsw,.chips,.clawpick,.slang,.lgsel";
@@ -5296,7 +5313,7 @@ function render(){ const keep={}; try{ document.querySelectorAll(HS_SEL).forEach
 function renderCore(){
   const adm=route==="admin"&&owner; document.documentElement.dataset.route=route; if(route!==renderCore.lr){ renderCore.lr=route; NAVN++ }
   { const fb=document.getElementById("fbadge"); if(fb) fb.remove(); document.documentElement.classList.remove("forest") }
-  $("#bar").className="bar"+(adm?" adm":"");
+  { const b=$("#bar"), k=[...b.classList].filter(c=>/^(tight\d?|stack|roomy|pt\d)$/.test(c)); const n="bar"+(adm?" adm":"")+(k.length&&!adm?" "+k.join(" "):""); if(b.className!==n) b.className=n }
   setHTML("#brand",buddy(26)+(adm?`店主后台<small>Admin</small>`:`Holofen`));
   setHTML("#tabs",adm?adminTabs().map(t=>`<a href="#admin" data-atab="${t[0]}" class="${ui.atab===t[0]?"on":""}">${t[1]}<i>${t[2]}</i></a>`).join("")
     :TABS.map(t=>`<a href="#${t[0]}" class="${(PARENT[route]||route)===t[0]?"on":""}"${(PARENT[route]||route)===t[0]?' aria-current="page"':""}>${t[1]}<i>${t[2]}</i>${NAVHINT[t[0]]?`<span class="nh" aria-hidden="true"><img src="intro/holofen-mark.webp" alt="">${NAVHINT[t[0]]}</span>`:""}</a>`).join(""));
@@ -5304,7 +5321,7 @@ function renderCore(){
   const cq=cart.reduce((a,c)=>a+c.qty,0);
   $("#btm").hidden=adm; { const cur=PARENT[route]||route, inMore=BTM_MORE.some(t=>t[0]===cur||t[0]===route);
   setHTML("#btm",adm?"":BTM.map(t=>t[0]==="more"?`<a href="#" data-msheet="1" class="${inMore||ui.msheet?"on":""}" aria-expanded="${!!ui.msheet}">${t[2]}<span>${btl(t)}</span></a>`:`<a href="#${t[0]}" class="${cur===t[0]?"on":""}">${t[2]}<span>${btl(t)}</span>${t[0]==="cart"&&cq?`<b>${cq}</b>`:""}</a>`).join("")+(ui.msheet?`<div class="msheet" role="menu">${(owner?BTM_MORE.concat([["admin","店主后台",'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7"/></svg>']]):BTM_MORE).map(t=>`<a href="#${t[0]}" role="menuitem" class="${cur===t[0]||route===t[0]?"on":""}">${t[2]}<span>${btl(t)}</span></a>`).join("")}<div class="mscur">${curSel("cur-more")}</div></div>`:"")); }
-  applyLang();
+  applyLang(1);
   $("#cartbtn").hidden=adm; { const bb=$("#backbtn"); if(bb) bb.hidden=!adm } { const ob=$("#ownbtn"); if(ob) ob.hidden=adm||!owner } { const lb=$("#loginbtn"); if(lb){ lb.hidden=adm; if(window.HOLO_AUTH) HOLO_AUTH.paint() } } { const kf=document.querySelector(".kfbtn"); if(kf) kf.hidden=adm||!CONTACT.some(c=>c[3]) } { const wb=$("#wishbtn"); if(wb){ wb.hidden=adm; const wn=arr(ME.wish).length, al=alerts().length; wb.classList.toggle("has",wn>0); wb.innerHTML=wb.innerHTML.replace(/<b class="hb"[^>]*>.*?<\/b>/,"")+(al||wn?`<b class="hb" aria-hidden="true">${al||wn}</b>`:""); wb.setAttribute("aria-label",isEN()?`Wishlist${wn?" ("+wn+")":""}`:`收藏${wn?"（"+wn+" 件）":""}`); if(route==="wish") wb.setAttribute("aria-current","page"); else wb.removeAttribute("aria-current") } } { const mb=$("#mebtn"); if(mb){ mb.hidden=true; if(!adm){ const al=alerts().length; const nci=!ciDone(); mb.innerHTML=meBtn(); mb.href=al?"#wish":nci?"#lucky":"#orders"; mb.title=al?"有新提醒，去看收藏":nci?"今天还没签到":"我的会员和订单"; mb.setAttribute("aria-label",(al?al+" 条新提醒，":"")+"我的会员 My membership"); mb.classList.toggle("here",route==="orders"||route==="wish") } } } saveCart();
   setHTML("#band",adm?"":band());
   { const want=Object.keys(CURS).map(k=>`<option value="${k}" ${k===CUR?"selected":""}>${CURS[k][0]} ${k} · ${isEN()?CURS[k][4]:CURS[k][3]}</option>`).join(""); ["hcur","hcurm"].forEach(id=>{ const hc=$("#"+id); if(!hc) return; hc.hidden=adm; const cs=hc.querySelector("select"); if(cs._h!==want){ cs.innerHTML=want; cs._h=want } cs.value=CUR; const cv=hc.querySelector(".cv"); if(cv) cv.innerHTML=`<span class="cs">${esc(CURS[CUR][0])}</span><span class="cc"> ${CUR}</span>`; cs.setAttribute("aria-label",isEN()?"Currency":"货币") }) }
@@ -5543,8 +5560,8 @@ function ktMq(l,dir){ if(!l.length) return ""; const h=l.map(KTC); if(dir==="r")
   const scan=()=>document.querySelectorAll(".ktmq.kpan:not([data-kp])").forEach(run);
   new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true}); addEventListener("load",scan) })();
 window.ktSwap=r=>{ const cur=ui.ktLive||ui.ktset, pool=ktPool().filter(s=>s!==cur); if(!pool.length) return null; const nx=ui.ktLive=pool[Math.floor(Math.random()*pool.length)]; const n=r.closest(".ktop")&&r.closest(".ktop").querySelector(".ktsn"); if(n) n.innerHTML=slogo(nx,"")+`<span>${esc(nx)}</span>`; return ktTop(nx).map(KTC).join("") };
-function ktTop(s){ const now=performance.now(); if(!ktTop.m||now-ktTop.t>3000){ ktTop.t=now; ktTop.m={} } return ktTop.m[s]||(ktTop.m[s]=ktTop0(s)) }
-function ktTop0(s){ return Object.values(CARDS).filter(c=>c.s===s&&cRM(c)!=null).sort((a,b)=>cRM(b)-cRM(a)).slice(0,10) }
+function ktTop(s){ const now=performance.now(); if(!ktTop.m||now-ktTop.t>3000){ ktTop.t=now; ktTop.m={}; const ix=ktTop.ix={}; Object.values(CARDS).forEach(c=>{ (ix[c.s]||(ix[c.s]=[])).push(c) }) } return ktTop.m[s]||(ktTop.m[s]=ktTop0(s)) }
+function ktTop0(s){ return (ktTop.ix&&ktTop.ix[s]||Object.values(CARDS).filter(c=>c.s===s)).filter(c=>cRM(c)!=null).sort((a,b)=>cRM(b)-cRM(a)).slice(0,10) }
 /* v146 改善方面 21 第 10 项：行情里查得到的卡只限本店有卖的系列（英文系列按商品的系列；日文系列按商品的系列编号） */
 function mSold(){ const k=P.length+"|"+P.filter(listed).length; if(mSold.k===k) return mSold.s; const ls=P.filter(listed), st=new Set(ls.map(p=>p.s)), codes=new Set(ls.filter(p=>p.lang==="jp"&&p.code).map(p=>String(p.code).toUpperCase())), s=new Set(SETS.filter(x=>st.has(x)));
   JSETS.forEach(x=>{ if(SI[x].code&&codes.has(String(SI[x].code).toUpperCase())) s.add(x) }); mSold.k=k; return mSold.s=s }
@@ -5632,19 +5649,22 @@ function trT(t){ if(lang!=="en"||typeof t!=="string") return t; const k=t.trim()
 window.trT=trT;
 /* 2026-11-23 店主要：换语言只换文字，不换排版。中文和英文叠在同一个格子里（.lgp），宽高取两者较大的那个，
    切换时只是显示哪一个，所以按钮、标题、段落的位置和大小都不会跳。 */
-function lpWrap(root){
+/* 2026-12-31：网格里的卡都是同一个模板（还没滑到的卡浏览器先不排版，逐张量会逐张强迫排版，换页会卡）。同一个位置的元素只量第一张 */
+function cvKey(e){ const it=e.closest(".cgrid>.ctl,.clist>.crw,.grid>.prod,.ggrid>.gcard"); if(!it) return ""; let k=""; for(let x=e;x;x=x.parentElement){ k+=x.tagName+"."+x.className+(x.getAttribute("style")&&x!==it?"~"+x.getAttribute("style"):"")+"#"+(x===it?"":[].indexOf.call(x.parentElement.children,x))+">"; if(x===it) break } return k+it.parentElement.className }
+function lpWrap(root){ const JOB=[], MM=new Map(); /* 2026-12-31 先全部量完再一起改，不边量边改（换页会卡） */
   (root||document).querySelectorAll(".en,.tr,h1>small,h2>small,nav.tabs a>i,th>i,.steps>span i").forEach(el=>{
     if(el._lw||el.parentElement&&el.parentElement.classList.contains("lgp")||el.closest(".backbtn")) return; el._lw=1;
     const zs=[]; let n=el.previousSibling;
     const brs=[]; while(n&&(n.nodeType===3&&!n.nodeValue.trim()||n.nodeName==="BR")){ if(n.nodeName==="BR") brs.push(n); n=n.previousSibling }
     while(n&&n.nodeType===1&&n.classList.contains("zh")&&!n.classList.contains("lgp")){ zs.unshift(n); let m=n.previousSibling; while(m&&m.nodeType===3&&!m.nodeValue.trim()) m=m.previousSibling; n=m }
     if(!zs.length) return;
-    const BK=/^(block|flex|grid|list-item|table)/, blk=BK.test(getComputedStyle(zs[0]).display)||BK.test(getComputedStyle(el).display);
-    const w=document.createElement("span"); w.className="lgp"+(blk?" lpb":""); const z=document.createElement("span"); z.className="lpz";
+    const BK=/^(block|flex|grid|list-item|table)/, ck=cvKey(el); let me=ck&&MM.get(ck); if(!me){ me={blk:BK.test(getComputedStyle(zs[0]).display)||BK.test(getComputedStyle(el).display)}; const pe=zs[0].parentElement, cs=pe&&getComputedStyle(pe); if(cs){ me.e=cs.textOverflow==="ellipsis"&&/nowrap/.test(cs.whiteSpace); me.lc=cs.webkitLineClamp||cs.getPropertyValue("-webkit-line-clamp") } if(ck) MM.set(ck,me) } const blk=me.blk;
+    const w=document.createElement("span"); w.className="lgp"+(blk?" lpb":"");
     /* 2026-12-22 店主：英文太长不能出格。父元素是一行省略号（…）或几行截断的，叠层也要照样截断，不然英文会被硬切掉 */
-    { const pe=zs[0].parentElement, cs=pe&&getComputedStyle(pe); if(cs){ if(cs.textOverflow==="ellipsis"&&/nowrap/.test(cs.whiteSpace)) w.classList.add("lpe"); const lc=cs.webkitLineClamp||cs.getPropertyValue("-webkit-line-clamp"); if(lc&&lc!=="none"&&+lc>0){ w.classList.add("lpc"); w.style.setProperty("--lc",lc) } } }
-    brs.forEach(x=>x.remove()); zs[0].before(w); zs.forEach(x=>z.appendChild(x)); w.appendChild(z); w.appendChild(el);
+    { { if(me.e) w.classList.add("lpe"); const lc=me.lc; if(lc&&lc!=="none"&&+lc>0){ w.classList.add("lpc"); w.style.setProperty("--lc",lc) } } }
+    JOB.push([w,zs,brs,el]);
   });
+  JOB.forEach(([w,zs,brs,el])=>{ const z=document.createElement("span"); z.className="lpz"; brs.forEach(x=>x.remove()); zs[0].before(w); zs.forEach(x=>z.appendChild(x)); w.appendChild(z); w.appendChild(el) });
 }
 /* v135 五：英文版标题、导航、按钮用 Title Case（中文版是醒目标题的地方，英文也一样醒目）；卡名、ex 这类不改 */
 const TC_SMALL=new Set("a an and as at but by for in of on or the to vs via per with from".split(" "));
@@ -5653,12 +5673,15 @@ function titlePass(){ if(lang!=="en") return; const CJK=/[\u3040-\u9fff]/;
   document.querySelectorAll('#view h2, #view h3, nav.tabs a, .morebtn, .fmore, .idxbtn, .kbtab button, .fcols h3, .fcols nav a, #view h1:not(.pqL h1):not(.hero h1)').forEach(e=>{ if(e.closest(".pqL,.cinfo,.nbp,.topv,.ktrow")) return; const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const pa=n.parentElement; if(!pa||pa.closest(".lpz")||CJK.test(n.nodeValue)||pa.closest(".dn,.mm,b.nm")) continue; const v=tcase(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v } }) }
 function langPass(root){ const R=root&&root.nodeType===1?root:null; const TW=[];
   const CJK=/[㐀-鿿]/, SEL=".en,h1>small,h2>small,nav.tabs a>i,th>i,.steps>span i";
-  (R||document).querySelectorAll(SEL).forEach(el=>{ if(el._lpd||(el.parentElement&&el.parentElement.classList.contains("lgp"))) return; el._lpd=1; let n=el.previousSibling;
+  /* 2026-12-31：一轮一轮来，每轮先全部改完再一起量，不会改一个量一个（换页会卡） */
+  const walk=(el,n)=>{
     while(n){ const prev=n.previousSibling;
       if(n.nodeType===3){ if(CJK.test(n.nodeValue)){ const sp=document.createElement("span"); sp.className="zh"; n.replaceWith(sp); sp.appendChild(n) } }
       else if(n.nodeType===1){ if(n.matches(SEL)||n.querySelector(SEL)) break;
-        if(CJK.test(n.textContent)){ n.classList.add("zh"); const d=getComputedStyle(n).display; if(d!=="inline"&&d!=="inline-block"){ if(n.tagName!=="SPAN"||el.tagName!=="SPAN") TW.push([n,el]); break } } }
-      n=prev } });
+        if(CJK.test(n.textContent)){ n.classList.add("zh"); if(!prev&&n.tagName==="SPAN"&&el.tagName==="SPAN") return null; /* 前面没东西了，量了也用不到 */ return [el,n,prev] } }
+      n=prev } return null };
+  let Q=[]; (R||document).querySelectorAll(SEL).forEach(el=>{ if(el._lpd||(el.parentElement&&el.parentElement.classList.contains("lgp"))) return; el._lpd=1; const q=walk(el,el.previousSibling); if(q) Q.push(q) });
+  while(Q.length){ const ds=Q.map(q=>getComputedStyle(q[1]).display), nx=[]; Q.forEach(([el,n,prev],i)=>{ const d=ds[i]; if(d!=="inline"&&d!=="inline-block"){ if(n.tagName!=="SPAN"||el.tagName!=="SPAN") TW.push([n,el]); return } const q=walk(el,prev); if(q) nx.push(q) }); Q=nx }
   const w=document.createTreeWalker(R||document.body,NodeFilter.SHOW_TEXT,{acceptNode:t=>CJK.test(t.nodeValue)&&t.parentElement&&!t.parentElement.closest(".zh,.tr,script,style")?1:3});
   const todo=[]; while(w.nextNode()) todo.push(w.currentNode);
   todo.forEach(t=>{ const v=trT(t.nodeValue); if(v===t.nodeValue) return; if(t.parentElement&&t.parentElement.closest("option")){ t.nodeValue=v; return } const a=document.createElement("span"); a.className="zh"; const b=document.createElement("span"); b.className="tr"; b.textContent=v; t.replaceWith(a,b); a.appendChild(t) });
@@ -5741,7 +5764,9 @@ document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closes
 
 
 /* v96 页头：导航和右边按钮放不下时改成两行，绝不重叠 */
-(function(){ function fitBar(){ const bar=document.getElementById("bar"), t=document.getElementById("tabs"); if(!bar||!t) return;
+(function(){ let sig="", fv=0; function fitBar(){ const bar=document.getElementById("bar"), t=document.getElementById("tabs"); if(!bar||!t) return;
+  /* 2026-12-31 店主：点击要流畅。顶栏的内容和画面宽度没变就不重新量（以前每次点击都量，是全站最大的卡顿来源） */
+  { const H=document.documentElement, w=bar.querySelector(".wrap"), k=[innerWidth,H.clientWidth,H.dataset.lang,bar.classList.contains("adm"),/^box/.test(H.dataset.route||""),fv,w?[...w.children].map(c=>c.id==="tabs"?"t"+c.children.length:(c.hidden?0:1)+(c.id||c.classList[0])+(c.tagName==="LABEL"||c.querySelector("select")?(c.querySelector(".cv")||c).textContent:c.textContent)).join("|"):""].join("~"); if(k===sig) return; sig=k }
   /* 2026-11-19 用户规则：手机上 Holofen 字标不能被挤掉。字标不缩，放不下就依次收紧右边按钮 */
   bar.classList.remove("pt1","pt2","pt3","pt4");
   bar.classList.remove("roomy"); { const w=bar.querySelector(".wrap"); if(w) ["--x","--tz","--te","--bl"].forEach(p=>w.style.removeProperty(p)) }
@@ -5773,8 +5798,8 @@ document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closes
       if(!two){ const f=free(), k=as.length*2; W.setProperty("--tz",Math.min(cz,P+f.zh/k).toFixed(2)+"px"); W.setProperty("--te",Math.min(ce,P+f.en/k).toFixed(2)+"px");
         const e=free(); W.setProperty("--bl",Math.max(0,Math.min(innerWidth*.035,Math.min(e.zh,e.en)*.5)).toFixed(1)+"px") } break } if(onA) onA.classList.add("on") }
   const on=t.querySelector("a.on")||t.querySelector("a"); if(on){ const gap=Math.max(8,Math.round(bar.getBoundingClientRect().bottom-on.getBoundingClientRect().bottom+6)); bar.style.setProperty("--nhgap",gap+"px") } }
-  window.fitBar=fitBar; addEventListener("resize",fitBar); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitBar);
-  if(window.ResizeObserver) new ResizeObserver(()=>fitBar()).observe(document.documentElement); setTimeout(fitBar,300) })();
+  window.fitBar=fitBar; const fresh=()=>{ fv++; fitBar() }; addEventListener("resize",fitBar); addEventListener("load",fresh); if(document.fonts){ if(document.fonts.ready) document.fonts.ready.then(fresh); if(document.fonts.addEventListener) document.fonts.addEventListener("loadingdone",()=>{ if(performance.now()<8000) fresh() }) }
+  if(window.ResizeObserver) new ResizeObserver(()=>fitBar()).observe(document.documentElement); setTimeout(fresh,300) })();
 V.item=()=>V.shop();
 
 /* ---------- v30：改善方面 3 ---------- */
@@ -6264,7 +6289,10 @@ function mktSpot(){ const all=Object.values(CARDS).filter(c=>cEd(c)!=="jp"&&cRM(
    <div class="spt" role="tablist" aria-label="${BT("聚光灯分类","Spotlight filter")}">${T.map(t=>`<button type="button" role="tab" data-spot="${t[0]}" class="${cur===t?"on":""}" aria-selected="${cur===t}">${B(t[1],t[2])}</button>`).join("")}</div>
    <div class="spbox">${feat(f1)}<div class="sprow" data-lp="x" data-lpm="640" data-lpk=".22">${six.map((c,i)=>`<a class="spc" href="#card/${c.k}" style="--gl:${glow(c)}"><span class="sptp"><i>${i+1}</i>${pct(c)}</span><span class="spi">${cImg(c,true)}</span><b>${cNH(c)}</b><small>${esc(c.s)}</small><span class="fpr">${rm(cRM(c))}</span></a>`).join("")}</div></div>
    <div class="ctr"><a class="morebtn" href="#market">${B("查看完整行情榜","See the full market")} →</a></div></div></section>` }
-document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-spot]"); if(!b) return; ui.spot=b.dataset.spot; render() });
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-spot]"); if(!b||ui.spot===b.dataset.spot) return; ui.spot=b.dataset.spot; /* 只换卡牌那一块，不整页重画，切换才顺 */
+  const sec=b.closest(".mspot"), bx=sec&&sec.querySelector(".spbox"), t=document.createElement("template"); t.innerHTML=mktSpot().trim(); const n=t.content.firstElementChild, nb=n&&n.querySelector(".spbox"); if(!bx||!nb||sec._src==null) return render();
+  sec._src=n.outerHTML; sec.querySelectorAll("[data-spot]").forEach(x=>{ const on=x.dataset.spot===ui.spot; x.classList.toggle("on",on); x.setAttribute("aria-selected",on) });
+  bx.replaceWith(nb); langPass(nb); titlePass(); if(window.lpFlush) lpFlush(); if(nb.animate) nb.animate([{opacity:.15,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.22,.8,.26,1)"}) });
 /* v141 改善报告 15 第 6 项：页脚第 4 栏「购物保障」。只写真的：本店只收银行转账和 DuitNow（直接进本店户口），所以不放 VISA、MC、FPX、TNG；社交只放有链接的。 */
 /* 2026-12-03 改善方面23：手机版页脚不放「购物保障」，改成购物车商品下面一条小的 */
 function ctrust(){ const li=(d,z,e)=>`<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>${B(z,e)}</li>`;
@@ -7187,6 +7215,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v169.1","2026-12-31",["点击更流畅：换页、弹窗、分类切换和购物车移除商品都有柔和的进出动画","减少卡顿：顶栏不再每次点击都重新计算，聚光灯切换只换卡牌那一块，行情页和商品网格换页更快"]],
  ["v169","2026-12-31",["点进卡牌后的内容页重做（首页聚光灯、图鉴、行情、殿堂精品都一样）：大卡图、名次、画师、全部价格、招式、同画师的卡、系列最高价、其他版本，每个都能点；手机和电脑各自排版","首页今日焦点和卡牌聚光灯重新设计：电脑左边第 1 名大图、右边六张；手机三张焦点横排一眼看完，聚光灯大卡慢慢滚","我的订单重新设计：每张订单有状态小鹿、颜色和进度条；详情页电脑分两栏；手机会员中心的订单区往上拉，五个图案和字放大","手机顶栏：名字、logo、会员放大，客服、音乐、语言、爱心、购物车缩小并排整齐","关于我们的三张卡恢复漂浮，防伪指南每一步的图放中间、方法在下面，手机和电脑各自排版","代组进度条第 1 题就填满第 1 格","30 周年日月伊布礼盒补上官方图片（链接官网）","情报逐条核对：补上没核对的比赛资料，拿掉一条只有标题的消息","每周更新改成星期四和星期日下午 3 点"]],
  ["v168.8","2026-12-31",["每周更新：TCGdex 卡价重新读取（16 个系列 2,729 张卡，12 月 31 日）；Limitless 12 月 31 日查过，这周没有新的大赛结果，卡组使用率和赛程跟上周一样；情报加 TCG Pocket 新年礼物任务；赛程标题改写 2027 年；数据日期改 12 月 31 日；PriceCharting 数据保留 11 月 11 日那份"]],
  ["v168.7","2026-12-25",["会员中心等级进度条：亮面放慢，从头滑到尾才停，不再闪到一半卡住；渐变色流动接得上，没有断开的边"]],
@@ -9818,7 +9847,7 @@ readHash(); initStore(); initExtra(); initLucky(); initFaq(); initPay(); setTime
     addEventListener("pointerup",()=>{ if(!dr) return; const d=dr; dr=null; w.classList.remove("drag"); if(d.m){ const kill=ev=>{ ev.preventDefault(); ev.stopPropagation() }; document.addEventListener("click",kill,{capture:true,once:true}); setTimeout(()=>document.removeEventListener("click",kill,{capture:true}),60); if(performance.now()-d.lt<90&&!RM.matches) glide(el,el.scrollLeft+d.v*14) } });
     el.addEventListener("dragstart",e=>{ if(w.classList.contains("drag")) e.preventDefault() });
     upd(w) }
-  function scan(){ document.querySelectorAll(SEL).forEach(el=>{ if(el.closest(".bar")) return; wire(el); upd(el.parentNode) }) }
+  function scan(){ document.querySelectorAll(SEL).forEach(el=>{ if(el.closest(".bar")) return; wire(el) }); const ws=[...document.querySelectorAll(".hsw")].filter(w=>w._el).map(w=>[w,w._el.scrollWidth-w._el.clientWidth,w._el.scrollLeft]); /* 先量完再改 */ ws.forEach(([w,max,l])=>{ const can=max>4; w.classList.toggle("can",can); w.classList.toggle("atL",!can||l<=2); w.classList.toggle("atR",!can||l>=max-2) }) }
   const mo=new MutationObserver(()=>{ clearTimeout(mo.t); mo.t=setTimeout(scan,60) }); addEventListener("load",()=>{ scan(); mo.observe(document.body,{childList:true,subtree:true}) }); addEventListener("resize",()=>{ document.querySelectorAll(".hsw").forEach(upd) });
   setTimeout(scan,800) })();
 </script>
@@ -9857,10 +9886,10 @@ document.addEventListener("pointerdown",function(e){ var b=e.target&&e.target.cl
 <script>
 /* v163.5 第34期 11：手机上正文最小 12px。只放大实际小于 12px 的字（盲盒和后台不动） */
 (function(){ /* 2026-12-19 店主：手机和电脑都要清楚，正文最小 12px（盲盒和后台不动；svg 图表不动） */
-  var t=0; function run(){ t=0; var r=document.documentElement.dataset.route||""; if(/^box/.test(r)||r==="admin") return;
-    var L=document.querySelectorAll("main *,footer *,nav.btm a>span"); for(var i=0;i<L.length;i++){ var e=L[i]; if(e.dataset.f12||e.closest("svg")) continue; var hasT=false; for(var n=e.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.textContent.trim()){ hasT=true; break } } if(!hasT) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95){ e.style.setProperty("font-size","12px","important"); e.dataset.f12="1" } } }
+  var t=0, FT=new WeakSet(); function run(){ t=0; var r=document.documentElement.dataset.route||""; if(/^box/.test(r)||r==="admin") return;
+    var S=[], FM=new Map(), L=document.querySelectorAll("main *,footer *,nav.btm a>span"); for(var i=0;i<L.length;i++){ var e=L[i]; if(e.dataset.f12||e.closest("svg")) continue; var hasT=false; for(var n=e.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.textContent.trim()){ hasT=true; break } } if(!hasT) continue; if(e.closest("body>footer")){ if(FT.has(e)) continue; FT.add(e) } /* 页脚不会每页变，量一次就够 */ var ck=window.cvKey?cvKey(e):"", fs=ck&&FM.get(ck); if(!fs){ fs=parseFloat(getComputedStyle(e).fontSize); if(ck) FM.set(ck,fs) } if(fs<11.95) S.push(e) } S.forEach(function(e){ e.style.setProperty("font-size","12px","important"); e.dataset.f12="1" }) }
   function q(){ if(!t) t=setTimeout(run,150) }
-  addEventListener("load",function(){ run(); var v=document.getElementById("view"); if(v) new MutationObserver(q).observe(v,{childList:true,subtree:true}); var b=document.getElementById("btm"); if(b) new MutationObserver(q).observe(b,{childList:true}) }); addEventListener("resize",q) })();
+  addEventListener("load",function(){ run(); var v=document.getElementById("view"); if(v) new MutationObserver(q).observe(v,{childList:true,subtree:true}); var b=document.getElementById("btm"); if(b) new MutationObserver(q).observe(b,{childList:true}) }); addEventListener("resize",function(){ FT=new WeakSet(); q() }) })();
 </script>
 <script>
 /* 2026-12-24 店主全站检查后修改 */
