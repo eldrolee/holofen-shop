@@ -2139,7 +2139,7 @@ body>footer hr,body>footer .fin .disc{border-color:rgba(20,37,74,.1)!important}
 /* 9 和 10 各内容专属颜色：商店＝青绿（跟首页「商店」按钮一样），行情＝天蓝，图鉴＝薄荷绿，代组＝金黄 */
 :root{--shopg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 7l1.4 4.6L19 13l-4.6 1.4L13 19l-1.4-4.6L7 13l4.6-1.4z' fill='%23ffffff' fill-opacity='.16'/%3E%3C/svg%3E"),linear-gradient(115deg,#0f5e63 0%,#16807f 55%,#38ad9c 100%);--ac:#16807f;--acd:#0f5e63;--acl:#e3f3f0;--acg:var(--shopg);--acsz:26px 26px,auto}
 html[data-route="market"],html[data-route="prices"],html[data-route="trends"]{--ac:#1f6fd1;--acd:#123a6b;--acl:#e6f1fb;--acg:linear-gradient(115deg,#1d63bd 0%,#2f80e0 55%,#5fa9ee 100%);--acsz:auto}
-html[data-route="series"],html[data-route="set"],html[data-route="card"]{--ac:#2f9e5b;--acd:#165a35;--acl:#e7f6ec;--acg:linear-gradient(115deg,#1f7c47 0%,#2f9e5b 55%,#55bf81 100%);--acsz:auto}
+html[data-route="series"],html[data-route="set"],html:is([data-route="card"],[data-route="gem"]){--ac:#2f9e5b;--acd:#165a35;--acl:#e7f6ec;--acg:linear-gradient(115deg,#1f7c47 0%,#2f9e5b 55%,#55bf81 100%);--acsz:auto}
 html[data-route="decks"],html[data-route="build"]{--ac:#c98a00;--acd:#6b4a00;--acl:#fff3cf;--acg:linear-gradient(115deg,#c98a00 0%,#e0a40f 55%,#f4c443 100%);--acsz:auto}
 .pri:not(:disabled),a.pri,button.pri:not(:disabled){background:var(--acg)!important;background-size:var(--acsz)!important;border-color:transparent!important;color:#fff!important;transition:background-position 1s ease,transform .3s ease,box-shadow .3s ease}
 .pri:not(:disabled):hover,a.pri:hover{background-position:26px 0,0 0!important;box-shadow:0 10px 20px -12px var(--ac)!important}
@@ -2902,11 +2902,11 @@ nav.btm>a.on::after{opacity:.13;transform:scale(1)}
 nav.btm>a:active svg{transform:scale(.88)}
 /* 2 / 18 / 19 单卡页和行情：返回按钮、「看价格走势和相似卡」用行情入口一样的天蓝折线底，点的时候有光扫过 */
 :root{--mkbg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 17 L11 11 L20 14 L32 5 L44 9' fill='none' stroke='%231f6fd1' stroke-opacity='.2' stroke-width='1.6'/%3E%3C/svg%3E"),linear-gradient(115deg,#eef7fd 0%,#cfe8f8 100%)}
-html[data-route="card"] .morebtn,html[data-route="card"] .backbtn,html[data-route="market"] .backbtn,.cmtrend{position:relative;overflow:hidden;isolation:isolate;background:var(--mkbg)!important;background-size:44px 22px,auto!important;color:#123a6b!important;border:1.5px solid rgba(31,111,209,.32)!important;box-shadow:0 3px 0 rgba(18,58,107,.55),0 10px 20px -14px #1f6fd1!important;transition:transform .2s ease,box-shadow .2s ease,background-position 1s ease!important}
-html[data-route="card"] .backbtn::after,html[data-route="market"] .backbtn::after,.cmtrend::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 66%);transform:translateX(-110%);transition:transform .7s ease;pointer-events:none}
-html[data-route="card"] .backbtn:hover,html[data-route="market"] .backbtn:hover,.cmtrend:hover{transform:translateY(-2px)!important;background-position:30px 0,0 0!important;filter:none!important}
-html[data-route="card"] .backbtn:hover::after,html[data-route="market"] .backbtn:hover::after,.cmtrend:hover::after,html[data-route="card"] .backbtn:active::after,.cmtrend:active::after{transform:translateX(110%)}
-html[data-route="card"] .backbtn:active,html[data-route="market"] .backbtn:active,.cmtrend:active{transform:translateY(2px) scale(.98)!important;box-shadow:0 1px 0 rgba(18,58,107,.55)!important;transition-duration:.08s!important}
+html:is([data-route="card"],[data-route="gem"]) .morebtn,html:is([data-route="card"],[data-route="gem"]) .backbtn,html[data-route="market"] .backbtn,.cmtrend{position:relative;overflow:hidden;isolation:isolate;background:var(--mkbg)!important;background-size:44px 22px,auto!important;color:#123a6b!important;border:1.5px solid rgba(31,111,209,.32)!important;box-shadow:0 3px 0 rgba(18,58,107,.55),0 10px 20px -14px #1f6fd1!important;transition:transform .2s ease,box-shadow .2s ease,background-position 1s ease!important}
+html:is([data-route="card"],[data-route="gem"]) .backbtn::after,html[data-route="market"] .backbtn::after,.cmtrend::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 66%);transform:translateX(-110%);transition:transform .7s ease;pointer-events:none}
+html:is([data-route="card"],[data-route="gem"]) .backbtn:hover,html[data-route="market"] .backbtn:hover,.cmtrend:hover{transform:translateY(-2px)!important;background-position:30px 0,0 0!important;filter:none!important}
+html:is([data-route="card"],[data-route="gem"]) .backbtn:hover::after,html[data-route="market"] .backbtn:hover::after,.cmtrend:hover::after,html:is([data-route="card"],[data-route="gem"]) .backbtn:active::after,.cmtrend:active::after{transform:translateX(110%)}
+html:is([data-route="card"],[data-route="gem"]) .backbtn:active,html[data-route="market"] .backbtn:active,.cmtrend:active{transform:translateY(2px) scale(.98)!important;box-shadow:0 1px 0 rgba(18,58,107,.55)!important;transition-duration:.08s!important}
 .cmtrend svg{color:#1f6fd1}
 /* 6 系列价值最高的卡：价钱跟电脑一样用黑色 */
 .topv small,.topv a small{color:#111!important}
@@ -3091,7 +3091,7 @@ fieldset.apre legend{display:inline-flex;align-items:center;gap:6px;font-weight:
 /* 1.3 「…的全部卡价」按钮不超出卡框 */
 .morebtn.sm{min-width:0!important;max-width:100%!important;box-sizing:border-box}
 /* 1.4 行情页、单卡页按钮不要反光 */
-html[data-route="card"] .backbtn::after,html[data-route="market"] .backbtn::after,.cmtrend::after,.ktmq .kti::after,.gcard .gim::after{display:none!important;animation:none!important}
+html:is([data-route="card"],[data-route="gem"]) .backbtn::after,html[data-route="market"] .backbtn::after,.cmtrend::after,.ktmq .kti::after,.gcard .gim::after{display:none!important;animation:none!important}
 /* 1.5 画师区 */
 .artsec .topv{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .artsec .topv a{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);min-width:0}
@@ -4031,7 +4031,7 @@ html[data-lang="en"] .backbtn .en{display:inline!important}
 .qseg li>*{display:block;width:100%;height:8px;border-radius:9px;background:#ece6d6;border:0;padding:0;min-height:0}
 .qseg li.qd>button{background:var(--ac);cursor:pointer}
 .qseg li.qd>button:hover{filter:brightness(1.1)}
-.qseg li.on>i{background:linear-gradient(90deg,var(--ac) 50%,#ece6d6 50%)}
+.qseg li.on>i{background:var(--ac)}
 #buildform legend,#buildform .qs>p:first-child{font-size:19px;font-weight:800;color:var(--ink);margin:4px 0 12px;padding:0}
 #buildform .qs .f{border:0;padding:0;margin:0}
 #buildform .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -4330,6 +4330,304 @@ html:not([data-lang="en"]) .bxlogo b,html:not([data-lang="en"]) .bxlogo b *{whit
  .bar.bar.bar.bar:not(.adm)>.wrap>#wishbtn>svg{width:32px!important;height:32px!important}
 }
 @media(max-width:385px){.bar.bar.bar.bar.bar:not(.adm)>.wrap>#brand{font-size:clamp(17px,5.1vw,24px)!important}}
+/* 2026-12-31 店主：手机顶栏 logo 图案、Holofen 名字、会员大一点；客服、音乐、语言、爱心、购物车五个一样小一点（取代 12-25 爱心放大） */
+@media(max-width:640px){
+ .bar.bar.bar.bar.bar.bar:not(.adm)>.wrap>#brand{font-size:clamp(19px,6.3vw,27px)!important;gap:clamp(4px,1.5vw,7px)!important}
+ .bar.bar.bar.bar.bar:not(.adm)>.wrap>#brand img{width:clamp(32px,10.4vw,45px)!important}
+ .bar.bar.bar.bar.bar.bar:not(.adm)>.wrap>:is(.kfbtn,.musicbtn,.wishbtn,.cartbtn){width:clamp(29px,8.6vw,38px)!important;flex-basis:clamp(29px,8.6vw,38px)!important;height:52px!important}
+ .bar.bar.bar.bar.bar.bar:not(.adm)>.wrap>.lang{width:clamp(32px,9.2vw,40px)!important;flex-basis:clamp(32px,9.2vw,40px)!important}
+ .bar.bar.bar.bar.bar.bar:not(.adm)>.wrap>:is(.loginbtn,.mebtn){width:clamp(38px,11.3vw,48px)!important;flex-basis:clamp(38px,11.3vw,48px)!important}
+ .bar.bar.bar.bar.bar:not(.adm)>.wrap>:is(#wishbtn,#cartbtn,.kfbtn,.musicbtn)>svg{width:23px!important;height:23px!important}
+ .bar.bar.bar.bar.bar:not(.adm)>.wrap>:is(#loginbtn,#mebtn)>svg{width:30px!important;height:30px!important}
+}
+/* 2026-12-31 店主：卡牌内容页展示重做（.cx）。--tc 是这张卡的属性颜色 */
+.cx{display:flex;flex-direction:column;gap:22px;min-width:0}
+.cxcr{gap:10px}
+.cxh{position:relative;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(20px,3vw,40px);border-radius:28px;border:1px solid color-mix(in srgb,var(--tc) 26%,var(--line));background:radial-gradient(90% 120% at 18% 45%,color-mix(in srgb,var(--tc) 34%,#fff) 0%,color-mix(in srgb,var(--tc) 12%,#fff) 46%,#fffdf8 78%);overflow:hidden}
+.cxa{position:relative;display:grid;place-items:center;min-width:0;padding:6px 40px 12px}
+.cxa::before{content:"";position:absolute;left:50%;top:48%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff 0%,color-mix(in srgb,var(--tc) 30%,#fff) 46%,transparent 68%);opacity:.85}
+.cxa::after{content:"";position:absolute;left:50%;bottom:0;width:58%;height:20px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(20,37,74,.34),transparent)}
+.cxc{position:relative;z-index:1;width:min(100%,330px);border-radius:14px;overflow:hidden;box-shadow:0 26px 44px -18px rgba(20,37,74,.55),0 4px 10px rgba(20,37,74,.18);transition:transform .25s ease-out;cursor:zoom-in}
+.cx.gem .cxc{cursor:zoom-in}
+.cxc .cim,.cxc .spr:not(.noimg){display:block;width:100%!important;max-width:none!important;border-radius:14px;margin:0}
+.cxc .spr.noimg{width:100%!important;aspect-ratio:63/88;height:auto!important;margin:0}.cxti .spr.noimg{width:100%!important;height:100%!important;margin:0}
+.cxsh2{position:absolute;inset:-20% auto -20% 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-160%) skewX(-12deg);animation:cxsh 7s ease-in-out 1s infinite;pointer-events:none}
+@keyframes cxsh{0%{transform:translateX(-160%) skewX(-12deg)}40%,100%{transform:translateX(380%) skewX(-12deg)}}
+@media(prefers-reduced-motion:reduce){.cxsh2{display:none}}
+.cxgo{position:absolute;z-index:2;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#123;border:1px solid var(--line);box-shadow:0 4px 12px -4px rgba(20,37,74,.35)}
+.cxgo.l{left:0}.cxgo.r{right:0}.cxgo:hover{background:color-mix(in srgb,var(--tc) 16%,#fff)}
+.cx .cxz{position:absolute;z-index:2;right:2px;bottom:2px;width:38px!important;height:38px!important;min-height:0!important;padding:0!important;border-radius:50%!important;display:grid;place-items:center;background:#fff;color:#123;border:1px solid var(--line);box-shadow:0 4px 12px -4px rgba(20,37,74,.35)}
+.cxi{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cxtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cxtop img{max-height:30px;width:auto}
+.cxcode,.cxgem{font:700 12.5px/1.2 var(--body);padding:6px 11px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.cxgem{background:linear-gradient(110deg,#ffe9a8,#f6c744);border-color:#e0ae2e;color:#4a3500}
+.cxi h1{margin:0;font-size:clamp(28px,3.6vw,46px);line-height:1.12;overflow-wrap:anywhere}
+.cxnm{margin:-6px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--ink)}
+.cxnm i{font-style:normal;font-size:12px;color:var(--muted);margin-right:6px}
+.cxpr{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid color-mix(in srgb,var(--tc) 24%,var(--line));box-shadow:0 10px 24px -20px rgba(20,37,74,.5)}
+.cxpr>div:first-child small,.cxpr>div>small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.cxpr>div>b{display:block;font:800 clamp(28px,3vw,38px)/1.15 var(--num);color:#0d6b46;white-space:nowrap}
+.cxpr>div>b .np{font-size:20px;white-space:normal}
+.cxpr>div>em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.cxpr>p{flex:1 0 100%;margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.cxpr>:is(.chg,.cxch){margin-bottom:7px}.cxpr>.cxch{font-size:14px;padding:6px 10px}
+.cxrk{flex:1 0 100%}
+.cxrk>span{display:block;height:8px;margin:6px 0 8px;border-radius:9px;background:#ece6d6;overflow:hidden}
+.cxrk>span>i{display:block;height:100%;border-radius:9px;background:var(--tc)}
+.cxf{display:flex;flex-wrap:wrap;gap:1px;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--line)}
+.cxf>div{background:rgba(255,255,255,.96);padding:10px 13px;min-width:0;flex:1 1 22%}
+.cxf dt{font-size:12px;color:var(--muted)}
+.cxf dd{margin:2px 0 0;font-weight:700;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.cxf dd a{color:#0b6672;text-decoration:underline;text-underline-offset:3px}
+.cxn{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.cxn::-webkit-scrollbar{display:none}
+.cxn a{flex:0 0 auto;padding:9px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.cxn a:hover{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,#fff)}
+.cxsec{scroll-margin-top:96px;display:flex;flex-direction:column;gap:14px;min-width:0;padding:clamp(16px,2vw,26px);border-radius:24px;background:#fffdf8;border:1px solid var(--line)}
+.cxhd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.cxhd h2{margin:0!important;font-size:clamp(20px,2vw,26px)}
+.cxhd>span{font-size:13px;color:var(--muted)}
+.cxnote{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.cxp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.cxp.one{grid-template-columns:1fr}
+.cxl,.cxr{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cxbox,.cxs{border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cxbh,.cxsh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+.cxsh small{color:var(--muted);font-size:12px}
+.cxg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.cxg4>div{min-width:0;padding:9px 10px;border-radius:12px;background:#f7f5ee}
+.cxg4 small{display:block;font-size:12px;color:var(--muted)}
+.cxg4 b{font:700 14px/1.4 var(--num);white-space:nowrap}
+.cxg4 .hot{background:color-mix(in srgb,var(--tc) 14%,#fff)}
+.cxg4 b.up{color:#0d6b46}.cxg4 b.dn{color:#b3261e}
+.cxbars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;align-items:end;border-bottom:0;padding-top:4px}
+.cxbars>div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.cxbars b{font:700 clamp(12.5px,3.5vw,14px)/1.2 var(--num);white-space:nowrap}.cxbars span{font-size:12px;color:var(--muted)}
+.cxbars i{display:block;width:min(64px,80%);border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 45%,#fff))}
+.cxch{font:700 12px/1 var(--num);padding:4px 7px;border-radius:99px;background:#eef0ee;color:#4b5a5c;white-space:nowrap}
+.cxch.up{background:#e0f4e8;color:#0d6b46}.cxch.dn{background:#fde8e6;color:#b3261e}
+.cxrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 14px}
+.cxt{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px;border-radius:18px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+@media(hover:hover){.cxt:hover{transform:translateY(-4px);box-shadow:0 16px 26px -18px rgba(20,37,74,.55);border-color:color-mix(in srgb,var(--tc) 60%,var(--line))}}
+.cxt.on{border:2px solid var(--tc);padding:9px;background:color-mix(in srgb,var(--tc) 8%,#fff)}
+.cxti{position:relative;display:block;aspect-ratio:63/88;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--tc) 14%,#fff);margin-bottom:5px}
+.cxti img,.cxti .spr:not(.noimg){display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;border-radius:10px;margin:0}
+.cxti>i{position:absolute;left:6px;top:6px;min-width:26px;height:26px;padding:0 7px;display:grid;place-items:center;border-radius:99px;font:800 13px/1 var(--num);background:#fff;color:#123;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.cxti>i.r1{background:#f6c744;color:#3d2c00}.cxti>i.r2{background:#d9e0e6}.cxti>i.r3{background:#e8b287}
+.cxt>b{font-size:14.5px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cxt>small{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cxtp{margin-top:auto;padding-top:5px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:800 15px/1.25 var(--num)}
+.cxtp em{font:500 12.5px var(--body);color:var(--muted)}
+.cx .nbp{margin-top:0}
+.cx .gmk{margin:0}
+.cxzm{position:fixed;inset:0;z-index:260;display:grid;place-items:center;padding:20px;background:rgba(16,38,55,.72);cursor:zoom-out}
+.cxzm>img,.cxzm>.spr{width:min(92vw,calc(88dvh*63/88))!important;max-width:none!important;height:auto;border-radius:18px;box-shadow:0 30px 70px -20px #000}
+.cxzm>.gx{position:absolute;right:14px;top:14px;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#123;border:1px solid var(--line)}
+.modal .box.cxm{background:#fffdf8}
+.cxm .cxf>div{flex-basis:30%}
+.cxmh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.cxmh>div{min-width:0}.cxmh h2{margin:8px 0 2px!important;font-size:clamp(22px,2.4vw,30px)}
+.cxms{padding:22px;border-radius:22px;background:radial-gradient(circle at 50% 42%,#fff,color-mix(in srgb,var(--tc) 34%,#fff) 90%)}
+.cxma{display:flex;flex-direction:column;gap:8px}.cxm .cxrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0;overflow:visible}.cxm .cxrow>.cxt{padding:6px}.cxm .cxt>b{font-size:12.5px}.cxm .cxtp{font-size:12.5px}.cxm .cxtp .cxch{display:none}
+@media(max-width:1000px){.cxrow{grid-template-columns:repeat(4,minmax(0,1fr))}.cxf>div{flex-basis:40%}.cxh{grid-template-columns:minmax(0,320px) minmax(0,1fr)}.cxp{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .cx{gap:16px}
+ .cxh{grid-template-columns:1fr;padding:18px 14px 16px;border-radius:24px;gap:16px;background:radial-gradient(130% 60% at 50% 20%,color-mix(in srgb,var(--tc) 36%,#fff) 0%,color-mix(in srgb,var(--tc) 12%,#fff) 60%,#fffdf8 100%)}
+ .cxc{width:min(62vw,250px)}
+ .cxi{gap:12px}.cxtop{justify-content:center}.cxi h1{text-align:center;font-size:clamp(25px,7.4vw,32px)}.cxnm{justify-content:center;text-align:center}
+ .cxpr{padding:14px;gap:8px 12px}
+ .cxg4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cxn a{padding:8px 13px;font-size:13.5px}
+ .cxsec{padding:16px 14px;border-radius:20px;scroll-margin-top:76px}
+ .cxrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-14px;padding:2px 14px 8px;scroll-padding-inline:14px;scrollbar-width:none}
+ .cxrow::-webkit-scrollbar{display:none}
+ .cxrow>.cxt{flex:0 0 clamp(128px,39vw,160px);scroll-snap-align:start;padding:8px;border-radius:16px}
+ .cxrow>.cxt.on{padding:7px}
+ .cxm .cxrow{grid-template-columns:repeat(2,minmax(0,1fr))}.cxm .cxf>div{flex-basis:40%}.modal .box.cxm .cmimg{width:100%;max-width:none}.cxms{padding:16px;display:grid;place-items:center}.cxms .cim,.cxms .spr{width:min(48vw,190px)!important}
+}
+/* 2026-12-31 店主：关于我们愿景的三张卡一直轻轻漂浮（手机以前被关掉；系统开了减少动态也照样漂）。电脑放大放右边，手机放中间 */
+@keyframes fanA{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -14px;rotate:-1.6deg}}
+@keyframes fanB{0%,100%{translate:0 0}50%{translate:0 -20px}}
+@keyframes fanC{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -12px;rotate:1.8deg}}
+.vis.vis.vis .fan img:nth-child(1){animation:fanA 5.4s ease-in-out -.8s infinite!important}
+.vis.vis.vis .fan img:nth-child(2){animation:fanB 4.8s ease-in-out infinite!important}
+.vis.vis.vis .fan img:nth-child(3){animation:fanC 5.9s ease-in-out -2.6s infinite!important}
+.vis.vis .fan img{will-change:translate;border-radius:12px;box-shadow:0 22px 34px -14px rgba(20,37,74,.5)}
+@media(min-width:721px){
+ .vis.vis.hasfan{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding-block:28px}
+ .vis.vis .fan{height:clamp(270px,27vw,370px)}
+ .vis.vis .fan img{width:clamp(140px,14.5vw,204px);top:34px}
+ .vis.vis .fan img:is(:nth-child(1),:nth-child(3)){top:58px}
+}
+@media(max-width:720px){
+ .vis.vis .fan{height:clamp(196px,56vw,300px);margin-top:10px}
+ .vis.vis .fan img{width:clamp(104px,31vw,172px);top:26px}
+ .vis.vis .fan img:is(:nth-child(1),:nth-child(3)){top:42px}
+ .vis.vis .fan img:nth-child(1){transform:translateX(-122%) rotate(-10deg)}
+ .vis.vis .fan img:nth-child(3){transform:translateX(22%) rotate(10deg)}
+}
+/* 2026-12-31 店主：防伪指南每一步的图放中间，下面才讲方法。电脑两栏／三栏，手机一栏 */
+.fk2.fk2>li{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:18px;border-radius:20px}
+.fk2.fk2 .fkfig{width:100%;max-width:none;margin:0;padding:14px;display:grid;place-items:center;border-radius:16px}
+.fk2.fk2 .fksvg{width:min(100%,300px);margin-inline:auto}
+.fk2.fk2 .fkh{flex-direction:column;justify-content:center;text-align:center;gap:8px;margin-bottom:10px}
+.fk2.fk2 .fkb{display:flex;flex-direction:column;flex:1;min-width:0}
+.fk2.fk2 .fkw{margin-top:4px;padding:10px 12px;border-radius:12px;background:#F7F1E3}
+.fk2.fk2 .fkr{justify-content:center;margin-top:auto;padding-top:8px}
+@media(min-width:760px){
+ .fk2.fk2{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .fk2.fk2:not(.fk6)>li:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px}
+}
+@media(min-width:1080px){.fk2.fk6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 2026-12-31 店主：手机会员中心「我的订单」往上靠，五个小鹿和字放大，跟电脑版一样清楚 */
+@media(max-width:640px){
+ html:not([data-route^="box"]):not([data-route="admin"]) #view>.mtop+.mords.mords{margin-top:12px!important}
+ #view .mords.mords{padding:14px 10px 12px!important;gap:10px}
+ #view .mords .row{padding-inline:4px}
+ #view .mords.mords h2{font-size:18px!important}
+ #view .mords .mgrp{gap:0}
+ #view .mords.mords .mgrp a{font-size:clamp(12px,3.6vw,15px)!important;font-weight:700;gap:6px!important;padding:6px 0!important;white-space:nowrap}
+ #view .mords.mords .mi img,#view .mords.mords .mid{width:clamp(50px,16.2vw,72px)!important;height:clamp(50px,16.2vw,72px)!important}
+ #view .mords .mi b{top:-2px;right:-2px;min-width:21px;height:21px;font-size:12px}
+}
+.mgrp .mid{transition:transform .25s ease}.mgrp a:hover .mid,.mgrp a:active .mid{transform:translateY(-4px) scale(1.05)}
+/* 2026-12-31 店主：我的订单保留全部元素，展示重做。每个状态一个颜色 --oc */
+.ok-unpaid{--oc:#c2541b;--ob:#fff0e4}.ok-review{--oc:#9a6700;--ob:#fff6d8}.ok-approved{--oc:#0e7c86;--ob:#e2f5f2}.ok-shipped{--oc:#1f5fbf;--ob:#e6f0fd}.ok-delivered,.ok-done{--oc:#257a3e;--ob:#e6f6e8}
+.ocard:has(.s-x){--oc:#6b7280;--ob:#f1efe9}.ocard:has(.s-x) .oart{filter:grayscale(1);opacity:.75}
+#view .olist2.olist2{gap:16px!important}
+#view .ocard.ocard{border-radius:20px;box-shadow:0 10px 24px -18px rgba(20,37,74,.45);transition:transform .2s ease,box-shadow .2s ease}
+@media(hover:hover){#view .ocard:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(20,37,74,.5)}}
+#view .ocard.ocard>header{background:linear-gradient(100deg,var(--ob),transparent 85%);padding:10px 14px!important;gap:12px!important;flex-wrap:nowrap!important;border-bottom:1px solid var(--line)}
+.oart{width:56px;height:56px;object-fit:contain;flex:none}
+#view .ocard .oid.oid{flex:1;min-width:0;gap:2px 8px!important;align-items:center}
+#view .ocard .oid.oid>b{font-size:16px}#view .ocard .oid.oid>.muted{font-size:13px!important}
+#view .ocard .updchip{margin:0;font-size:11.5px;padding:2px 9px}
+#view .ost.ost{padding:6px 13px;border-radius:99px;background:var(--ob,#eef6f4);color:var(--oc,var(--teal));border:1px solid color-mix(in srgb,var(--oc,#0e7c86) 30%,transparent);font-size:13px!important}
+.oline.oline .ol-p{font-size:15px}
+.omini{display:flex;flex-direction:column;gap:6px;min-width:0}.omini small{color:var(--muted);font-size:13px}
+.omb{display:flex;gap:5px}.omb i{flex:1;height:8px;border-radius:99px;background:#e3dfd2}.omb i.on{background:var(--oc)}
+.omb i.now{animation:ombNow 2.4s ease-in-out infinite}@keyframes ombNow{50%{opacity:.45}}
+#view .ocard .osum.osum{font-size:14px}#view .ocard .osum.osum b{font-size:19px!important;color:var(--ink)}
+.oemp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:30px 18px}
+.oemp>img{width:150px;height:150px;object-fit:contain}.oemp.sm>img{width:110px;height:110px}
+.oemp>div{max-width:36em;font-size:15.5px;line-height:1.7}
+.oflow{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;max-width:640px;margin:10px 0 0;padding:16px 0 0;border-top:1px dashed var(--line)}
+.oflow li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700;min-width:0}.oflow img{width:clamp(44px,13vw,72px);height:auto}
+/* 详情页 */
+.otrk.otrk{background:linear-gradient(180deg,var(--ob),var(--surface) 78%);border-radius:22px;padding:18px 14px 22px}
+.otrk .trk-lab span{text-align:center}.otrk .trk-lab{max-width:560px}.otrk .trk-bar{max-width:460px}
+.odet .odhd .ost.ost{font-size:14.5px!important;padding:8px 16px}
+.osec.osec{border-radius:20px}.osec.osec h3{font-size:17px}
+.osec .osum2>.price{text-align:right;justify-self:end}
+.osec .osum2>b{padding-top:10px;border-top:1px solid var(--line);font-size:17px;align-self:stretch}.osec .osum2>b.price{justify-self:stretch}
+.oact:not(:has(*)){display:none}
+.oL,.oR{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media(min-width:900px){
+ .ogrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:18px;align-items:start}
+ .oR{position:sticky;top:96px}
+ .otrk .trk-ic,.otrk .trk-art{width:170px;height:170px}
+ #view .ocard.ocard>footer{display:grid;grid-template-columns:minmax(170px,1fr) auto auto;gap:24px;padding:14px 18px}
+ #view .ocard.ocard>header{padding:12px 18px!important}.ocard .olines{padding:6px 18px}
+ .oart{width:68px;height:68px}#view .ocard .oid.oid>b{font-size:18px}
+ #view .oline.oline{grid-template-columns:84px minmax(0,1fr) auto}#view .oline.oline img{width:84px;height:84px}
+ #view .otabs button{font-size:15px;padding:10px 18px}
+}
+@media(max-width:899px){
+ .ogrid,.oL,.oR{display:contents}
+ .odet>.obar{order:9}.os-ship{order:2}.os-addr{order:3}.os-items{order:4}.os-cost{order:5}
+}
+@media(max-width:640px){
+ #view .oline.oline{grid-template-columns:68px minmax(0,1fr) auto!important;gap:12px!important}
+ #view .oline.oline img,#view .oline.oline>svg{width:68px!important;height:68px!important;border-radius:12px!important}
+ #view .oline .ol-m b{font-size:14.5px}#view .oline .ol-m small{font-size:12.5px!important}#view .oline .ol-q{font-size:13px!important}#view .oline .ol-p.ol-p{font-size:14.5px!important}
+ #view .ocard.ocard>footer{padding:12px 14px 14px!important;gap:12px!important}
+ #view .ocard .oacts.oacts{gap:8px!important}
+ #view .ocard .oacts.oacts>*{flex:1 1 auto!important;justify-content:center;min-height:42px!important;font-size:13.5px!important;padding:6px 10px!important}
+ #view .ocard .ost.ost{font-size:12.5px!important;padding:5px 10px;white-space:normal;text-align:center;max-width:38%}
+ #view .otabs.otabs button{font-size:14px!important;padding:9px 14px!important;min-height:40px!important}
+}
+.oflow img{height:clamp(44px,13vw,72px);object-fit:contain}
+.osec .osum2.osum2{gap:8px 0}
+.otrk .trk-h{margin-top:16px}
+.odet>.obar{border-radius:16px;border:1px solid var(--line);padding-inline:12px}
+#view .otabs.otabs button{border-radius:99px!important}
+@media(max-width:640px){
+ .otrk.otrk{padding-inline:8px}.otrk .trk-lab{gap:3px;letter-spacing:-.02em}
+ #view .ocard.ocard>footer{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:end!important}
+ #view .ocard .omini{display:contents}.ocard .omb{grid-column:1/-1}.ocard .omini small{align-self:center}
+ #view .ocard .osum.osum{grid-column:2}
+ #view .ocard .oacts.oacts{grid-column:1/-1}
+}
+/* 2026-12-31 店主：首页今日焦点和卡牌聚光灯展示重做（内容全部保留，手机和电脑各一套） */
+.mspot.mspot .fgrid,.mspot.mspot .spbox{overflow:visible}
+.mspot.mspot .fcard{--tone:#1d63bd;display:grid;position:relative;overflow:hidden;border-radius:24px;border:1px solid #fff;background:radial-gradient(70% 90% at 22% 45%,color-mix(in srgb,var(--gl) 42%,#fff),transparent 75%),linear-gradient(120deg,#fff 0%,#f7fbff 100%);box-shadow:0 18px 34px -24px rgba(20,60,110,.55);padding:0;gap:0;text-decoration:none}
+.mspot.mspot .fcard.up{--tone:#12805c}.mspot.mspot .fcard.dn{--tone:#b3312a}
+.mspot.mspot .fcard .fwm{display:none}
+.mspot.mspot .fcard .fhd{grid-area:hd;position:static;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;margin:0;min-width:0}
+.mspot.mspot .fcard .fbdg{background:var(--tone);color:#fff;font-weight:800;white-space:nowrap;padding:5px 13px;border-radius:99px;font-size:13px}
+.mspot.mspot .fcard .f7{font-size:12.5px;font-weight:700;color:#4a6a86;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;background:none;padding:0;border:0}
+.mspot.mspot .fcard .fim{grid-area:im;display:grid;place-items:center;position:relative;height:auto;min-height:0;margin:0;padding:0}
+.mspot.mspot .fcard .fim img,.mspot.mspot .fcard .fim .spr{border-radius:10px;filter:none;box-shadow:0 18px 28px -14px rgba(16,30,60,.6);transition:transform .5s ease;margin:0}
+.mspot.mspot .fcard .fbd{grid-area:bd;display:flex;flex-direction:column;gap:6px;background:none;box-shadow:none;border:0;padding:0;margin:0;min-width:0;border-radius:0}
+.mspot.mspot .fcard .fbd>b{line-height:1.3;font-weight:800}
+.mspot.mspot .fcard .frow{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin:0}
+.mspot.mspot .fpr{margin:0;line-height:1.2}.mspot.mspot .fpct{margin:0;white-space:nowrap}
+.mspot.mspot .fcard .fspk{width:100%;margin:0;display:block}
+.sptp{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:26px}
+.sptp i{display:grid;place-items:center;width:26px;height:26px;border-radius:99px;background:#e6f0fd;color:#1d4f96;font:800 13px/1 var(--num);font-style:normal}
+.spc:nth-child(1) .sptp i{background:#ffd75e;color:#4a3500}
+.mspot.mspot .spc{border-radius:18px;border-color:#fff;box-shadow:0 14px 26px -22px rgba(20,60,110,.6);gap:7px}
+.mspot.mspot .spc .spi{border-radius:10px;overflow:visible}.mspot.mspot .spc .spi img,.mspot.mspot .spc .spi .spr{border-radius:9px;box-shadow:0 12px 20px -14px rgba(16,30,60,.65)}
+.mspot.mspot .spc>b{-webkit-line-clamp:1;font-size:14.5px}.mspot.mspot .spc .fpr{font-size:16px;font-weight:800}
+.spft{display:none}
+/* 电脑和平板 */
+@media(min-width:641px){
+ .mspot.mspot .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
+ .mspot.mspot .fcard{grid-template-columns:minmax(0,44%) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"im hd" "im bd";column-gap:18px;row-gap:14px;padding:20px}
+ .mspot.mspot .fcard .fim img,.mspot.mspot .fcard .fim .spr{width:100%!important;height:auto!important;aspect-ratio:63/88;max-width:none;max-height:none;object-fit:contain}
+ .mspot.mspot .fcard:hover .fim img{transform:rotate(-2deg) scale(1.04)}
+ .mspot.mspot .fcard .fbd>b{font-size:20px}.mspot.mspot .fcard .fbd small{font-size:13px}
+ .mspot.mspot .fcard .frow{margin-top:auto}.mspot.mspot .fcard .fpr{font-size:24px;font-weight:800}.mspot.mspot .fcard .fpct{font-size:15px;padding:4px 11px}
+ .mspot.mspot .fcard .fspk{height:46px}
+ .mspot.mspot .sph{margin-top:40px}
+ .mspot.mspot .spbox{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.7fr);gap:20px;align-items:stretch}
+ .mspot.mspot .sprow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;overflow:visible}
+ .mspot.mspot .sprow>.spc:first-child{display:none}
+ .mspot.mspot .spc .spi{width:78%;margin-inline:auto}
+ .spft{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;padding:30px 26px 24px;border-radius:26px;text-decoration:none;color:#14254a;border:1px solid #fff;position:relative;overflow:hidden;background:conic-gradient(from 155deg at 50% -8%,transparent 0 5deg,rgba(255,244,196,.95) 14deg 36deg,transparent 45deg),radial-gradient(60% 42% at 50% 44%,color-mix(in srgb,var(--gl) 45%,#fff),transparent 78%),linear-gradient(180deg,#d9ebff,#fff 78%);box-shadow:0 22px 40px -28px rgba(20,60,110,.7)}
+ .spfi{display:grid;place-items:center;width:min(74%,310px);animation:spFloat 6s ease-in-out infinite}
+ .spfi img,.spfi .spr{width:100%!important;height:auto!important;aspect-ratio:63/88;object-fit:contain;border-radius:14px;box-shadow:0 30px 40px -20px rgba(16,30,60,.6)}
+ .spfb{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;width:100%;min-width:0}
+ .spfb>b{font-size:24px;line-height:1.25;font-weight:800}.spfb small{font-size:13.5px;color:#4a6a86}
+ .sprk{background:#ffd75e;color:#4a3500;font-weight:800;font-size:13px;padding:5px 14px;border-radius:99px}
+ .spfb .frow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}.spfb .fpr{font-size:28px;font-weight:800;color:#14254a}.spfb .fpct{font-size:14px;padding:4px 11px}
+ .spfb .fspk{width:100%;height:40px;color:#1d63bd}
+ .spgo{font-weight:700;color:#1d4f96}
+}
+@media(min-width:641px) and (max-width:900px){.mspot.mspot .spbox{grid-template-columns:1fr}.spft{flex-direction:row;gap:24px}.spfi{width:38%}.spfb{align-items:flex-start;text-align:left}.spfb .frow{justify-content:flex-start}}
+@keyframes spFloat{50%{transform:translateY(-10px)}}
+/* 手机：三张焦点横卡一眼看完，分类四格不用横滑，聚光灯大卡慢慢自己滚 */
+@media(max-width:640px){
+ .mspot.mspot .fgrid{display:flex;flex-direction:column;gap:12px;margin-inline:0;padding:0}
+ .mspot.mspot .fcard{width:100%;max-width:none;flex:none;grid-template-columns:clamp(104px,31vw,136px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"im hd" "im bd";column-gap:14px;row-gap:8px;padding:12px;border-radius:20px}
+ .mspot.mspot .fcard .fim img,.mspot.mspot .fcard .fim .spr{width:100%!important;height:auto!important;aspect-ratio:63/88;max-width:none;max-height:none;object-fit:contain}
+ .mspot.mspot .fcard .fbdg{font-size:12.5px;padding:4px 11px}
+ .mspot.mspot .fcard .fbd{gap:3px}.mspot.mspot .fcard .fbd>b{font-size:17px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+ .mspot.mspot .fcard .fbd small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mspot.mspot .fcard .frow{margin-top:auto}.mspot.mspot .fcard .fpr{font-size:19px;font-weight:800}.mspot.mspot .fcard .fpct{font-size:13px;padding:3px 9px}
+ .mspot.mspot .fcard .fspk{height:26px}
+ .mspot.mspot .spt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;padding:5px;border-radius:99px;background:#fff}
+ .mspot.mspot .spt button{padding:6px 2px!important;font-size:clamp(11.5px,3.4vw,14px)!important;border:0;background:none;white-space:nowrap;min-height:38px;letter-spacing:-.01em}
+ .mspot.mspot .spbox .sprow>.spc{flex:0 0 44vw;width:44vw;padding:11px}
+}
+.mspot.mspot .fcard{padding:20px!important;column-gap:18px!important;row-gap:14px!important;background:radial-gradient(70% 90% at 22% 45%,color-mix(in srgb,var(--gl) 40%,#fff),transparent 75%),linear-gradient(120deg,#fff,#f7fbff)!important}
+.mspot.mspot .fcard .fbd{box-shadow:none}
+@media(max-width:640px){
+ .mspot.mspot .fcard{padding:12px!important;column-gap:14px!important;row-gap:8px!important}
+ .mspot.mspot .spt{grid-template-columns:repeat(4,auto);gap:2px;justify-content:stretch}
+ .mspot.mspot .spt button{padding:6px 5px!important;font-size:clamp(11px,3.15vw,14px)!important}
+}
+@media(min-width:641px){.spft{background:conic-gradient(from 160deg at 50% -14%,transparent 0 3deg,rgba(255,246,208,.9) 13deg 27deg,transparent 37deg),radial-gradient(60% 42% at 50% 38%,color-mix(in srgb,var(--gl) 40%,#fff),transparent 78%),linear-gradient(180deg,#d9ebff,#fff 78%)}}
 /* 第37期 end */
 /* 2026-12-19 店主：登录只留 Google */
 .lg6{grid-template-columns:1fr!important}.lg6 .gbtn{justify-content:center!important;min-height:52px;font-size:16px}
@@ -4604,9 +4902,11 @@ function applyCatalog(){
 }
 /* v163 第31期：单包商品图去白底，用沿边裁好的透明图（img/t/*.webp）加柔和阴影 */
 const TPK=new Set(["3w4g6gmip4mteprr","jp-m7-pack","jp-m5-pack","jp-m4-pack","jp-m2-pack","jp-m1l-pack","jp-m1s-pack","jp-sv11b-pack","jp-sv11w-pack","jp-sv10-pack","jp-sv9a-pack","jp-sv9-pack","jp-sv8-pack","jp-sv7a-pack","jp-sv7-pack","jp-sv6a-pack","jp-sv6-pack","jp-sv5a-pack","jp-sv5k-pack","jp-sv5m-pack","jp-sv4a-pack","jp-sv4k-pack","jp-sv4m-pack","jp-sv3-pack","jp-sv2p-pack","jp-sv2d-pack","jp-sv1a-pack","jp-sv1s-pack","jp-sv1v-pack","jp-m2a-pack"]);
-const simg = p => p.photo?BLOB(p.photo):p.img?(TPK.has(p.img)?"img/t/"+p.img+".webp":"img/"+p.img+".jpg"):p.tmpimg?p.tmpimg:p.loose&&window.SETINFO&&window.SETINFO[p.s]&&window.SETINFO[p.s].logo?window.SETINFO[p.s].logo:noImg(p);
+/* 2026-12-31 店主：伊布礼盒先放官方商品图（只链接官网，不下载）；店主在后台上传照片后自动换成店主的 */
+const XIMG={nmy30k94a:"https://www.pokemon-card.com/products/2026/images/mfbox.jpg"};
+const simg = p => p.photo?BLOB(p.photo):p.img?(TPK.has(p.img)?"img/t/"+p.img+".webp":"img/"+p.img+".jpg"):p.tmpimg?p.tmpimg:XIMG[p.id]?XIMG[p.id]:p.loose&&window.SETINFO&&window.SETINFO[p.s]&&window.SETINFO[p.s].logo?window.SETINFO[p.s].logo:noImg(p);
 const bimg = p => p.photo?BLOB(p.photo):p.img?(p.big?"big":"img")+"/"+p.img+".jpg":simg(p);
-const bigF = p => p.photo?BLOB(p.photo):p.img?"big/"+p.img+".jpg":p.tmpimg||NOIMG;
+const bigF = p => p.photo?BLOB(p.photo):p.img?"big/"+p.img+".jpg":p.tmpimg||XIMG[p.id]||NOIMG;
 /* v94 缺图：带系列名的「图片待补」占位，店主在库存检测看补拍清单 */
 const _noimg={}; function noImg(p){ const en=typeof isEN==="function"&&isEN(), k=((p&&p.s)||"")+(en?"|en":""); if(_noimg[k]) return _noimg[k]; const e=t=>String(t).replace(/[&<>"']/g,"");
   const w=e((p&&p.s)||"").match(/.{1,14}(\s|$)|.{1,14}/g)||[""];
@@ -4648,32 +4948,31 @@ const buddy=(s=44,mood="smile")=>`<img class="bud" src="intro/holofen-mark.webp"
 const NEWS = [
  {c:"play",d:"2026-12-03",t:"拉斯维加斯区域赛：Evan Kirkpatrick（美国）用 Basic Box 夺冠",e:"Regional Las Vegas: Evan Kirkpatrick (US) wins with Basic Box",b:"Limitless 记 2,876 人参赛。亚军 Kurt Raymond 和季军 Noah Sakadjian 都用 N's Zoroark ex；前八里只有 1 套 Dragapult ex。",eb:"2,876 players on Limitless. Runner-up Kurt Raymond and third place Noah Sakadjian both played N's Zoroark ex; only one Dragapult ex deck made the top 8.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/587"},
  {c:"play",d:"2026-11-22",t:"日本冠军联赛千叶站：Hiromu Sasaki 用 Dragapult ex 夺冠",e:"Champions League Chiba: Hiromu Sasaki wins with Dragapult ex",b:"Limitless 记 8,000 人参赛（页面标星号，是约数）。前八里有 3 套 Dragapult ex，其余是 Festival Lead、Basic Box、Garchomp、Crustle 和 Hydrapple。日本比赛用日文版卡。",eb:"Limitless lists 8,000 players (marked with an asterisk, an estimate). 3 Dragapult ex decks made the top 8; the rest were Festival Lead, Basic Box, Garchomp, Crustle and Hydrapple. Japanese events use Japanese cards.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/570"},
- {c:"play",d:"2026-11-14",t:"布宜诺斯艾利斯特别赛：Calvin Connor 夺冠",e:"Special Event Buenos Aires: Calvin Connor wins",b:"553 人参赛。Limitless 赛事列表上的结果；他用的卡组我们没有打开核对。",eb:"553 players. Result from the Limitless event list; we have not opened and checked his deck.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/585"},
+ {c:"play",d:"2026-11-14",t:"布宜诺斯艾利斯特别赛：Calvin Connor（美国）用 Dragapult ex 夺冠",e:"Special Event Buenos Aires: Calvin Connor (US) wins with Dragapult ex",b:"553 人参赛。亚军 Ciaran Farah（加拿大）用 Festival Lead，季军 Sheldon Kuppan（南非）用 Dragapult ex，前八里有 3 套 Dragapult ex。",eb:"553 players. Runner-up Ciaran Farah (CA) played Festival Lead and third place Sheldon Kuppan (ZA) played Dragapult ex; 3 Dragapult ex decks made the top 8.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/585"},
  {c:"play",d:"2026-10-31",t:"格但斯克区域赛：Aarni Karjala（芬兰）用 Slowking 夺冠",e:"Regional Gdańsk: Aarni Karjala (FI) wins with Slowking",b:"1,739 人参赛。亚军 Finn Lasse Fries（德国）用 Rocket's Honchkrow，前八里有 4 套 Dragapult ex。",eb:"1,739 players. Runner-up Finn Lasse Fries (Germany) played Rocket's Honchkrow, and 4 Dragapult ex decks made the top 8.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/584"},
  {c:"play",d:"2026-10-24",t:"普埃布拉区域赛：Andrew Hedrick（美国）用 Dragapult ex 夺冠",e:"Regional Puebla: Andrew Hedrick (US) wins with Dragapult ex",b:"2,234 人参赛，前八有 6 套 Dragapult ex，冠亚军用的是同一份牌表。",eb:"2,234 players. 6 of the top 8 were Dragapult ex, and the winner and runner-up used the same list.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/583"},
  {c:"play",d:"2026-10-17",t:"尼斯区域赛：Luc Gantner（瑞士）用 Basic Box 夺冠",e:"Regional Nice: Luc Gantner (CH) wins with Basic Box",b:"2,336 人参赛。亚军 Maxime Launay（法国）用 Dhelmise，季军 Paulo Mimoso（葡萄牙）用 Hydrapple ex。",eb:"2,336 players. Runner-up Maxime Launay (France) played Dhelmise, third place Paulo Mimoso (Portugal) played Hydrapple ex.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/582"},
- {c:"play",d:"2026-10-10",t:"路易维尔区域赛：Riley McKay（加拿大）用 Dragapult ex 夺冠",e:"Regional Louisville: Riley McKay (CA) wins with Dragapult ex",b:"2,927 人参赛，是这四场区域赛里最大的一场。季军 Evan Campbell（美国）用 Mega Sharpedo ex。",eb:"2,927 players, the largest of these four Regionals. Third place Evan Campbell (USA) played Mega Sharpedo ex.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/581"},
+ {c:"play",d:"2026-10-10",t:"路易维尔区域赛：Riley McKay（加拿大）用 Dragapult ex 夺冠",e:"Regional Louisville: Riley McKay (CA) wins with Dragapult ex",b:"2,927 人参赛，比 12 月的拉斯维加斯区域赛（2,876 人）还多。季军 Evan Campbell（美国）用 Mega Sharpedo ex。",eb:"2,927 players, more than December's Regional Las Vegas (2,876). Third place Evan Campbell (USA) played Mega Sharpedo ex.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/581"},
  {c:"play",d:"2026-11-20",t:"拉美国际锦标赛（圣保罗）：Vinícius Fernandez（巴西）用 N's Zoroark ex 夺冠",e:"LAIC São Paulo: Vinícius Fernandez (BR) wins with N's Zoroark ex",b:"2,646 人参赛。亚军 Damian Fernandez Urroz（阿根廷）用 Talonflame Dusknoir，季军 Owyn Kamerman（荷兰）用 Dragapult ex，前八里有 5 套 Dragapult ex。",eb:"2,646 players. Runner-up Damian Fernandez Urroz (Argentina) played Talonflame Dusknoir, third place Owyn Kamerman (Netherlands) played Dragapult ex, and 5 Dragapult ex decks made the top 8.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/574"},
  {c:"play",d:"2026-11-28",t:"斯图加特区域赛：Leander Andreichuk（英国）用 Slowking 夺冠",e:"Regional Stuttgart: Leander Andreichuk (GB) wins with Slowking",b:"2,698 人参赛。亚军 Ye Wang Chen（意大利）用 Dragapult ex，季军 Julian Patz（德国）用 Mega Lucario ex，前八里有 4 套 Dragapult ex。",eb:"2,698 players. Runner-up Ye Wang Chen (IT) with Dragapult ex, third Julian Patz (DE) with Mega Lucario ex; four Dragapult ex decks in the top 8.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/586"},
  {c:"new",d:"2026-12-25",t:"TCG Pocket 新年礼物任务开跑，到 2027 年 1 月 14 日",e:"TCG Pocket New Year Gift Missions run until 14 Jan 2027",b:"Serebii 报道：手机版 TCG Pocket 从 12 月 25 日到 1 月 14 日有新年登录任务，可以拿沙漏和免费卡包，还有波加曼主题的装饰。这是手机游戏，不是实体卡。",eb:"Serebii: the TCG Pocket mobile app has New Year login missions from 25 Dec to 14 Jan, with hourglasses, free packs and Piplup-themed cosmetics. This is the app, not physical cards.",s:"Serebii",u:"https://serebii.net/tcgpocket/events/newyeargiftmissions.shtml"},
- {c:"event",d:"2026-12-24",t:"欧洲国际锦标赛（伦敦，2 月 19–21 日）选手报名已开放",e:"EUIC London (19–21 Feb) player registration is open",b:"Serebii 报道（12 月 24 日查看）：2027 欧洲国际锦标赛在伦敦举行，TCG、VGC 和 Pokémon GO 选手报名已开放，观众报名也开了，进场要徽章。",eb:"Serebii reports (checked 24 Dec): the 2027 Europe International Championships are in London. Player registration for TCG, VGC and Pokémon GO is open, spectator registration too, and a badge is needed to enter.",s:"Serebii",u:"https://serebii.net/"},
+ {c:"event",d:"2026-12-24",t:"欧洲国际锦标赛 2 月 19–21 日在伦敦举行",e:"Europe International Championships: London, 19–21 February",b:"Serebii 列出 TCG、VGC 和 Pokémon GO 三个项目。另据 Victory Road（12 月 31 日查看），VGC 选手名额已满；观众票单日 £15、三日 £30，12 月 16 日开卖。",eb:"Serebii lists three games: TCG, VGC and Pokémon GO. Victory Road (checked 31 Dec) says VGC player spots are sold out; spectator passes are £15 for one day or £30 for three days, on sale since 16 December.",s:"Serebii",u:"https://serebii.net/playpokemon/2027/europeinternationalchampionships.shtml"},
  {c:"play",d:"2026-12-06",t:"接下来的大赛：2027 年 1 月 16 日悉尼和亚特兰大区域赛",e:"Upcoming: Sydney and Atlanta on 16 Jan, then Mérida, Birmingham, Auckland",b:"Limitless 赛程表（12 月 31 日查看）：1 月 16 日悉尼和亚特兰大、1 月 23 日梅里达、1 月 30 日伯明翰区域赛和奥克兰特别赛、2 月 6 日西雅图、2 月 12 日日本冠军联赛宫城、2 月 19 日欧洲国际锦标赛（伦敦）。没有东南亚的比赛。",eb:"Limitless schedule (checked 31 Dec): Sydney and Atlanta on 16 Jan, Mérida on 23 Jan, Birmingham and Special Event Auckland on 30 Jan, Seattle on 6 Feb, Champions League Miyagi on 12 Feb, EUIC London on 19 Feb. None are in Southeast Asia.",s:"Limitless TCG",u:"https://limitlesstcg.com/tournaments/upcoming"},
  {c:"new",d:"2026-12-02",t:"TCG Pocket 新系列「Legend of the Silver Ocean」12 月 16 日上线",e:"TCG Pocket set Legend of the Silver Ocean arrives 16 Dec",b:"Serebii 报道：手机版 TCG Pocket 的新系列以洛奇亚为主角，12 月 16 日推出，之后有徽章活动（12 月 20–31 日）和多项一月活动。这是手机游戏，不是实体卡。",eb:"Serebii: the new TCG Pocket (mobile app) set centres on Lugia and launches 16 Dec, followed by an emblem event (20–31 Dec) and several January events. This is the app, not physical cards.",s:"Serebii",u:"https://www.serebii.net/news/2026/02-December-2026.shtml"},
  {c:"new",d:"2026-11-19",t:"下一个英文系列 Flowing Fists 公布，2027 年 2 月 6 日发售",e:"Next English set Flowing Fists announced, out 6 Feb 2027",b:"Serebii 报道：主打超级路卡利欧 Z、超级阿勃梭鲁 Z，超过 110 张卡，含 5 张超级进化宝可梦 ex、4 张宝可梦 ex、11 张 IR、18 张 UR、6 张 SIR。从这个系列起，欧美新品改在星期六发售。",eb:"Serebii: led by Mega Lucario Z and Mega Absol Z, over 110 cards, including 5 Mega Evolution Pokémon ex, 4 Pokémon ex, 11 IR, 18 UR and 6 SIR. From this set on, new English products release on Saturdays.",s:"Serebii",u:"https://www.serebii.net/news/2026/19-November-2026.shtml"},
  {c:"new",d:"2026-11-20",t:"日版 Aura Seeker 全卡表公开",e:"Full card list revealed for Japanese set Aura Seeker",b:"Serebii 报道官方公开了日版 Aura Seeker 的完整卡表，包括 Togedemaru ex（托戈德玛尔 ex）等。发售日是 11 月 27 日。",eb:"Serebii reports the full card list of the Japanese Aura Seeker set is official, including Togedemaru ex. Release date is 27 November.",s:"Serebii",u:"https://www.serebii.net/news/2026/20-November-2026.shtml"},
  {c:"new",d:"2026-11-06",t:"Mega Evolution—Delta Reign 正式发售，全套 120 张",e:"Mega Evolution—Delta Reign released, 120 cards",b:"Serebii 报道该系列当天发售，收录《传说 Z-A》里的更多超级进化宝可梦，包括超级烈空坐。",eb:"Serebii reports the set releases today, with more Mega Evolution Pokémon from Legends: Z-A, including Mega Rayquaza.",s:"Serebii",u:"https://www.serebii.net/news/2026/06-November-2026.shtml"},
  {c:"new",d:"2026-11-06",t:"11 月新品清单：Delta Reign、30th Celebration、Mega Greninja ex 卡组",e:"Pokémon TCG November 2026 Releases",b:"OTIA 列出 9 款产品。Delta Reign 补充包盒 36 包，ETB 9 包并附 Kyogre 全图闪卡和 65 个卡套，Booster Bundle 6 包；30th Celebration 的 Ultra-Premium Collection 含 30 包。",eb:"OTIA lists 9 products. Delta Reign booster box has 36 packs, the ETB has 9 packs plus a full-art Kyogre and 65 sleeves, the Booster Bundle has 6 packs; the 30th Celebration Ultra-Premium Collection has 30 packs.",s:"OTIA",u:"https://otia.com/news/pokemon-tcg-november-2026-releases-delta-reign-30th-celebration-mega-greninja-ex"},
- {c:"new",d:"2026-10-23",t:"日版下一个系列 Aura Seeker 定于 11 月 27 日发售",e:"Japanese set Aura Seeker due 27 Nov",b:"Serebii 10 月新闻页的条目。这一条只读到摘要，没有逐字核对。",eb:"An entry from Serebii's October news page. We only read the summary and did not check it word for word.",s:"Serebii",u:"https://www.serebii.net/card/auraseeker/",h:1},
- {c:"new",d:"2026-10-01",t:"Delta Reign 预售赛 10 月 24 日开始，Pokémon Center 预购很快售罄",e:"'Pokemon TCG' Moves Right On to 'Mega Evolution - Delta Reign'",b:"ICv2 报道：Build & Battle Box 用于预售赛，内含 40 张卡组和四选一的闪卡促销卡。",eb:"ICv2 reports the Build & Battle Box is for prerelease events, with a 40-card deck and one of four foil promo cards.",s:"ICv2",u:"https://icv2.com/articles/news/view/63514/pokemon-tcg-moves-right-on-mega-evolution-delta-reign"},
+ {c:"new",d:"2026-10-23",t:"日版下一个系列 Aura Seeker 定于 11 月 27 日发售",e:"Japanese set Aura Seeker due 27 Nov",b:"Serebii 的系列页写明 11 月 27 日发售，普通卡 78 张，主角是超级路卡利欧 Z。",eb:"Serebii's set page gives a 27 November release, 78 regular cards, and Mega Lucario Z as the lead Pokémon.",s:"Serebii",u:"https://www.serebii.net/card/auraseeker/",h:1},
+ {c:"new",d:"2026-10-01",t:"Delta Reign 预售赛用的 Build & Battle Box 10 月 24 日开卖，Pokémon Center 预购很快售罄",e:"Delta Reign Build & Battle Boxes from 24 October; Pokémon Center preorders sell out fast",b:"ICv2 报道：Build & Battle Box 用于预售赛，内含 40 张卡组和四选一的闪卡促销卡。",eb:"ICv2 reports the Build & Battle Box is for prerelease events, with a 40-card deck and one of four foil promo cards.",s:"ICv2",u:"https://icv2.com/articles/news/view/63514/pokemon-tcg-moves-right-on-mega-evolution-delta-reign"},
  {c:"new",d:"2026-09-04",t:"League Battle Deck：Mega Greninja ex，美国定价 $29.99",e:"New 'Pokemon TCG: League Battle Deck' Incoming",b:"60 张即玩卡组（Mega Greninja ex、Mega Starmie ex、Meowth ex）。发售日两家说法不同：ICv2 写 11 月 11 日，OTIA 写 11 月 13 日。",eb:"60-card ready-to-play decks (Mega Greninja ex, Mega Starmie ex, Meowth ex). The two sources differ on the date: ICv2 says 11 November, OTIA says 13 November.",s:"ICv2",u:"https://icv2.com/articles/news/view/63295/new-pokemon-tcg-league-battle-deck-incoming"},
  {c:"event",d:"2026-11-05",t:"马来西亚：Premier Ball League 现场的周边活动公布",e:"Side Events at the Premier Ball League",b:"官方列出两天都有的 30 周年展览、Gunslinger 车轮战和 Switch 2 试玩；第二天另有 30 周年 3 对 3 团体赛（要预先报名，送纪念促销卡）、新手教学 New Trainer Journey 和官方周边店。官方说 11 月 12 日前页面信息有误，已更正。",eb:"The official page lists a 30th anniversary exhibition, Gunslinger battles and Switch 2 demos on both days; day two adds a 30th anniversary 3-vs-3 team event (pre-registration, commemorative promo), the New Trainer Journey beginner session and an official merchandise store. The organiser says the page had errors before 12 November and has been corrected.",s:"Pokémon TCG Malaysia",u:"https://trainers-asia.portal-pokemon.com/my/2026-27/news-12/"},
- {c:"event",d:"",t:"马来西亚：Delta Reign 新弹对战会 11 月举行",e:"Mega Evolution – Delta Reign New Expansion Battle is coming this November 2026",b:"马来西亚官方训练家网站的公告标题。具体日期和店铺要点进去看。",eb:"Announcement title on the official Malaysian Trainers website. Open it for exact dates and stores.",s:"Pokémon TCG Malaysia",u:"https://asia.pokemon-card.com/my/archives/8542/"},
+ {c:"event",d:"",t:"马来西亚：Delta Reign 新弹对战会 11 月举行",e:"Mega Evolution – Delta Reign New Expansion Battle is coming this November 2026",b:"11 月 6 日到 12 月 6 日在参加的 Pokémon TCG Gym 店举行（日期看各店）。要在店里买一包 Delta Reign 补充包参加，瑞士制 3 轮。",eb:"Held 6 November to 6 December at participating Pokémon TCG Gym shops (dates vary by shop). Entry needs one Delta Reign booster pack bought in store; Swiss, 3 rounds.",s:"Pokémon TCG Malaysia",u:"https://asia.pokemon-card.com/my/archives/8542/"},
  {c:"event",d:"",t:"马来西亚：Great Ball League 第 2 季开放报名",e:"Registration for the Great Ball League Season 2 is open!",b:"官方的休闲级联赛。同一网站还有 Ultra Ball League 第 1 季的报名公告（竞技级）。",eb:"The official casual league. The same site also has the sign-up notice for Ultra Ball League Season 1 (competitive).",s:"Pokémon TCG Malaysia",u:"https://trainers-asia.portal-pokemon.com/sg/2026-27/great-ball-league/"},
  {c:"event",d:"",t:"马来西亚：2026 Pokémon TCG Academia 巡回活动回归",e:"2026 Pokémon TCG Academia: Roadshow: We're Back!",b:"面向新手的官方教学活动。之前有过一次取消公告，这是重新举办的通知。",eb:"An official teaching event for beginners. It was cancelled once before; this notice is for the rescheduled event.",s:"Pokémon TCG Malaysia",u:"https://asia.pokemon-card.com/my/archives/8689/"},
  {c:"event",d:"",t:"马来西亚：GYM Campaign 2026",e:"Pokémon TCG: GYM Campaign 2026",b:"道馆活动的公告。官网首页另有亚洲锦标赛系列 2026-27 的入口。",eb:"A Gym event announcement. The official home page also links to the Asia Championship Series 2026-27.",s:"Pokémon TCG Malaysia",u:"https://asia.pokemon-card.com/my/archives/8279/"},
- {c:"event",d:"2026-11-10",t:"Pokémon Club 进入 Boys & Girls Clubs of America",e:"Pokémon Club Expands to Boys & Girls Clubs of America",b:"只读到标题，正文未核对。",eb:"We only read the title; the article itself has not been checked.",s:"OTIA",u:"https://otia.com/news/pokemon-club-expands-boys-girls-clubs-of-america",h:1},
  {c:"learn",d:"",t:"新手从哪里开始：马来西亚官网的入门页",e:"Beginner's guide on the official Malaysia site",b:"官网首页的「Beginner」入口。",eb:"The Beginner link on the official home page.",s:"Pokémon TCG Malaysia",u:"https://asia.pokemon-card.com/my/archives/7820/"},
- {c:"learn",d:"",t:"官方规则和玩法教学",e:"Official rules and Learn to Play",b:"两个链接都来自马来西亚官网首页：规则页和国际官网的 Learn to Play。页面内容我没有打开核对。",eb:"Both links come from the official Malaysian home page: the rules page and the international Learn to Play page. We have not opened and checked their content.",s:"Pokémon TCG Malaysia",u:"https://asia.pokemon-card.com/my/rules/",u2:"https://tcg.pokemon.com/en-us/learn-to-play/",h:1},
+ {c:"learn",d:"",t:"官方规则和玩法教学",e:"Official rules and Learn to Play",b:"马来西亚官网的规则页有玩法说明、常见问答、赛制资料和比赛规则下载；另一个链接是国际官网的 Learn to Play。",eb:"The Malaysian rules page has a play guide, Q&A, format information and tournament rules to download; the second link is the international Learn to Play page.",s:"Pokémon TCG Malaysia",u:"https://asia.pokemon-card.com/my/rules/",u2:"https://tcg.pokemon.com/en-us/learn-to-play/",h:1},
  {c:"learn",d:"",t:"想找人教：官方的新手活动",e:"Beginner events: New Trainer Journey, Beginner's Session, Academia",b:"官网活动页把活动分三级：新手（New Trainer Journey、Beginner's Session、Academia）、休闲（GYM Battle、Premier Ball League、SHOWDOWN、Great Ball League）、竞技（Ultra Ball League、Master Ball League）。页面上有按店铺搜索活动的入口。",eb:"The official events page sorts events into three levels: beginner (New Trainer Journey, Beginner's Session, Academia), casual (GYM Battle, Premier Ball League, SHOWDOWN, Great Ball League) and competitive (Ultra Ball League, Master Ball League). It has a search for events by store.",s:"Pokémon TCG Malaysia",u:"https://asia.pokemon-card.com/my/event/"}
 ];
 const NCAT={all:["全部","All"],play:["比赛与玩家","Players & results"],new:["新品","New products"],event:["活动","Events"],learn:["怎么玩","How to play"]};
@@ -4966,13 +5265,14 @@ const TABS=[["home","首页","Home"],["shop","商店","Shop"],["series","图鉴"
 const GROUPS={decks:[["decks","比赛卡组","Tournament decks"],["build","代组服务","Deck building"]],cart:[["cart","购物车","Cart"]]};
 const PARENT={}; Object.entries(GROUPS).forEach(([g,l])=>l.forEach(t=>PARENT[t[0]]=g));
 const ROUTES=new Set(["home","admin","orders","order","series","market","shop","news","about","fake",...Object.keys(PARENT)]);
-PARENT.item="shop"; PARENT.set="series"; PARENT.card="market";
+PARENT.item="shop"; PARENT.set="series"; PARENT.card="market"; PARENT.gem="market"; 
 const MTABS=[["move","涨跌行情","Market movers"],["price","本店价格","Our prices"],["gal","美卡展示","Card gallery"]];
 const ATABS=[["orders","订单","Orders"],["products","商品管理","Products"],["members","会员幻鹿币","Members"],["ship","寄送","Shipping"],["reviews","评价","Reviews"],["launch","上线清单","Launch list"]];
 let route="home", ui={mser:"",mq:"",mrar:"",msort:"hot",mid:null,sc:0,q:"",series:"",cat:"",sort:"rec",pq:"",stars:{},shown:24,ncat:"all",tdir:"all",gtab:"us",mtab:"move",atab:"orders",open:{},pid:null,files:[]};
 function toast(t){ const el=$("#toast"); t=String(t); if(lang==="en"&&window.trT) t=trT(t); else { const m=t.match(/^(.*?[\u3400-\u9fff）」。！？])\s+[A-Z][\x20-\x7e\u2019\u2014\u2013\u00e9：:]*$/); if(m) t=m[1] } el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,2800) }
 function go(r){ if(location.hash!=="#"+r) location.hash=r; else {route=r;render()} }
 function readHash(){ ui.msheet=false; if(location.hash!=="#orders") ui.hl=[]; let h=location.hash.replace("#",""); try{ h=decodeURIComponent(h) }catch(e){ h="" } ui.pid=null; ui.mid=null; ui.cid=null; if(h.startsWith("p/")&&own(PM,h.slice(2))){ const it=PM[h.slice(2)]; if(it.c==="single"&&it.ck&&!listed(it)){ location.replace("#card/"+it.ck); return } try{ history.replaceState(null,"",location.pathname+location.search+"#shop") }catch(e){} route="shop"; ui.pid=it.id; render(); return window.scrollTo(0,0) } if(h==="pre") ui.prid=null; if(h.startsWith("pre/")){ ui.prid=h.slice(4).slice(0,40); route="pre"; render(); return window.scrollTo(0,0) } if(h.startsWith("order/")){ ui.oid=h.slice(6).slice(0,40); route="order"; render(); return window.scrollTo(0,0) } if(h.startsWith("card/")){ let k=h.slice(5); if(own(PM,k)&&PM[k].ck) k=PM[k].ck; if(own(CARDS,k)){ ui.card=k; ui.cid=null; route="card"; render(); window.scrollTo(0,0); if(ui.toPrice){ ui.toPrice=false; const el=document.getElementById("pricearea"); if(el) el.scrollIntoView({block:"start"}) } return } }
+  if(/^gem\/\d+$/.test(h)&&GRAILS[+h.slice(4)]){ ui.gem=+h.slice(4); route="gem"; render(); return window.scrollTo(0,0) }
   if(h.startsWith("p/")&&own(PM,h.slice(2))&&PM[h.slice(2)].c==="single"&&PM[h.slice(2)].ck){ location.replace("#card/"+PM[h.slice(2)].ck); return }
   if(h.startsWith("set/")&&own(SI,h.slice(4))){ if(ui.set!==h.slice(4)){ ui.crar=""; ui.ckind="" } ui.set=h.slice(4); route="set"; render(); return window.scrollTo(0,0) } route=ROUTES.has(h)?h:({prices:"market",trends:"market",gallery:"market"}[h]||"home"); if(h==="prices") ui.mtab="price"; if(h==="gallery") ui.mtab="gal"; if(route==="admin"&&!owner) route="home"; render(); window.scrollTo(0,0) }
 
@@ -5210,7 +5510,7 @@ function grOpen(i){ const g=GRAILS[i]; if(!g) return; grClose(); const m=documen
   <p class="muted" style="font-size:12.5px;margin:0">${g.tp?B(`价格是 TCGplayer 的市场价（${GRVR[g.vr]?GRVR[g.vr][0]:"闪卡"}版本、没评级），经 TCGdex 公开资料 ${GR_TP_DATE} 读取，按 1 USD = RM${FX.toFixed(4)} 换算。名卡成交很少，价格可能差很多。只供欣赏，本店不出售，也不是投资建议。`,`TCGplayer market price (${GRVR[g.vr]?GRVR[g.vr][1]:"holo"}, ungraded), read via TCGdex on ${GR_TP_DATE}, at 1 USD = RM${FX.toFixed(4)}. Few sales, so prices can swing a lot. Display only, not for sale, not investment advice.`):B(`价格是 PriceCharting 的成交参考价，${GR_DATE} 读取，按 1 USD = RM${FX.toFixed(4)} 换算。名卡成交很少，价格可能差很多。只供欣赏，本店不出售，也不是投资建议。`,`PriceCharting sale reference, read ${GR_DATE}, at 1 USD = RM${FX.toFixed(4)}. Few sales, so prices can swing a lot. Display only, not for sale, not investment advice.`)}</p>
   <a class="gmk" href="${g.u}" target="_blank" rel="noopener"><span class="gmi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="gmt"><b>${BT("看这张卡的行情","See this card's market")}</b><small>${g.tp?BT("TCGplayer 商品页和成交价","TCGplayer listing and sales"):BT("PriceCharting 历史成交价","Past sale prices on PriceCharting")}</small></span><span class="gma" aria-hidden="true">→</span></a></div></div>`; const im=m.querySelector("img"); im.decoding="async"; const show=()=>{ if(!m.isConnected&&!document.querySelector(".gmod")){ document.body.appendChild(m); requestAnimationFrame(()=>m.classList.add("in")); const x=m.querySelector(".gx"); if(x) x.focus({preventScroll:true}) } }; grOpen.last=document.activeElement; Promise.race([im.decode?im.decode().catch(()=>{}):Promise.resolve(),new Promise(r=>setTimeout(r,220))]).then(show); return; document.body.appendChild(m); grOpen.last=document.activeElement; const x=m.querySelector(".gx"); if(x) x.focus() }
 function grClose(){ document.querySelectorAll(".gmod").forEach(m=>m.remove()); if(grOpen.last&&grOpen.last.focus) try{ grOpen.last.focus({preventScroll:true}) }catch(_){} grOpen.last=null }
-document.addEventListener("click",e=>{ const g=e.target.closest&&e.target.closest("[data-grail]"); if(g) return grOpen(+g.dataset.grail); if(e.target.closest&&(e.target.closest("[data-gx]")||e.target.classList.contains("gmod"))) grClose() });
+document.addEventListener("click",e=>{ const g=e.target.closest&&e.target.closest("[data-grail]"); if(g) return go("gem/"+g.dataset.grail); if(e.target.closest&&(e.target.closest("[data-gx]")||e.target.classList.contains("gmod"))) grClose() });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&document.querySelector(".gmod")) grClose() });
 addEventListener("hashchange",()=>{ document.querySelectorAll(".gmod").forEach(m=>m.remove()) });
 /* v143 改善方面 17 第 12 项：行情页两行 TOP 10 自动滚动。第二行是「本店有卖的系列」随机一个，滚完一轮换另一个系列；每次进来都重新随机。 */
@@ -5626,9 +5926,9 @@ const fkSvg=k=>{ const card=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" h
   const svg=b=>`<svg viewBox="0 0 220 140" role="img" aria-hidden="true" class="fksvg">${b}</svg>`;
   if(k==="seal") return svg(`<rect x="40" y="24" width="140" height="92" rx="6" fill="#dff1ea" stroke="#14254a" stroke-width="2"/><path d="M40 40h140M40 100h140" stroke="#8fc1ee" stroke-width="2" stroke-dasharray="4 4"/><circle cx="110" cy="70" r="14" fill="#fff" stroke="#14254a" stroke-width="2"/><path d="M96 70h28" stroke="#14254a" stroke-width="2"/>${ring(110,70,24)}${t(110,132,(isEN()?"Wrap, seal, watermark ©":"膜、封口、水印 ©"))}`);
   if(k==="back") return svg(`${card(30,14,70,104,"#2f5fb8")}<rect x="38" y="22" width="54" height="88" rx="4" fill="#4d7fd6"/>${card(120,14,70,104,"#6b5fb8")}<rect x="132" y="22" width="50" height="88" rx="4" fill="#9a8fd6"/>${t(62,132,(isEN()?"Genuine: even":"正版：边框均匀"))}${t(160,132,(isEN()?"Suspect: off colour":"可疑：偏色、边不均"),"#e0464e")}`);
-  if(k==="text") return svg(`${card(60,10,100,118)}<rect x="70" y="20" width="56" height="9" rx="2" fill="#14254a"/><text x="146" y="29" font-size="11" font-weight="800" fill="#e0464e" text-anchor="end">HP</text><rect x="70" y="36" width="80" height="44" rx="3" fill="#dff1ea"/><circle cx="76" cy="92" r="5" fill="#f6c453" stroke="#14254a"/><rect x="86" y="88" width="56" height="7" rx="2" fill="#14254a"/><rect x="70" y="104" width="72" height="5" rx="2" fill="#9aa"/>${ring(76,92,10)}${ring(98,24,16)}${t(110,138,(isEN()?"Font, the é, centred symbols":"字体、é 重音、能量符号居中"))}`);
+  if(k==="text") return svg(`${card(60,10,100,112)}<rect x="70" y="20" width="56" height="9" rx="2" fill="#14254a"/><text x="146" y="29" font-size="11" font-weight="800" fill="#e0464e" text-anchor="end">HP</text><rect x="70" y="36" width="80" height="44" rx="3" fill="#dff1ea"/><circle cx="76" cy="92" r="5" fill="#f6c453" stroke="#14254a"/><rect x="86" y="88" width="56" height="7" rx="2" fill="#14254a"/><rect x="70" y="104" width="72" height="5" rx="2" fill="#9aa"/>${ring(76,92,10)}${ring(98,24,16)}${t(110,138,(isEN()?"Font, the é, centred symbols":"字体、é 重音、能量符号居中"))}`);
   if(k==="edge") return svg(`${card(36,14,64,96)}<rect x="40" y="18" width="56" height="88" rx="4" fill="#f6c453"/>${card(122,14,64,96)}<rect x="132" y="18" width="50" height="88" rx="4" fill="#f6c453"/><path d="M122 62h10" stroke="#e0464e" stroke-width="3"/>${t(64,128,(isEN()?"Genuine: thin":"正版：黄边很窄"))}${t(158,128,(isEN()?"Suspect: wide":"可疑：边特别宽"),"#e0464e")}`);
-  if(k==="tex") return svg(`${card(60,10,100,118,"#fff7e0")}${Array.from({length:9},(_,i)=>`<path d="M${66+i*10} 16 l20 110" stroke="#f6c453" stroke-width="2" opacity=".7"/>`).join("")}${ring(120,60,22)}<path d="M150 38l16-10M150 46l18-2" stroke="#8fc1ee" stroke-width="3"/>${t(110,138,(isEN()?"Feel texture, tilt the holo":"指腹摸纹理、斜看闪面"))}`);
+  if(k==="tex") return svg(`${card(60,10,100,112,"#fff7e0")}${Array.from({length:9},(_,i)=>`<path d="M${66+i*10} 16 l${i===8?12:20} 100" stroke="#f6c453" stroke-width="2" opacity=".7"/>`).join("")}${ring(120,60,22)}<path d="M150 38l16-10M150 46l18-2" stroke="#8fc1ee" stroke-width="3"/>${t(110,138,(isEN()?"Feel texture, tilt the holo":"指腹摸纹理、斜看闪面"))}`);
   if(k==="light") return svg(`${card(80,22,60,86,"#f3efe4")}<rect x="80" y="62" width="60" height="6" fill="#14254a" opacity=".55"/><path d="M30 65 L80 45 L80 85 Z" fill="#f6c453" opacity=".6"/><rect x="14" y="56" width="18" height="18" rx="3" fill="#14254a"/><path d="M140 50l30-10M140 65h32M140 80l30 10" stroke="#f6c453" stroke-width="2" opacity=".6"/>${t(110,128,(isEN()?"Dark core layer: a hint only":"中间深色芯层：只能当参考"))}`);
   if(k==="cmp") return svg(`${card(30,14,70,100)}${card(120,14,70,100)}<path d="M104 64h12" stroke="#14254a" stroke-width="2" marker-end="url(#a)"/><rect x="38" y="24" width="54" height="40" rx="3" fill="#dff1ea"/><rect x="128" y="24" width="54" height="40" rx="3" fill="#dff1ea"/>${t(65,128,(isEN()?"Known genuine":"可信正版"))}${t(155,128,(isEN()?"Card to check":"要检查的卡"))}`);
   return "" };
@@ -5693,7 +5993,7 @@ const nZ=n=>lang!=="en"&&NZH[n]?NZH[n]:n;
 { const nm=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
   SINGLES.forEach(p=>{ const d=SC[p.s]; if(!d||!p.no) return; const c=CARDS[d.id+"-"+p.no]; if(c&&nm(c.n)===nm(p.n)){ c.p=p; p.ck=c.k; return }
     const cc=(CBYSET[p.s]||[]).find(x=>x.r==="CC"&&!x.p&&nm(x.n)===nm(p.n)); if(cc){ cc.p=p; p.ck=cc.k; cc.noimg=0 } }); }
-Object.entries(TD.p||{}).forEach(([s,m])=>{ (CBYSET[s==="30th Classic Collection"?"30th Celebration":s]||[]).forEach(c=>{ const key=s==="30th Classic Collection"?(c.ccn?String(c.ccn):null):c.ccn?null:c.key; const v=key&&own(m,key)?m[key]:null; if(!v) return; c.td=v[0]; c.tde=v[1]; c.tr=v[2] }) });
+Object.entries(TD.p||{}).forEach(([s,m])=>{ (CBYSET[s==="30th Classic Collection"?"30th Celebration":s]||[]).forEach(c=>{ const key=s==="30th Classic Collection"?(c.ccn?String(c.ccn):null):c.ccn?null:c.key; if(!c.art&&key&&TD.a&&TD.a[s]&&TD.a[s][key]) c.art=TD.a[s][key]; const v=key&&own(m,key)?m[key]:null; if(!v) return; c.td=v[0]; c.tde=v[1]; c.tr=v[2] }) });
 
 const cKey=c=>c.k;
 const cRM=c=>c.p?mp(c.p):c.td>0?(c.tde?c.td*FX_EUR:c.td*FX):c.usd>0?c.usd*FX:null;
@@ -5765,14 +6065,15 @@ function ctxPanel(c){ const x=ctxGet(c);
   const src=Z?(own?"没有官方中文卡文的部分是本店翻译，以实卡为准。其余是官方中文卡文（台湾繁体转简体）":"官方中文卡文（台湾繁体转简体）")+"。来源 TCGdex"+(J?"":"、Pokémon TCG API"):(J?(miss&&!(x.texte||[...(x.abilities||[]),...(x.attacks||[])].some(a=>a.ne))?(miss=0,"Japanese card text: this card has no English release on file yet. Source: TCGdex"):"English text from the matching English card. Source: Pokémon TCG API"):"Source: Pokémon TCG API");
   const note=`<div class="sec2 muted" style="font-size:11.5px">${esc(src)}${miss?esc(Z?"。部分内容还没有中文，暂时显示原文。":". Some text is not available in English yet, so the original is shown."):""}</div>`;
   return `<div class="cinfo">${head}${abl}${atk}${txt}${rule}${wrr}${note}</div>` }
-function cardModal(k){ const c=CARDS[k]; if(!c) return ""; const p=c.p;
-  return `<div class="modal"><div class="box cm" role="dialog" aria-label="${esc(cN(c))}"><div class="cmimg">${cImg(c,1)}</div>
-  <div class="stack" style="gap:12px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div><div class="muted" style="font-family:var(--mono);font-size:12px">${cNum(c)} · ${esc(c.r)}</div><h2>${esc(cN(c))}</h2><div class="row" style="gap:6px">${slogo(c.s)}<span class="muted">${esc(c.s)}</span></div></div><button data-close="1" aria-label="关闭 Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div><span class="muted">${B("目前市场价","Market price now")}</span><div class="row" style="gap:10px;align-items:baseline"><span class="bigp" style="font-size:30px;color:var(--ink)">${cPriceTxt(c)}</span>${p&&MV[p.id]?chgPill(p):""}</div><span class="muted" style="font-size:12px">${cSrcTxt(c)}</span></div>
-  <a class="btnl cmtrend" href="#card/${c.k}">${ic("up",16)} ${B("看价格走势和相似卡","Price Trend & Similar Cards")}</a>
+function cardModal(k){ const c=CARDS[k]; if(!c) return ""; const p=c.p, pr=(CBYSET[c.s]||[]).filter(x=>cRM(x)>0).sort((a,z)=>cRM(z)-cRM(a)), rank=pr.indexOf(c)+1, A=c.art?Object.values(CARDS).filter(x=>x.art===c.art&&x.k!==c.k).sort((a,z)=>(cRM(z)||0)-(cRM(a)||0)).slice(0,4):[];
+  return `<div class="modal"><div class="box cm cxm" style="--tc:${cxCol(c.ty)}" role="dialog" aria-label="${esc(cN(c))}"><div class="cmimg"><div class="cxms">${cImg(c,1)}</div></div>
+  <div class="stack cxmi" style="gap:14px"><div class="cxmh"><div><div class="cxtop">${slogo(c.s)}<span class="cxcode">${esc(CI_CODE(c)||c.sid)} · ${esc(cNum(c))}</span>${rarB(c.r)}</div><h2>${esc(cN(c))}</h2><div class="muted">${esc(SI[c.s]&&SI[c.s].ja?SI[c.s].jn:c.s)}</div></div><button data-close="1" aria-label="关闭 Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="cxpr"><div><small>${B("目前参考价（未评级）","Reference price, ungraded")}</small><b>${cPriceTxt(c)}</b></div>${p&&MV[p.id]?chgPill(p):trTxt(c.tr)}${rank?`<div class="cxrk"><small>${B(`同系列第 ${rank} 名，共 ${pr.length} 张`,`No. ${rank} of ${pr.length} in this set`)}</small><span><i style="width:${pr.length>1?Math.max(3,Math.round((pr.length-rank)/(pr.length-1)*100)):100}%"></i></span></div>`:""}<p>${cSrcTxt(c)}</p></div>
+  <a class="btnl cmtrend" href="#card/${c.k}">${ic("up",16)} ${B(cRM(c)!=null?"看全部价格、画师和相似卡":"看完整资料、画师和相似卡",cRM(c)!=null?"All Prices, Artist & Similar Cards":"Full Details, Artist & Similar Cards")}</a>
   ${offJ(c)}
-  <dl class="cfacts">${RARX[c.r]?`<div><dt>${B("稀有度","Rarity")}</dt><dd>${rarB(c.r)} ${B(RARX[c.r][0],RARX[c.r][1])}</dd></div>`:""}<div><dt>${B("种类","Type")}</dt><dd>${kindTxt(c,1)}</dd></div>${c.hp?`<div><dt>HP</dt><dd>${esc(c.hp)}${c.ty?" · "+(TYPEC[c.ty]?B(TYPEC[c.ty][1]+"属性",c.ty):esc(c.ty)):""}</dd></div>`:""}${c.art?`<div><dt>${B("插画师","Illustrator")}</dt><dd>${esc(c.art)}</dd></div>`:""}</dl>
+  <dl class="cxf">${cxFact("画师","Illustrator",c.art?esc(c.art):"")}${cxFact("稀有度","Rarity",RARX[c.r]?B(RARX[c.r][0],RARX[c.r][1]):"")}${cxFact("种类","Kind",kindTxt(c,1))}${cxFact("属性","Type",cxType(c.ty))}${cxFact("HP","HP",c.hp?esc(c.hp):"")}${cxFact("发售日","Released",SI[c.s]&&SI[c.s].date?esc(SI[c.s].date):"")}</dl>
   ${ctxPanel(c)}
+  ${A.length?`<div class="cxma"><b>${B("同一位画师的卡","More by this illustrator")}</b><div class="cxrow">${A.map(x=>cxTile(x)).join("")}</div></div>`:""}
   <p class="muted" style="font-size:12px">${B("本店不单卖单卡，这里的价格只供参考。","We don't sell singles; prices are for reference.")}</p></div></div></div>` }
 const baseName=n=>n.replace(/^(Mega|Team Rocket's|[A-Z][a-z]+'s|Alolan|Galarian|Hisuian|Paldean)\s+/,"").replace(/\s+(ex|EX|GX|V|VMAX|VSTAR)$/,"").replace(/\s+[XY]$/,"").trim();
 function similar(c){ const b=baseName(c.n); let l=Object.values(CARDS).filter(x=>x.k!==c.k&&baseName(x.n)===b);
@@ -5793,46 +6094,80 @@ function chartSVG(pts){ /* pts: [[ts,rm],...] */
   ${xt.map((t,i)=>`<text x="${X(t)}" y="${H-8}" font-size="11" fill="#6b7280" text-anchor="${i?i===3?"end":"middle":"start"}">${fmt(t)}</text>`).join("")}
   <path d="${d} L${X(x1)} ${Y(y0)} L${X(x0)} ${Y(y0)} Z" fill="url(#pcg)"/><path d="${d}" fill="none" stroke="${up?"#1f9d55":"#0e7c86"}" stroke-width="2.4" stroke-linejoin="round"/>
   <circle cx="${X(pts[pts.length-1][0])}" cy="${Y(pts[pts.length-1][1])}" r="4.5" fill="${up?"#1f9d55":"#0e7c86"}"/></svg>` }
-/* v134 改善方面 11 五②③④：单卡页参考 Kado。卡图角标（编号、稀有度）、英日中卡名、同系列相邻卡、
-   价格走势（市场 / 成色 / 时间三组切换）、同系列价值最高的卡和排名。没有来源的组合写「暂无数据」，不编数字。 */
-V.card=()=>{ const c=CARDS[ui.card]; if(!c) return V.market(); const p=c.p, h=HIST[c.k]||(p&&HIST[p.id]);
-  const mk=ui.cmk==="jp"?"jp":"intl", gr=["raw","psa9","psa10"].includes(ui.cgr)?ui.cgr:"raw", rng=["3m","6m","all"].includes(ui.crng)?ui.crng:"all";
-  const has=mk==="intl"&&gr==="raw"&&h; let pts=has?h.map(x=>[x[0],x[1]/100*FX]):[];
-  if(pts.length){ const end=pts[pts.length-1][0], cut={"3m":92,"6m":182,"all":1e5}[rng]*864e5; pts=pts.filter(x=>x[0]>=end-cut) }
-  const [sim,same]=similar(c); const first=pts[0], last=pts[pts.length-1];
-  const chg=first&&last&&first[1]?(last[1]-first[1])/first[1]*100:null;
-  const kp=[[B("7 天均价对比 30 天","7d vs 30d avg"),c.tr==null||mk!=="intl"||gr!=="raw"?"—":`<b class="${c.tr>0?"up":c.tr<0?"down":""}">${c.tr>0?"+":c.tr<0?"−":""}${Math.abs(c.tr)}%</b>`]];
-  if(chg!=null) kp.push([B("区间涨跌","Change in range"),`<b class="${chg>=0?"up":"down"}">${chg>=0?"+":"−"}${Math.abs(chg).toFixed(1)}%</b>`],[B("区间最高","Range high"),`<b>${rm(Math.max(...pts.map(x=>x[1])))}</b>`],[B("区间最低","Range low"),`<b>${rm(Math.min(...pts.map(x=>x[1])))}</b>`]);
-  const all=(CBYSET[c.s]||[]).filter(x=>x.r!=="CC"||c.r==="CC"), ix=all.indexOf(c), nb=ix<0?[]:all.slice(Math.max(0,ix-4),ix+5);
-  const priced=(CBYSET[c.s]||[]).filter(x=>cRM(x)>0).sort((a,z)=>cRM(z)-cRM(a)), rank=priced.indexOf(c)+1, v=cRM(c), top=priced.slice(0,8);
-  const names=[["英文","EN",c.n],["日文","JP",c.jn],["中文","ZH",c.zh||(p&&p.zh)]].filter(x=>x[2]);
-  const seg=(k,cur,opts)=>`<div class="seg2" role="group">${opts.map(o=>`<button type="button" data-${k}="${o[0]}" class="${cur===o[0]?"on":""}" aria-pressed="${cur===o[0]}">${B(o[1],o[2])}</button>`).join("")}</div>`;
-  const why=mk==="jp"?B("日本本土成交价还没有授权的数据来源，暂无数据。","No licensed source for Japanese domestic sales yet."):gr!=="raw"?B("PSA 鉴定卡价格还没有授权的数据来源，暂无数据。","No licensed source for PSA graded prices yet."):c.tr!=null?B(`这张卡还没有每月走势。近 7 天平均成交价比近 30 天${c.tr>0?"高":c.tr<0?"低":"持平"} ${Math.abs(c.tr)}%（Cardmarket，经 TCGdex，${TD.date}）。`,`No monthly history for this card yet. 7-day average is ${c.tr}% vs 30-day (Cardmarket via TCGdex, ${TD.date}).`):B("目前只有本店跟踪的卡有每月走势，这张卡暂无数据。","Monthly history covers the cards we track; no data for this one yet.");
-  return `<div class="row" style="gap:10px">${backBtn(setUrl(c.s))}<nav class="crumb" aria-label="${BT("位置","Breadcrumb")}"><a href="#series">${B("图鉴","Card Index")}</a> › <a href="${setUrl(c.s)}">${esc(SI[c.s]&&SI[c.s].ja?SI[c.s].jn:c.s)}</a> › ${esc(cN(c))}</nav></div>
-  <div class="pq">
-   <div class="pqL"><div class="pqimg">${cImg(c,1)}<span class="cbn">#${esc(c.num)}</span>${c.r&&RARX[c.r]?`<span class="cbr" style="--rc:${RARX[c.r][3]}">${esc(c.r)}</span>`:""}</div>
-    <div class="stack" style="gap:10px;min-width:0"><div><h1 style="margin:0">${esc(cN(c))}</h1>
-      <dl class="cnames">${names.map(x=>`<div><dt>${B(x[0],x[1])}</dt><dd>${esc(x[2])}</dd></div>`).join("")}</dl>${offJ(c)}
-      <span class="pqcode">${esc(CI_CODE(c)||c.sid)} · ${esc(c.num)} · ${c.ja?"JAPANESE":"ENGLISH"}</span><div class="row" style="gap:6px;margin-top:6px">${slogo(c.s)}${rarB(c.r)}</div>
-      ${same?`<a class="morebtn sm" href="#simsec" data-mjump="simsec">${B((c.zh||baseName(c.n)).replace(/\s*ex$/i,"")+" 的全部卡价",'All '+baseName(c.n)+" prices")}</a>`:""}</div>
-     <div class="pqprice"><b>${cPriceTxt(c)}</b><span>RAW</span>${p&&MV[p.id]?chgPill(p):trPill(c)}</div>
-     <p class="muted" style="margin:0;font-size:12px">${cSrcTxt(c)}</p>
-     </div></div>
-   <div class="pqR" id="pricearea"><h2 class="pqh">${B("价格走势","PRICE TREND")}</h2>
-    <div class="row ctog">${seg("cmk",mk,[["intl","国际参考价","International"],["jp","日本本土","Japan"]])}${seg("cgr",gr,[["raw","RAW 未评级","RAW"],["psa9","PSA 9","PSA 9"],["psa10","PSA 10","PSA 10"]])}${seg("crng",rng,[["3m","3 个月","3M"],["6m","6 个月","6M"],["all","全部","All"]])}</div>
-    <div class="kpis2">${kp.map(k=>`<div><small>${k[0]}</small>${k[1]}</div>`).join("")}</div>
-    ${has&&pts.length>1?`${chartSVG(pts)}<p class="muted" style="font-size:12px;margin:0">${B("未评级卡每月价格，来源 PriceCharting，按 1 USD = "+FX.toFixed(2)+" MYR 换算。","Monthly ungraded price from PriceCharting at "+FX.toFixed(2)+" MYR/USD.")}</p>`
-     :`<div class="nochart">${ic("up",28)}<div><b>${B("暂无数据","No data")}</b><p class="muted">${has?B("这个时间范围内的数据点不够画图，换成「全部」看看。","Not enough Holo Coins in this range; try All."):why}</p></div></div>`}
-    <table class="gtab" style="margin-top:12px"><tbody>${c.td>0?`<tr><td>${c.tde?"Cardmarket":"TCGplayer"} ${B("市场价","market")}</td><td><b>${rm(c.tde?c.td*FX_EUR:c.td*FX)}</b> <small class="muted">（${B("原价","source")} ${c.tde?"€":"US$"}${c.td.toFixed(2)}）</small></td></tr>`:""}${c.p?`<tr><td>PriceCharting ${B("未评级","ungraded")}</td><td><b>${rm(mp(c.p))}</b> <small class="muted">（${B("原价","source")} US$${c.p.usd.toFixed(2)}）</small></td></tr>`:""}${c.usd>0?`<tr><td>TCGplayer（2026-10-15）</td><td><b>${rm(c.usd*FX)}</b> <small class="muted">（${B("原价","source")} US$${c.usd.toFixed(2)}）</small></td></tr>`:""}<tr><td>PSA 9 / PSA 10</td><td><span class="chip tbd">${B("暂无数据","No data")}</span></td></tr><tr><td>${B("汇率","Rate")}</td><td>1 USD = ${FX.toFixed(2)} MYR</td></tr></tbody></table></div></div>
-  <section class="stack sec cpanel" style="gap:10px">${H2("卡牌资料：招式和特性","Card Text: Attacks & Abilities")}${ctxPanel(c)}</section>
-  ${nb.length>1?`<nav class="nbp" aria-label="${BT("同系列相邻的卡","Nearby cards in this set")}">${nb.map(x=>`<a href="#card/${x.k}" class="${x===c?"on":""}" ${x===c?'aria-current="page"':""}><b>#${esc(x.num)}</b><span>${esc(cN(x))}</span></a>`).join("")}</nav>`:""}
-  ${top.length?`<section class="stack sec" style="gap:12px"><div class="row" style="justify-content:space-between">${H2("同系列价值最高的卡","Most valuable in this set")}</div>
-   <div class="topv">${top.map((x,i)=>`<a href="#card/${x.k}" class="${x===c?"on":""}"><span class="tvi">${cImg(x)}<i>${i+1}</i></span><b>${esc(cN(x))}</b><small>${rm(cRM(x))}</small></a>`).join("")}</div>
-   <p class="tvsum">${v>0&&rank?B(`${cN(c)} 目前 RAW 参考价 ${rm(v)}，在 ${c.s} 有价格的 ${priced.length} 张卡里排第 ${rank}。PSA 10 暂无数据。`,`${c.n} is at ${rm(v)} raw, ranked ${rank} of ${priced.length} priced cards in ${c.s}. No PSA 10 data yet.`):B(`这张卡暂无参考价，${c.s} 有价格的卡共 ${priced.length} 张。`,`No reference price for this card; ${priced.length} cards in ${c.s} have prices.`)}</p>
-   <div class="ctr"><a class="morebtn" href="${setUrl(c.s)}">${B("查看全部卡表","View all cards")}</a></div></section>`:""}
-  <section class="stack sec" id="simsec" style="gap:12px">${H2(same?"其他版本的 "+(c.zh||baseName(c.n)).replace(/\s*ex$/i,""):"价位相近的卡",same?"Other "+baseName(c.n)+" cards":"Cards at a similar price")}
-   <p class="muted">${same?B("同一只宝可梦在其他系列或其他稀有度的卡，按价格从高到低。","The same Pokémon in other sets and rarities, highest price first."):B("没有找到同名的卡，这里放同系列里价格最接近的卡。","No other cards with this name, so here are cards from the same set at a similar price.")}</p>
-   <div class="cgrid">${sim.map(ctile).join("")}</div></section>` };
+/* 2026-12-31 店主：点进卡牌后的展示重做。首页聚光灯、图鉴、行情、殿堂精品都进同一种完整页面。
+   价格明细 ctx/px.json（TCGdex 读的 TCGplayer 最低/中间/最高/市场价、Cardmarket 1/7/30 天均价）点开卡才下载；没有来源的（日文版、PSA）写一行说明，不编数字。 */
+const LAZ={}, LAZL={};
+function lazJ(f){ if(LAZL[f]==="ok") return LAZ[f]; if(!LAZL[f]){ LAZL[f]="loading"; fetch("ctx/"+f+".json").then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{ LAZ[f]=j; LAZL[f]="ok"; render() }).catch(()=>{ LAZL[f]="err"; render() }) } return LAZL[f]==="err"?null:undefined }
+function pxGet(c){ if(c.ja) return null; const x=lazJ("px"); if(!x) return x; const s=c.ccn?"30th Classic Collection":c.s, m=x.p[s]; return m&&m[c.ccn?String(c.ccn):c.key]||null }
+const cxCol=ty=>({Darkness:"#6b5bb0",Colorless:"#b3a27c",Metal:"#7894b4"})[ty]||(TYPEC[ty]||["#3aa6a0"])[0];
+const PXV={normal:["普通版","Normal"],holofoil:["闪卡","Holofoil"],"reverse-holofoil":["反闪","Reverse holo"],"1st-edition-holofoil":["初版闪卡","1st Ed. holo"],"1st-edition":["初版","1st Edition"],unlimited:["无限版","Unlimited"],"unlimited-holofoil":["无限版闪卡","Unlimited holo"]};
+const trTxt=t=>t==null?"":`<span class="cxch ${t>0?"up":t<0?"dn":""}">${t>0?"▲":t<0?"▼":"–"} ${Math.abs(t)}%</span>`;
+const cxTile=(x,o={})=>`<a class="cxt${o.cur?" on":""}" href="#card/${x.k}"${o.cur?' aria-current="page"':""} style="--tc:${cxCol(x.ty)}"><span class="cxti">${cImg(x)}${o.rank?`<i class="r${o.rank}">${o.rank}</i>`:""}</span><b>${cNH(x)}</b><small>${esc(o.set===false?"#"+x.num:(x.ja?(SC[x.s]&&SC[x.s].code||x.s):x.s)+" · #"+x.num)}</small><span class="cxtp">${cRM(x)!=null?rm(cRM(x)):`<em>${B("暂无价格","No price")}</em>`}${trTxt(x.tr)}</span></a>`;
+const cxHd=(z,e,sub)=>`<div class="cxhd">${H2(z,e)}${sub?`<span>${sub}</span>`:""}</div>`;
+const cxFact=(z,e,v)=>v?`<div><dt>${B(z,e)}</dt><dd>${v}</dd></div>`:"";
+const cxType=t=>t&&TYPEC[t]?`${ecIcon(t)} ${B(TYPEC[t][1]+"属性",t)}`:"";
+const cxZoom=B=>`<button type="button" class="cxz" data-cxz="1" aria-label="${BT("放大看卡图","Zoom in")}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></button>`;
+const cxGo=(k,d,n)=>k?`<a class="cxgo ${d}" href="#${k}" aria-label="${d==="l"?BT("上一张","Previous card"):BT("下一张","Next card")} ${esc(n)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d==="l"?"M15 5l-7 7 7 7":"M9 5l7 7-7 7"}"/></svg></a>`:"";
+const cxNav=L=>`<nav class="cxn" aria-label="${BT("这一页的内容","On this page")}">${L.filter(Boolean).map(x=>`<a href="#${x[0]}" data-mjump="${x[0]}">${B(x[1],x[2])}</a>`).join("")}</nav>`;
+/* Cardmarket 近 30 / 7 / 1 天成交均价，三根柱 */
+function cxBars(m){ const L=[["30 天","30 days",m[3]],["7 天","7 days",m[2]],["昨天","1 day",m[1]]].filter(x=>x[2]>0); if(L.length<2) return ""; const mx=Math.max(...L.map(x=>x[2]));
+  return `<div class="cxbars" role="img" aria-label="${BT("成交均价","Average sale price")}">${L.map(x=>`<div><b>${rm(x[2]*FX_EUR)}</b><i style="height:${Math.max(6,Math.round(x[2]/mx*84))}px"></i><span>${B(x[0],x[1])}</span></div>`).join("")}</div>` }
+function cxPrices(c){ const x=pxGet(c), T=x&&x[0]||[], M=x?(x[1]&&x[1].some(Boolean)?x[1]:x[2]):null, rows=[], src=(n,d,h)=>`<div class="cxs"><div class="cxsh"><b>${n}</b><small>${d}</small></div>${h}</div>`, cell=(z,e,v,hot)=>v>0?`<div${hot?' class="hot"':""}><small>${B(z,e)}</small><b>${rm(v)}</b></div>`:"";
+  if(x===undefined) rows.push(`<div class="cxs muted">${B("正在载入价格明细…","Loading price details…")}</div>`);
+  T.forEach(t=>{ const v=PXV[t[0]]||[t[0],t[0]]; rows.push(src(`TCGplayer · ${B(v[0],v[1])}`,B("美国市场 · "+LAZ.px.date,"US market · "+LAZ.px.date),`<div class="cxg4">${cell("市场价","Market",t[4]*FX,1)}${cell("最低挂牌","Lowest listing",t[1]*FX)}${cell("中间价","Mid",t[2]*FX)}${t[4]>0&&t[3]<=t[4]*10?cell("最高挂牌","Highest listing",t[3]*FX):""}</div>`)) });
+  if(!T.length&&x!==undefined&&c.td>0&&!c.tde) rows.push(src("TCGplayer",B("美国市场 · "+TD.date,"US market · "+TD.date),`<div class="cxg4">${cell("市场价","Market",c.td*FX,1)}</div>`));
+  [[x&&x[1],x&&x[2]&&x[2].some(Boolean)&&x[1]&&x[1].some(Boolean)?["普通版","Normal"]:null],[x&&x[2],["闪卡或反闪","Holo / reverse"]]].forEach(([m,v])=>{ if(m&&m.some(Boolean)) rows.push(src(`Cardmarket${v?" · "+B(v[0],v[1]):""}`,B("欧洲市场 · "+LAZ.px.date,"European market · "+LAZ.px.date),`<div class="cxg4">${cell("7 天均价","7-day avg",m[2]*FX_EUR,1)}${cell("30 天均价","30-day avg",m[3]*FX_EUR)}${cell("昨天均价","1-day avg",m[1]*FX_EUR)}${cell("最低挂牌","Lowest listing",m[0]*FX_EUR)}</div>`)) });
+  if(c.p) rows.push(src("PriceCharting",B("未评级成交价 · "+PC_DATE,"Ungraded sales · "+PC_DATE),`<div class="cxg4">${cell("成交参考","Reference",mp(c.p),1)}</div>`));
+  return {rows,M} }
+/* 从头到尾同一套区块：主视觉 → 快速跳转 → 价格 → 招式资料 + 画师 → 同系列最高价 → 其他版本 → 相邻的卡 */
+V.card=()=>{ const c=CARDS[ui.card]; if(!c) return V.market(); const p=c.p, h=!c.ja&&(HIST[c.k]||(p&&HIST[p.id])), rng=["3m","6m","all"].includes(ui.crng)?ui.crng:"all";
+  const all=(CBYSET[c.s]||[]).filter(x=>x.r!=="CC"||c.r==="CC"), ix=all.indexOf(c), nb=ix<0?[]:all.slice(Math.max(0,ix-4),ix+5), pv=all[ix-1], nx=all[ix+1];
+  const priced=(CBYSET[c.s]||[]).filter(x=>cRM(x)>0).sort((a,z)=>cRM(z)-cRM(a)), rank=priced.indexOf(c)+1, v=cRM(c), top=priced.slice(0,10), [sim,same]=similar(c);
+  const sn=SI[c.s]&&SI[c.s].ja?SI[c.s].jn:c.s, bn=(c.zh||baseName(c.n)).replace(/\s*ex$/i,"");
+  const names=[["英文","EN",c.n],["日文","JP",c.jn],["中文","ZH",c.zh||(p&&p.zh)]].filter(x=>x[2]&&x[2]!==cN(c));
+  const A=c.art?Object.values(CARDS).filter(x=>x.art===c.art):[], aset=new Set(A.map(x=>x.s)).size, oth=A.filter(x=>x.k!==c.k).sort((a,z)=>(cRM(z)||0)-(cRM(a)||0)).slice(0,10);
+  const hist=()=>{ if(!h) return ""; let pts=h.map(x=>[x[0],x[1]/100*FX]); const end=pts[pts.length-1][0], cut={"3m":92,"6m":182,"all":1e5}[rng]*864e5; pts=pts.filter(x=>x[0]>=end-cut); const f=pts[0], l=pts[pts.length-1], chg=f&&f[1]?(l[1]-f[1])/f[1]*100:null;
+    const seg=`<div class="seg2" role="group">${[["3m","3 个月","3M"],["6m","6 个月","6M"],["all","全部","All"]].map(o=>`<button type="button" data-crng="${o[0]}" class="${rng===o[0]?"on":""}" aria-pressed="${rng===o[0]}">${B(o[1],o[2])}</button>`).join("")}</div>`;
+    return `<div class="cxbox cxhist"><div class="cxbh"><b>${B("每月走势","Monthly trend")}</b>${seg}</div>${pts.length>1?`${chartSVG(pts)}<div class="cxg4">${chg!=null?`<div><small>${B("区间涨跌","Change")}</small><b class="${chg>=0?"up":"dn"}">${chg>=0?"+":"−"}${Math.abs(chg).toFixed(1)}%</b></div>`:""}<div><small>${B("区间最高","High")}</small><b>${rm(Math.max(...pts.map(x=>x[1])))}</b></div><div><small>${B("区间最低","Low")}</small><b>${rm(Math.min(...pts.map(x=>x[1])))}</b></div></div>`:`<p class="muted">${B("这个时间范围内的数据点不够画图，换成「全部」看看。","Not enough data points in this range; try All.")}</p>`}<p class="cxnote">${B("PriceCharting 未评级卡每月价格。","Monthly ungraded price from PriceCharting.")}</p></div>` };
+  const P=cxPrices(c), bars=P.M?cxBars(P.M):"";
+  const noP=v==null;
+  return `<div class="cx" style="--tc:${cxCol(c.ty)}"><div class="row cxcr">${backBtn(setUrl(c.s))}<nav class="crumb" aria-label="${BT("位置","Breadcrumb")}"><a href="#series">${B("图鉴","Card Index")}</a> › <a href="${setUrl(c.s)}">${esc(sn)}</a> › ${esc(cN(c))}</nav></div>
+  <section class="cxh"><div class="cxa">${cxGo(pv&&"card/"+pv.k,"l",pv?cN(pv):"")}<div class="cxc">${cImg(c,1)}<span class="cxsh2" aria-hidden="true"></span></div>${cxGo(nx&&"card/"+nx.k,"r",nx?cN(nx):"")}${c.noimg&&!CCIMG[c.ccn]||c.ja&&!c.im?"":cxZoom()}</div>
+   <div class="cxi"><div class="cxtop">${slogo(c.s)}<span class="cxcode">${esc(CI_CODE(c)||c.sid)} · ${esc(cNum(c))}</span>${rarB(c.r)}</div>
+    <h1>${esc(cN(c))}</h1>${names.length?`<p class="cxnm">${names.map(x=>`<span><i>${B(x[0],x[1])}</i>${esc(x[2])}</span>`).join("")}</p>`:""}
+    <div class="cxpr"><div><small>${B("目前参考价（未评级）","Reference price, ungraded")}</small><b>${cPriceTxt(c)}</b></div>${p&&MV[p.id]?chgPill(p):trTxt(c.tr)}${rank?`<div class="cxrk"><small>${B(`同系列第 ${rank} 名，共 ${priced.length} 张`,`No. ${rank} of ${priced.length} in this set`)}</small><span><i style="width:${priced.length>1?Math.max(3,Math.round((priced.length-rank)/(priced.length-1)*100)):100}%"></i></span></div>`:""}<p>${noP&&c.ja?B("日文版还没有可以核实的价格来源，所以不拿英文版价格代替。","There is no verifiable source for Japanese prices yet, so we don't substitute English ones."):cSrcTxt(c)}</p></div>
+    <dl class="cxf">${cxFact("画师","Illustrator",c.art?(oth.length?`<a href="#artsec" data-mjump="artsec">${esc(c.art)}</a>`:esc(c.art)):"")}${cxFact("种类","Kind",kindTxt(c,1))}${cxFact("属性","Type",cxType(c.ty))}${cxFact("HP","HP",c.hp?esc(c.hp):"")}${cxFact("稀有度","Rarity",RARX[c.r]?B(RARX[c.r][0],RARX[c.r][1]):"")}${cxFact("语言","Language",c.ja?B("日文版","Japanese"):B("英文版","English"))}${cxFact("系列","Set",`<a href="${setUrl(c.s)}">${esc(sn)}</a>`)}${cxFact("发售日","Released",SI[c.s]&&SI[c.s].date?esc(SI[c.s].date):"")}</dl>${offJ(c)}</div></section>
+  ${cxNav([noP?0:["pricearea","全部价格","All prices"],["ctxsec","招式资料","Card text"],oth.length?["artsec","同画师的卡","Same artist"]:0,top.length?["topsec","系列最高价","Top in set"]:0,!sim.length?0:["simsec",same?"其他版本":cRM(c)==null?"邻近编号":"价位相近",same?"Other versions":cRM(c)==null?"Nearby cards":"Similar price"]])}
+  ${noP?"":`<section class="cxsec" id="pricearea">${cxHd("价格","Prices",B(`1 USD = RM${FX.toFixed(2)} · 1 EUR = RM${FX_EUR.toFixed(2)}`,`1 USD = RM${FX.toFixed(2)} · 1 EUR = RM${FX_EUR.toFixed(2)}`))}<div class="cxp${h||bars?"":" one"}">${h||bars?`<div class="cxl">${hist()}${bars?`<div class="cxbox"><div class="cxbh"><b>${B("最近成交均价","Recent average sales")}</b>${trTxt(c.tr)}</div>${bars}<p class="cxnote">${B("Cardmarket 成交均价；箭头是 7 天对比 30 天。","Cardmarket averages; arrow compares 7 days with 30 days.")}</p></div>`:""}</div>`:""}<div class="cxr">${P.rows.join("")}</div></div><p class="cxnote">${B("挂牌价是卖家开的价，不一定成交。日本本土和 PSA 9、PSA 10 价格还没有授权来源，暂时不显示。本店不单卖单卡，价格只供参考。","Listings are asking prices, not sales. Japan-market and PSA 9/10 prices need a licensed source, so they are not shown. We don't sell singles; prices are for reference.")}</p></section>`}
+  <section class="cxsec" id="ctxsec">${cxHd("招式和特性","Attacks & Abilities")}${ctxPanel(c)}</section>
+  ${oth.length?`<section class="cxsec" id="artsec">${cxHd("同一位画师的卡","More by this illustrator",B(`${esc(c.art)} · 本站收录 ${A.length} 张，${aset} 个系列`,`${esc(c.art)} · ${A.length} cards in ${aset} sets here`))}<div class="cxrow">${oth.map(x=>cxTile(x)).join("")}</div></section>`:""}
+  ${top.length?`<section class="cxsec" id="topsec">${cxHd("这个系列最值钱的卡","Most Valuable in This Set",esc(sn))}<div class="cxrow">${top.map((x,i)=>cxTile(x,{rank:i+1,cur:x===c,set:false})).join("")}</div><div class="ctr"><a class="morebtn" href="${setUrl(c.s)}">${B("查看全部卡表","View all cards")}</a></div></section>`:""}
+  ${sim.length?`<section class="cxsec" id="simsec">${cxHd(same?`${bn} 的其他版本`:cRM(c)==null?"邻近编号的卡":"价位相近的卡",same?`Other ${baseName(c.n)} Cards`:cRM(c)==null?"Nearby Cards":"Cards at a Similar Price",same?B("价格从高到低","Highest price first"):cRM(c)==null?B("同系列里编号最接近的","Closest numbers in this set"):B("同系列里价格最接近的","Closest prices in this set"))}<div class="cxrow">${sim.map(x=>cxTile(x)).join("")}</div></section>`:""}
+  ${nb.length>1?`<nav class="nbp" aria-label="${BT("同系列相邻的卡","Nearby cards in this set")}">${nb.map(x=>`<a href="#card/${x.k}" class="${x===c?"on":""}" ${x===c?'aria-current="page"':""}><b>#${esc(x.num)}</b><span>${esc(cN(x))}</span></a>`).join("")}</nav>`:""}</div>` };
+/* 殿堂精品：点进去也是完整页面 #gem/编号 */
+const gemK=g=>g.tp?g.img.replace("https://assets.tcgdex.net/","").replace("/high.webp",""):g.img.replace(/^big\/gr-|^big\/|\.jpg$/g,"");
+const gemN=g=>isEN()||!g.zh?g.n:g.zh;
+function gemTile(g,cur){ const i=GRAILS.indexOf(g); return `<a class="cxt${cur?" on":""}" href="#gem/${i}"${cur?' aria-current="page"':""}><span class="cxti"><img loading="lazy" src="${g.img}" alt="${esc(g.n)}"><i class="r${i+1}">${i+1}</i></span><b>${esc(gemN(g))}</b><small>${esc(g.s)}</small><span class="cxtp">${g.psa?"PSA 10 "+grRM(g.psa):g.raw?grRM(g.raw):`<em>${B("成交太少","Too few sales")}</em>`}</span></a>` }
+V.gem=()=>{ const i=ui.gem, g=GRAILS[i]; if(!g) return V.market(); const J=lazJ("gr"), d=J&&J.g[gemK(g)]||null, N=GRAILS.length, all=J?GRAILS.filter(x=>x!==g&&J.g[gemK(x)]):[], art=d&&d.art?all.filter(x=>J.g[gemK(x)].art===d.art):[], bz=x=>x.n.replace(/\[.*?\]|#.*|☆|★|Star|\bex\b|\bGX\b|VMAX|Dark|Shining|Rocket's|Sabrina's/g,"").trim().toLowerCase(), sib=GRAILS.filter(x=>x!==g&&bz(x)===bz(g)), near=GRAILS.slice(Math.max(0,Math.min(i-5,N-10)),Math.max(0,Math.min(i-5,N-10))+10);
+  const mine=Object.values(CARDS).filter(x=>!x.ja&&x.st==="P"&&baseName(x.n).toLowerCase()===bz(g)).sort((a,z)=>(cRM(z)||0)-(cRM(a)||0)).slice(0,10), st=d&&{Basic:["基础","Basic"],Stage1:["1 阶进化","Stage 1"],Stage2:["2 阶进化","Stage 2"]}[d.stage];
+  const tx=B(g.tp?`TCGplayer 市场价（${(GRVR[g.vr]||["闪卡"])[0]}、没评级），经 TCGdex 读取，${GR_TP_DATE}`:`PriceCharting 成交参考价，${GR_DATE}`,g.tp?`TCGplayer market price (${(GRVR[g.vr]||[,"holo"])[1]}, ungraded) via TCGdex, ${GR_TP_DATE}`:`PriceCharting sale reference, ${GR_DATE}`);
+  const text=d&&(d.at.length||d.ab.length)?`<div class="cinfo"><div class="hd"><span>${B("宝可梦","Pokémon")}${st?" · "+B(st[0],st[1]):""}${d.ty?" · "+cxType(d.ty):""}</span>${d.hp?`<span class="hdr"><span class="hp"><small>HP</small>${esc(d.hp)}</span></span>`:""}</div>${d.ab.map(a=>`<div class="sec2"><div><span class="abl">${esc(a[0]||"Ability")}</span><b>${esc(a[1])}</b></div><p>${eText(a[2]||"")}</p></div>`).join("")}${d.at.map(a=>`<div class="sec2 atk"><span class="ecost">${a[0].split(",").filter(Boolean).map(ecIcon).join("")}</span><b>${esc(a[1])}</b><span class="dmg">${esc(a[3])}</span>${a[2]?`<p>${eText(a[2])}</p>`:""}</div>`).join("")}<div class="sec2" style="padding:0"><div class="wrr"><div><small>${B("弱点","Weakness")}</small>${d.wk?ecIcon(d.wk[0])+" "+esc(d.wk[1]):"—"}</div><div><small>${B("抗性","Resistance")}</small>${d.rs?ecIcon(d.rs[0])+" "+esc(d.rs[1]):"—"}</div><div><small>${B("撤退","Retreat")}</small>${d.rt?Array(d.rt).fill(ecIcon("Colorless")).join(""):"0"}</div></div></div><div class="sec2 muted" style="font-size:12px">${B("卡文是英文原文。来源 TCGdex。","Source: TCGdex")}</div></div>`:"";
+  return `<div class="cx gem" style="--tc:${d&&d.ty?cxCol(d.ty):"#c9971c"}"><div class="row cxcr">${backBtn("#market")}<nav class="crumb" aria-label="${BT("位置","Breadcrumb")}"><a href="#market">${B("行情","Market")}</a> › ${B("殿堂精品","Hall of Fame")} › ${esc(gemN(g))}</nav></div>
+  <section class="cxh"><div class="cxa">${cxGo(i>0&&"gem/"+(i-1),"l",i>0?gemN(GRAILS[i-1]):"")}<div class="cxc"><img class="cim" src="${g.img}" alt="${esc(g.n)}"><span class="cxsh2" aria-hidden="true"></span></div>${cxGo(i<N-1&&"gem/"+(i+1),"r",i<N-1?gemN(GRAILS[i+1]):"")}${cxZoom()}</div>
+   <div class="cxi"><div class="cxtop"><span class="cxgem">${B("殿堂精品 第 "+(i+1)+" 名","Hall of Fame No. "+(i+1))}</span><span class="cxcode">${B(g.tg,GRTG[g.tg]||g.tg)}</span></div><h1>${esc(gemN(g))}</h1>${g.zh&&!isEN()?`<p class="cxnm"><span><i>${B("英文","EN")}</i>${esc(g.n)}</span></p>`:""}
+    <div class="cxpr">${g.raw||!g.psa?`<div><small>${B("没评级","Ungraded")}</small><b>${g.raw?grRM(g.raw):`<span class="np">${B("成交太少，没有参考价","Too few sales to show")}</span>`}</b>${g.raw?`<em>US$${g.raw.toLocaleString("en-US")}</em>`:""}</div>`:""}${g.psa?`<div><small>PSA 10</small><b>${grRM(g.psa)}</b><em>US$${g.psa.toLocaleString("en-US")}</em></div>`:""}<p>${tx}</p></div>
+    <dl class="cxf">${cxFact("画师","Illustrator",d&&d.art?esc(d.art):"")}${cxFact("系列","Set",esc(g.s))}${cxFact("发售日","Released",d&&d.rel?esc(d.rel):"")}${cxFact("编号","Number",d?esc(d.no)+(d.tot?" / "+d.tot:""):"")}${cxFact("属性","Type",d?cxType(d.ty):"")}${cxFact("HP","HP",d&&d.hp?esc(d.hp):"")}${cxFact("进化自","Evolves from",d&&d.from?esc(d.from):"")}</dl>
+    <a class="gmk" href="${g.u}" target="_blank" rel="noopener"><span class="gmi" aria-hidden="true">${ic("up",18)}</span><span class="gmt"><b>${BT("看这张卡的行情","See this card's market")}</b><small>${g.tp?BT("TCGplayer 商品页和成交价","TCGplayer listing and sales"):BT("PriceCharting 历史成交价","Past sale prices on PriceCharting")}</small></span><span class="gma" aria-hidden="true">→</span></a></div></section>
+  ${text?`<section class="cxsec" id="ctxsec">${cxHd("招式和特性","Attacks & Abilities")}${text}</section>`:""}
+  ${art.length?`<section class="cxsec" id="artsec">${cxHd("同一位画师的名卡","More by this illustrator",esc(d.art))}<div class="cxrow">${art.slice(0,10).map(x=>gemTile(x)).join("")}</div></section>`:""}
+  ${sib.length||mine.length?`<section class="cxsec" id="simsec">${cxHd("同一只宝可梦的卡","Same Pokémon")}<div class="cxrow">${sib.map(x=>gemTile(x)).join("")}${mine.map(x=>cxTile(x)).join("")}</div></section>`:""}
+  <section class="cxsec" id="topsec">${cxHd("殿堂精品排名","Hall of Fame Ranking",N+" "+BT("张","cards"))}<div class="cxrow">${near.map(x=>gemTile(x,x===g)).join("")}</div></section>
+  <p class="cxnote">${B(`按 1 USD = RM${FX.toFixed(4)} 换算。名卡成交很少，价格可能差很多。只供欣赏，本店不出售，也不是投资建议。`,`At 1 USD = RM${FX.toFixed(4)}. Few sales, so prices can swing a lot. Display only, not for sale, not investment advice.`)}</p></div>` };
+/* 放大看卡图；电脑上卡片跟着鼠标轻轻转 */
+function cxzClose(){ document.querySelectorAll(".cxzm").forEach(m=>m.remove()) }
+document.addEventListener("click",e=>{ const t=e.target; if(!t.closest) return; if(t.closest(".cxzm")) return cxzClose(); const b=t.closest("[data-cxz],.cxc"); if(!b||!b.closest(".cxa")||!b.closest(".cxa").querySelector("[data-cxz]")) return; const s=b.closest(".cxa").querySelector(".cxc>img,.cxc>.spr"); if(!s) return; cxzClose(); const m=document.createElement("div"); m.className="cxzm"; m.setAttribute("role","dialog"); m.setAttribute("aria-label",BT("放大看卡图","Zoom in")); m.innerHTML=`<button type="button" class="gx" aria-label="${BT("关闭","Close")}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`; m.prepend(s.cloneNode(true)); document.body.appendChild(m); m.querySelector("button").focus({preventScroll:true}) });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") cxzClose() }); addEventListener("hashchange",cxzClose);
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches) document.addEventListener("pointermove",e=>{ const a=e.target.closest&&e.target.closest(".cxa"), c=document.querySelector(".cxc"); if(!c) return; if(!a){ if(c.style.transform) c.style.transform=""; return } const r=a.getBoundingClientRect(); c.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)` },{passive:true});
 /* 系列卡表页 */
 V.set=()=>{
   const s=ui.set, st=SI[s], d=SC[s]; if(!st) return V.series();
@@ -5898,7 +6233,7 @@ const PROMOS={"30th Celebration":[
 /* v142 改善方面 15 第 1 项（参考 kado.hk 首页）：首页主视觉背后是一列列上下滚动的卡，logo、标题和四个入口放在中间。
    原来的「涨幅前 5 · 跌幅前 5」「名卡巡礼」两条横向滚动合并进来（涨跌已在「今日焦点」显示，不重复）。 */
 /* v142 行情榜每行的走势小线（近 30 天均价 → 近 7 天均价，只有两点，不编造中间数据） */
-function trSpark(c,cls){ if(c.tr==null) return `<span class="${cls}" aria-hidden="true"></span>`; const u=c.tr>=0, y0=u?26:8, y1=u?8:26; return `<svg class="${cls} ${u?"up":"dn"}" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M2 ${y0} C 35 ${y0}, 65 ${y1}, 98 ${y1}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="98" cy="${y1}" r="2.6" fill="currentColor"/></svg>` }
+function trSpark(c,cls){ if(!c.tr) return `<span class="${cls}" aria-hidden="true"></span>`; const u=c.tr>=0, y0=u?26:8, y1=u?8:26; return `<svg class="${cls} ${u?"up":"dn"}" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M2 ${y0} C 35 ${y0}, 65 ${y1}, 98 ${y1}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="98" cy="${y1}" r="2.6" fill="currentColor"/></svg>` }
 /* v145 改善方面 20 第 1 项：首页背后的卡从「行情」的卡随机挑，整个画面不重复；看不到的那张会悄悄换成还没出现过的卡 */
 const HPOOL={l:[],i:0};
 function hpRefill(){ const a=Object.values(CARDS).filter(c=>c.p&&c.p.img&&cEd(c)!=="jp"&&cRM(c)!=null&&cRM(c)>=15); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } HPOOL.l=a; HPOOL.i=0 }
@@ -5916,17 +6251,18 @@ function mktSpot(){ const all=Object.values(CARDS).filter(c=>cEd(c)!=="jp"&&cRM(
   if(!mov.length) return "";
   const byP=(a,b)=>cRM(b)-cRM(a), up=mov.filter(c=>c.tr>0).sort((a,b)=>b.tr-a.tr||byP(a,b)), dn=mov.filter(c=>c.tr<0).sort((a,b)=>a.tr-b.tr||byP(a,b)), nw=all.filter(c=>c.s===SETS[0]).sort(byP), top=all.slice().sort(byP);
   const glow=c=>(TYPEC[c.ty]||["#9fb8c0"])[0];
-  const spark=c=>{ if(c.tr==null) return `<svg class="fspk" viewBox="0 0 120 38" preserveAspectRatio="none" aria-hidden="true"><path d="M2 22 C 40 22, 80 20, 118 20 L118 38 L2 38 Z" fill="currentColor" fill-opacity=".08"/><path d="M2 22 C 40 22, 80 20, 118 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 5"/></svg>`; const u=c.tr>=0, y0=u?30:8, y1=u?8:30; return `<svg class="fspk" viewBox="0 0 120 38" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fsg${u?"u":"d"}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="M2 ${y0} C 40 ${y0}, 80 ${y1}, 118 ${y1} L118 38 L2 38 Z" fill="url(#fsg${u?"u":"d"})"/><path d="M2 ${y0} C 40 ${y0}, 80 ${y1}, 118 ${y1}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>` };
+  const spark=c=>{ if(!c.tr) return `<svg class="fspk" viewBox="0 0 120 38" preserveAspectRatio="none" aria-hidden="true"><path d="M2 22 C 40 22, 80 20, 118 20 L118 38 L2 38 Z" fill="currentColor" fill-opacity=".08"/><path d="M2 22 C 40 22, 80 20, 118 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 5"/></svg>`; const u=c.tr>=0, y0=u?30:8, y1=u?8:30; return `<svg class="fspk" viewBox="0 0 120 38" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fsg${u?"u":"d"}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="M2 ${y0} C 40 ${y0}, 80 ${y1}, 118 ${y1} L118 38 L2 38 Z" fill="url(#fsg${u?"u":"d"})"/><path d="M2 ${y0} C 40 ${y0}, 80 ${y1}, 118 ${y1}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>` };
   const pct=c=>c.tr==null?"":`<span class="fpct ${c.tr>0?"up":c.tr<0?"dn":""}">${c.tr>0?"▲":c.tr<0?"▼":"–"} ${Math.abs(c.tr)}%</span>`;
   const focus=(c,k,z,e,tag)=>c?`<a class="fcard ${k}" href="#card/${c.k}" style="--gl:${glow(c)}"><span class="fwm" aria-hidden="true">${c.tr!=null?(c.tr>0?"+":"")+c.tr+"%":"NEW"}</span><span class="fhd"><span class="fbdg">${B(z,e)}</span><span class="f7">${tag}</span></span><span class="fim">${cImg(c,true)}</span><span class="fbd"><b>${cNH(c)}</b><small>${esc(c.s)} · #${esc(c.num)}</small><span class="frow"><span class="fpr">${rm(cRM(c))}</span>${c.tr==null?`<span class="fpct nw">${B("新系列","New set")}</span>`:pct(c)}</span>${spark(c)}</span></a>`:"";
   const T=[["new","新弹热门","New set",nw],["up","本周上涨","Up this week",up],["dn","本周下跌","Down this week",dn],["top","殿堂精品","Hall of fame",top]];
-  const cur=T.find(t=>t[0]===ui.spot)||T[0], six=cur[3].slice(0,6);
+  const cur=T.find(t=>t[0]===ui.spot)||T[0], six=cur[3].slice(0,7), f1=six[0]; /* 2026-12-31 店主：展示重新设计。电脑=左边第 1 名大图 + 右边六张；手机=一排慢慢自己滚的大卡 */
+  const feat=c=>c?`<a class="spft" href="#card/${c.k}" style="--gl:${glow(c)}"><span class="spfi">${cImg(c,true)}</span><span class="spfb"><span class="sprk">${B("第 1 名","No. 1")}</span><b>${cNH(c)}</b><small>${esc(c.s)} · #${esc(c.num)}</small>${c.art?`<small>${B("画师","Illustrator")} ${esc(c.art)}</small>`:""}<span class="frow"><span class="fpr">${rm(cRM(c))}</span>${pct(c)}</span>${spark(c)}<span class="spgo">${B("看这张卡","View card")} ›</span></span></a>`:"";
   return `<section class="fb band sky mspot" aria-label="${BT("今日焦点和卡牌聚光灯","Today's focus and spotlight")}"><div class="fin">
    <div class="bandh">${H2("今日焦点","Today's Focus")}<span class="muted msub">${B("近 7 天对比近 30 天均价 · "+TD.date,"7-day vs 30-day average · "+TD.date)}</span></div>
    <div class="fgrid">${focus(up[0],"up","涨幅王","Top gainer","7D")}${focus(dn[0],"dn","跌幅王","Top loser","7D")}${focus(nw[0],"nw","新晋热门","Newly hot",esc(SETS[0]))}</div>
    <div class="bandh sph">${H2("卡牌聚光灯","Spotlight")}</div>
    <div class="spt" role="tablist" aria-label="${BT("聚光灯分类","Spotlight filter")}">${T.map(t=>`<button type="button" role="tab" data-spot="${t[0]}" class="${cur===t?"on":""}" aria-selected="${cur===t}">${B(t[1],t[2])}</button>`).join("")}</div>
-   <div class="spbox"><div class="sprow" data-lp="x" data-lpm="640" data-lpk=".22">${six.map(c=>`<a class="spc" href="#card/${c.k}" style="--gl:${glow(c)}"><span class="spi">${cImg(c,true)}</span><b>${cNH(c)}</b><small>${esc(c.s)}</small><span class="frow"><span class="fpr">${rm(cRM(c))}</span>${pct(c)}</span></a>`).join("")}</div></div>
+   <div class="spbox">${feat(f1)}<div class="sprow" data-lp="x" data-lpm="640" data-lpk=".22">${six.map((c,i)=>`<a class="spc" href="#card/${c.k}" style="--gl:${glow(c)}"><span class="sptp"><i>${i+1}</i>${pct(c)}</span><span class="spi">${cImg(c,true)}</span><b>${cNH(c)}</b><small>${esc(c.s)}</small><span class="fpr">${rm(cRM(c))}</span></a>`).join("")}</div></div>
    <div class="ctr"><a class="morebtn" href="#market">${B("查看完整行情榜","See the full market")} →</a></div></div></section>` }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-spot]"); if(!b) return; ui.spot=b.dataset.spot; render() });
 /* v141 改善报告 15 第 6 项：页脚第 4 栏「购物保障」。只写真的：本店只收银行转账和 DuitNow（直接进本店户口），所以不放 VISA、MC、FPX、TNG；社交只放有链接的。 */
@@ -6266,22 +6602,27 @@ const OTAB=[["all","全部","All",()=>true],["quote","待报价","To quote",o=>o
 const OFL2TAB={unpaid:"pay",review:"ship",approved:"ship",shipped:"recv",delivered:"done"};
 function myOrders(){ return liveO(uid,mine.orders).map(o=>{ const x=eff(uid,o); x._nq=x.status==="unpaid"&&needQuote(uid,x); x._q=quoted(uid,x)||0; return x }).filter(x=>!/^p/.test(x.status)).sort((a,b)=>b.at-a.at) }
 const oSt=o=>o._nq?["待报价","Awaiting quote","q"]:o.status==="unpaid"?(o._q?(o.qAcc?["待付款","To pay","p"]:["已报价 · 待你确认","Quoted · awaiting you","p"]):["待付款","To pay","p"]):o.status==="review"?["付款核对中","Checking payment","s"]:o.status==="approved"?["待出货","To ship","s"]:o.status==="shipped"?["待收货","To receive","r"]:o.status==="delivered"?["已送达 · 待评价","Delivered · review","d"]:o.status==="done"?["已完成","Completed","d"]:["已取消","Cancelled","x"];
-function oSpec(c){ const p=item(c.id); if(!p) return ""; if(p.svc) return c.brief&&typeof c.brief==="object"?Object.values(c.brief).filter(v=>v&&typeof v!=="object").map(v=>esc(String(v).slice(0,40))).slice(0,3).join(" · "):""; return [p.lng?B(p.lng,LNGEN[p.lng]||p.lng):"",esc(p.s)].filter(Boolean).join(" · ") }
+function oSpec(c){ const p=item(c.id); if(!p) return ""; if(p.svc) return c.brief&&typeof c.brief==="object"?Object.values(c.brief).filter(v=>v&&typeof v!=="object").map(v=>esc(String(v).slice(0,40))).slice(0,3).join(" · "):""; return [p.lng?esc(isEN()?LNGEN[p.lng]||p.lng:p.lng):"",esc(p.s)].filter(Boolean).join(" · ") }
 function oLine(o,c){ const p=item(c.id), q=o._nq&&p&&p.svc; return `<div class="oline">${p?`<img src="${simg(p)}" alt="" loading="lazy" width="64" height="64">`:buddy(40)}<div class="ol-m"><b>${esc(p&&!p.svc?PN(p):c.name)}</b>${oSpec(c)?`<small>${oSpec(c)}</small>`:""}<span class="ol-q">×${c.qty}</span></div><span class="ol-p">${q?B("待报价","To be quoted"):rm(c.price)}</span></div>` }
 function qBrief(o){ const c=o.items.find(x=>(item(x.id)||{}).svc&&x.brief); if(!c) return ""; const b=Object.entries(c.brief).filter(([k,v])=>v&&typeof v!=="object"); return b.length?`<details class="qbrief"><summary>${B("看我填的需求","My answers")}</summary><dl>${b.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(String(v).slice(0,300))}</dd>`).join("")}</dl></details>`:"" }
 function oCard(o){ const st=oSt(o), n=o.items.reduce((t,c)=>t+c.qty,0), ex=(ui.oexp||{})[o.id], hl=(ui.hl||[]).includes(o.id), L=ex?o.items:o.items.slice(0,1);
-  return `<article class="ocard${hl?" upd":""}" id="ord-${o.id}"><header><span class="oid"><b class="price">${o.id}</b><span class="muted">${new Date(o.at).toLocaleDateString(isEN()?"en-MY":"zh-CN")}</span>${hl?`<span class="updchip">${B("有更新","Updated")}</span>`:""}</span><span class="ost s-${st[2]}">${B(st[0],st[1])}</span></header>
+  return `<article class="ocard ok-${oK(o)}${hl?" upd":""}" id="ord-${o.id}"><header><img class="oart" src="trk/trk-${oK(o)}.webp" alt="" width="56" height="56" loading="lazy"><span class="oid"><b class="price">${o.id}</b><span class="muted">${new Date(o.at).toLocaleDateString(isEN()?"en-MY":"zh-CN")}</span>${hl?`<span class="updchip">${B("有更新","Updated")}</span>`:""}</span><span class="ost s-${st[2]}">${B(st[0],st[1])}</span></header>
   <a class="olines" href="#order/${o.id}" aria-label="${BT("查看订单详情","View order details")} ${o.id}">${L.map(c=>oLine(o,c)).join("")}</a>
   ${o.items.length>1?`<button type="button" class="omore" data-oexp="${o.id}" aria-expanded="${!!ex}">${ex?B("收起","Show less")+" ∧":B(`查看更多（另外 ${o.items.length-1} 件）`,`Show ${o.items.length-1} more`)+" ∨"}</button>`:""}
-  <footer><span class="osum">${B(`共 ${n} 件商品：`,`${n} item${n>1?"s":""}: `)}<b>${o._nq?B("待报价","To be quoted"):rm(o.total)}</b></span><span class="oacts">${rcptBtn(uid,o)}${["delivered","done"].includes(o.status)?`<button data-again="${o.id}">${B("再买一次","Buy again")}</button>`:""}<a class="btnl pri" href="#order/${o.id}">${B("查看订单详情","View details")} ›</a></span></footer></article>` }
-const oEmpty=()=>`<div class="buddy">${buddy(52,"zzz")}<div>${B("你还没有订单。下单后可以在这里付款、看审核和寄送进度、写评价。","No orders yet. After you order, you can pay, follow progress and leave a review here.")}</div></div><div><button class="pri" data-go="shop">${B("去逛商店","Go to shop")}</button></div>`;
+  <footer>${oMini(o)}<span class="osum">${B(`共 ${n} 件商品：`,`${n} item${n>1?"s":""}: `)}<b>${o._nq?B("待报价","To be quoted"):rm(o.total)}</b></span><span class="oacts">${rcptBtn(uid,o)}${["delivered","done"].includes(o.status)?`<button data-again="${o.id}">${B("再买一次","Buy again")}</button>`:""}<a class="btnl pri" href="#order/${o.id}">${B("查看订单详情","View details")} ›</a></span></footer></article>` }
+/* 2026-12-31 店主：我的订单展示改进。oK=对应的小鹿图，oMini=五格进度（跟详情页同一套步骤） */
+function oK(o){ return o.status==="rejected"?"unpaid":FLOW.some(f=>f[0]===o.status)?o.status:"review" }
+function oMini(o){ if(o.status==="rejected") return ""; const i=Math.max(0,FLOW.findIndex(f=>f[0]===o.status)), N=FLOW.length-1; const L=k=>o._nq&&!k?["","待报价","To quote"]:FLOW[k];
+  return `<div class="omini"><div class="omb" role="img" aria-label="${BT("第","Step")} ${i+1} / ${N+1}">${FLOW.map((f,k)=>`<i class="${k<=i?"on":""}${k===i&&i<N?" now":""}"></i>`).join("")}</div><small>${i<N?B(`下一步：${L(i+1)[1]}`,`Next: ${L(i+1)[2]}`):B("全部完成","All done")}</small></div>` }
+const oNone=()=>`<div class="oemp panel sm"><img src="trk/trk-review.webp" alt="" width="110" height="110"><div>${B("这个状态下没有订单。","No orders here.")}</div></div>`;
+const oEmpty=()=>`<div class="oemp panel"><img src="trk/trk-approved.webp" alt="" width="150" height="150"><div>${B("你还没有订单。下单后可以在这里付款、看审核和寄送进度、写评价。","No orders yet. After you order, you can pay, follow progress and leave a review here.")}</div><button class="pri" data-go="shop">${B("去逛商店","Go to shop")}</button><ol class="oflow">${FLOW.slice(0,5).map(f=>`<li><img src="trk/trk-${f[0]}.webp" alt="" width="64" height="64" loading="lazy"><span>${B(f[1],f[2])}</span></li>`).join("")}</ol></div>`;
 V.orders=()=>{
   if(ui.ofl!=null&&ui.ofl!==""){ ui.otab=OFL2TAB[ui.ofl]||"all"; ui.ofl="" }
   const os0=myOrders(), t=OTAB.find(x=>x[0]===ui.otab)||OTAB[0], os=os0.filter(t[3]);
   if(!os0.length) return `${H1("我的订单","My orders")}${oEmpty()}`;
   { const un=unreadOrders(); if(un.length){ const ids=un.map(x=>x[0]); ui.hl=[...new Set((ui.hl||[]).concat(ids))]; ui.hlScroll=ids[0]; setTimeout(markSeen,0) } }
   const tabs=`<nav class="otabs" role="tablist" aria-label="${BT("订单状态","Order status")}">${OTAB.filter(x=>x[0]!=="quote"||os0.some(x[3])).map(x=>{ const c=x[0]==="all"?0:os0.filter(x[3]).length; return `<button type="button" role="tab" data-otab="${x[0]}" class="${x===t?"on":""}" aria-selected="${x===t}">${B(x[1],x[2])}${c?`<i>${c}</i>`:""}</button>` }).join("")}</nav>`;
-  return `${H1("我的订单","My orders")}${tabs}${os.length?`<div class="olist2">${os.map(oCard).join("")}</div>`:`<p class="muted oempty">${B("这个状态下没有订单。","No orders here.")}</p>`}` };
+  return `${H1("我的订单","My orders")}${tabs}${os.length?`<div class="olist2">${os.map(oCard).join("")}</div>`:oNone()}` };
 function oTimeline(o){ const ev=[[o.at,"下单","Order placed"],[o.quotedAt,"店主已报价","Quote sent"],[o.qAcc,"你接受了报价","You accepted the quote"],[o.paidAt,"你提交了付款","Payment submitted"],[o.approvedAt,"付款已确认，开始备货","Payment confirmed, packing"],[o.shippedAt,"已寄出","Shipped"],[o.deliveredAt,"已送达","Delivered"]].filter(e=>num(e[0])>0).sort((a,b)=>b[0]-a[0]);
   return `<ol class="otl">${ev.map((e,k)=>`<li class="${k?"":"now"}"><b>${B(e[1],e[2])}</b><time>${new Date(num(e[0])).toLocaleString(isEN()?"en-MY":"zh-CN")}</time></li>`).join("")}</ol>` }
 function ACTS(o){ return `${o._nq?`<section class="panel osec qpanel"><h3>${B("你的组牌需求","Your request")}</h3>${qBrief(o)}<p class="note" style="margin:0">${B("店主正在看你的需求，1 天内会把报价、推荐配置和留言显示在这里；你接受报价才需要付款。","We are preparing your quote. Within 1 day you will see the price, suggested build and a note here; you only pay if you accept.")}</p><div class="row"><button data-contact="1">${B("联系客服","Contact us")}</button><button data-cancel="${o.id}">${B("取消需求","Cancel request")}</button></div></section>`:o.status==="unpaid"&&o._q&&!o.qAcc?`<section class="panel osec qpanel"><h3>${B("店主报价","Our quote")}</h3><div class="qamt">${rm(o._q)}</div>${o.qlist?`<h4>${B("推荐配置","Suggested build")}</h4><pre class="list">${esc(o.qlist)}</pre>`:""}${o.qmsg?`<h4>${B("店主留言","Note from us")}</h4><p style="white-space:pre-wrap;margin:0">${esc(o.qmsg)}</p>`:""}${qBrief(o)}<div class="row"><button class="pri" data-qacc="${o.id}">${B("接受报价并付款","Accept & pay")}</button><button data-contact="1">${B("联系客服调整","Ask to adjust")}</button><button data-cancel="${o.id}">${B("取消需求","Cancel request")}</button></div></section>`:o.status==="unpaid"?`<div class="note">${quoted(uid,o)?`${B("店主报价","Our quote")}：<b>${rm(quoted(uid,o))}</b>。`:""}${payReady()?BL(`订单已收到，应付 <b>${rm(o.total)}</b>。请用下面的 DuitNow QR 或户口转账，付完选你用的付款平台、上传付款截图，再按「我已付款」。`,`We have your order. Total <b>${rm(o.total)}</b>. Pay with the DuitNow QR or account below, then choose how you paid, upload the receipt and tap "I've paid".`)+"</div>"+payBox(o)+"<div hidden>":BL(`订单已收到，应付 <b>${rm(o.total)}</b>（${esc(o.pay)}）。线上付款还在接通中，现在不用付款，店主会用你留的手机号码联系你确认订单和付款方式。付款后在下面选你用的付款平台，再上传付款截图。`,`We have your order. Total <b>${rm(o.total)}</b> (${esc(o.pay)}). Online payment is still being set up, so don't pay yet: we will contact you on the phone number you gave to confirm the order and how to pay. After paying, choose how you paid and upload a screenshot below.`)}</div>
@@ -6297,15 +6638,15 @@ V.order=()=>{
   if(!o) return `<a class="oback" href="#orders">‹ ${B("我的订单","My orders")}</a>${H1("订单详情","Order details")}<p class="muted">${B("找不到这张订单，可能已经取消了。","Order not found. It may have been cancelled.")}</p>`;
   const st=oSt(o), n=o.items.reduce((t,c)=>t+c.qty,0);
   const ship=o.svcOnly?`<p class="muted" style="margin:0">${B("代组服务不需寄送；组好的牌表会显示在下面。","Deck building needs no shipping; your deck list will show below.")}</p>`:`<dl class="okv"><dt>${B("寄送方式","Method")}</dt><dd>${esc(o.shipName)}</dd><dt>${B("快递","Courier")}</dt><dd>${o.courier?esc(o.courier):`<span class="muted">${B("寄出后显示","Shown after shipping")}</span>`}</dd><dt>${B("运单号","Tracking no.")}</dt><dd>${o.tracking?`<span class="price">${esc(o.tracking)}</span> <button class="mini" data-copy="${esc(o.tracking)}">${B("复制","Copy")}</button>${trackUrl(o)?` <a class="trkbtn" href="${esc(trackUrl(o))}" target="_blank" rel="noopener" data-trk="${esc(o.tracking)}">${B("查件","Track")} ↗</a>`:""}`:`<span class="muted">${B("寄出后显示","Shown after shipping")}</span>`}</dd></dl>`;
-  return `<div class="odet"><a class="oback" href="#orders">‹ ${B("我的订单","My orders")}</a>
+  return `<div class="odet ok-${oK(o)}"><a class="oback" href="#orders">‹ ${B("我的订单","My orders")}</a>
   <div class="odhd"><div><h1 class="price">${o.id}</h1><span class="muted">${B("下单时间","Ordered")} ${new Date(o.at).toLocaleString(isEN()?"en-MY":"zh-CN")}</span></div><span class="ost s-${st[2]}">${B(st[0],st[1])}</span></div>
-  ${tracker(o)}
-  <div class="oact">ACT</div>
+  <div class="otrk panel ok-${oK(o)}">${tracker(o)}</div>
+  <div class="ogrid"><div class="oL"><div class="oact">ACT</div>
   ${o._q&&o.qAcc&&(o.qlist||o.qmsg)?`<details class="panel osec"><summary><b>${B("店主报价内容","Our quote")}</b> · ${rm(o._q)}</summary>${o.qlist?`<h4>${B("推荐配置","Suggested build")}</h4><pre class="list">${esc(o.qlist)}</pre>`:""}${o.qmsg?`<h4>${B("店主留言","Note from us")}</h4><p style="white-space:pre-wrap;margin:0">${esc(o.qmsg)}</p>`:""}</details>`:""}
-  <section class="panel osec"><h3>${B("运送信息","Shipping")}</h3>${ship}${oTimeline(o)}</section>
-  <section class="panel osec"><h3>${B("收件信息","Delivery details")}</h3><p style="margin:0"><b>${esc(o.name)}</b> · ${esc(o.phone)}${o.svcOnly?"":`<br>${esc(o.addr)}${isEN()?", ":"，"}${esc(o.post)} ${esc(o.state)}`}</p></section>
-  <section class="panel osec"><h3>${B("购买商品","Items")} <span class="muted">(${n})</span></h3>${o.items.map(c=>oLine(o,c)).join("")}</section>
-  <section class="panel osec"><h3>${B("费用明细","Payment details")}</h3><div class="sum osum2">${o.saved>0?`<span>${B("原价合计","Original price")}</span><span class="price"><s class="was">${rm(o.sub+o.saved)}</s></span><span>${B("商品折扣","Sale savings")}</span><span class="price up">−${rm(o.saved)}</span>`:""}<span>${B("商品小计","Subtotal")}</span><span class="price">${o._nq?B("待报价","To be quoted"):rm(o.sub)}</span><span>${B("运费","Shipping")}</span><span class="price">${rm(o.fee)}</span>${o.cpOff>0?`<span>${o.cpCode&&!/^BACK/.test(o.cpCode)?`${B("优惠码","Code")} ${esc(o.cpCode)}`:B("回购优惠","Coupon")}</span><span class="price">−${rm(o.cpOff)}</span>`:""}${o.ptsOff?`<span>${B("幻鹿币抵扣","Holo Coins")} (${o.pts})</span><span class="price">−${rm(o.ptsOff)}</span>`:""}<b>${B("实付总额","Order total")}</b><b class="price">${o._nq?B("待报价","To be quoted"):totSave(o.total,(o.saved||0)+(o.cpOff||0)+(o.ptsOff||0))}</b></div>${o._nq?"":savePill((o.saved||0)+(o.cpOff||0)+(o.ptsOff||0))}${o.ref?`<p class="muted" style="margin:6px 0 0">${B("付款方式","Paid via")}：${esc(o.ref)}</p>`:""}</section>
+  <section class="panel osec os-items"><h3>${B("购买商品","Items")} <span class="muted">(${n})</span></h3>${o.items.map(c=>oLine(o,c)).join("")}</section>
+  <section class="panel osec os-cost"><h3>${B("费用明细","Payment details")}</h3><div class="sum osum2">${o.saved>0?`<span>${B("原价合计","Original price")}</span><span class="price"><s class="was">${rm(o.sub+o.saved)}</s></span><span>${B("商品折扣","Sale savings")}</span><span class="price up">−${rm(o.saved)}</span>`:""}<span>${B("商品小计","Subtotal")}</span><span class="price">${o._nq?B("待报价","To be quoted"):rm(o.sub)}</span><span>${B("运费","Shipping")}</span><span class="price">${rm(o.fee)}</span>${o.cpOff>0?`<span>${o.cpCode&&!/^BACK/.test(o.cpCode)?`${B("优惠码","Code")} ${esc(o.cpCode)}`:B("回购优惠","Coupon")}</span><span class="price">−${rm(o.cpOff)}</span>`:""}${o.ptsOff?`<span>${B("幻鹿币抵扣","Holo Coins")} (${o.pts})</span><span class="price">−${rm(o.ptsOff)}</span>`:""}<b>${B("实付总额","Order total")}</b><b class="price">${o._nq?B("待报价","To be quoted"):totSave(o.total,(o.saved||0)+(o.cpOff||0)+(o.ptsOff||0))}</b></div>${o._nq?"":savePill((o.saved||0)+(o.cpOff||0)+(o.ptsOff||0))}${o.ref?`<p class="muted" style="margin:6px 0 0">${B("付款方式："+esc(o.ref),"Paid via: "+esc(o.ref))}</p>`:""}</section></div>
+  <div class="oR"><section class="panel osec os-ship"><h3>${B("运送信息","Shipping")}</h3>${ship}${oTimeline(o)}</section>
+  <section class="panel osec os-addr"><h3>${B("收件信息","Delivery details")}</h3><p style="margin:0"><b>${esc(o.name)}</b> · ${esc(o.phone)}${o.svcOnly?"":`<br>${esc(o.addr)}${isEN()?", ":"，"}${esc(o.post)} ${esc(o.state)}`}</p></section></div></div>
   <div class="obar">${rcptBtn(uid,o)}<button data-again="${o.id}">${B("再买一次","Buy again")}</button><button data-contact="1">${B("联系客服","Contact us")}</button></div></div>`.replace("ACT",ACTS(o)) };
 /* v85 后台退回上一步：按错可以退回（要连按两次）。退回「已通过」会把扣掉的库存加回去 */
 const UNDO={approved:["review","等待审核","In review"],rejected:["review","等待审核","In review"],shipped:["approved","备货中","Packing"],delivered:["shipped","已寄出","Shipped"]};
@@ -6846,6 +7187,7 @@ document.addEventListener("change",e=>{ const t=e.target; if(t&&t.dataset&&t.dat
 document.addEventListener("change",e=>{ const c=e.target.closest&&e.target.closest("[data-sperm]"); if(!c||!window.HOLO_AUTH) return; const em=c.dataset.sperm, ps=[...document.querySelectorAll("[data-sperm]")].filter(x=>x.dataset.sperm===em&&x.checked).map(x=>x.value); HOLO_AUTH.setPerms(em,ps) });
 /* 2026-11-23 店主要：后台有版本记录，写清楚每次改了什么。以后每次上线都在最上面加一条。 */
 const CHANGELOG=[
+ ["v169","2026-12-31",["点进卡牌后的内容页重做（首页聚光灯、图鉴、行情、殿堂精品都一样）：大卡图、名次、画师、全部价格、招式、同画师的卡、系列最高价、其他版本，每个都能点；手机和电脑各自排版","首页今日焦点和卡牌聚光灯重新设计：电脑左边第 1 名大图、右边六张；手机三张焦点横排一眼看完，聚光灯大卡慢慢滚","我的订单重新设计：每张订单有状态小鹿、颜色和进度条；详情页电脑分两栏；手机会员中心的订单区往上拉，五个图案和字放大","手机顶栏：名字、logo、会员放大，客服、音乐、语言、爱心、购物车缩小并排整齐","关于我们的三张卡恢复漂浮，防伪指南每一步的图放中间、方法在下面，手机和电脑各自排版","代组进度条第 1 题就填满第 1 格","30 周年日月伊布礼盒补上官方图片（链接官网）","情报逐条核对：补上没核对的比赛资料，拿掉一条只有标题的消息","每周更新改成星期四和星期日下午 3 点"]],
  ["v168.8","2026-12-31",["每周更新：TCGdex 卡价重新读取（16 个系列 2,729 张卡，12 月 31 日）；Limitless 12 月 31 日查过，这周没有新的大赛结果，卡组使用率和赛程跟上周一样；情报加 TCG Pocket 新年礼物任务；赛程标题改写 2027 年；数据日期改 12 月 31 日；PriceCharting 数据保留 11 月 11 日那份"]],
  ["v168.7","2026-12-25",["会员中心等级进度条：亮面放慢，从头滑到尾才停，不再闪到一半卡住；渐变色流动接得上，没有断开的边"]],
  ["v168.6","2026-12-25",["手机顶栏：logo 图案和 Holofen 名字放大，右边按钮按剩下的空间重新排","手机收藏键和里面的爱心再放大 15%"]],
@@ -8387,7 +8729,7 @@ document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closes
   const sec=`<section class="preship"><div class="psh">${preBadge()}<b>${B("预购商品","Pre-orders")}</b><small>${B("等到货、补完尾款后，就会出现在下面的待出货","After arrival and the balance, they move into To ship below")}</small></div><div class="olist2">${L.map(preCard).join("")}</div></section>`;
   h=h.replace(/<a class="prelink"[\s\S]*?<\/a>/,"");
   if(noT){ const b=h.indexOf('<div class="buddy">'); return b<0?h+sec:h.slice(0,b)+sec }
-  const i=h.indexOf("</nav>"); if(i<0) return h; let r=h.slice(0,i+6)+sec+h.slice(i+6); return r.replace(`<p class="muted oempty">${B("这个状态下没有订单。","No orders here.")}</p>`,"") } }
+  const i=h.indexOf("</nav>"); if(i<0) return h; let r=h.slice(0,i+6)+sec+h.slice(i+6); return r.replace(oNone(),"") } }
 /* 预购专区：正在预购的商品 */
 { const f=V.pre; V.pre=()=>{ const h=f(); if(ui.prid) return h; const L=P.filter(p=>!p.svc&&preAct(p)).sort((a,b)=>(preEndAt(preCfg(a))||9e15)-(preEndAt(preCfg(b))||9e15)); if(!L.length) return h;
   const sec=`<section class="preshow"><h2>${preLogo(24)}${B("正在预购","Open for pre-order")} <small class="muted">${L.length}</small></h2><div class="grid">${L.map(prodCard).join("")}</div></section>`;
@@ -8592,11 +8934,6 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
   for(let i=0;i<14;i++){ const s=document.createElement("i"), a=i/14*Math.PI*2+Math.random()*.4, d=48+Math.random()*58; s.style.setProperty("--dx",Math.cos(a)*d+"px"); s.style.setProperty("--dy",Math.sin(a)*d-18+"px"); s.style.setProperty("--d",(Math.random()*.12)+"s"); if(i%3===0) s.className="g"; fx.appendChild(s) }
   const t=document.createElement("b"); t.textContent="+"+R0.ciPts+" "+BT("幻鹿币","Holo Coins"); fx.appendChild(t); document.body.appendChild(fx); setTimeout(()=>fx.remove(),1400) },true);
 /* 1.5 行情单卡：补画师资料（名字、我们卡表里这位画师的卡数和其他作品） */
-function artSec(c){ if(!c||!c.art) return ""; const L=Object.values(CARDS).filter(x=>x.art===c.art), sets=[...new Set(L.map(x=>x.s))], oth=L.filter(x=>x.k!==c.k).sort((a,z)=>(cRM(z)||0)-(cRM(a)||0)).slice(0,8);
-  return `<section class="stack sec artsec" style="gap:10px">${H2("画师","Illustrator")}<dl class="cfacts">${RARX[c.r]?`<div><dt>${B("稀有度","Rarity")}</dt><dd>${rarB(c.r)} ${B(RARX[c.r][0],RARX[c.r][1])}</dd></div>`:""}<div><dt>${B("种类","Type")}</dt><dd>${kindTxt(c,1)}</dd></div>${c.hp?`<div><dt>HP</dt><dd>${esc(c.hp)}</dd></div>`:""}<div><dt>${B("插画师","Illustrator")}</dt><dd><b>${esc(c.art)}</b></dd></div></dl>
-  <p class="muted" style="margin:0">${B(`本站卡表里有 ${L.length} 张 ${esc(c.art)} 画的卡，分布在 ${sets.length} 个系列。`,`Our card lists have ${L.length} cards by ${esc(c.art)} across ${sets.length} sets.`)}</p>
-  ${oth.length?`<div class="topv">${oth.map(x=>`<a href="#card/${x.k}"><span class="tvi">${cImg(x)}</span><b>${esc(cN(x))}</b><small>${esc(x.s)}</small></a>`).join("")}</div>`:""}</section>` }
-{ const f=V.card; V.card=()=>{ const h=f(), c=CARDS[ui.card]; if(!c) return h; const i=h.indexOf('<section class="stack sec cpanel"'); return i<0?h+artSec(c):h.slice(0,i)+artSec(c)+h.slice(i) } }
 /* 第二部分：后台商品五区权限收口 */
 const zMoney=(p,ed)=>{ const [cst]=pfCost(p.id), pr=p.price||0, reg=p.was||pr, prof=cst!=null&&pr>0?r2(pr-cst):null;
   /* v163.5 第34期 0：折扣价放在售价左边（下架区、上架区都能填）。有折扣价时前台按折扣价卖、原价划线；毛利 = 折扣价 − 成本 */
@@ -9487,7 +9824,7 @@ readHash(); initStore(); initExtra(); initLucky(); initFaq(); initPay(); setTime
 </script>
 <script>
 /* v137.6 店主：截图要追踪得到是谁。重要页面铺一层很淡的追踪编号（不挡点击、不进后台）。浏览器没法让截图变黑，只能做到可追踪。 */
-(function(){ const R=new Set(["shop","market","card","series","set","prices","trends","decks","item"]); let el=null, last="";
+(function(){ const R=new Set(["shop","market","card","gem","series","set","prices","trends","decks","item"]); let el=null, last="";
   function tile(t){ const w=Math.max(260,Math.round([...t].reduce((n,c)=>n+(c.charCodeAt(0)>255?14:8),0)*0.95)+60), hh=Math.round(w*0.55); const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hh}"><text x="20" y="${Math.round(hh*0.6)}" transform="rotate(-24 ${w/2} ${hh/2})" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#0a3d45" fill-opacity=".07">${t}</text></svg>`; return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")' }
   function upd(){ try{ const adm=typeof route!=="undefined"&&route==="admin"; if(adm) secPass(); const on=!window.HF_AIPASS&&(adm||(typeof route!=="undefined"&&(R.has(route)||(typeof ui!=="undefined"&&ui.pid)))); if(!el){ el=document.createElement("div"); el.id="wm"; el.setAttribute("aria-hidden","true"); document.body.appendChild(el) }
       el.hidden=!on; if(!on) return; const d=new Date(), ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
